@@ -540,6 +540,7 @@ What made play harder: the pieces look alike, world events and banners move too 
 | 11 | [2026-11-30-11-title-buttons-mobile.png](./screenshots/2026-11-30-11-title-buttons-mobile.png) | Title, phone | **V1.12.79.** You and Settings are larger, and so are the settings and menu buttons during a match |
 | 12 | [2026-11-30-12-fate-offer-mobile.png](./screenshots/2026-11-30-12-fate-offer-mobile.png) | Fate Card offer, phone | **V1.12.79.** The overlay is black. The prompt is larger and breaks onto two lines, and the four cards fill the width |
 | 13 | [2026-11-30-13-fate-offer-veil-mobile.png](./screenshots/2026-11-30-13-fate-offer-veil-mobile.png) | Fate Card offer, phone | **V1.12.80.** The veil matches Settings: translucent black with a blur. The prompt has no period, and the four cards have more space between them |
+| 14 | [2026-11-30-14-win-dialog-desktop.png](./screenshots/2026-11-30-14-win-dialog-desktop.png) | Win dialog | **V1.12.85.** The victory dialog leaves the card. It sits on the Settings veil: the kingdom mark, the name in Cinder in that kingdom's color, a gold rule, and the two brush buttons |
 
 ---
 
