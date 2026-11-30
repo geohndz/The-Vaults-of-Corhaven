@@ -471,21 +471,28 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 #nameIntroInput{width:100%;margin:0;text-align:left;font-size:17px}
 #nameIntroErr{margin:10px 0 0;min-height:1.3em}
 @media (prefers-reduced-motion:reduce){.titlepage.intro .titlelogo{transform:translate(-50%,0)}.titlepage.intro .titlemenu,.titlepage.intro .titlecorners,.titlepage.intro .titlever,.nameintro,.titlepage.intro-leaving .nameintro{transition:none;transform:none}}
-.lobby{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:minmax(0,1fr) auto;width:100%;height:100%;min-height:0}
-.lobbyside{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:18px;min-height:0;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 32px) 32px 8px calc(env(safe-area-inset-left,0px) + 32px)}
-.lobbymain{grid-column:2;grid-row:1 / span 2;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;padding:calc(env(safe-area-inset-top,0px) + 32px) calc(env(safe-area-inset-right,0px) + 40px) calc(env(safe-area-inset-bottom,0px) + 28px) 24px}
-.lobbymain .kingdoms{width:100%;margin:0;align-items:start}
-.lobby .roomcode{flex-direction:column;align-items:flex-start;gap:2px;margin:0;padding:0;border:0}
-.lobby .roomcode span{font-size:15px;font-weight:600}
-.lobby .roomcode b{font-size:clamp(28px,4vw,40px);letter-spacing:.16em}
-.lobbyside label{margin-top:0}
-.lobbypeople{display:flex;flex-direction:column;min-height:0}
-.lobbypeople:empty{display:none}
+#online .sheet::before{content:none}
+.lobby{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;min-height:0;padding:0 clamp(16px,3vw,40px) calc(env(safe-area-inset-bottom,0px) + 16px)}
+.modehang{position:absolute;top:0;left:50%;z-index:4;width:96px;transform:translateX(-50%);pointer-events:none}
+.modehang .mc-banner{width:100%;max-width:96px;margin-top:-12px;--mc-sigil-h:clamp(44px,11vw,58px)}
+.modehang .mc-sigil-art{height:var(--mc-sigil-h);max-width:72%;width:auto}
+.lobbyhead{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:clamp(176px,20vh,236px);text-align:center}
+.lobbymain{flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:0;padding:clamp(8px,1.6vh,20px) 0}
+.lobbymain .kingdoms{width:min(1180px,100%);height:min(100%,640px);margin:0;align-items:stretch;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,28px)}
+.lobby .banner{height:100%;aspect-ratio:auto}
+.lobby .banner .mc-name{font-size:clamp(22px,12cqw,48px)}
+.lobby .banner .pname{font-size:clamp(13px,4.4cqw,18px);letter-spacing:.14em;color:#F2F5F8}
+.lobby .roomcode{flex-direction:column;align-items:center;gap:10px;margin:0;padding:0;border:0;color:#F2F5F8}
+.lobby .roomcode b{font-family:var(--font-cinder);font-weight:400;font-size:clamp(44px,5.2vw,80px);line-height:.9;letter-spacing:.18em;color:#F2F5F8;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.codetag{font-family:var(--font-display);font-size:13px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:#F2F5F8;text-shadow:0 1px 2px rgba(0,0,0,.85)}
 .roomopts{display:flex;flex-direction:column;gap:14px;margin-top:8px}
 .roomopts .check,.setupopts .check{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;color:var(--parch);font-weight:600;font-size:16px}
 .roomopts input,.setupopts input{width:22px;height:22px;flex:none;accent-color:#9AABBC}
 .setupopts{display:flex;flex-direction:column;gap:14px;margin-top:18px}
-.lobbyactions,.localactions{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:38px;padding:8px 32px calc(env(safe-area-inset-bottom,0px) + 28px) calc(env(safe-area-inset-left,0px) + 32px)}
+.localactions{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:38px;padding:8px 32px calc(env(safe-area-inset-bottom,0px) + 28px) calc(env(safe-area-inset-left,0px) + 32px)}
+.lobbyactions{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%;padding:4px 0 0}
+.lobbyactions .roomopts{align-items:center;margin:0}
+.lobbyactions .roomopts .check{justify-content:center;text-shadow:0 1px 2px rgba(0,0,0,.85)}
 .local{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:minmax(0,1fr) auto;width:100%;height:100%;min-height:0}
 /* #play.local marks the local mode. It must not keep the dialog on screen after close, and it must not become this older setup grid. */
 #play:not(.open){display:none}
@@ -506,11 +513,15 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .banner .mc-banner{width:auto;max-width:54%;height:clamp(112px,34%,300px)}
 .banner .mc-ink{border-radius:4px}
 .banner .kname{font-size:clamp(20px,13cqw,46px);line-height:.95;letter-spacing:.04em;text-align:center;color:#F2F5F8;text-shadow:0 1px 3px rgba(0,0,0,.9);max-width:100%}
-.banner .pname{min-height:1.2em;text-align:center;overflow-wrap:anywhere;font-weight:600;font-size:clamp(11px,.75vw,14px);line-height:1.2;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--mc) 78%,#F2F5F8);text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.banner .pname{min-height:0;text-align:center;overflow-wrap:anywhere;font-weight:600;font-size:clamp(12px,.8vw,15px);line-height:1.2;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--mc) 78%,#F2F5F8);text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.banner .pname:empty{display:none}
+.banner .ktags{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.banner .ktags:empty{display:none}
+.banner .ktags .tag{font-family:var(--font-display);font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-color:rgba(242,245,248,.78);color:#F2F5F8;background:rgba(5,6,9,.35)}
 .banner:not(.claimed):is(:hover,:focus-visible) .kb-face{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 18px rgba(0,0,0,.24),0 16px 42px rgba(0,0,0,.26),0 32px 80px rgba(0,0,0,.18),0 0 52px 14px color-mix(in srgb,var(--mc) 26%,transparent)}
 .banner .kb-face{background:none}
 .banner .kb-face::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,transparent 68%,rgba(5,6,9,.5) 82%,rgba(5,6,9,.9) 94%,#050609 100%)}
-.banner .kb-face>.k-castle{z-index:0}
+.banner .kb-face>.k-castle{position:absolute;inset:0;z-index:0}
 .banner .kb-face>.k-banner{position:absolute;z-index:2}
 .banner .kb-face>.k-ruler{position:absolute;left:50%;top:20%;z-index:3;width:132%;height:118%;transform:translateX(-50%);transform-origin:center top;object-fit:cover;object-position:center top}
 .banner:not(.claimed):is(:hover,:focus-visible) .kb-face>.k-ruler{transform:translateX(-50%) scale(1.08);transition:transform .48s cubic-bezier(.22,1,.36,1)}
@@ -518,11 +529,15 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .banner .kb-face::after{z-index:1}
 .banner>.mc-ink{z-index:6}
 .banner:not(.claimed):is(:hover,:focus-visible) .kb-face::after,.banner.is-on .kb-face::after{opacity:.4}
-.banner.is-on .k-castle{filter:none}
+.banner.is-on .k-castle,.banner.claimed .k-castle{filter:none}
+.banner.claimed:is(:hover,:focus-within) .k-ruler{transform:translateX(-50%)}
+.banner.claimed:is(:hover,:focus-within) .k-icon{transform:none}
 .banner:is(:hover,:focus-visible,.claimed) .mc-ink{border-color:color-mix(in srgb,var(--mc) 72%,#F2F5F8)}
 .banner.claimed,.banner:disabled{cursor:default;opacity:1}
 @media (max-width:1180px){
   .kingdoms{grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,22px)}
+  .lobbymain .kingdoms{height:auto}
+  .lobby .banner{aspect-ratio:3 / 4.15;height:auto}
 }
 .seat .who{flex:1;font-weight:600;overflow-wrap:anywhere}
 .seat .who small{display:block;font-weight:400;color:var(--parch-dim);font-size:14px}
@@ -896,20 +911,19 @@ body.at-lesson #hintDock{z-index:21}
   </div>
   <div class="sheet">
     <div id="lobbyPane" class="lobby">
-      <aside class="lobbyside">
-        <div class="roomcode"><span>Room code</span><b id="roomCode"></b></div>
-        <p class="roommode" id="lobbyModeLabel"></p>
-        <div class="roomopts" id="lobbyRoomOpts" hidden>
-          <label class="check" for="lobbyPrivate">Private Match<input type="checkbox" id="lobbyPrivate" aria-label="Private match, join by room code only"></label>
-        </div>
-        <div class="lobbypeople" id="lobbyList" aria-label="Players"></div>
-      </aside>
+      <div class="modehang" id="lobbyModeHang"></div>
+      <div class="lobbyhead">
+        <div class="roomcode"><b id="roomCode"></b><span class="codetag">Room code</span></div>
+        <p class="lobbystatus" id="lobbyStatus" aria-live="polite">Choose a kingdom</p>
+      </div>
       <div class="lobbymain">
         <div class="kingdoms" id="kingdomList" role="group" aria-label="Kingdoms"></div>
       </div>
       <div class="lobbyactions" id="lobbyActions">
+        <div class="roomopts" id="lobbyRoomOpts" hidden>
+          <label class="check" for="lobbyPrivate">Private match<input type="checkbox" id="lobbyPrivate" aria-label="Private match, join by room code only"></label>
+        </div>
         <div id="lobbyErrHold"></div>
-        <p class="lobbystatus" id="lobbyStatus" aria-live="polite"></p>
         <button class="primary" id="btnStart">Start match</button>
         <button class="secondary" id="btnOnlineBack" type="button">Leave room</button>
       </div>
@@ -3055,11 +3069,15 @@ function dropMotion(){
 }
 function createPiece(h,idx,o){const mesh=makePiece(h);mesh.position.copy(basePos[h][idx]);mesh.rotation.y=Math.atan2(-basePos[h][idx].x,-basePos[h][idx].z);board.add(mesh);pieceMeshes.push(mesh);const pc={h,idx,p:-1,mesh};if(o!=null){pc.o=o;if(o!==h)skinPiece(pc);}mesh.userData.piece=pc;return pc;}
 function removePiece(pc){board.remove(pc.mesh);const i=pieceMeshes.indexOf(pc.mesh);if(i>=0)pieceMeshes.splice(i,1);}
+/* Same length as the online turn clock in server/game.js. */
+const TURN_MS=20000;
+let localDue=0,localDueKey='',rollAuto=false;
 function resetBoard(){
   stopOneShots();ensureTheme();
   diceArmed=false;S.gid++;dropMotion();clearPieces();
   S.players=[];S.cur=0;S.pending=[];S.sel=0;S.dbl=false;S.doubles=0;S.ordering=false;S.orderAnnounced=false;S.phase='idle';S.world=null;S.worlds=0;S.noWorlds=false;S.noFate=false;S.mode='normal';S.ranked=false;S.places=[];S.fallen=[];S.hintFirst={};S.lessonPick=false;S.lessonArrow=null;lidTarget=-0.22;
   S.fate=null;S.canReroll=false;S.decreeRes=null;
+  localDue=0;localDueKey='';rollAuto=false;
   localMe=-1;S.lesson=false;$('meCard').hidden=true;ui.tally.innerHTML='';ui.roll.hidden=true;hideToast();hideHint();closeModal('lesson');document.body.classList.remove('at-lesson');
   if(siege)siege.stop();
   clearWorldFx();applyTheme();showTurnMark();
@@ -3112,9 +3130,9 @@ function orderRollFor(i,gid){
     if(pl.cpu){await wait(650);if(gid===S.gid)await doOrderRoll();}
   });
 }
-async function finishOrder(pl,a,b,gid){
+async function finishOrder(pl,a,b,gid,auto){
   if(gid!==S.gid||!pl||pl.out)return;
-  pl.orderRoll=a+b;pl.orderVals=[a,b];announceRoll(pl,a,b,'order');S.phase='moving';renderTurn();
+  pl.orderRoll=a+b;pl.orderVals=[a,b];announceRoll(pl,a,b,'order',auto);S.phase='moving';renderTurn();
   await wait(3000);if(gid!==S.gid)return;
   const r=S.orderRes;S.orderRes=null;if(r)r();
 }
@@ -3125,10 +3143,11 @@ async function doOrderRoll(){
   if(motionRoll&&!xrActive)motionRoll=null;
   if(motionRoll)return;
   const gid=S.gid;const pl=curP();
+  const auto=rollAuto;rollAuto=false;
   S.phase='rolling';renderTurn();
   const[a,b]=pl&&!pl.cpu||xrActive?await throwDice(pl.h):await cpuRollDice(pl);
   if(gid!==S.gid||!pl||pl.out)return;
-  await finishOrder(pl,a,b,gid);
+  await finishOrder(pl,a,b,gid,auto);
 }
 async function beginTurn(again){
   if(S.lesson)return;
@@ -3166,7 +3185,7 @@ async function beginTurn(again){
   renderTurn();
   if(pl.cpu){await wait(700);if(gid===S.gid)await doRoll();}
 }
-async function finishRoll(pl,a,b,gid,plan){
+async function finishRoll(pl,a,b,gid,plan,auto){
   if(gid!==S.gid||!pl)return;
   const st=diceStatsOf();
   st.turns++;
@@ -3184,7 +3203,7 @@ async function finishRoll(pl,a,b,gid,plan){
     await wait(1300);if(gid===S.gid)nextTurn();return;
   }
   S.pending=[{v:a},{v:b}];S.sel=0;
-  announceRoll(pl,a,b,'march');
+  announceRoll(pl,a,b,'march',auto);
   await continueTurn();
 }
 async function cpuRollDice(pl,forced){
@@ -3200,12 +3219,13 @@ async function doRoll(){
   if(motionRoll&&!xrActive)motionRoll=null;
   if(motionRoll)return;
   const gid=S.gid;const pl=curP();
+  const auto=rollAuto;rollAuto=false;
   S.phase='rolling';renderTurn();say('');
   const plan=R.adaptRoll(allPieces(),pl.h,rulesWorld(),pl,S.players,Math.random,S.adapt,fateHands());
   const forced=plan.vals||undefined;
   const[a,b]=pl.cpu&&!xrActive?await cpuRollDice(pl,forced):await throwDice(pl.h,forced);
   if(gid!==S.gid)return;
-  await finishRoll(pl,a,b,gid,plan);
+  await finishRoll(pl,a,b,gid,plan,auto);
 }
 async function continueTurn(){
   if(S.lesson)return;
@@ -4512,15 +4532,6 @@ $('btnStart').onclick=()=>{$('onlineErr').textContent='';netSend({t:'start'});};
 $('lobbyPrivate')?.addEventListener('change',e=>{if(!NET.code||!NET.room||NET.room.status!=='lobby')return;$('onlineErr').textContent='';netSend({t:'opts',private:!!e.target.checked});});
 $('btnOnlineBack').onclick=()=>{if(NET.code)leaveOnline(true);else openPlay();};
 
-function seatRow(room,s){
-  const row=document.createElement('div');row.className='seat';
-  const crest=document.createElement('span');crest.className='crest';crest.style.setProperty('--c',s.h===null?'#5A6672':HOUSES[s.h].css);row.appendChild(crest);
-  const who=document.createElement('div');who.className='who';who.textContent=s.name||'Joining…';
-  const sub=document.createElement('small');sub.textContent=s.h===null?(s.name?'Choosing a kingdom':'Entering a name'):HOUSES[s.h].name;who.appendChild(sub);row.appendChild(who);
-  if(s.pid===room.hostPid){const t=document.createElement('span');t.className='tag';t.textContent='Host';row.appendChild(t);}
-  if(s.pid===NET.pid){const t=document.createElement('span');t.className='tag';t.textContent='You';row.appendChild(t);}
-  return row;
-}
 function lobbyBannerSig(room){
   return HOUSES.map((_,h)=>{
     const s=room.seats.find(x=>x.h===h);return s?`${s.pid}|${s.name}`:'';
@@ -4529,11 +4540,17 @@ function lobbyBannerSig(room){
 function bindLobbyBanner(b,H,h,room,me){
   const holder=room.seats.find(s=>s.h===h);
   const claimed=!!holder;
-  b.className='banner'+(claimed?' claimed':'')+(holder&&holder.pid===NET.pid?' is-on':'');
+  b.className='banner kseat'+(claimed?' claimed':'')+(holder&&holder.pid===NET.pid?' is-on':'');
   b.disabled=claimed;
   b.setAttribute('aria-pressed',String(!!holder&&holder.pid===NET.pid));
   b.setAttribute('aria-label',H.name+(holder?' taken by '+holder.name:''));
   const pname=b.querySelector('.pname');if(pname)pname.textContent=holder?holder.name:'';
+  const tags=b.querySelector('.ktags');
+  if(tags){
+    tags.replaceChildren();
+    if(holder&&holder.pid===room.hostPid){const t=document.createElement('span');t.className='tag';t.textContent='Host';tags.appendChild(t);}
+    if(holder&&holder.pid===NET.pid){const t=document.createElement('span');t.className='tag';t.textContent='You';tags.appendChild(t);}
+  }
   b.onclick=claimed?null:()=>{
     if(!profileName()){openProfile(false);return;}
     pendingPick=h;
@@ -4546,11 +4563,22 @@ function makeLobbyBanner(H,h){
   b.style.setProperty('--c',H.css);
   b.style.setProperty('--mc',KINGDOM_CLOTH[h]);
   kingdomArtStyle(b,h);
-  b.innerHTML=`<span class="kb-face"><span class="k-castle" aria-hidden="true"></span><span class="mc-banner k-banner" aria-hidden="true"><img class="k-icon" alt="" decoding="async"></span><img class="k-ruler" alt="" decoding="async"><span class="mc-head"><span class="mc-name kname"></span><span class="mc-tag pname"></span></span></span><span class="mc-ink" aria-hidden="true"></span>`;
+  b.innerHTML=`<span class="mc-face"><span class="k-castle" aria-hidden="true"></span><span class="mc-banner k-banner" aria-hidden="true"><img class="k-icon" alt="" decoding="async"></span><img class="k-ruler" alt="" decoding="async"><span class="mc-head"><span class="mc-name"></span><span class="mc-tag pname"></span><span class="ktags"></span></span></span><span class="mc-ink" aria-hidden="true"></span>`;
   b.querySelector('.k-icon').src=KINGDOM_ICON[h];
   b.querySelector('.k-ruler').src=encodeURI(KINGDOM_RULER[h]);
-  b.querySelector('.kname').textContent=H.name;
+  b.querySelector('.mc-name').textContent=H.name;
   return b;
+}
+function paintLobbyMode(room){
+  const hang=$('lobbyModeHang');if(!hang||!room)return;
+  const id=MODES.inferMode(room);
+  const sig=id+'|'+(MODE_BANNER[id]||'');
+  hang.setAttribute('aria-label',modeLabelOfRoom(room));
+  if(hang.dataset.mode===sig)return;
+  hang.dataset.mode=sig;
+  hang.style.setProperty('--mc',MODE_TINT[id]||MODE_TINT.normal);
+  hang.style.setProperty('--bn',MODE_BANNER[id]||'');
+  hang.innerHTML=`<span class="mc-banner" aria-hidden="true">${modeSigilMarkup(id)}</span>`;
 }
 function renderLobby(room){
   const me=room.seats.find(s=>s.pid===NET.pid);
@@ -4559,9 +4587,7 @@ function renderLobby(room){
   const first=onlineStep!=='stepLobby';
   showLobby(!first);
   if(first||!me.name)commitName(!!PROFILE.hasUsername());
-  const modeEl=$('lobbyModeLabel');if(modeEl)modeEl.textContent=modeLabelOfRoom(room);
-  const people=$('lobbyList');people.innerHTML='';
-  room.seats.forEach(s=>people.appendChild(seatRow(room,s)));
+  paintLobbyMode(room);
   const bSig=lobbyBannerSig(room);
   const list=$('kingdomList');
   if(list.children.length===HOUSES.length&&renderLobby._bSig===bSig){
@@ -4584,7 +4610,7 @@ function renderLobby(room){
   const allReady=ready===room.seats.length;
   $('btnStart').hidden=!isHost;
   $('btnStart').disabled=!(ready>=2&&allReady);
-  $('lobbyStatus').textContent=me.h===null?'Choose a kingdom to take your seat.'
+  $('lobbyStatus').textContent=me.h===null?'Choose a kingdom'
     :room.seats.length<2?'Waiting for another player to join. Share the room code to invite friends.'
     :!allReady?'Waiting for every player to choose a kingdom.'
     :isHost?'Everyone is ready. Start the match when you like.'
@@ -5117,15 +5143,78 @@ $('btnLeave').onclick=()=>openLeave();
 $('btnLeaveNo').onclick=()=>closeModal('leave');
 $('btnLeaveYes').onclick=()=>{closeModal('leave');if(NET.on)leaveOnline(true);else leaveLocal();};
 
-/* Turn clock and away countdowns. */
+/* Turn clock and away countdowns. Local matches use the same 20 seconds as the server. */
+function localClockKey(){
+  if(NET.on||S.lesson||!S.players.length)return '';
+  const pl=curP();
+  const timed=!!(pl&&!pl.cpu&&!pl.out&&(S.phase==='roll'||S.phase==='orderRoll'||S.phase==='choose'||S.phase==='fate'||S.phase==='decree'));
+  if(!timed)return '';
+  return S.gid+'|'+S.cur+'|'+S.phase+'|'+(S.pending||[]).filter(d=>d.used).length+'|'+(S.canReroll?1:0);
+}
+function syncLocalClock(){
+  if(NET.on||S.lesson){localDue=0;localDueKey='';return;}
+  const key=localClockKey();
+  if(key===localDueKey)return;
+  localDueKey=key;
+  localDue=key?Date.now()+TURN_MS:0;
+}
+function localClockAct(){
+  if(NET.on||S.lesson||!localDue||Date.now()<localDue)return;
+  const pl=curP();
+  if(!pl||pl.cpu){localDue=0;return;}
+  const phase=S.phase;
+  localDue=0;
+  if(phase==='roll'||phase==='orderRoll'){
+    rollAuto=true;
+    doRoll();
+    if(S.phase===phase){rollAuto=false;localDue=Date.now()+TURN_MS;}
+    return;
+  }
+  if(phase==='choose'){
+    const opts=options();
+    if(S.canReroll&&!opts.length){
+      say('Time ran out, so the dice were rerolled.');
+      doReroll();
+    }else{
+      const best=R.bestOption(allPieces(),opts,undefined,rulesWorld());
+      say(best?'Time ran out, so a move was made for you.':'Time ran out.');
+      if(best)doMove(best);else endTurn();
+    }
+    if(S.phase==='choose')localDue=Date.now()+TURN_MS;
+    return;
+  }
+  if(phase==='decree'){
+    const troops=decreeTroops(pl);
+    const res=S.decreeRes;
+    if(troops[0]&&res){S.decreeRes=null;say('Time ran out, so a troop was brought out for you.');res(troops[0]);}
+    else localDue=Date.now()+TURN_MS;
+    return;
+  }
+  if(phase==='fate'&&fateView&&fateView.dealing()){
+    const fate=ensureFate();
+    const offer=fate.offer&&fate.offer.ids||[];
+    const held=fate.hands[pl.h]||[];
+    const choice=R.bestFate(offer,held,allPieces(),pl.h);
+    if(choice){say('Time ran out, so a Fate Card was kept for you.');fateView.commit(choice.pick,choice.drop);}
+    else localDue=Date.now()+TURN_MS;
+    return;
+  }
+  localDue=Date.now()+TURN_MS;
+}
 function paintClock(){
   const room=NET.room;
   let show=false;
-  if(NET.on&&NET.playing&&room&&room.status==='playing'&&room.game&&room.game.deadline&&!NET.busy&&(S.phase==='roll'||S.phase==='orderRoll'||S.phase==='choose')&&isMine(curP())&&!ui.chips.hidden){
-    const left=Math.max(0,Math.min(20000,room.game.deadline-netNow()));
+  const minePhase=(S.phase==='roll'||S.phase==='orderRoll'||S.phase==='choose')&&isMine(curP())&&!ui.chips.hidden;
+  let left=null;
+  if(NET.on&&NET.playing&&room&&room.status==='playing'&&room.game&&room.game.deadline&&!NET.busy&&minePhase){
+    left=Math.max(0,Math.min(TURN_MS,room.game.deadline-netNow()));
+  }else if(!NET.on&&localDue&&minePhase){
+    left=Math.max(0,Math.min(TURN_MS,localDue-Date.now()));
+  }
+  if(left!=null){
     const secs=Math.ceil(left/1000);
     show=true;
-    dieClock.style.setProperty('--p',String(left/20000));
+    dieClock.style.setProperty('--p',String(left/TURN_MS));
     dieClock.classList.toggle('low',secs<=5);
     dieClock.setAttribute('aria-label',secs+(secs===1?' second':' seconds'));
     dieClock.hidden=false;
@@ -5137,7 +5226,7 @@ function paintClock(){
   });
   reflowPhone();
 }
-setInterval(()=>{if(NET.on&&NET.playing)paintClock();if(S.players.length)guardMatchHour();},250);
+setInterval(()=>{if(!NET.on){syncLocalClock();localClockAct();}if((NET.on&&NET.playing)||localDue||!dieClock.hidden)paintClock();if(S.players.length)guardMatchHour();},250);
 function setRenderLoop(on){
   if(on){last=performance.now();renderer.setAnimationLoop(loop);}
   else if(!renderer.xr.isPresenting)renderer.setAnimationLoop(null);
