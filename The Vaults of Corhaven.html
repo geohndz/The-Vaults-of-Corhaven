@@ -37,7 +37,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif+Display&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
-<link href="assets/type.css?v=1.8.23" rel="stylesheet">
+<link href="assets/type.css?v=1.8.24" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -55,6 +55,27 @@ html{height:100%;height:100dvh;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{height:100%;height:100dvh;margin:0;overflow:hidden;background:var(--bg);color:var(--parch)}
 canvas#scene{position:fixed;inset:0;display:block;touch-action:none;outline:none}
 button{font:inherit;color:inherit;cursor:pointer}
+button,
+a[href],
+summary,
+label.check,
+select,
+[role="button"],
+[role="tab"],
+[role="option"],
+[role="menuitem"],
+[role="radio"],
+[role="switch"],
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"],
+.modecard:not(.soon),
+.banner:not(:disabled):not(.claimed){cursor:pointer}
+button:disabled,
+[aria-disabled="true"],
+.modecard.soon,
+.banner:disabled,
+.banner.claimed{cursor:default}
 button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 .panel{background:linear-gradient(160deg,var(--leather-2),var(--leather) 70%);border:2px solid var(--gold);border-radius:12px;
   box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(220,230,240,.08)}
@@ -260,8 +281,8 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 #play .openhead{margin:22px 0 0;font-family:var(--font-sans);font-weight:600;font-size:clamp(13px,.85vw,15px);line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:#E3B663}
 .playmodes{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,2.6vh,32px);width:100%;min-width:0}
 #play .playmain h2{margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(26px,2.2vw,42px);line-height:1.05;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
-#play .playmodes>h2{display:flex;align-items:center;justify-content:center;height:calc(1.3 * clamp(calc(64px * 0.85), calc(64 * 100vw / 1920), calc(64px * 1.25)));font-size:clamp(34px,3.4vw,58px);line-height:1;letter-spacing:.05em}
-#play :is(.openrooms,.localseats) h2{font-size:clamp(22px,1.6vw,30px)}
+#play .playmodes>h2,#play.local.local-setup .localseats>h2{display:flex;align-items:center;justify-content:center;height:calc(1.3 * clamp(calc(64px * 0.85), calc(64 * 100vw / 1920), calc(64px * 1.25)));font-size:clamp(34px,3.4vw,58px);line-height:1;letter-spacing:.05em}
+#play .openrooms h2{font-size:clamp(22px,1.6vw,30px)}
 .modecards{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:clamp(22px,1.8vw,32px);width:100%;max-width:720px;perspective:1800px}
 #play:not(.local) .modecards,#play.local:not(.local-setup) .modecards{max-width:960px;gap:clamp(26px,2vw,40px)}
 .modecard[data-mode="normal"]{grid-column:1/-1}
@@ -328,17 +349,52 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 #play #openErrHold .err{margin:0;font-size:15px;line-height:1.4}
 .openlist{display:flex;flex-direction:column;gap:4px;max-height:min(56vh,520px);overflow:auto;margin:0 -10px}
 .openlist .openempty{margin:4px 10px 0;font-size:15px}
-@media (min-width:1181px){
-  #play.local.local-setup .playmain{align-content:start;padding-top:calc(env(safe-area-inset-top,0px) + clamp(32px,8vh,96px))}
-  #play.local.local-setup .sheet::after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.78) 30%,rgba(0,0,0,.86) 50%,rgba(0,0,0,.78) 70%,rgba(0,0,0,.2) 100%);pointer-events:none}
-}
+#play.local.local-setup .playmain{flex:1;min-height:0;align-items:stretch;align-content:stretch}
+#play.local.local-setup .localseats{height:100%;min-height:0;align-self:stretch;max-width:none;width:100%;gap:clamp(18px,2.6vh,32px)}
+#play.local.local-setup #seats{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}
+#play.local.local-setup #seats[data-n="3"] .kseat:first-child{grid-column:1 / -1}
+#play.local.local-setup .roommode{text-align:center}
+.localcount{display:flex;flex:none;align-self:center;width:min(220px,64%);margin:0}
+.localcount button,.kseat .toggle button{font-family:var(--font-display);font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+.localcount button{padding:7px 0;font-size:clamp(13px,.8vw,16px);line-height:1}
+#play:not(.local-setup) .localcount,#play:not(.local-setup) #btnPlayStart,#play:not(.local-setup) #btnXRSetup{display:none}
+.kseat .mc-face{background:none;transform-style:flat}
+.kseat .mc-face::before{content:"";position:absolute;inset:0;z-index:4;height:auto;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,transparent 68%,rgba(5,6,9,.5) 82%,rgba(5,6,9,.9) 94%,#050609 100%);filter:none}
+.k-castle{position:absolute;inset:0;z-index:0;border-radius:inherit;background:var(--castle) center 42%/cover no-repeat;filter:grayscale(1) contrast(1.05);transition:filter .28s ease;pointer-events:none}
+.k-ruler{position:absolute;left:50%;top:20%;z-index:3;width:132%;height:118%;transform:translateX(-50%);transform-origin:center top;object-fit:cover;object-position:center top;pointer-events:none;transition:transform .32s cubic-bezier(.4,0,.2,1)}
+.kseat:is(:hover,:focus-within) .k-ruler{transform:translateX(-50%) scale(1.08);transition:transform .48s cubic-bezier(.22,1,.36,1)}
+.kseat .k-banner,.banner .k-banner{position:absolute;top:0;left:50%;z-index:2;display:block;width:auto;height:clamp(112px,34%,300px);max-width:54%;aspect-ratio:63 / 103;margin:0;padding:7% 6% 0;transform:translateX(-50%);pointer-events:none;text-align:center}
+.k-icon{position:relative;z-index:1;display:block;width:auto;height:40%;margin:5px auto 0;object-fit:contain;object-position:center center;transform-origin:center center;transition:transform .32s cubic-bezier(.4,0,.2,1)}
+.kseat:is(:hover,:focus-within) .k-icon,.banner:not(.claimed):is(:hover,:focus-visible) .k-icon{transform:scale(1.08);transition:transform .48s cubic-bezier(.22,1,.36,1)}
+.kseat .mc-face::after{content:"";position:absolute;inset:0 0 -2px;z-index:1;border-radius:inherit;pointer-events:none;opacity:0;mix-blend-mode:screen;transition:opacity .22s ease;background:linear-gradient(0deg,var(--mc) 0%,color-mix(in srgb,var(--mc) 42%,#000) 100%)}
+.kseat .mc-head,.kseat .toggle{position:relative;z-index:5}
+.kseat .mc-head{flex:none;margin-top:auto}
+.kseat:is(:hover,:focus-within) .mc-face{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),var(--mc-shadow-hover)}
+.kseat:is(:hover,:focus-within) .mc-face::after,.kseat.is-on .mc-face::after{opacity:.4}
+.kseat.is-on .k-castle{filter:none}
+.kseat:is(:hover,:focus-within) .mc-ink,.kseat.is-on .mc-ink{border-color:color-mix(in srgb,var(--mc) 72%,#F2F5F8)}
+.kseat>.mc-ink{z-index:6}
+.kseat .toggle{position:relative;z-index:5;align-self:center;margin-top:10px;border:1.5px solid rgba(236,240,246,.42);border-radius:4px;background:rgba(5,6,9,.45)}
+.kseat .toggle button{min-width:4.2em;padding:3px 8px;font-size:clamp(9px,.55vw,11px);line-height:1;color:#F2F5F8}
+.kseat .toggle button[aria-pressed="true"]{background:color-mix(in srgb,var(--mc) 82%,#fff);color:#0c0e12}
 #play:not(.join):not(.local-setup) .playmain{flex:1;min-height:0;align-items:stretch;align-content:stretch}
 #play:not(.join):not(.local-setup) .playmodes{height:100%;min-height:0}
 #play:not(.join):not(.local-setup) .modecards{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}
 @media (min-width:1181px){
-  #play:not(.join):not(.local-setup) .modecards{flex:0.9 1 0}
-  #play:not(.join):not(.local-setup) .playmodes::after{content:"";flex:0.1 1 0;min-height:0}
+  #play:not(.join):not(.local-setup) .modecards,#play.local.local-setup #seats{flex:0.9 1 0;max-width:960px}
+  #play:not(.join):not(.local-setup) .playmodes::after,#play.local.local-setup .localseats::after{content:"";flex:0.1 1 0;min-height:0}
   #play:not(.join):not(.local-setup) .mc-back .mc-desc{font-size:clamp(21px,1.55vw,22px)}
+}
+/* The widest screen has room for every kingdom in one row, and the row fills the space under the heading. */
+@media (min-width:1440px){
+  #play.local.local-setup .localseats::after{display:none}
+  #play.local.local-setup #seats{flex:1 1 auto;align-self:stretch;width:100%;max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+  #play.local.local-setup #seats[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #play.local.local-setup #seats[data-n="3"] .kseat:first-child{grid-column:auto}
+  #play.local.local-setup #seats[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #play.local.local-setup #seats .kseat{aspect-ratio:auto;min-height:0;height:auto;container-type:inline-size}
+  #play.local.local-setup #seats .kseat .mc-name{font-size:clamp(22px,12cqw,48px)}
+  #play.local.local-setup #seats .kseat .toggle button{min-width:0;padding:3px 7px;font-size:clamp(9px,3.1cqw,11px)}
 }
 @media (max-width:1180px){
   #play .playmain{align-content:start}
@@ -346,7 +402,7 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
   .modecards,#play:not(.local) .modecards{grid-template-columns:repeat(2,minmax(140px,1fr));max-width:720px}
   .openrooms,.localseats{align-self:stretch;max-width:560px;width:100%;justify-self:center}
 }
-@media (prefers-reduced-motion:reduce){.mc-inner{transition:none}}
+@media (prefers-reduced-motion:reduce){.mc-inner,.k-ruler,.k-icon{transition:none}.kseat:is(:hover,:focus-within) .k-ruler,.banner:not(.claimed):is(:hover,:focus-visible) .kb-face>.k-ruler{transform:translateX(-50%)}.kseat:is(:hover,:focus-within) .k-icon,.banner:not(.claimed):is(:hover,:focus-visible) .k-icon{transform:none}}
 #play .join{grid-template-columns:var(--play-side) minmax(min(100%,320px),1fr)}
 #play .sheet::before{width:var(--play-side)}
 #play :is(.playside-choices,#playFoot) :is(.primary,.secondary){padding-inline:clamp(36px,5vw,72px)}
@@ -387,7 +443,7 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .lobby{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:minmax(0,1fr) auto;width:100%;height:100%;min-height:0}
 .lobbyside{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:18px;min-height:0;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 32px) 32px 8px calc(env(safe-area-inset-left,0px) + 32px)}
 .lobbymain{grid-column:2;grid-row:1 / span 2;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;padding:calc(env(safe-area-inset-top,0px) + 32px) calc(env(safe-area-inset-right,0px) + 40px) calc(env(safe-area-inset-bottom,0px) + 28px) 24px}
-.lobbymain .kingdoms{width:100%;margin:0;align-items:end}
+.lobbymain .kingdoms{width:100%;margin:0;align-items:start}
 .lobby .roomcode{flex-direction:column;align-items:flex-start;gap:2px;margin:0;padding:0;border:0}
 .lobby .roomcode span{font-size:15px;font-weight:600}
 .lobby .roomcode b{font-size:clamp(28px,4vw,40px);letter-spacing:.16em}
@@ -412,16 +468,31 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 #lobbyErrHold .err{margin-top:0}
 .lobbystatus{margin:0;color:var(--parch-dim);font-size:15px;line-height:1.4}
 .lobbystatus:empty{display:none}
-.banner{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;background:none;border:0;color:inherit}
-.banner .frame{position:relative;width:100%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
-.banner .frame svg{display:block;width:100%;height:auto}
-.banner .art{filter:grayscale(1);transition:filter .18s ease}
-.banner .kname{text-align:center;color:var(--gold-bright);text-shadow:0 1px 2px rgba(0,0,0,.85)}
-.banner .pname{min-height:1.3em;text-align:center;color:var(--gold-bright);overflow-wrap:anywhere}
-.banner .glow{position:absolute;z-index:-1;left:10%;right:10%;top:12%;bottom:6%;background:var(--c);opacity:0;filter:blur(16px);transition:opacity .18s ease}
-.banner:hover:not(.claimed) .art,.banner:focus-visible .art,.banner.claimed .art{filter:none}
-.banner:hover:not(.claimed) .glow,.banner:focus-visible .glow,.banner.claimed .glow{opacity:.9}
+.banner{position:relative;isolation:isolate;container-type:inline-size;display:block;width:100%;aspect-ratio:3 / 4.15;padding:0;border:0;border-radius:3px;background:none;color:inherit}
+.kb-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;margin:0;padding:0 clamp(8px,1vw,16px) clamp(12px,2vh,22px);border-radius:inherit;overflow:hidden;color:var(--parch);text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.9);background:linear-gradient(180deg,rgba(8,10,14,.15) 0%,rgba(8,10,14,.38) 30%,rgba(5,6,9,.74) 56%,rgba(5,6,9,.9) 100%),url("assets/title-background.jpg") var(--art-pos,center)/cover no-repeat,#0a0c10;background-size:100% calc(100% + 2px),cover,auto;background-position:center top,var(--art-pos,center),center;background-repeat:no-repeat;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 18px rgba(0,0,0,.24),0 16px 42px rgba(0,0,0,.26),0 32px 80px rgba(0,0,0,.18);transition:box-shadow .22s ease}
+.kb-face::after{content:"";position:absolute;inset:0 0 -2px;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;mix-blend-mode:screen;transition:opacity .22s ease;background:linear-gradient(0deg,var(--mc) 0%,color-mix(in srgb,var(--mc) 42%,#000) 100%)}
+.kb-face>*{position:relative;z-index:1}
+.banner .mc-banner{width:auto;max-width:54%;height:clamp(112px,34%,300px)}
+.banner .mc-ink{border-radius:4px}
+.banner .kname{font-size:clamp(20px,13cqw,46px);line-height:.95;letter-spacing:.04em;text-align:center;color:#F2F5F8;text-shadow:0 1px 3px rgba(0,0,0,.9);max-width:100%}
+.banner .pname{min-height:1.2em;text-align:center;overflow-wrap:anywhere;font-weight:600;font-size:clamp(11px,.75vw,14px);line-height:1.2;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--mc) 78%,#F2F5F8);text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.banner:not(.claimed):is(:hover,:focus-visible) .kb-face{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 18px rgba(0,0,0,.24),0 16px 42px rgba(0,0,0,.26),0 32px 80px rgba(0,0,0,.18),0 0 52px 14px color-mix(in srgb,var(--mc) 26%,transparent)}
+.banner .kb-face{background:none}
+.banner .kb-face::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,transparent 68%,rgba(5,6,9,.5) 82%,rgba(5,6,9,.9) 94%,#050609 100%)}
+.banner .kb-face>.k-castle{z-index:0}
+.banner .kb-face>.k-banner{position:absolute;z-index:2}
+.banner .kb-face>.k-ruler{position:absolute;left:50%;top:20%;z-index:3;width:132%;height:118%;transform:translateX(-50%);transform-origin:center top;object-fit:cover;object-position:center top}
+.banner:not(.claimed):is(:hover,:focus-visible) .kb-face>.k-ruler{transform:translateX(-50%) scale(1.08);transition:transform .48s cubic-bezier(.22,1,.36,1)}
+.banner .kb-face>.mc-head{z-index:5;flex:none;margin-top:auto}
+.banner .kb-face::after{z-index:1}
+.banner>.mc-ink{z-index:6}
+.banner:not(.claimed):is(:hover,:focus-visible) .kb-face::after,.banner.is-on .kb-face::after{opacity:.4}
+.banner.is-on .k-castle{filter:none}
+.banner:is(:hover,:focus-visible,.claimed) .mc-ink{border-color:color-mix(in srgb,var(--mc) 72%,#F2F5F8)}
 .banner.claimed,.banner:disabled{cursor:default;opacity:1}
+@media (max-width:1180px){
+  .kingdoms{grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,22px)}
+}
 .seat .who{flex:1;font-weight:600;overflow-wrap:anywhere}
 .seat .who small{display:block;font-weight:400;color:var(--parch-dim);font-size:14px}
 .tag{flex:none;font-size:13px;border:1px solid var(--gold);border-radius:999px;padding:1px 8px;color:var(--gold-bright)}
@@ -460,7 +531,6 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
   #play .mc-back :is(button.primary,button.secondary){padding:0 8px;font-size:16px}
   #play .openlist{max-height:none}
   #setup .lobbyactions,#setup .localactions,#online .lobbyactions{grid-column:1;grid-row:3}
-  #online .banner .frame,#setup .banner .frame{width:88%}
   #setup .sheet::before,#online .sheet::before{width:100%}
 }
 body.at-lesson .hud{visibility:hidden}
@@ -530,7 +600,7 @@ body.at-lesson #hintDock{z-index:21}
   #hintSheet{width:min(300px,calc(100vw - 44px))}
   body.at-lesson #bottomBar{left:50%;right:auto;transform:translateX(-50%);align-items:center;bottom:calc(env(safe-area-inset-bottom,0px) + 210px);max-width:none}
 }
-@media (prefers-reduced-motion: reduce){.roll,.dchip,.banner .art,.av,.roster b,#hintSheet,.lessonside{transition:none}.menu:not([hidden]),.taparrow,#linkBanner .wifi .arc{animation:none}#linkBanner .wifi .arc{opacity:1}#toast,#linkBanner{transform:translate(-50%,0);transition:opacity .2s ease,visibility 0s linear .2s}#hintSheet{transform:none;opacity:1;transition:none}#hintDock:not(.open) #hintSheet{opacity:0;visibility:hidden}#lesson.demo .lessonside{opacity:1}}
+@media (prefers-reduced-motion: reduce){.roll,.dchip,.kb-face,.av,.roster b,#hintSheet,.lessonside{transition:none}.menu:not([hidden]),.taparrow,#linkBanner .wifi .arc{animation:none}#linkBanner .wifi .arc{opacity:1}#toast,#linkBanner{transform:translate(-50%,0);transition:opacity .2s ease,visibility 0s linear .2s}#hintSheet{transform:none;opacity:1;transition:none}#hintDock:not(.open) #hintSheet{opacity:0;visibility:hidden}#lesson.demo .lessonside{opacity:1}}
 </style>
 </head>
 <body class="at-title at-lobby">
@@ -740,20 +810,18 @@ body.at-lesson #hintDock{z-index:21}
           <div class="openlist" id="openList" aria-labelledby="openListTitle"></div>
         </section>
         <section class="localseats" id="localSeats" aria-labelledby="localSeatsTitle">
-          <h2 id="localSeatsTitle">Set up match</h2>
-          <p class="roommode" id="localModeLabel"></p>
-          <p class="playstatus">Everyone plays on this device. Pick how many kingdoms join, then Human or Computer for each.</p>
-          <div class="seg" role="radiogroup" id="countSeg" aria-label="How many players">
-            <button role="radio" data-n="2" aria-checked="false">2 players</button>
-            <button role="radio" data-n="3" aria-checked="false">3 players</button>
-            <button role="radio" data-n="4" aria-checked="true">4 players</button>
+          <h2 id="localSeatsTitle"></h2>
+          <div class="modecards" id="seats" data-n="4"></div>
+          <div class="seg localcount" id="countSeg" role="radiogroup" aria-label="How many players">
+            <button role="radio" data-n="2" aria-checked="false">2</button>
+            <button role="radio" data-n="3" aria-checked="false">3</button>
+            <button role="radio" data-n="4" aria-checked="true">4</button>
           </div>
-          <div id="seats"></div>
-          <button class="primary" type="button" id="btnPlayStart">Start match</button>
-          <button class="secondary" id="btnXRSetup" hidden>Play in mixed reality</button>
         </section>
       </div>
       <div class="localactions" id="playFoot">
+        <button class="primary" type="button" id="btnPlayStart">Start match</button>
+        <button class="secondary" id="btnXRSetup" hidden>Play in mixed reality</button>
         <button class="secondary" type="button" id="btnPlayBack">Back</button>
       </div>
     </div>
@@ -957,7 +1025,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.12.24';
+const GAME_VERSION='1.12.38';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -3362,10 +3430,11 @@ function renderPlaces(){
 const MODES=CorhavenGameModes;
 const PROFILE=CorhavenProfile;
 let setupCount=4,setupWorlds=true,setupRanked=false,setupFate=true;const seatCpu=[false,false,false,false];
+const seatLit=[false,false,false,false];
 let selectedModeId=MODES.DEFAULT_ID,flowContext=null,pendingRoomOpts=null,profileContinue=null;
 let onlineStep=null,pendingPick=null,playMode='online',localStep='mode';
 try{const sv=JSON.parse(localStorage.getItem('ludo-keeps-setup')||'null');if(sv){setupCount=sv.n||4;(sv.cpu||[]).forEach((c,i)=>seatCpu[i]=!!c);if(sv.mode&&MODES.byId(sv.mode).available)selectedModeId=sv.mode;else{setupWorlds=sv.worlds!==false;setupRanked=!!sv.ranked;selectedModeId=setupRanked?'gauntlet':'normal';}}}catch(e){}
-function applySelectedModeToLocal(){const m=MODES.byId(selectedModeId);if(!m.available)return;setupWorlds=!!m.worlds;setupRanked=!!m.ranked;setupFate=!!m.fate;const lab=$('localModeLabel');if(lab)lab.textContent=m.label;}
+function applySelectedModeToLocal(){const m=MODES.byId(selectedModeId);if(!m.available)return;setupWorlds=!!m.worlds;setupRanked=!!m.ranked;setupFate=!!m.fate;const title=$('localSeatsTitle');if(title)title.textContent=m.label;}
 function renderModeList(boxId,onPick){
   const box=$(boxId);if(!box)return;
   box.innerHTML='';
@@ -3380,15 +3449,52 @@ function renderModeList(boxId,onPick){
   });
 }
 function modeLabelOfRoom(room){if(!room)return MODES.labelOf(selectedModeId);return room.modeLabel||MODES.labelOf(MODES.inferMode(room));}
+const KINGDOM_CLOTH=['#D43F3C','#7B9953','#DD9E40','#508FC7'];
+const KINGDOM_BANNER=['emberhold','thornwald','solmere','tidereach'];
+const KINGDOM_ART=['center 16%','center 40%','center 64%','center 84%'];
+const KINGDOM_CASTLE=[
+  'assets/Kingdoms/Emberhold/Red-Bannered Castle at Sunset.png',
+  'assets/Kingdoms/Thornwald/Sunset Castle Above Misty Waterfalls.png',
+  'assets/Kingdoms/Solmere/Solmere Palace Above the Falls.png',
+  'assets/Kingdoms/Tidereach/Tidereach Castle Above the Waves.png'
+];
+const KINGDOM_RULER=[
+  'assets/Kingdoms/Emberhold/Crowned Knight with Crimson Cloak 1.png',
+  'assets/Kingdoms/Thornwald/Regal Emerald King with Longsword 1.png',
+  'assets/Kingdoms/Solmere/Golden-Crowned Knight in Ornate Armor 1.png',
+  'assets/Kingdoms/Tidereach/Blue-Crowned King with Ornate Sword 1.png'
+];
+const KINGDOM_ICON=[
+  'assets/Kingdoms/icons/emberhold.svg',
+  'assets/Kingdoms/icons/thornwald.svg',
+  'assets/Kingdoms/icons/solmere.svg',
+  'assets/Kingdoms/icons/tidereach.svg'
+];
+function kingdomArtStyle(el,h){
+  el.style.setProperty('--castle',`url("${encodeURI(KINGDOM_CASTLE[h])}")`);
+  el.style.setProperty('--bn',`url("assets/banners/${KINGDOM_BANNER[h]}.svg")`);
+}
 function renderSetup(){
   applySelectedModeToLocal();
   document.querySelectorAll('#countSeg button').forEach(b=>b.setAttribute('aria-checked',String(+b.dataset.n===setupCount)));
-  const wrap=$('seats');wrap.innerHTML='';
-  SEATS[setupCount].forEach(h=>{const row=document.createElement('div');row.className='seat';
-    row.innerHTML=`<span class="crest" style="--c:${HOUSES[h].css}"></span><span class="name">${HOUSES[h].name}</span>`;
+  const wrap=$('seats');
+  wrap.dataset.n=String(setupCount);
+  wrap.innerHTML='';
+  SEATS[setupCount].forEach(h=>{
+    const card=document.createElement('div');
+    card.className='modecard kseat'+(seatLit[h]?' is-on':'');
+    card.style.setProperty('--mc',KINGDOM_CLOTH[h]);
+    kingdomArtStyle(card,h);
+    card.innerHTML='<div class="mc-face"><span class="k-castle" aria-hidden="true"></span><span class="mc-banner k-banner" aria-hidden="true"><img class="k-icon" alt="" decoding="async"></span><img class="k-ruler" alt="" decoding="async"><span class="mc-head"><span class="mc-name"></span></span></div><span class="mc-ink" aria-hidden="true"></span>';
+    card.querySelector('.k-icon').src=KINGDOM_ICON[h];
+    card.querySelector('.k-ruler').src=encodeURI(KINGDOM_RULER[h]);
+    card.querySelector('.mc-name').textContent=HOUSES[h].name;
+    card.addEventListener('click',e=>{if(e.target.closest('.toggle'))return;seatLit[h]=!seatLit[h];renderSetup();});
     const tg=document.createElement('div');tg.className='toggle';tg.setAttribute('role','group');tg.setAttribute('aria-label',HOUSES[h].name+' player type');
-    [['Human',false],['Computer',true]].forEach(([lab,val])=>{const b=document.createElement('button');b.textContent=lab;b.setAttribute('aria-pressed',String(seatCpu[h]===val));b.onclick=()=>{seatCpu[h]=val;renderSetup();};tg.appendChild(b);});
-    row.appendChild(tg);wrap.appendChild(row);});
+    [['Human',false],['Computer',true]].forEach(([lab,val])=>{const b=document.createElement('button');b.type='button';b.textContent=lab;b.setAttribute('aria-pressed',String(seatCpu[h]===val));b.onclick=()=>{seatCpu[h]=val;seatLit[h]=true;renderSetup();};tg.appendChild(b);});
+    card.querySelector('.mc-face').appendChild(tg);
+    wrap.appendChild(card);
+  });
 }
 function beginLocal(){
   applySelectedModeToLocal();
@@ -4051,14 +4157,10 @@ function setLocalStep(step){
   play.classList.toggle('local-setup',step==='setup');
   if(step==='setup'){
     applySelectedModeToLocal();
-    const mode=$('localModeLabel');
-    if(mode)mode.textContent=MODES.labelOf(selectedModeId);
     renderSetup();
     setTimeout(()=>document.querySelector('#countSeg [aria-checked="true"]')?.focus(),60);
   }else{
     flipModeCard(null);
-    const mode=$('localModeLabel');
-    if(mode)mode.textContent='';
   }
   syncPlayFoot();
 }
@@ -4301,25 +4403,6 @@ function seatRow(room,s){
   if(s.pid===NET.pid){const t=document.createElement('span');t.className='tag';t.textContent='You';row.appendChild(t);}
   return row;
 }
-function bannerSvg(h){
-  const skies=[
-    ['#E0ACA8','#9E1B18','#230605'],
-    ['#BBC6A8','#54673B','#14190E'],
-    ['#EACC9B','#BD7811','#2D1D04'],
-    ['#ACC2D7','#356590','#0F1C28']
-  ];
-  const scenes=[
-    `<path fill="#1A0908" d="M16 124V86h6V74h8v12h6v38zM34 124V60h8V46h12v14h8v64zM62 124V90h5V76h8v14h5v34z"/><rect x="40" y="68" width="3.2" height="5" fill="#F6D48A"/><rect x="47" y="68" width="3.2" height="5" fill="#F6D48A"/><rect x="43.5" y="80" width="3.2" height="5" fill="#F6D48A"/><rect x="21" y="96" width="3" height="4" fill="#E07040"/>`,
-    `<path fill="#0E1C12" d="M14 124L26 74l12 50zM28 124L44 58l16 66zM52 124L64 78l12 46z"/><path fill="#1A140C" d="M33 124V98h24v26zM30 98L45 82l15 16z"/><rect x="42" y="106" width="6" height="12" fill="#9AABBC"/>`,
-    `<path fill="#3A2810" d="M20 124V98h8V80h8v18h6V86h8V68h10v18h6v12h10v26z"/>`,
-    `<path fill="#E4F1FA" d="M14 108H72V130H14z"/><path fill="#101820" d="M24 108V76h36v32zM20 76L42 56l22 20z"/><rect x="39" y="88" width="8" height="14" fill="#E8EEF4"/>`
-  ];
-  const [a,b,c]=skies[h];
-  const extra=84,H=146+extra;
-  const outer=`M8 ${128+extra}V54C8 36 20 24 32 18 36 16 39 11 43 11s7 5 11 7c12 6 24 18 24 36v${74+extra}q0 8-8 8H16q-8 0-8-8z`;
-  const inner=`M14 ${123+extra}V56C14 40 24 30 35 24 38 22 41 18 43 18s5 4 8 6c11 6 21 16 21 32v${67+extra}q0 6-6 6H20q-6 0-6-6z`;
-  return `<svg viewBox="0 0 86 ${H}" aria-hidden="true"><defs><linearGradient id="gold${h}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F5F8"/><stop offset=".48" stop-color="#6E7C8C"/><stop offset="1" stop-color="#C5D0DC"/></linearGradient><linearGradient id="sky${h}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient><clipPath id="win${h}"><path d="${inner}"/></clipPath></defs><path d="${outer}" fill="url(#gold${h})"/><g class="art" clip-path="url(#win${h})"><rect width="86" height="${H}" fill="url(#sky${h})"/>${h===2?'<circle cx="60" cy="72" r="11" fill="#FFF8DC"/>':''}<g transform="translate(0,22) scale(1,1.42)">${scenes[h]}</g></g><circle cx="43" cy="8.5" r="6.4" fill="url(#gold${h})"/><circle cx="43" cy="8.5" r="3.1" fill="#3A4450"/><circle cx="43" cy="8.5" r="1.5" fill="#E6EDF4"/></svg>`;
-}
 function lobbyBannerSig(room){
   return HOUSES.map((_,h)=>{
     const s=room.seats.find(x=>x.h===h);return s?`${s.pid}|${s.name}`:'';
@@ -4328,7 +4411,7 @@ function lobbyBannerSig(room){
 function bindLobbyBanner(b,H,h,room,me){
   const holder=room.seats.find(s=>s.h===h);
   const claimed=!!holder;
-  b.className='banner'+(claimed?' claimed':'');
+  b.className='banner'+(claimed?' claimed':'')+(holder&&holder.pid===NET.pid?' is-on':'');
   b.disabled=claimed;
   b.setAttribute('aria-pressed',String(!!holder&&holder.pid===NET.pid));
   b.setAttribute('aria-label',H.name+(holder?' taken by '+holder.name:''));
@@ -4341,13 +4424,14 @@ function bindLobbyBanner(b,H,h,room,me){
   };
 }
 function makeLobbyBanner(H,h){
-  const b=document.createElement('button');b.style.setProperty('--c',H.css);
-  const frame=document.createElement('span');frame.className='frame';
-  frame.insertAdjacentHTML('beforeend',bannerSvg(h));
-  const glow=document.createElement('span');glow.className='glow';frame.appendChild(glow);
-  const kn=document.createElement('span');kn.className='kname';kn.textContent=H.name;
-  const pname=document.createElement('span');pname.className='pname';
-  b.appendChild(kn);b.appendChild(frame);b.appendChild(pname);
+  const b=document.createElement('button');b.type='button';
+  b.style.setProperty('--c',H.css);
+  b.style.setProperty('--mc',KINGDOM_CLOTH[h]);
+  kingdomArtStyle(b,h);
+  b.innerHTML=`<span class="kb-face"><span class="k-castle" aria-hidden="true"></span><span class="mc-banner k-banner" aria-hidden="true"><img class="k-icon" alt="" decoding="async"></span><img class="k-ruler" alt="" decoding="async"><span class="mc-head"><span class="mc-name kname"></span><span class="mc-tag pname"></span></span></span><span class="mc-ink" aria-hidden="true"></span>`;
+  b.querySelector('.k-icon').src=KINGDOM_ICON[h];
+  b.querySelector('.k-ruler').src=encodeURI(KINGDOM_RULER[h]);
+  b.querySelector('.kname').textContent=H.name;
   return b;
 }
 function renderLobby(room){

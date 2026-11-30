@@ -613,7 +613,7 @@ body {
   background: url("button-brush.svg?v=stretch") center / 100% 100% no-repeat;
   opacity: 0;
   transition: opacity 0.2s ease;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 :is(

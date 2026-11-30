@@ -499,6 +499,24 @@ What made play harder: the pieces look alike, world events and banners move too 
 | 15 | [2026-11-26-15-banner-sigil-lower-desktop.png](./screenshots/2026-11-26-15-banner-sigil-lower-desktop.png) | Play, mode cards | **V1.12.20.** The marks sit a little lower on the cloth, clear of the ragged edge |
 | 16 | [2026-11-26-16-banner-sigil-desktop.png](./screenshots/2026-11-26-16-banner-sigil-desktop.png) | Play, mode cards | **V1.12.21.** The marks move up 5 pixels |
 
+## Session: 2026-11-29 — Kingdom choice uses the mode cards (V1.12.25)
+
+**Trigger:** The kingdom picker should look like the cards on the game-mode screen.
+
+**Environment:** Local static server (`python3 -m http.server 8765`). The lobby was opened in the page so the cards could be seen without a room server. Thornwald is shown taken, with the player's name under the kingdom.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 01 | [2026-11-29-01-kingdom-cards-desktop.png](./screenshots/2026-11-29-01-kingdom-cards-desktop.png) | Online lobby, choose a kingdom | **V1.12.25.** Each kingdom is a card: landscape, the kingdom's banner, and the name. A taken kingdom keeps the color and shows who claimed it |
+| 02 | [2026-11-29-02-local-kingdom-cards-desktop.png](./screenshots/2026-11-29-02-local-kingdom-cards-desktop.png) | Local setup | **V1.12.26.** Local setup uses the same card layout as the mode picker. Play and Set up match share a line, and each kingdom card carries Human or Computer |
+| 03 | [2026-11-29-03-local-setup-mode-heading-desktop.png](./screenshots/2026-11-29-03-local-setup-mode-heading-desktop.png) | Local setup | **V1.12.27.** The heading is the chosen mode. The player count sits under the kingdom cards, in the button face, smaller than the buttons |
+| 04 | [2026-11-29-04-local-kingdoms-row-desktop.png](./screenshots/2026-11-29-04-local-kingdoms-row-desktop.png) | Local setup, 1920 wide | **V1.12.29.** On a large screen the four kingdom cards sit in one row. Two or three kingdoms stay that same card size, in one row. Smaller desktops keep the two-by-two layout |
+| 05 | [2026-11-29-05-kingdom-rulers-desktop.png](./screenshots/2026-11-29-05-kingdom-rulers-desktop.png) | Local setup, 1920 wide | **V1.12.30.** The cards fill the column. Each castle is black and white, with its ruler in color. Hover washes the kingdom color behind the ruler. A chosen card keeps that wash and shows the castle in full color |
+| 06 | [2026-11-29-06-kingdom-rulers-closer-desktop.png](./screenshots/2026-11-29-06-kingdom-rulers-closer-desktop.png) | Local setup, 1920 wide | **V1.12.31.** The rulers are cropped closer. The card edge cuts the cloak and the lower armor, and the crown stays inside the frame |
+| 07 | [2026-11-29-07-kingdom-rulers-eased-desktop.png](./screenshots/2026-11-29-07-kingdom-rulers-eased-desktop.png) | Local setup, 1920 wide | **V1.12.32.** The crop eases back a little. More of the cloak and the hands show, and the card still cuts the edges |
+| 08 | [2026-11-29-08-kingdom-banners-desktop.png](./screenshots/2026-11-29-08-kingdom-banners-desktop.png) | Local setup, 1920 wide | **V1.12.33.** The kingdom banner hangs from the top with its white mark. Castle, then the color wash, then the banner, then the king, then the name and the Human/Computer toggle |
+| 09 | [2026-11-29-09-kingdom-banner-gradient-desktop.png](./screenshots/2026-11-29-09-kingdom-banner-gradient-desktop.png) | Local setup, 1920 wide | **V1.12.34.** The marks share one height and sit a little lower, with no shadow. A dark gradient sits under the kingdom name, and the Human/Computer toggle has more room beneath it |
+
 ---
 
 ## How new entries get added
