@@ -343,14 +343,23 @@ body {
 }
 
 #turnName {
-  font-family: var(--font-sans);
-  font-weight: 700;
+  font-family: var(--font-cinder);
+  font-weight: 400;
   font-size: clamp(calc(28px * 0.85), calc(28 * 100vw / 1920), calc(28px * 1.25));
   line-height: clamp(calc(36px * 0.85), calc(36 * 100vw / 1920), calc(36px * 1.25));
-  letter-spacing: 0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-#meKingdom,
+#meKingdom {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(calc(15px * 0.85), calc(15 * 100vw / 1920), calc(15px * 1.25));
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .banner .kname {
   font-family: var(--font-cinder);
   font-weight: 400;
@@ -455,7 +464,6 @@ body {
 }
 
 .banner .pname,
-.roster b,
 .seat .who,
 .seat .name {
   font-family: var(--font-sans);
@@ -463,6 +471,24 @@ body {
   font-size: clamp(calc(28px * 0.85), calc(28 * 100vw / 1920), calc(28px * 1.25));
   line-height: clamp(calc(36px * 0.85), calc(36 * 100vw / 1920), calc(36px * 1.25));
   letter-spacing: 0;
+}
+
+.roster b {
+  font-family: var(--font-cinder);
+  font-weight: 400;
+  font-size: clamp(calc(16px * 0.85), calc(16 * 100vw / 1920), calc(16px * 1.25));
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.roster .seat-tag {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(calc(12px * 0.85), calc(12 * 100vw / 1920), calc(12px * 1.25));
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .roll,

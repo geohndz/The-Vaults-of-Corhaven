@@ -37,7 +37,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif+Display&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
-<link href="assets/type.css?v=1.8.24" rel="stylesheet">
+<link href="assets/type.css?v=1.8.29" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -98,9 +98,13 @@ button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 #meCard .avslot.blessed::after{top:-2px;right:-10px;font-size:13px;line-height:18px;padding:1px 6px 0}
 .av.low{--ring:#E0603A}
 .away{color:#FFB8A8;font-size:12px;font-variant-numeric:tabular-nums}
-#meCard{top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;width:max-content;max-width:min(320px,calc(100vw - 24px));text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.5)}
+#meCard{top:0;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;width:max-content;max-width:min(320px,calc(100vw - 24px));text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.5)}
 #meCard[hidden]{display:none}
-#meCard .av{width:66px;height:66px;margin-bottom:8px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+#meCard .av{display:block;width:64px;height:auto;margin-bottom:8px;clip-path:none;background:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}
+#meCard .av::before{content:none}
+#meCard .me-banner{display:block;width:100%;height:auto;overflow:visible}
+#meCard .me-mark{mix-blend-mode:soft-light}
+#meCard .me-king-shade{filter:brightness(0) blur(1px);opacity:.4}
 #turnName{color:var(--parch);overflow-wrap:anywhere}
 #meKingdom{color:var(--gold-bright)}
 #meCoins{margin-top:6px;gap:5px}
@@ -125,24 +129,46 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 #linkBanner .wifi .a3{animation-delay:.45s}
 @keyframes wifi{0%,45%{opacity:.18}70%,100%{opacity:1}}
 .roster{left:calc(env(safe-area-inset-left,0px) + 14px);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);margin:0;padding:0;list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.roster li{display:flex;align-items:center;gap:10px;padding:3px 14px 3px 3px;border-radius:14px;background:linear-gradient(90deg,rgba(12,16,22,.82),rgba(12,16,22,.28));color:var(--parch);text-shadow:0 1px 2px rgba(0,0,0,.7)}
-.roster .who{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
-.roster b{display:block;font-size:15px;line-height:1.2;transition:font-size .2s ease}
-.roster small{display:block;color:var(--parch-dim);font-size:13px;line-height:1.2}
-.roster .coins{margin-top:3px}
-.roster li.cur .av{width:56px;height:56px}
-.roster li.cur b{font-size:18px;color:var(--gold-bright)}
+.roster li{--seat-h:72px;position:relative;overflow:hidden;display:flex;align-items:stretch;gap:22px;height:var(--seat-h);min-width:188px;padding:0 56px 0 0;background:linear-gradient(90deg,#161616 0%,rgba(22,22,22,.72) 58%,rgba(22,22,22,0) 100%);color:#E6E1D6;text-shadow:0 1px 2px rgba(0,0,0,.75);transition:height .48s cubic-bezier(.22,1,.36,1),min-width .48s cubic-bezier(.22,1,.36,1),background .48s ease}
+.roster li.cur{--seat-h:86px;min-width:228px;background:linear-gradient(90deg,var(--c) 0%,color-mix(in srgb,var(--c) 62%,transparent) 58%,transparent 100%)}
+.roster .avslot{display:block;position:relative;z-index:2;height:100%}
+.roster .av{display:block;position:relative;width:64px;height:100%;overflow:hidden;clip-path:none;background:none;transition:width .48s cubic-bezier(.22,1,.36,1)}
+.roster .av::before{content:none}
+.roster li.cur .av{width:76px}
+.roster .seat-king{position:absolute;left:50%;top:22px;height:165px;width:auto;max-width:none;transform:translateX(-50%);filter:grayscale(1);pointer-events:none;transition:filter .48s ease,top .48s cubic-bezier(.22,1,.36,1),height .48s cubic-bezier(.22,1,.36,1)}
+.roster li.cur .seat-king{top:7px;height:195px;filter:none}
+.roster .who{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;min-width:0;align-self:center}
+.roster .seat-mark{position:absolute;z-index:0;left:-37px;top:42%;height:calc(var(--seat-h) * 1.35);width:auto;max-width:none;transform:translateY(-50%);opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 8%,rgba(0,0,0,.55) 46%,transparent 100%);mask-image:linear-gradient(90deg,#000 8%,rgba(0,0,0,.55) 46%,transparent 100%);transition:opacity .48s ease}
+.roster li.cur .seat-mark{opacity:.2}
+.roster b{position:relative;z-index:1;display:block;color:#E6E1D6;transition:font-size .48s cubic-bezier(.22,1,.36,1),color .48s ease}
+.roster li.cur b{font-size:clamp(calc(22px * 0.85),calc(22 * 100vw / 1920),calc(22px * 1.25));color:#F7F4EE}
+.roster .seat-tag,.roster .away{position:relative;z-index:1;display:block;color:#C8C2B6;transition:font-size .48s cubic-bezier(.22,1,.36,1)}
+.roster li.cur .seat-tag{font-size:clamp(calc(15px * 0.85),calc(15 * 100vw / 1920),calc(15px * 1.25))}
+.roster small,.roster .away{display:block;color:#C8C2B6;font-size:12px;line-height:1.2}
+.roster .coins{position:relative;z-index:1;margin-top:8px}
 .roster li.out{opacity:.45}
 .roster li.out b{text-decoration:line-through}
-#menuWrap{right:calc(env(safe-area-inset-right,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 14px);z-index:7;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#menuWrap{right:calc(env(safe-area-inset-right,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 14px);z-index:31;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#menuWrap .menuBtn{z-index:2}
+#menu{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,3.4vh,44px);min-width:0;margin:0;padding:calc(env(safe-area-inset-top,0px) + 28px) 24px calc(env(safe-area-inset-bottom,0px) + 28px);background:rgba(5,6,8,.82);backdrop-filter:blur(8px);border:0;border-radius:0;box-shadow:none;transform:none}
+#menu[hidden]{display:none}
+#menu button[hidden]{display:none}
+#menu:not([hidden]){animation:none}
+#settings{z-index:40;padding:0;background:rgba(5,6,8,.82);backdrop-filter:blur(8px)}
+#settings .sheet{width:min(440px,calc(100% - 48px));max-height:none;margin:0;padding:0;overflow:visible;border:0;border-radius:0;box-shadow:none;background:transparent;display:flex;flex-direction:column;align-items:center;text-align:center}
+#settings .sheet p{max-width:36ch;color:var(--parch-dim);text-shadow:0 1px 2px rgba(0,0,0,.85)}
+#settings .sheet label.check{width:min(320px,100%);margin-top:22px}
+#settings .vol{width:min(320px,100%)}
+#settings #btnSettingsClose{margin-top:28px}
 #gearWrap{left:calc(env(safe-area-inset-left,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 14px);z-index:16}
-.menuBtn{display:grid;place-items:center;width:50px;height:50px;padding:0;border-radius:50%;background:linear-gradient(160deg,var(--leather-2),var(--leather));border:0;color:var(--gold-bright);box-shadow:0 6px 16px rgba(0,0,0,.4)}
-.menuBtn::after{content:"";position:absolute;inset:1px;border-radius:inherit;border:2.2px solid var(--gold);pointer-events:none;filter:url(#ink)}
-.menuBtn:hover::after,.menuBtn[aria-expanded="true"]::after{border-color:var(--gold-bright)}
-.menuBtn{position:relative}
+.menuBtn{position:relative;z-index:0;isolation:isolate;display:grid;place-items:center;width:auto;height:auto;margin:0;padding:4px 16px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#fff;cursor:pointer}
+.menuBtn::before{content:"";position:absolute;left:50%;top:50%;z-index:-1;width:42px;height:48px;transform:translate(-50%,-50%);background:url("assets/button-brush.svg?v=stretch") center / 100% 100% no-repeat;opacity:0;transition:opacity .2s ease;pointer-events:none}
+.menuBtn:hover,.menuBtn:focus-visible,.menuBtn[aria-expanded="true"]{color:#0c0e12}
+.menuBtn:hover::before,.menuBtn:focus-visible::before,.menuBtn[aria-expanded="true"]::before{opacity:1}
+.menuBtn svg{display:block;width:24px;height:24px}
 .settings-icon{display:block;width:24px;height:24px;background:currentColor;-webkit-mask:url("assets/settings.svg") center/contain no-repeat;mask:url("assets/settings.svg") center/contain no-repeat}
 .menuBtn .settings-icon{width:24px;height:24px}
-.titleicon .settings-icon{width:20px;height:20px;margin:0 auto}
+.titleicon .settings-icon{width:24px;height:24px;margin:0}
 .menu{display:flex;flex-direction:column;min-width:220px;padding:6px;transform-origin:top right}
 .menu:not([hidden]){animation:menuIn .14s ease-out}
 .menu[hidden],.menu [hidden]{display:none}
@@ -176,8 +202,11 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 .rollpair:focus-visible{outline:3px solid var(--gold-bright);outline-offset:4px}
 .rollpair .dchip{pointer-events:none}
 .dchip.showdie{cursor:default;pointer-events:none}
-.dieclock{font-weight:700;font-variant-numeric:tabular-nums;color:var(--gold-bright);text-shadow:0 1px 3px rgba(0,0,0,.9)}
-.dieclock[hidden]{display:none}
+.turnpie{--p:1;position:absolute;left:50%;bottom:calc(100% + 20px);z-index:2;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);pointer-events:none;
+  background:conic-gradient(from 0deg,rgba(232,238,244,.28) calc((1 - var(--p)) * 360deg),var(--gold-bright) 0);
+  box-shadow:0 1px 2px rgba(0,0,0,.85),inset 0 0 0 1px rgba(0,0,0,.45);transition:--p .25s linear}
+.turnpie.low{background:conic-gradient(from 0deg,rgba(232,238,244,.28) calc((1 - var(--p)) * 360deg),#E0603A 0)}
+.turnpie[hidden]{display:none}
 #btnRoll[hidden],#btnReroll[hidden],#btnPass[hidden],.roll[hidden]{display:none}
 .hint{font-size:14px;color:var(--parch);text-shadow:0 1px 3px rgba(0,0,0,.9);text-align:center}
 .hint:empty{display:none}
@@ -364,7 +393,7 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 .k-ruler{position:absolute;left:50%;top:20%;z-index:3;width:132%;height:118%;transform:translateX(-50%);transform-origin:center top;object-fit:cover;object-position:center top;pointer-events:none;transition:transform .32s cubic-bezier(.4,0,.2,1)}
 .kseat:is(:hover,:focus-within) .k-ruler{transform:translateX(-50%) scale(1.08);transition:transform .48s cubic-bezier(.22,1,.36,1)}
 .kseat .k-banner,.banner .k-banner{position:absolute;top:0;left:50%;z-index:2;display:block;width:auto;height:clamp(112px,34%,300px);max-width:54%;aspect-ratio:63 / 103;margin:0;padding:7% 6% 0;transform:translateX(-50%);pointer-events:none;text-align:center}
-.k-icon{position:relative;z-index:1;display:block;width:auto;height:40%;margin:5px auto 0;object-fit:contain;object-position:center center;transform-origin:center center;transition:transform .32s cubic-bezier(.4,0,.2,1)}
+.k-icon{position:relative;z-index:1;display:block;width:auto;height:54%;margin:5px auto 0;object-fit:contain;object-position:center center;transform-origin:center center;transition:transform .32s cubic-bezier(.4,0,.2,1)}
 .kseat:is(:hover,:focus-within) .k-icon,.banner:not(.claimed):is(:hover,:focus-visible) .k-icon{transform:scale(1.08);transition:transform .48s cubic-bezier(.22,1,.36,1)}
 .kseat .mc-face::after{content:"";position:absolute;inset:0 0 -2px;z-index:1;border-radius:inherit;pointer-events:none;opacity:0;mix-blend-mode:screen;transition:opacity .22s ease;background:linear-gradient(0deg,var(--mc) 0%,color-mix(in srgb,var(--mc) 42%,#000) 100%)}
 .kseat .mc-head,.kseat .toggle{position:relative;z-index:5}
@@ -417,10 +446,12 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 body.at-lobby canvas#scene,body.at-lobby .hud{visibility:hidden}
 body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .titlecorners{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 14px);right:calc(env(safe-area-inset-right,0px) + 16px);display:flex;gap:10px}
-.titleicon{position:relative;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:999px;background:rgba(8,12,16,.55);color:var(--parch);font-size:13px;font-weight:700;letter-spacing:.04em;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.85)}
-.titleicon::after{content:"";position:absolute;inset:1px;border-radius:inherit;border:1.7px solid rgba(230,237,244,.7);pointer-events:none;filter:url(#ink)}
-.titleicon:hover,.titleicon:focus-visible{color:#fff}
-.titleicon:hover::after,.titleicon:focus-visible::after{border-color:var(--gold-bright)}
+.titleicon{position:relative;z-index:0;isolation:isolate;display:grid;place-items:center;width:auto;height:auto;margin:0;padding:4px 16px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#fff;font-family:var(--font-display);font-weight:400;font-size:15px;letter-spacing:.08em;text-transform:uppercase;text-shadow:none;cursor:pointer}
+.titleicon::before{content:"";position:absolute;left:50%;top:50%;z-index:-1;width:42px;height:48px;transform:translate(-50%,-50%);background:url("assets/button-brush.svg?v=stretch") center / 100% 100% no-repeat;opacity:0;transition:opacity .2s ease;pointer-events:none}
+#btnTitleProfile::before{width:76px}
+.titleicon:hover,.titleicon:focus-visible{color:#0c0e12}
+.titleicon:hover::before,.titleicon:focus-visible::before{opacity:1}
+.titleicon:focus-visible{outline:none}
 .titleitem--primary{color:var(--gold-bright);font-size:clamp(calc(44px * 0.51),calc(26.4 * 100vw / 1920),calc(42px))}
 .titlepage.intro .titlelogo{opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .55s ease,transform .55s ease}
 .titlepage.intro .titlemenu,.titlepage.intro .titlecorners,.titlepage.intro .titlever,.titlepage.intro #titleErr{opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
@@ -498,24 +529,30 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .tag{flex:none;font-size:13px;border:1px solid var(--gold);border-radius:999px;padding:1px 8px;color:var(--gold-bright)}
 .roll .secs{font-weight:600;opacity:.85;font-variant-numeric:tabular-nums}
 @media (max-width:640px){
-  #meCard{top:calc(env(safe-area-inset-top,0px) + 8px)}
-  #meCard .av{width:52px;height:52px;margin-bottom:5px}
+  #meCard{top:0}
+  #meCard .av{width:46px;height:auto;margin-bottom:5px}
   #toast,#linkBanner{top:calc(env(safe-area-inset-top,0px) + 140px);padding:18px 22px 16px}
   #toast .orn,#linkBanner .orn{width:28px;height:28px;margin-bottom:6px}
   .roster{left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);gap:5px}
-  .roster li{gap:8px;padding:2px 10px 2px 2px}
-  .roster .av{width:34px;height:34px}
-  .roster li.cur .av{width:42px;height:42px}
+  .roster li{--seat-h:64px;gap:16px;min-width:142px;padding-right:32px}
+  .roster li.cur{--seat-h:76px;min-width:168px}
+  .roster .seat-king{height:135px}
+  .roster li.cur .seat-king{height:158px}
+  .roster .av{width:48px}
+  .roster li.cur .av{width:58px}
   #menuWrap{right:10px;top:calc(env(safe-area-inset-top,0px) + 8px)}
+  #menu{gap:24px}
   #gearWrap{left:10px;top:calc(env(safe-area-inset-top,0px) + 8px)}
-  .menuBtn{width:44px;height:44px}
+  .menuBtn{padding:4px 12px}
+  .menuBtn::before{width:36px;height:40px}
+  .menuBtn svg,.menuBtn .settings-icon{width:22px;height:22px}
   #meCard{max-width:calc(100vw - 128px)}
   /* On a phone the dice sit at the bottom right, opposite the roster, and only on your turn. The roster stays at the bottom. The camera does not reframe when the dice appear. */
   #bottomBar{left:auto;right:calc(env(safe-area-inset-right,0px) + 10px);transform:none;align-items:flex-end;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);gap:8px;max-width:46vw}
   .hint{text-align:right}
   .dchip{width:48px;height:48px}
   .hint:empty{display:none;min-height:0}
-  .roster li.cur .av{width:34px;height:34px}
+  .roster li.cur .av{width:58px}
   .sheet{padding:18px 16px 16px}
   .roomcode{padding:8px 10px;gap:8px}
   .kingdoms{grid-template-columns:1fr 1fr;gap:10px}
@@ -572,7 +609,7 @@ body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
 #gate .gatecopy{margin:22px auto 0;max-width:min(38ch,88vw);color:var(--parch-dim);font-size:clamp(15px,2vw,17px);line-height:1.5;text-shadow:0 1px 2px rgba(0,0,0,.85)}
 #gate .gatebar{width:min(320px,68vw);height:3px;margin:32px auto 0;background:rgba(154,171,188,.28)}
 #gate .gatebar span{display:block;height:100%;width:100%;background:var(--gold-bright);transform:scaleX(0);transform-origin:left center}
-#hintDock{position:fixed;z-index:14;top:calc(env(safe-area-inset-top,0px) + 12px);right:0;display:flex;flex-direction:column;align-items:flex-end;max-width:min(360px,calc(100vw - 16px));max-height:min(70vh,520px);pointer-events:none;overflow:hidden}
+#hintDock{position:fixed;z-index:14;top:calc(env(safe-area-inset-top,0px) + 188px);right:0;display:flex;flex-direction:column;align-items:flex-end;max-width:min(360px,calc(100vw - 16px));max-height:min(70vh,520px);pointer-events:none;overflow:hidden}
 body.at-lesson #hintDock{z-index:21}
 #hintDock[hidden]{display:none}
 #hintChip{pointer-events:auto;position:relative;z-index:2;order:1;display:block;margin:0;padding:11px 22px;border:0;background:linear-gradient(180deg,rgba(8,12,16,.9),rgba(8,12,16,.78));color:var(--gold-bright);text-shadow:0 1px 2px rgba(0,0,0,.9)}
@@ -600,7 +637,7 @@ body.at-lesson #hintDock{z-index:21}
   #hintSheet{width:min(300px,calc(100vw - 44px))}
   body.at-lesson #bottomBar{left:50%;right:auto;transform:translateX(-50%);align-items:center;bottom:calc(env(safe-area-inset-bottom,0px) + 210px);max-width:none}
 }
-@media (prefers-reduced-motion: reduce){.roll,.dchip,.kb-face,.av,.roster b,#hintSheet,.lessonside{transition:none}.menu:not([hidden]),.taparrow,#linkBanner .wifi .arc{animation:none}#linkBanner .wifi .arc{opacity:1}#toast,#linkBanner{transform:translate(-50%,0);transition:opacity .2s ease,visibility 0s linear .2s}#hintSheet{transform:none;opacity:1;transition:none}#hintDock:not(.open) #hintSheet{opacity:0;visibility:hidden}#lesson.demo .lessonside{opacity:1}}
+@media (prefers-reduced-motion: reduce){.roll,.dchip,.kb-face,.av,.turnpie,.roster li,.roster b,.roster .seat-tag,.roster .seat-mark,.roster .seat-king,#hintSheet,.lessonside{transition:none}.menu:not([hidden]),.taparrow,#linkBanner .wifi .arc{animation:none}#linkBanner .wifi .arc{opacity:1}#toast,#linkBanner{transform:translate(-50%,0);transition:opacity .2s ease,visibility 0s linear .2s}#hintSheet{transform:none;opacity:1;transition:none}#hintDock:not(.open) #hintSheet{opacity:0;visibility:hidden}#lesson.demo .lessonside{opacity:1}}
 </style>
 </head>
 <body class="at-title at-lobby">
@@ -678,7 +715,7 @@ body.at-lesson #hintDock{z-index:21}
 </div>
 
 <div class="hud" id="meCard" hidden>
-  <span class="avslot" id="meSlot"><span class="av" id="meAv"><span class="crest"></span></span></span>
+  <span class="avslot" id="meSlot"><span class="av" id="meAv"><svg class="me-banner" viewBox="0 0 94 153" aria-hidden="true"><defs><clipPath id="meBannerClip" clipPathUnits="userSpaceOnUse"><path id="meBannerPath"/></clipPath></defs><g clip-path="url(#meBannerClip)"><path id="meBannerCloth"/><image id="meMark" class="me-mark" opacity="0.8" preserveAspectRatio="xMidYMid meet"/><image id="meKingShade" class="me-king-shade" preserveAspectRatio="none"/><image id="meKing" class="me-king" preserveAspectRatio="none"/></g></svg></span></span>
   <span id="turnName"></span>
   <span id="meKingdom"></span>
   <span class="coins" id="meCoins"></span>
@@ -722,7 +759,7 @@ body.at-lesson #hintDock{z-index:21}
 <div class="hud" id="menuWrap">
   <button class="menuBtn" id="btnMenu" aria-label="Menu" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
   <button class="chip" id="btnXRHud" hidden type="button">Play in mixed reality</button>
-  <div class="menu panel" id="menu" role="menu" aria-label="Game menu" hidden>
+  <div class="menu" id="menu" role="menu" aria-label="Game menu" hidden>
     <button role="menuitem" id="btnStory">About</button>
     <button role="menuitem" id="btnRules">Rules</button>
     <button role="menuitem" id="btnNew">Back to title screen</button>
@@ -732,8 +769,7 @@ body.at-lesson #hintDock{z-index:21}
 </div>
 
 <div class="hud" id="bottomBar">
-  <div class="dice" id="diceChips" hidden=""></div>
-  <span class="dieclock" id="dieClock" hidden=""></span>
+  <div class="dice" id="diceChips" hidden=""><span class="turnpie" id="dieClock" hidden role="timer"></span></div>
   <button class="roll" id="btnRoll" hidden="">Roll the dice</button>
   <button class="roll" id="btnReroll" hidden="" type="button">Reroll both</button>
   <button class="roll" id="btnPass" hidden="" type="button">End turn</button>
@@ -992,7 +1028,7 @@ body.at-lesson #hintDock{z-index:21}
 </div>
 
 <div class="modal" id="settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-  <div class="sheet panel">
+  <div class="sheet">
     <h1 id="settingsTitle">Settings</h1>
     <p>Turn the music and sound effects down or off. Your settings are saved on this device.</p>
     <label class="check">Music <input type="checkbox" id="themeOn" checked></label>
@@ -1025,7 +1061,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.12.38';
+const GAME_VERSION='1.12.76';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -2136,7 +2172,7 @@ document.addEventListener('pointerover',e=>{
   const btn=e.target.closest&&e.target.closest('button');
   if(!btn)return;
   if(e.relatedTarget&&btn.contains(e.relatedTarget))return;
-  if(btn.classList.contains('banner')){if(!btn.disabled&&!btn.classList.contains('claimed'))sfx.kingdom();return;}
+  if(btn.classList.contains('banner')){if(!btn.disabled&&!btn.classList.contains('claimed'))sfx.hover();return;}
   if(btn.disabled||btn.getAttribute('aria-disabled')==='true')return;
   sfx.hover();
 });
@@ -2319,7 +2355,7 @@ async function runDecree(pc,gid){
     const bonus=resolved.captureBonus;
     sfx.capture();
     const names=[...new Set(r.captures.map(c=>HOUSES[c.h].short))];
-    toast(...COPY.capture(HOUSES[pc.h].short,names,r.captures.length,bonus),pc.h,null,null,true);
+    tableToast(isMine(curP()),...COPY.capture(HOUSES[pc.h].short,names,r.captures.length,bonus),pc.h,null,null,true);
     await Promise.all(r.captures.map(o=>{o.p=-1;delete o.at;o.mesh.scale.setScalar(1);return hop(o.mesh,cellPos(o.h,-1,o.idx),700,3);}));
     r.captures.forEach(()=>S.pending.push({v:bonus,bonus:true}));
   }
@@ -2517,8 +2553,9 @@ function endToast(){ui.toast.classList.remove('show');ui.toast.setAttribute('ari
 function hideToast(){clearTimeout(toastTimer);toastQ.length=0;toastBusy=false;ui.toast.classList.remove('show');ui.toast.setAttribute('aria-hidden','true');}
 ui.toast.addEventListener('click',()=>{if(toastBusy)endToast();});
 let hintPeekT=0,hintPeekClose=0,hintOverflowT=0;
+const TIPS_ON=false;
 function noteHint(title,body,h,key){
-  const dock=$('hintDock');if(!dock)return;
+  const dock=$('hintDock');if(!dock||!TIPS_ON){if(dock)hideHint();return;}
   $('hintChipLabel').textContent=title;
   $('hintSheetTitle').textContent=title;
   $('hintSheetBody').textContent=body;
@@ -2605,11 +2642,17 @@ const COPY={
   left:(name,away)=>[`${name} left the match`,away?'They were away too long and forfeited.':''],
   wins:name=>`${name} wins`,
 };
+/* A line for the table. Your own capture or vault stays on the board: the troop moves, a pip lights, and the bonus chip is in your tray. */
+function tableToast(mine,title,sub,h,hold,num,quiet){
+  if(mine){say(sub?title+'. '+sub:title);return;}
+  toast(title,sub,h,hold,num,quiet);
+}
 function phalanxToast(h){
-  toast(...COPY.phalanx(HOUSES[h].short),h,null,null,true);
+  const line=COPY.phalanx(HOUSES[h].short);
+  say(line[0]+'. '+line[1]);
   noteHint(...COPY.phalanxHint,h,'barricade');
 }
-/* Order is announced to the whole table. A march still only banners the player who is up. */
+/* Order is announced to the whole table. Your turn and a doubles roll stay on the seat and the dice. */
 function announceTurn(pl,kind){
   const nm=shortName(pl);
   if(kind==='order'){
@@ -2623,8 +2666,7 @@ function announceTurn(pl,kind){
   }
   if(!isMine(pl)){say(kind==='again'?`${nm} rolled doubles and rolls again.`:`It's ${nm}'s turn.`);return;}
   sfx.turn();
-  if(kind==='again')toast('Doubles','Roll again.',pl.h);
-  else toast('Your turn','Roll the dice.',pl.h);
+  say(kind==='again'?'Doubles. Roll again.':'Your turn. Roll the dice.');
 }
 const PLACE=['first','second','third','fourth'];
 function orderToast(list){
@@ -2647,7 +2689,9 @@ function tapArrow(){
 }
 function renderChips(){
   const pl=curP(),human=isMine(pl);
+  const pie=dieClock;
   ui.chips.innerHTML='';
+  if(pie)ui.chips.appendChild(pie);
   if(pl)ui.chips.style.setProperty('--c',HOUSES[pl.h].css);
   const canRoll=human&&(S.phase==='roll'||S.phase==='orderRoll');
   const spinning=human&&S.phase==='rolling';
@@ -2744,25 +2788,47 @@ function renderTally(){
   if(me){
     const L=labelsFor(me),av=$('meAv');
     av.className='av'+(me===curP()&&live&&!me.out?' cur':'');av.style.setProperty('--c',HOUSES[me.h].css);
+    paintMeBanner(me.h);
     $('meSlot').classList.toggle('blessed',blessed(me));
     ui.name.textContent=L.name;$('meKingdom').textContent=L.sub+seatRoll(me);
     coinsFor(me,$('meCoins'));
   }
-  ui.tally.innerHTML='';
-  S.players.forEach((pl,i)=>{if(pl===me)return;
-    const L=labelsFor(pl),cur=i===S.cur&&live&&!pl.out;
-    const li=document.createElement('li');li.className=(cur?'cur':'')+(pl.out||pl.fallen?' out':'');
-    const slot=document.createElement('span');slot.className='avslot'+(blessed(pl)?' blessed':'');
-    const av=document.createElement('span');av.className='av'+(cur?' cur':'');av.style.setProperty('--c',HOUSES[pl.h].css);
-    const crest=document.createElement('span');crest.className='crest';av.appendChild(crest);slot.appendChild(av);li.appendChild(slot);
-    const who=document.createElement('div');who.className='who';
-    const b=document.createElement('b');b.textContent=L.name;who.appendChild(b);
-    const sm=document.createElement('small');sm.textContent=L.sub+seatRoll(pl);who.appendChild(sm);
-    const cs=document.createElement('span');cs.className='coins';coinsFor(pl,cs);who.appendChild(cs);
-    if(pl.away&&!pl.out){const a=document.createElement('span');a.className='away';a.dataset.awaySince=pl.awaySince;sm.appendChild(a);}
-    li.appendChild(who);
+  const rows=[];
+  S.players.forEach((pl,i)=>{if(pl!==me)rows.push({pl,i});});
+  const tally=ui.tally;
+  let reuse=tally.children.length===rows.length;
+  if(reuse){for(let n=0;n<rows.length;n++){if(tally.children[n].dataset.h!==String(rows[n].pl.h)){reuse=false;break;}}}
+  if(!reuse){
+    tally.replaceChildren();
+    rows.forEach(({pl})=>{
+      const li=document.createElement('li');li.dataset.h=String(pl.h);li.style.setProperty('--c',HOUSES[pl.h].css);
+      const slot=document.createElement('span');slot.className='avslot';
+      const av=document.createElement('span');av.className='av';
+      const king=document.createElement('img');king.className='seat-king';king.alt='';king.decoding='async';king.src=encodeURI(KINGDOM_RULER[pl.h]);
+      av.appendChild(king);slot.appendChild(av);li.appendChild(slot);
+      const who=document.createElement('div');who.className='who';
+      const mark=document.createElement('img');mark.className='seat-mark';mark.alt='';mark.decoding='async';mark.src=encodeURI(KINGDOM_ICON[pl.h]);
+      const b=document.createElement('b');
+      const tag=document.createElement('small');tag.className='seat-tag';
+      const cs=document.createElement('span');cs.className='coins';
+      who.append(mark,b,tag,cs);li.appendChild(who);tally.appendChild(li);
+    });
+  }
+  rows.forEach(({pl,i},n)=>{
+    const li=tally.children[n],cur=i===S.cur&&live&&!pl.out;
+    li.className=(cur?'cur':'')+(pl.out||pl.fallen?' out':'');
+    li.querySelector('.avslot').className='avslot'+(blessed(pl)?' blessed':'');
+    li.querySelector('.av').className='av'+(cur?' cur':'');
+    li.querySelector('b').textContent=HOUSES[pl.h].name;
+    li.querySelector('.seat-tag').textContent=pl.fallen?'Fallen':pl.cpu?'Computer':'Player';
+    coinsFor(pl,li.querySelector('.coins'));
+    let away=li.querySelector('.away');
+    if(pl.away&&!pl.out){
+      if(!away){away=document.createElement('span');away.className='away';li.querySelector('.who').appendChild(away);}
+      away.dataset.awaySince=pl.awaySince;
+    }else if(away)away.remove();
     li.title=pl.out?`${displayName(pl)} left the match`:pl.fallen?`${displayName(pl)} has fallen`:displayName(pl);
-    ui.tally.appendChild(li);});
+  });
   if(NET.on)paintClock();
 }
 const dieClock=$('dieClock');
@@ -3306,7 +3372,7 @@ async function doMove(opt){
     sfx.capture();
     const names=[...new Set(r.captures.map(c=>HOUSES[c.h].short))];
     if(conquest()){
-      toast(...COPY.conquer(HOUSES[pc.h].short,names,r.captures.length,bonus),pc.h,null,null,true);
+      tableToast(isMine(curP()),...COPY.conquer(HOUSES[pc.h].short,names,r.captures.length,bonus),pc.h,null,null,true);
       noteHint(...COPY.conquerHint(bonus),pc.h,'strike');
       const losers=[...new Set(r.captures.map(c=>c.h))];
       await Promise.all(r.captures.map(o=>{R.enlist(allPieces(),o,pc.h);rehome(o);o.mesh.scale.setScalar(1);return hop(o.mesh,cellPos(o.h,-1,o.idx),700,3);}));
@@ -3322,14 +3388,14 @@ async function doMove(opt){
         if(gid!==S.gid)return;
       }
     }else{
-      toast(...COPY.capture(HOUSES[pc.h].short,names,r.captures.length,bonus),pc.h,null,null,true);
+      tableToast(isMine(curP()),...COPY.capture(HOUSES[pc.h].short,names,r.captures.length,bonus),pc.h,null,null,true);
       noteHint(...COPY.captureHint(bonus),pc.h,'strike');
       await Promise.all(r.captures.map(o=>{o.p=-1;delete o.at;o.mesh.scale.setScalar(1);return hop(o.mesh,cellPos(o.h,-1,o.idx),700,3);}));
       r.captures.forEach(()=>S.pending.push({v:bonus,bonus:true}));
     }
   }
   if(r.spared&&r.spared.length)toast(...COPY.unbroken,pc.h,null,null,true);
-  if(goal){const bonus=resolved.vaultBonus;R.noteVault(curP());sfx.home();S.pending.push({v:bonus,bonus:true});toast(...COPY.vault(HOUSES[pc.h].short,bonus),pc.h);noteHint(...COPY.vaultHint(bonus),pc.h,'vault');}
+  if(goal){const bonus=resolved.vaultBonus;R.noteVault(curP());sfx.home();S.pending.push({v:bonus,bonus:true});tableToast(isMine(curP()),...COPY.vault(HOUSES[pc.h].short,bonus),pc.h);noteHint(...COPY.vaultHint(bonus),pc.h,'vault');}
   await playBurns(resolved.spent,pc.h);
   if(gid!==S.gid)return;
   if(onShrine(pc)){
@@ -3434,6 +3500,20 @@ const seatLit=[false,false,false,false];
 let selectedModeId=MODES.DEFAULT_ID,flowContext=null,pendingRoomOpts=null,profileContinue=null;
 let onlineStep=null,pendingPick=null,playMode='online',localStep='mode';
 try{const sv=JSON.parse(localStorage.getItem('ludo-keeps-setup')||'null');if(sv){setupCount=sv.n||4;(sv.cpu||[]).forEach((c,i)=>seatCpu[i]=!!c);if(sv.mode&&MODES.byId(sv.mode).available)selectedModeId=sv.mode;else{setupWorlds=sv.worlds!==false;setupRanked=!!sv.ranked;selectedModeId=setupRanked?'gauntlet':'normal';}}}catch(e){}
+const MODE_SIGIL_ART={
+  normal:{src:'assets/Board Game/Normal Mode.svg',h:108},
+  gauntlet:{src:'assets/Board Game/Gauntlet.svg',h:108},
+  classic:{src:'assets/Board Game/Classic.svg',h:108}
+};
+const MODE_SIGILS={
+  conquest:'<path d="M12 56V22h8v8h6v-8h12v8h6v-8h8v34z" fill="currentColor"/><path d="M28 56V44a4 4 0 018 0v12" fill="#0a0c10" opacity=".55"/>'
+};
+const MODE_TINT={normal:'#DC742A',gauntlet:'#3BAC98',conquest:'#7D5E9E',classic:'#7D5E9E'};
+function modeSigilMarkup(id){
+  const art=MODE_SIGIL_ART[id];
+  if(art)return `<img class="mc-sigil-art" src="${encodeURI(art.src)}" height="${art.h}" alt="" decoding="async">`;
+  return `<svg viewBox="0 0 64 64" aria-hidden="true">${MODE_SIGILS[id]||''}</svg>`;
+}
 function applySelectedModeToLocal(){const m=MODES.byId(selectedModeId);if(!m.available)return;setupWorlds=!!m.worlds;setupRanked=!!m.ranked;setupFate=!!m.fate;const title=$('localSeatsTitle');if(title)title.textContent=m.label;}
 function renderModeList(boxId,onPick){
   const box=$(boxId);if(!box)return;
@@ -3465,11 +3545,63 @@ const KINGDOM_RULER=[
   'assets/Kingdoms/Tidereach/Blue-Crowned King with Ornate Sword 1.png'
 ];
 const KINGDOM_ICON=[
-  'assets/Kingdoms/icons/emberhold.svg',
+  'assets/Kingdoms/icons/emberhold.svg?v=11248',
   'assets/Kingdoms/icons/thornwald.svg',
   'assets/Kingdoms/icons/solmere.svg',
   'assets/Kingdoms/icons/tidereach.svg'
 ];
+const KINGDOM_ICON_BOX=[[721,912],[973,1183],[973,1033],[178,180]];
+/* Where each sigil's face sits in its viewBox, how wide the mark is versus the banner, and where that face rests down the banner. Parked so the face stays visible around the king. */
+const KINGDOM_ICON_FACE=[
+  {x:0.50,y:0.42,scale:1.05,at:0.30},
+  {x:0.50,y:0.58,scale:1.45,at:0.20},
+  {x:0.50,y:0.50,scale:1.35,at:0.14},
+  {x:0.50,y:0.50,scale:1.40,at:0.14}
+];
+/* Head and shoulders, zoomed out so the head sits toward the middle of the banner. Fractions of the source image; a negative y leaves cloth above the crown. */
+const ME_KING_CROP={x:0.319,y:-0.072,w:0.354,h:0.384};
+const bannerArt={};
+function paintMeBanner(h){
+  const apply=art=>{
+    const svg=$('meAv').querySelector('.me-banner');
+    svg.setAttribute('viewBox',art.viewBox);
+    $('meBannerPath').setAttribute('d',art.d);
+    const cloth=$('meBannerCloth');
+    cloth.setAttribute('d',art.d);
+    cloth.setAttribute('fill',art.fill);
+    const vb=art.viewBox.split(/[\s,]+/).map(Number);
+    const W=vb[2],H=vb[3],crop=ME_KING_CROP;
+    const img=$('meKing');
+    const src=encodeURI(KINGDOM_RULER[h]);
+    img.setAttribute('href',src);
+    img.setAttribute('width',W/crop.w);
+    img.setAttribute('height',H/crop.h);
+    img.setAttribute('x',-crop.x*(W/crop.w));
+    img.setAttribute('y',-crop.y*(H/crop.h));
+    const shade=$('meKingShade');
+    shade.setAttribute('href',src);
+    shade.setAttribute('width',img.getAttribute('width'));
+    shade.setAttribute('height',img.getAttribute('height'));
+    shade.setAttribute('x',parseFloat(img.getAttribute('x'))+4.2);
+    shade.setAttribute('y',parseFloat(img.getAttribute('y'))+5.5);
+    const box=KINGDOM_ICON_BOX[h],face=KINGDOM_ICON_FACE[h],mark=$('meMark');
+    const markW=W*face.scale,markH=markW*(box[1]/box[0]);
+    mark.setAttribute('href',encodeURI(KINGDOM_ICON[h]));
+    mark.setAttribute('width',markW);
+    mark.setAttribute('height',markH);
+    mark.setAttribute('x',W/2-face.x*markW);
+    mark.setAttribute('y',H*face.at-face.y*markH);
+  };
+  if(bannerArt[h]){apply(bannerArt[h]);return;}
+  fetch(`assets/banners/${KINGDOM_BANNER[h]}.svg`).then(r=>r.text()).then(text=>{
+    const doc=new DOMParser().parseFromString(text,'image/svg+xml');
+    const root=doc.querySelector('svg'),path=doc.querySelector('path');
+    if(!path)return;
+    bannerArt[h]={d:path.getAttribute('d'),fill:path.getAttribute('fill'),viewBox:root.getAttribute('viewBox')};
+    const me=meP();
+    if(me&&me.h===h)apply(bannerArt[h]);
+  }).catch(()=>{});
+}
 function kingdomArtStyle(el,h){
   el.style.setProperty('--castle',`url("${encodeURI(KINGDOM_CASTLE[h])}")`);
   el.style.setProperty('--bn',`url("assets/banners/${KINGDOM_BANNER[h]}.svg")`);
@@ -3683,7 +3815,7 @@ menu.addEventListener('keydown',e=>{
   e.preventDefault();const it=menuItems(),i=it.indexOf(document.activeElement);
   it[(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus();
 });
-document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!e.target.closest('#menuWrap'))setMenu(false);});
+document.addEventListener('pointerdown',e=>{if(menu.hidden||e.target.closest('#btnMenu')||e.target.closest('#menu button'))return;if(e.target.closest('#menu'))setMenu(false);});
 ui.roll.onclick=()=>{if((S.phase==='roll'||S.phase==='orderRoll')&&isMine(curP()))requestRoll();};
 $('btnReroll').onclick=()=>requestReroll();
 $('btnPass').onclick=()=>requestPass();
@@ -3920,9 +4052,9 @@ const LESSONS=[
   {title:'Shrines',body:'Shrines are the grey squares with the shrine mark. Troops on a shrine can\'t be captured, so troops of different kingdoms can share one. Landing on a shrine deals you four Fate Cards, and you keep one. You can hold two.',
     enter:async()=>{await clearLessonBoard();const a=troopOf(0,0),b=troopOf(2,0);if(a)a.p=11;if(b)b.p=46;await settleAll();if(a)await lessonWalk(a,12);if(!lessonAlive())return;if(a)shrineBurst(posOf(a));toast(...COPY.shrine,0,null,null,true);noteHint(...COPY.shrineHint,0,'shrine');}},
   {title:'Capturing',body:'Land exactly on a square with a single enemy troop to capture it. The captured troop goes back to its keep, and you get a bonus move of 20 squares.',
-    enter:async()=>{await clearLessonBoard();const a=troopOf(0,0),b=troopOf(1,0);if(a)a.p=20;if(b)b.p=4;await settleAll();if(!a||!b)return;await lessonWalk(a,21);if(!lessonAlive())return;sfx.capture();noteHint(...COPY.captureHint(BONUS),0,'strike');toast(...COPY.capture('Emberhold',['Thornwald'],1,BONUS),0,null,null,true);b.p=-1;await hop(b.mesh,posOf(b),700,3);await settleAll();if(!lessonAlive())return;S.pending=[{v:BONUS,bonus:true}];S.phase='choose';renderTurn();await lessonWalk(a,41);}},
+    enter:async()=>{await clearLessonBoard();const a=troopOf(0,0),b=troopOf(1,0);if(a)a.p=20;if(b)b.p=4;await settleAll();if(!a||!b)return;await lessonWalk(a,21);if(!lessonAlive())return;sfx.capture();noteHint(...COPY.captureHint(BONUS),0,'strike');tableToast(true,...COPY.capture('Emberhold',['Thornwald'],1,BONUS));b.p=-1;await hop(b.mesh,posOf(b),700,3);await settleAll();if(!lessonAlive())return;S.pending=[{v:BONUS,bonus:true}];S.phase='choose';renderTurn();await lessonWalk(a,41);}},
   {title:'The vault',body:'After going around the road, each troop turns into its passage: the seven squares in its kingdom\'s color. Entering the vault takes an exact roll and earns another bonus move of 20 squares.',
-    enter:async()=>{await clearLessonBoard();const home=troopOf(0,0),march=troopOf(0,1);if(home)home.p=70;if(march)march.p=43;await settleAll();if(home)await lessonWalk(home,GOAL);if(!lessonAlive())return;toast(...COPY.vault('Emberhold',BONUS),0);noteHint(...COPY.vaultHint(BONUS),0,'vault');S.pending=[{v:BONUS,bonus:true}];S.phase='choose';renderTurn();if(march)await lessonWalk(march,63);}},
+    enter:async()=>{await clearLessonBoard();const home=troopOf(0,0),march=troopOf(0,1);if(home)home.p=70;if(march)march.p=43;await settleAll();if(home)await lessonWalk(home,GOAL);if(!lessonAlive())return;tableToast(true,...COPY.vault('Emberhold',BONUS));noteHint(...COPY.vaultHint(BONUS),0,'vault');S.pending=[{v:BONUS,bonus:true}];S.phase='choose';renderTurn();if(march)await lessonWalk(march,63);}},
   {title:'Mist',body:'After every third round, Mist covers the board for one round. You can still see all of your own troops, but enemy troops on the road are hidden unless they\'re on or next to a square with one of yours.',
     freeNav:true,
     enter:async()=>{
@@ -4145,7 +4277,7 @@ function leaveOnline(sendLeave,msg){
   Object.assign(NET,{on:false,playing:false,code:null,pid:null,myH:null,room:null,busy:0,forceSnap:false});
   NET.epoch++;playGen++;
   closeGate();themeHold=false;setLink('ok');
-  $('btnLeave').hidden=true;$('btnNew').hidden=false;dieClock.textContent='';dieClock.hidden=true;
+  $('btnLeave').hidden=true;$('btnNew').hidden=false;dieClock.hidden=true;dieClock.style.removeProperty('--p');dieClock.classList.remove('low');
   if(wasPlaying){metricsEnd('abandoned');resetBoard();ui.chips.hidden=true;say('');ui.roll.hidden=true;}
   showTitle(msg);
 }
@@ -4225,20 +4357,6 @@ function setPlayMode(mode){
   renderModeCards();
   syncPlayFoot();
 }
-const MODE_SIGIL_ART={
-  normal:{src:'assets/Board Game/Normal Mode.svg',h:108},
-  gauntlet:{src:'assets/Board Game/Gauntlet.svg',h:108}
-};
-const MODE_SIGILS={
-  conquest:'<path d="M12 56V22h8v8h6v-8h12v8h6v-8h8v34z" fill="currentColor"/><path d="M28 56V44a4 4 0 018 0v12" fill="#0a0c10" opacity=".55"/>',
-  classic:'<rect x="12" y="12" width="40" height="40" rx="7" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="23" cy="23" r="4" fill="currentColor"/><circle cx="32" cy="32" r="4" fill="currentColor"/><circle cx="41" cy="41" r="4" fill="currentColor"/>'
-};
-function modeSigilMarkup(id){
-  const art=MODE_SIGIL_ART[id];
-  if(art)return `<img class="mc-sigil-art" src="${encodeURI(art.src)}" height="${art.h}" alt="" decoding="async">`;
-  return `<svg viewBox="0 0 64 64" aria-hidden="true">${MODE_SIGILS[id]||''}</svg>`;
-}
-const MODE_TINT={normal:'#DC742A',gauntlet:'#3BAC98',conquest:'#7D5E9E',classic:'#7D5E9E'};
 /* Picked once per page load so a card keeps its banner when Online and Local re-render. */
 const GENERAL_BANNERS=['general-1','general-2','general-3'].sort(()=>Math.random()-.5);
 const MODE_BANNER={};
@@ -4823,8 +4941,8 @@ async function playEvent(e,epoch){
         sfx.capture();
         const taken=e.captures.map(c=>{const o=playerOfH(c.h);const t=o&&o.pieces.find(p=>p.idx===c.idx);return t?{t,c}:null;}).filter(Boolean);
         const names=[...new Set(taken.map(x=>HOUSES[x.c.h].short))];
-        if(conquest()){toast(...COPY.conquer(nm,names,taken.length,bonus),e.h,null,null,true);noteHint(...COPY.conquerHint(bonus),e.h,'strike');}
-        else{toast(...COPY.capture(nm,names,taken.length,bonus),e.h,null,null,true);noteHint(...COPY.captureHint(bonus),e.h,'strike');}
+        if(conquest()){tableToast(isMine(pl),...COPY.conquer(nm,names,taken.length,bonus),e.h,null,null,true);noteHint(...COPY.conquerHint(bonus),e.h,'strike');}
+        else{tableToast(isMine(pl),...COPY.capture(nm,names,taken.length,bonus),e.h,null,null,true);noteHint(...COPY.captureHint(bonus),e.h,'strike');}
         /* In Conquest the server names the kingdom and number each captured troop answers to now. */
         await Promise.all(taken.map(({t,c})=>{if(c.to){t.h=c.to.h;t.idx=c.to.idx;rehome(t);}t.p=-1;delete t.at;t.mesh.scale.setScalar(1);return hop(t.mesh,cellPos(t.h,-1,t.idx),700,3);}));
         if(gone())return;
@@ -4840,7 +4958,7 @@ async function playEvent(e,epoch){
       }
       if(gone())return;
       if(e.spared&&e.spared.length)toast(...COPY.unbroken,e.h,null,null,true);
-      if(e.goal){const bonus=e.vaultBonus||BONUS;sfx.home();S.pending.push({v:bonus,bonus:true});toast(...COPY.vault(HOUSES[e.h].short,bonus),e.h);noteHint(...COPY.vaultHint(bonus),e.h,'vault');}
+      if(e.goal){const bonus=e.vaultBonus||BONUS;sfx.home();S.pending.push({v:bonus,bonus:true});tableToast(isMine(pl),...COPY.vault(HOUSES[e.h].short,bonus),e.h);noteHint(...COPY.vaultHint(bonus),e.h,'vault');}
       dropCards(e.spent);
       await playBurns(e.spent);
       if(gone())return;
@@ -4921,7 +5039,7 @@ async function playEvent(e,epoch){
         sfx.capture();
         const fallen=e.captures.map(c=>{const o=playerOfH(c.h);return o&&o.pieces.find(p=>p.idx===c.idx);}).filter(Boolean);
         const names=[...new Set(fallen.map(c=>HOUSES[c.h].short))];
-        toast(...COPY.capture(nm,names,fallen.length,bonus),e.h,null,null,true);
+        tableToast(isMine(pl),...COPY.capture(nm,names,fallen.length,bonus),e.h,null,null,true);
         await Promise.all(fallen.map(o=>{o.p=-1;delete o.at;o.mesh.scale.setScalar(1);return hop(o.mesh,cellPos(o.h,-1,o.idx),700,3);}));
         if(gone())return;
         fallen.forEach(()=>S.pending.push({v:bonus,bonus:true}));
@@ -5001,17 +5119,18 @@ $('btnLeaveYes').onclick=()=>{closeModal('leave');if(NET.on)leaveOnline(true);el
 
 /* Turn clock and away countdowns. */
 function paintClock(){
-  const room=NET.room,ring=document.querySelector('.av.cur');
+  const room=NET.room;
   let show=false;
-  if(NET.on&&NET.playing&&room&&room.status==='playing'&&room.game&&room.game.deadline&&!NET.busy&&(S.phase==='roll'||S.phase==='orderRoll'||S.phase==='choose')){
+  if(NET.on&&NET.playing&&room&&room.status==='playing'&&room.game&&room.game.deadline&&!NET.busy&&(S.phase==='roll'||S.phase==='orderRoll'||S.phase==='choose')&&isMine(curP())&&!ui.chips.hidden){
     const left=Math.max(0,Math.min(20000,room.game.deadline-netNow()));
     const secs=Math.ceil(left/1000);
     show=true;
-    if(ring){ring.style.setProperty('--p',String(left/20000));ring.classList.toggle('low',secs<=5);}
-    dieClock.textContent=isMine(curP())?secs+'s':'';
-    dieClock.hidden=!dieClock.textContent;
+    dieClock.style.setProperty('--p',String(left/20000));
+    dieClock.classList.toggle('low',secs<=5);
+    dieClock.setAttribute('aria-label',secs+(secs===1?' second':' seconds'));
+    dieClock.hidden=false;
   }
-  if(!show){dieClock.textContent='';dieClock.hidden=true;if(ring){ring.style.removeProperty('--p');ring.classList.remove('low');}}
+  if(!show){dieClock.hidden=true;dieClock.style.removeProperty('--p');dieClock.classList.remove('low');dieClock.removeAttribute('aria-label');}
   document.querySelectorAll('#tally .away').forEach(el=>{
     const left=Math.max(0,Math.ceil((60000-(netNow()-Number(el.dataset.awaySince)))/1000));
     el.textContent='away '+left+'s';
