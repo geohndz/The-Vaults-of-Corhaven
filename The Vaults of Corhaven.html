@@ -1196,7 +1196,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.12.88';
+const GAME_VERSION='1.12.89';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -2956,8 +2956,9 @@ function renderTally(){
     li.className=(cur?'cur':'')+(pl.out||pl.fallen?' out':'');
     li.querySelector('.avslot').className='avslot'+(blessed(pl)?' blessed':'');
     li.querySelector('.av').className='av'+(cur?' cur':'');
-    li.querySelector('b').textContent=HOUSES[pl.h].name;
-    li.querySelector('.seat-tag').textContent=pl.fallen?'Fallen':pl.cpu?'Computer':'Player';
+    const L=labelsFor(pl);
+    li.querySelector('b').textContent=L.name;
+    li.querySelector('.seat-tag').textContent=pl.fallen?'Fallen':L.sub;
     coinsFor(pl,li.querySelector('.coins'));
     let away=li.querySelector('.away');
     if(pl.away&&!pl.out){
