@@ -129,24 +129,25 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 #linkBanner .wifi .a2{animation-delay:.3s}
 #linkBanner .wifi .a3{animation-delay:.45s}
 @keyframes wifi{0%,45%{opacity:.18}70%,100%{opacity:1}}
-.roster{left:calc(env(safe-area-inset-left,0px) + 14px);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);margin:0;padding:0;list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.roster li{--seat-h:72px;position:relative;overflow:hidden;display:flex;align-items:stretch;gap:22px;height:var(--seat-h);min-width:188px;padding:0 56px 0 0;background:linear-gradient(90deg,#161616 0%,rgba(22,22,22,.72) 58%,rgba(22,22,22,0) 100%);color:#E6E1D6;text-shadow:0 1px 2px rgba(0,0,0,.75);transition:height .48s cubic-bezier(.22,1,.36,1),min-width .48s cubic-bezier(.22,1,.36,1),background .48s ease}
-.roster li.cur{--seat-h:86px;min-width:228px;background:linear-gradient(90deg,var(--c) 0%,color-mix(in srgb,var(--c) 62%,transparent) 58%,transparent 100%)}
+.roster{left:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);margin:0;padding:0;list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.roster li{--seat-h:56px;position:relative;overflow:hidden;display:flex;align-items:stretch;gap:14px;height:var(--seat-h);min-width:174px;padding:0 28px 0 calc(env(safe-area-inset-left,0px) + 18px);background:linear-gradient(90deg,#161616 0%,rgba(22,22,22,.72) 58%,rgba(22,22,22,0) 100%);color:#E6E1D6;text-shadow:0 1px 2px rgba(0,0,0,.75);transition:height .48s cubic-bezier(.22,1,.36,1),min-width .48s cubic-bezier(.22,1,.36,1),background .48s ease}
+.roster li.cur{--seat-h:66px;min-width:202px;background:linear-gradient(90deg,var(--c) 0%,color-mix(in srgb,var(--c) 62%,transparent) 58%,transparent 100%)}
 .roster .avslot{display:block;position:relative;z-index:2;height:100%}
-.roster .av{display:block;position:relative;width:64px;height:100%;overflow:hidden;clip-path:none;background:none;transition:width .48s cubic-bezier(.22,1,.36,1)}
+.roster .av{display:block;position:relative;width:50px;height:100%;overflow:hidden;clip-path:none;background:none;transition:width .48s cubic-bezier(.22,1,.36,1)}
 .roster .av::before{content:none}
-.roster li.cur .av{width:76px}
-.roster .seat-king{position:absolute;left:50%;top:22px;height:165px;width:auto;max-width:none;transform:translateX(-50%);filter:grayscale(1);pointer-events:none;transition:filter .48s ease,top .48s cubic-bezier(.22,1,.36,1),height .48s cubic-bezier(.22,1,.36,1)}
-.roster li.cur .seat-king{top:7px;height:195px;filter:none}
-.roster .who{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;min-width:0;align-self:center}
+.roster li.cur .av{width:58px}
+.roster .seat-king{position:absolute;left:50%;top:14px;height:128px;width:auto;max-width:none;transform:translateX(-50%);filter:grayscale(1);pointer-events:none;transition:filter .48s ease,top .48s cubic-bezier(.22,1,.36,1),height .48s cubic-bezier(.22,1,.36,1)}
+.roster li.cur .seat-king{top:4px;height:150px;filter:none}
+.roster .who{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;min-width:0;align-self:center}
 .roster .seat-mark{position:absolute;z-index:0;left:-37px;top:42%;height:calc(var(--seat-h) * 1.35);width:auto;max-width:none;transform:translateY(-50%);opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 8%,rgba(0,0,0,.55) 46%,transparent 100%);mask-image:linear-gradient(90deg,#000 8%,rgba(0,0,0,.55) 46%,transparent 100%);transition:opacity .48s ease}
 .roster li.cur .seat-mark{opacity:.2}
-.roster b{position:relative;z-index:1;display:block;color:#E6E1D6;transition:font-size .48s cubic-bezier(.22,1,.36,1),color .48s ease}
-.roster li.cur b{font-size:clamp(calc(22px * 0.85),calc(22 * 100vw / 1920),calc(22px * 1.25));color:#F7F4EE}
+.roster b{position:relative;z-index:1;display:block;color:#E6E1D6;font-size:clamp(calc(13px * 0.85),calc(13 * 100vw / 1920),calc(13px * 1.25));transition:font-size .48s cubic-bezier(.22,1,.36,1),color .48s ease}
+.roster li.cur b{font-size:clamp(calc(16px * 0.85),calc(16 * 100vw / 1920),calc(16px * 1.25));color:#F7F4EE}
 .roster .seat-tag,.roster .away{position:relative;z-index:1;display:block;color:#C8C2B6;transition:font-size .48s cubic-bezier(.22,1,.36,1)}
-.roster li.cur .seat-tag{font-size:clamp(calc(15px * 0.85),calc(15 * 100vw / 1920),calc(15px * 1.25))}
-.roster small,.roster .away{display:block;color:#C8C2B6;font-size:12px;line-height:1.2}
-.roster .coins{position:relative;z-index:1;margin-top:8px}
+.roster li.cur .seat-tag{font-size:clamp(calc(12px * 0.85),calc(12 * 100vw / 1920),calc(12px * 1.25))}
+.roster small,.roster .away{display:block;color:#C8C2B6;font-size:11px;line-height:1.15}
+.roster .coins{position:relative;z-index:1;margin-top:4px}
+.roster .coins:empty{display:none}
 .roster li.out{opacity:.45}
 .roster li.out b{text-decoration:line-through}
 #menuWrap{right:calc(env(safe-area-inset-right,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 14px);z-index:31;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
@@ -172,10 +173,27 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 #win .winacts{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:28px}
 #win .winacts :is(button.primary,button.secondary){margin:0;color:var(--gold-bright);text-shadow:0 1px 2px rgba(0,0,0,.9)}
 #win [hidden]{display:none !important}
+#leave,#rules{z-index:40;padding:0;background:rgba(5,6,8,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#leave .sheet,#rules .sheet{border:0;border-radius:0;box-shadow:none;background:transparent}
+#leave .sheet{width:min(640px,calc(100% - 40px));max-height:none;margin:0;padding:8px 12px 4px;overflow:visible;display:flex;flex-direction:column;align-items:center;text-align:center}
+#leave h1,#rules h1{margin:0;line-height:.92;letter-spacing:.04em;color:var(--gold-bright);text-shadow:0 2px 18px rgba(0,0,0,.85)}
+#leave h1{font-size:clamp(36px,4.6vw,64px)}
+#leave .rule,#rules .rule{display:block;width:min(440px,82%);height:2px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold) 82%,transparent);filter:url(#ink-edge)}
+#leave .sheet p{max-width:36ch;margin:18px 0 0;color:var(--parch);text-shadow:0 1px 2px rgba(0,0,0,.85)}
+#leave .leaveacts{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:28px}
+#leave .leaveacts :is(button.primary,button.secondary){margin:0;color:var(--gold-bright);text-shadow:0 1px 2px rgba(0,0,0,.9)}
+#rules .sheet{width:min(680px,calc(100% - 48px));max-height:min(760px,calc(100dvh - 64px));margin:0;padding:8px 8px 16px;overflow:auto;display:flex;flex-direction:column;align-items:center;text-align:left}
+#rules h1{font-size:clamp(40px,5vw,72px);text-align:center}
+#rules .sheet p{width:min(62ch,100%);margin:16px 0 0;color:var(--parch);text-shadow:0 1px 2px rgba(0,0,0,.85)}
+#rules .sheet p strong{color:var(--gold-bright)}
+#rules #btnRulesClose{margin-top:28px;color:var(--gold-bright);text-shadow:0 1px 2px rgba(0,0,0,.9)}
 @media (max-width:640px){
   #win .winmark{height:64px;margin-bottom:8px}
   #win h1{font-size:clamp(40px,12vw,64px)}
   #win .winacts{margin-top:18px}
+  #leave h1{font-size:clamp(32px,9vw,48px)}
+  #leave .leaveacts{margin-top:18px;gap:16px}
+  #rules .sheet{max-height:calc(100dvh - 36px)}
 }
 #gearWrap{left:calc(env(safe-area-inset-left,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 14px);z-index:16}
 .menuBtn{position:relative;z-index:0;isolation:isolate;display:grid;place-items:center;width:auto;height:auto;margin:0;padding:4px 16px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#fff;cursor:pointer}
@@ -575,13 +593,13 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
   #meCard .av{width:46px;height:auto;margin-bottom:5px}
   #toast,#linkBanner{top:calc(env(safe-area-inset-top,0px) + 140px);padding:18px 22px 16px}
   #toast .orn,#linkBanner .orn{width:28px;height:28px;margin-bottom:6px}
-  .roster{left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);gap:5px}
-  .roster li{--seat-h:64px;gap:16px;min-width:142px;padding-right:32px}
-  .roster li.cur{--seat-h:76px;min-width:168px}
-  .roster .seat-king{height:135px}
-  .roster li.cur .seat-king{height:158px}
-  .roster .av{width:48px}
-  .roster li.cur .av{width:58px}
+  .roster{left:0;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);gap:4px}
+  .roster li{--seat-h:48px;gap:10px;min-width:142px;padding-right:18px;padding-left:calc(env(safe-area-inset-left,0px) + 14px)}
+  .roster li.cur{--seat-h:56px;min-width:162px}
+  .roster .seat-king{top:10px;height:108px}
+  .roster li.cur .seat-king{top:2px;height:126px}
+  .roster .av{width:40px}
+  .roster li.cur .av{width:46px}
   #menuWrap{right:10px;top:calc(env(safe-area-inset-top,0px) + 8px)}
   #menu{gap:24px}
   #gearWrap{left:10px;top:calc(env(safe-area-inset-top,0px) + 8px)}
@@ -599,7 +617,6 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
   .hint{text-align:right}
   .dchip{width:48px;height:48px}
   .hint:empty{display:none;min-height:0}
-  .roster li.cur .av{width:58px}
   .sheet{padding:18px 16px 16px}
   .roomcode{padding:8px 10px;gap:8px}
   .kingdoms{grid-template-columns:1fr 1fr;gap:10px}
@@ -1028,11 +1045,14 @@ body.at-lesson #hintDock{z-index:21}
 </div>
 
 <div class="modal" id="leave" role="dialog" aria-modal="true" aria-labelledby="leaveTitle">
-  <div class="sheet panel">
+  <div class="sheet">
     <h1 id="leaveTitle">Leave the match?</h1>
+    <span class="rule" aria-hidden="true"></span>
     <p id="leaveText">Leaving counts as a forfeit. Your troops are removed from the board, and you can't rejoin this match.</p>
-    <button class="primary" id="btnLeaveYes">Leave the match</button>
-    <button class="secondary" id="btnLeaveNo">Stay</button>
+    <div class="leaveacts">
+      <button class="primary" id="btnLeaveYes" type="button">Leave the match</button>
+      <button class="secondary" id="btnLeaveNo" type="button">Stay</button>
+    </div>
   </div>
 </div>
 
@@ -1057,8 +1077,9 @@ body.at-lesson #hintDock{z-index:21}
 </div>
 
 <div class="modal" id="rules" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
-  <div class="sheet panel rules">
+  <div class="sheet rules">
     <h1 id="rulesTitle">Rules</h1>
+    <span class="rule" aria-hidden="true"></span>
     <p><strong>Goal.</strong> Be the first player to move all four of your troops from your keep into your vault.</p>
     <p><strong>Turn order.</strong> At the start of a match, every player rolls both dice. The highest total goes first, then the next highest, and so on. Players who tie roll again.</p>
     <p><strong>Two dice.</strong> Each die is a separate move. Use them on two different troops, or on the same troop one after the other.</p>
@@ -1074,7 +1095,7 @@ body.at-lesson #hintDock{z-index:21}
     <p><strong>Classic.</strong> Classic matches have no Mist and no Fate Cards. The board is plain, with no castles, treasure or ruins, and shrines are the grey squares with a star. Every other rule is the same.</p>
     <p><strong>Conquest.</strong> Conquest has no vault, Mist, Fate Cards or phalanxes. The passages are closed, so troops keep circling the road. Shrines are the grey squares with a star. Landing on a square captures every enemy troop there, unless it's a shrine or a gate. When a troop leaves your keep and another of your troops is on the gate, the troop on the gate moves one square ahead. A captured troop joins your keep and marches for you, and it wears a band in its first kingdom's color. A kingdom falls when it holds none of its four original troops. Any troops it still has join the kingdom that captured the last one. The last kingdom remaining wins.</p>
     <p>Keyboard: Space rolls the dice, the Left and Right arrows choose a die, and 1 to 4 move a troop.</p>
-    <button class="primary" id="btnRulesClose">Close</button>
+    <button class="primary" id="btnRulesClose" type="button">Close</button>
   </div>
 </div>
 
@@ -1167,7 +1188,7 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./The Vaults of Corhaven_files/OrbitControls.js"></script>
 <script src="./The Vaults of Corhaven_files/cannon.min.js"></script>
 <script src="./lib/rules.js?v=copy1"></script>
-<script src="./lib/siege-fx.js?v=siege19"></script>
+<script src="./lib/siege-fx.js?v=siege20"></script>
 <script src="./lib/smoke-embers.js?v=5"></script>
 <script src="./lib/fate-view.js?v=fate12"></script>
 <script src="./lib/game-modes.js?v=copy1"></script>
@@ -1175,7 +1196,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.12.85';
+const GAME_VERSION='1.12.88';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -3416,9 +3437,17 @@ async function doRoll(){
   S.phase='rolling';renderTurn();say('');
   const plan=R.adaptRoll(allPieces(),pl.h,rulesWorld(),pl,S.players,Math.random,S.adapt,fateHands());
   const forced=plan.vals||undefined;
-  const[a,b]=pl.cpu&&!xrActive?await cpuRollDice(pl,forced):await throwDice(pl.h,forced);
-  if(gid!==S.gid)return;
-  await finishRoll(pl,a,b,gid,plan,auto);
+  let rolled;
+  try{rolled=pl.cpu&&!xrActive?await cpuRollDice(pl,forced):await throwDice(pl.h,forced);}
+  catch(err){
+    console.error(err);
+    if(gid!==S.gid)return;
+    if(pl.cpu){S.pending=[];S.dbl=false;nextTurn();}
+    else{S.phase='roll';renderTurn();}
+    return;
+  }
+  if(gid!==S.gid||!rolled)return;
+  await finishRoll(pl,rolled[0],rolled[1],gid,plan,auto);
 }
 async function continueTurn(){
   if(S.lesson)return;
@@ -3430,7 +3459,7 @@ async function continueTurn(){
   const chance=!!(fresh&&R.holds(R.handOf(fateHands(),pl.h),'chance'));
   S.dieHeld=false;S.canReroll=chance;
   if(!opts.length){
-    if(chance&&pl.cpu)return doReroll();
+    if(chance&&pl.cpu){S.phase='choose';return doReroll();}
     if(chance){S.phase='choose';setHighlights();showMarkers([]);renderTurn();say('No legal move. Reroll both dice.');return;}
     const left=S.pending.filter(d=>!d.used);
     const usedDie=S.pending.some(d=>d.used&&!d.bonus);
@@ -5873,7 +5902,7 @@ function loop(now,frame){
   const dt=Math.min(0.05,(now-last)/1000);last=now;time+=dt;
   undoBoardLift();
   if(renderer.xr.isPresenting)updateXR(frame,dt);
-  for(let i=anims.length-1;i>=0;i--){const a=anims[i];a.t+=dt*1000;const k=Math.min(1,a.t/a.d);a.fn(k);if(k>=1){anims.splice(i,1);a.res();}}
+  for(let i=anims.length-1;i>=0;i--){const a=anims[i];a.t+=dt*1000;const k=Math.min(1,a.t/a.d);let done=k>=1;try{a.fn(k);}catch(err){console.error(err);done=true;}if(done){anims.splice(i,1);a.res();}}
   if(world)stepDice(dt);
   const glowPl=(!S.lesson&&S.players[S.cur])||null;
   const glowOn=glowPl&&isMine(glowPl)&&!glowPl.out&&(S.phase==='roll'||S.phase==='choose'||S.phase==='rolling'||S.phase==='orderRoll');
