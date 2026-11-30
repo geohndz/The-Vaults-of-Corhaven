@@ -104,6 +104,7 @@ button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 #meCard .av::before{content:none}
 #meCard .me-banner{display:block;width:100%;height:auto;overflow:visible}
 #meCard .me-mark{mix-blend-mode:soft-light}
+#meCard .me-grain{mix-blend-mode:color-dodge}
 #meCard .me-king-shade{filter:brightness(0) blur(1px);opacity:.4}
 #turnName{color:var(--parch);overflow-wrap:anywhere}
 #meKingdom{color:var(--gold-bright)}
@@ -345,7 +346,11 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 .mc-banner{--mc-cloth:linear-gradient(180deg,color-mix(in srgb,var(--mc) 85%,#fff) 0%,var(--mc) 40%,color-mix(in srgb,var(--mc) 60%,#000) 100%);position:relative;display:grid;place-items:start center;align-content:start;width:46%;max-width:96px;aspect-ratio:63 / 103;padding:clamp(16px,2vh,24px) 0 22px;--mc-sigil-h:clamp(44px,11vw,58px)}
 .mc-banner::before{content:'';position:absolute;inset:0;background:var(--mc-cloth);-webkit-mask:var(--bn) center top/contain no-repeat;mask:var(--bn) center top/contain no-repeat}
 .mc-banner::after{content:'';position:absolute;inset:-12px;z-index:-1;pointer-events:none;background:var(--mc-cloth);-webkit-mask:var(--bn) center/calc(100% - 24px) calc(100% - 24px) no-repeat;mask:var(--bn) center/calc(100% - 24px) calc(100% - 24px) no-repeat;filter:url(#ink-banner)}
-.mc-banner :is(svg,.mc-sigil-art){position:relative;display:block;height:var(--mc-sigil-h);width:auto;max-width:72%;margin-inline:auto;margin-top:13px;color:#F2F5F8;object-fit:contain}
+.mc-banner :is(svg,.mc-sigil-art){position:relative;z-index:2;display:block;height:var(--mc-sigil-h);width:auto;max-width:72%;margin-inline:auto;margin-top:13px;color:#F2F5F8;object-fit:contain}
+.mc-face,.mc-banner{isolation:isolate}
+.mc-face>.mc-grain,.mc-banner>.mc-grain{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;mix-blend-mode:color-dodge}
+.mc-banner>.mc-grain{z-index:1;-webkit-mask:var(--bn) center top/contain no-repeat;mask:var(--bn) center top/contain no-repeat}
+.mc-grain>span{position:absolute;left:50%;top:50%;width:240%;height:240%;background:url("assets/Board Game/grunge-distressed-grainy-texture_1409-3002.avif") center/cover no-repeat;transform:translate(-50%,-50%) rotate(var(--g-rot,30deg)) scale(var(--g-sx,1.5),var(--g-sy,1.3)) scaleX(var(--g-flip,1));transform-origin:center center}
 .mc-head{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,.35vh,5px);width:100%;min-height:0;padding:0 .08em;text-align:center}
 .mc-name{margin:0;font-family:var(--font-cinder);font-size:clamp(40px,4.8vw,96px);line-height:.95;letter-spacing:.03em;text-transform:uppercase;color:#F2F5F8;max-width:100%;hyphens:auto}
 .mc-tag{margin:0;font-size:clamp(12px,.8vw,15px);line-height:1.2;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--mc) 78%,#F2F5F8);text-shadow:0 1px 3px rgba(0,0,0,.85)}
@@ -393,7 +398,7 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 .k-ruler{position:absolute;left:50%;top:20%;z-index:3;width:132%;height:118%;transform:translateX(-50%);transform-origin:center top;object-fit:cover;object-position:center top;pointer-events:none;transition:transform .32s cubic-bezier(.4,0,.2,1)}
 .kseat:is(:hover,:focus-within) .k-ruler{transform:translateX(-50%) scale(1.08);transition:transform .48s cubic-bezier(.22,1,.36,1)}
 .kseat .k-banner,.banner .k-banner{position:absolute;top:0;left:50%;z-index:2;display:flex;align-items:flex-start;justify-content:center;width:auto;height:clamp(112px,34%,300px);max-width:54%;aspect-ratio:63 / 103;margin:0;padding:7% 0 0;transform:translateX(-50%);pointer-events:none;text-align:center}
-.k-icon{position:relative;z-index:1;display:block;flex:none;width:auto;height:54%;max-width:88%;margin:5px 0 0;object-fit:contain;object-position:center center;transform-origin:center center;transition:transform .32s cubic-bezier(.4,0,.2,1)}
+.k-icon{position:relative;z-index:2;display:block;flex:none;width:auto;height:54%;max-width:88%;margin:5px 0 0;object-fit:contain;object-position:center center;transform-origin:center center;transition:transform .32s cubic-bezier(.4,0,.2,1)}
 .kseat:is(:hover,:focus-within) .k-icon,.banner:not(.claimed):is(:hover,:focus-visible) .k-icon{transform:scale(1.08);transition:transform .48s cubic-bezier(.22,1,.36,1)}
 .kseat .mc-face::after{content:"";position:absolute;inset:0 0 -2px;z-index:1;border-radius:inherit;pointer-events:none;opacity:0;mix-blend-mode:screen;transition:opacity .22s ease;background:linear-gradient(0deg,var(--mc) 0%,color-mix(in srgb,var(--mc) 42%,#000) 100%)}
 .kseat .mc-head,.kseat .toggle{position:relative;z-index:5}
@@ -564,10 +569,15 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
   #menuWrap{right:10px;top:calc(env(safe-area-inset-top,0px) + 8px)}
   #menu{gap:24px}
   #gearWrap{left:10px;top:calc(env(safe-area-inset-top,0px) + 8px)}
-  .menuBtn{padding:4px 12px}
-  .menuBtn::before{width:36px;height:40px}
-  .menuBtn svg,.menuBtn .settings-icon{width:22px;height:22px}
-  #meCard{max-width:calc(100vw - 128px)}
+  .menuBtn{padding:12px 16px}
+  .menuBtn::before{width:64px;height:72px}
+  .menuBtn svg,.menuBtn .settings-icon{width:36px;height:36px}
+  .titlecorners{gap:2px;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 8px)}
+  .titleicon{font-size:22px;padding:12px 14px}
+  .titleicon::before{width:64px;height:72px}
+  #btnTitleProfile::before{width:104px}
+  .titleicon .settings-icon{width:36px;height:36px}
+  #meCard{max-width:calc(100vw - 176px)}
   /* On a phone the dice sit at the bottom right, opposite the roster, and only on your turn. The roster stays at the bottom. The camera does not reframe when the dice appear. */
   #bottomBar{left:auto;right:calc(env(safe-area-inset-right,0px) + 10px);transform:none;align-items:flex-end;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);gap:8px;max-width:46vw}
   .hint{text-align:right}
@@ -658,6 +668,66 @@ body.at-lesson #hintDock{z-index:21}
   #hintSheet{width:min(300px,calc(100vw - 44px))}
   body.at-lesson #bottomBar{left:50%;right:auto;transform:translateX(-50%);align-items:center;bottom:calc(env(safe-area-inset-bottom,0px) + 210px);max-width:none}
 }
+/* Phone menus: the side column becomes a header with the tabs in one row, the cards fill what is left, and the actions sit at the bottom. */
+@media (max-width:640px){
+  #play .join{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  #play .sheet::before{width:100%;background:linear-gradient(180deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 78%,rgba(0,0,0,.82) 100%)}
+  #play .joinside{grid-column:1;grid-row:1;gap:6px;overflow:visible;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 0}
+  #play .joinside h1{height:auto;font-size:40px}
+  #play .playside-choices{flex-direction:row;justify-content:center;gap:2px;margin-top:0}
+  #play :is(.playside-choices,#playFoot) :is(.primary,.secondary){padding-inline:14px}
+  #play .playside-choices .primary{font-size:15px}
+  #play .joinmain,#play .playmain{grid-column:1;grid-row:2;padding:10px 14px 8px;row-gap:16px}
+  #play.join .playmain{padding-top:18px}
+  #play .playmodes>h2,#play.local.local-setup .localseats>h2{height:auto;font-size:24px}
+  #play .playmodes,#play.local.local-setup .localseats{gap:12px}
+  #play .modecards,#play:not(.local) .modecards,#play.local:not(.local-setup) .modecards{gap:12px}
+  #play #playFoot{grid-column:1;grid-row:3;flex-direction:row;justify-content:center;gap:8px;padding:6px 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
+  #play.local-setup #playFoot{gap:4px}
+  .modecard{container-type:inline-size}
+  .mc-name{font-size:clamp(26px,15cqw,44px)}
+  .mc-banner{max-width:64px;padding-top:12px;--mc-sigil-h:34px}
+  .mc-tag{font-size:11px}
+  .mc-back{gap:8px;padding:30px 10px 12px}
+  .mc-back .mc-name{font-size:clamp(24px,14cqw,40px)}
+  .mc-back .mc-tag{font-size:12px}
+  .mc-back .mc-desc,#play:not(.join):not(.local-setup) .mc-back .mc-desc{font-size:15px;line-height:1.4}
+  #play .mc-back .roommeta,#play .mc-back .err{font-size:13px}
+  .mc-back .mc-actions{gap:12px}
+  #play .mc-back :is(button.primary,button.secondary){font-size:17px}
+  #play.local.local-setup .localseats{gap:10px}
+  #play.local.local-setup #seats{gap:10px}
+  #play.local.local-setup #seats .kseat{container-type:inline-size}
+  #play.local.local-setup #seats .kseat .mc-name{font-size:clamp(20px,14cqw,34px)}
+  .kseat .k-banner{height:30%}
+  .kseat .toggle button{min-width:0;padding:4px 7px;font-size:10px}
+  #play.local.local-setup .localseats #btnPlayStart{align-self:center;margin-top:0}
+  #play.local.local-setup .localseats::after{content:none}
+  #play.local.local-setup .localseats .localcount{width:min(180px,56%)}
+  #play.local.local-setup .localseats .localcount button{padding:6px 0;font-size:14px}
+  #profile .join{grid-template-columns:minmax(0,1fr)}
+  #profile .sheet::before{width:100%}
+  #profile .joinside{padding:calc(env(safe-area-inset-top,0px) + 28px) 20px 8px}
+  #profile .localactions{gap:18px;padding:8px 20px calc(env(safe-area-inset-bottom,0px) + 20px)}
+  #online .sheet{overflow:hidden}
+  #online .lobby{height:100%;min-height:0;padding:0 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
+  #online .lobbystatus{font-size:14px}
+  .lobbytop{gap:12px;max-width:calc(100% - 16px)}
+  .modehang{width:56px}
+  .modehang .mc-banner{max-width:56px;margin-top:-8px;padding-top:10px;--mc-sigil-h:30px}
+  .modeid,.lobby .roomcode{margin-top:22px}
+  .sheet .lobbymode,.lobby .roomcode b{font-size:30px}
+  .codetag{font-size:10px}
+  .lobbyhead{margin-top:104px;gap:4px}
+  .sheet .lobbyprompt{font-size:24px}
+  .lobbymain{padding:6px 0}
+  .lobbymain .kingdoms{height:auto;align-self:stretch;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px}
+  .lobby .banner .mc-name{font-size:clamp(20px,14cqw,34px)}
+  .lobby .banner .pname{font-size:11px}
+  .banner .k-banner{height:30%}
+  .lobbyactions{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px 12px}
+  .lobbyactions .roomopts,#lobbyErrHold{flex-basis:100%}
+}
 @media (prefers-reduced-motion: reduce){.roll,.dchip,.kb-face,.av,.turnpie,.roster li,.roster b,.roster .seat-tag,.roster .seat-mark,.roster .seat-king,#hintSheet,.lessonside{transition:none}.menu:not([hidden]),.taparrow,#linkBanner .wifi .arc{animation:none}#linkBanner .wifi .arc{opacity:1}#toast,#linkBanner{transform:translate(-50%,0);transition:opacity .2s ease,visibility 0s linear .2s}#hintSheet{transform:none;opacity:1;transition:none}#hintDock:not(.open) #hintSheet{opacity:0;visibility:hidden}#lesson.demo .lessonside{opacity:1}}
 </style>
 </head>
@@ -736,7 +806,7 @@ body.at-lesson #hintDock{z-index:21}
 </div>
 
 <div class="hud" id="meCard" hidden>
-  <span class="avslot" id="meSlot"><span class="av" id="meAv"><svg class="me-banner" viewBox="0 0 94 153" aria-hidden="true"><defs><clipPath id="meBannerClip" clipPathUnits="userSpaceOnUse"><path id="meBannerPath"/></clipPath></defs><g clip-path="url(#meBannerClip)"><path id="meBannerCloth"/><image id="meMark" class="me-mark" opacity="0.8" preserveAspectRatio="xMidYMid meet"/><image id="meKingShade" class="me-king-shade" preserveAspectRatio="none"/><image id="meKing" class="me-king" preserveAspectRatio="none"/></g></svg></span></span>
+  <span class="avslot" id="meSlot"><span class="av" id="meAv"><svg class="me-banner" viewBox="0 0 94 153" aria-hidden="true"><defs><clipPath id="meBannerClip" clipPathUnits="userSpaceOnUse"><path id="meBannerPath"/></clipPath></defs><g clip-path="url(#meBannerClip)"><path id="meBannerCloth"/><image id="meGrain" class="me-grain" preserveAspectRatio="xMidYMid slice"/><image id="meMark" class="me-mark" opacity="0.8" preserveAspectRatio="xMidYMid meet"/><image id="meKingShade" class="me-king-shade" preserveAspectRatio="none"/><image id="meKing" class="me-king" preserveAspectRatio="none"/></g></svg></span></span>
   <span id="turnName"></span>
   <span id="meKingdom"></span>
   <span class="coins" id="meCoins"></span>
@@ -1079,13 +1149,13 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./lib/rules.js?v=copy1"></script>
 <script src="./lib/siege-fx.js?v=siege18"></script>
 <script src="./lib/smoke-embers.js?v=5"></script>
-<script src="./lib/fate-view.js?v=fate9"></script>
+<script src="./lib/fate-view.js?v=fate12"></script>
 <script src="./lib/game-modes.js?v=copy1"></script>
 <script src="./lib/player-profile.js?v=ia1"></script>
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.12.76';
+const GAME_VERSION='1.12.81';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -1765,9 +1835,12 @@ function armDiceSound(){
   diceSoundTimer=setTimeout(()=>{if(!diceArmed)return;diceArmed=false;sfx.dice();},700);
 }
 function playDiceHit(){if(!diceArmed)return;diceArmed=false;clearTimeout(diceSoundTimer);sfx.dice();}
+let diceSim=null;
 diceBodies.forEach(b=>b.addEventListener('collide',e=>{
-  if(!diceArmed||!e.body)return;
+  if(!e.body)return;
   if(Math.abs(e.contact.getImpactVelocityAlongNormal())<0.45)return;
+  if(diceSim){if(diceSim.hit<0)diceSim.hit=diceSim.n;return;}
+  if(!diceArmed)return;
   playDiceHit();
 }));
 
@@ -2937,12 +3010,14 @@ async function throwDice(h,forced){
   if(gid!==S.gid)return forced||[1,1];
   diceIntro=false;
   const strike=!!volcanoLive();
-  if(!world||(forced&&!strike))return fallbackRoll(forced);
+  if(!world)return fallbackRoll(forced);
   armDicePhysics();
   const k=impulseScale();
-  dice.forEach((d,i)=>{const b=diceBodies[i];b.position.set(d.position.x,d.position.y,d.position.z);b.quaternion.set(d.quaternion.x,d.quaternion.y,d.quaternion.z,d.quaternion.w);
+  const launch=()=>dice.forEach((d,i)=>{const b=diceBodies[i];b.position.set(d.position.x,d.position.y,d.position.z);b.quaternion.set(d.quaternion.x,d.quaternion.y,d.quaternion.z,d.quaternion.w);
     const aim=inward.clone().multiplyScalar(7+Math.random()*3).addScaledVector(perp,(Math.random()-0.5)*3);
     b.velocity.set(aim.x*k,(1.5+Math.random()*2)*k,aim.z*k);b.angularVelocity.set((Math.random()-.5)*30,(Math.random()-.5)*30,(Math.random()-.5)*30);b.wakeUp();});
+  if(forced&&!strike)return steeredRoll(forced,launch,gid);
+  launch();
   const faces=await Promise.race([
     new Promise(res=>{rollState={t:0,still:0,retries:0,res,forced:forced?forced.slice():null,cap:forced?1.15:7};}),
     wait(9000).then(()=>{if(!rollState)return forced||[1,1];const r=rollState;rollState=null;try{r.res(r.forced||[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)]);}catch(e){}return null;})
@@ -2954,6 +3029,53 @@ async function throwDice(h,forced){
   if(gid!==S.gid||!forced)return forced||faces;
   await snapDiceFaces(forced);
   return forced.slice();
+}
+/* A roll with drawn faces is thrown once in silence, then replayed with each die turned so the drawn face is the one that lands up. */
+const faceAxis=v=>AXES[FACE_ORDER.indexOf(v)];
+function cubeTurn(from,to){
+  const d=from.dot(to);
+  if(d>0.99)return new THREE.Quaternion();
+  if(d<-0.99)return new THREE.Quaternion().setFromAxisAngle(Math.abs(from.x)<0.5?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0),Math.PI);
+  return new THREE.Quaternion().setFromUnitVectors(from,to);
+}
+function simulateThrow(){
+  const STEP=1/120,frames=dice.map(()=>[]);
+  let t=0,still=0;
+  const sim=diceSim={hit:-1,n:0};
+  try{
+    while(t<6){
+      world.step(STEP);t+=STEP;
+      diceBodies.forEach((b,i)=>{frames[i].push(b.position.x,b.position.y,b.position.z,b.quaternion.x,b.quaternion.y,b.quaternion.z,b.quaternion.w);});
+      sim.n++;
+      still=diceBodies.every(dieSettled)?still+STEP:0;
+      if(still>0.28)break;
+    }
+  }finally{diceSim=null;}
+  const faces=diceBodies.map(b=>topFace({quaternion:new THREE.Quaternion(b.quaternion.x,b.quaternion.y,b.quaternion.z,b.quaternion.w)}));
+  return {frames,n:sim.n,hit:sim.hit,faces,settled:still>0.28};
+}
+async function steeredRoll(vals,launch,gid){
+  let run=null;
+  for(let i=0;i<4;i++){
+    launch();run=simulateThrow();
+    if(run.settled&&run.faces.every(f=>f.dot>=0.93))break;
+  }
+  const offs=run.faces.map((f,i)=>cubeTurn(faceAxis(vals[i]),faceAxis(f.val)));
+  const n=run.n,q=new THREE.Quaternion();
+  let hit=run.hit;
+  await animate(n/120*1000,k=>{
+    const f=k*(n-1),a=Math.floor(f),b=Math.min(n-1,a+1),u=f-a;
+    if(hit>=0&&a>=hit){hit=-1;playDiceHit();}
+    dice.forEach((d,i)=>{
+      const F=run.frames[i],A=a*7,B=b*7;
+      d.position.set(F[A]+(F[B]-F[A])*u,F[A+1]+(F[B+1]-F[A+1])*u,F[A+2]+(F[B+2]-F[A+2])*u);
+      d.quaternion.set(F[A+3],F[A+4],F[A+5],F[A+6]).slerp(q.set(F[B+3],F[B+4],F[B+5],F[B+6]),u).multiply(offs[i]);
+    });
+  });
+  if(gid!==S.gid)return vals.slice();
+  dice.forEach((_,i)=>syncDieBody(i));
+  if(dice.some((d,i)=>topFace(d).val!==vals[i]||topFace(d).dot<0.93))await snapDiceFaces(vals);
+  return vals.slice();
 }
 /* The cone is in the dice's way once its lip clears the board. */
 function volcanoPoseNow(){
@@ -3178,7 +3300,7 @@ async function beginTurn(again){
       dropCards(mine);
       shownHand='';
       if(pl.cpu){
-        if(fateView&&fateView.dealing())fateView.reset();
+        if(fateView)fateView.clearDeal();
       }else if(fateView&&!fateView.dealing()&&pl.h===fatePeekH()){
         fateView.setHand(before);
         for(const s of mine)await fateView.burn(s.id);
@@ -3187,7 +3309,7 @@ async function beginTurn(again){
       }
     }
   }
-  if(pl.cpu&&fateView&&fateView.dealing())fateView.reset();
+  if(pl.cpu&&fateView)fateView.clearDeal();
   S.canReroll=false;
   clearShownRolls();
   S.phase='roll';S.pending=[];setHighlights();showMarkers([]);
@@ -3218,7 +3340,7 @@ async function finishRoll(pl,a,b,gid,plan,auto){
 }
 async function cpuRollDice(pl,forced){
   const vals=forced&&forced.length===2?forced.slice():[1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6)];
-  return fallbackRoll(vals);
+  return throwDice(pl.h,vals);
 }
 async function doRoll(){
   if(S.lesson)return;
@@ -3263,7 +3385,7 @@ async function continueTurn(){
   if(chance&&pl.cpu)S.canReroll=false;
   if(S.dbl){const open=R.phalanxDouble(allPieces(),pl.h,S.pending,rulesWorld(),fateHands());if(open){S.phase='moving';renderTurn();await wait(420);if(gid!==S.gid)return;return doMove(open);}}
   if(pl.cpu){
-    if(fateView&&fateView.dealing())fateView.reset();
+    if(fateView)fateView.clearDeal();
     S.phase='moving';renderTurn();await wait(650);if(gid!==S.gid)return;
     const best=R.bestOption(allPieces(),opts,undefined,rulesWorld());
     if(!best){endTurn();return;}
@@ -3531,10 +3653,19 @@ let selectedModeId=MODES.DEFAULT_ID,flowContext=null,pendingRoomOpts=null,profil
 let onlineStep=null,pendingPick=null,playMode='online',localStep='mode',lobbyWaitNoted=false;
 try{const sv=JSON.parse(localStorage.getItem('ludo-keeps-setup')||'null');if(sv){setupCount=sv.n||4;(sv.cpu||[]).forEach((c,i)=>seatCpu[i]=!!c);if(sv.mode&&MODES.byId(sv.mode).available)selectedModeId=sv.mode;else{setupWorlds=sv.worlds!==false;setupRanked=!!sv.ranked;selectedModeId=setupRanked?'gauntlet':'normal';}}}catch(e){}
 const MODE_SIGIL_ART={
-  normal:{src:'assets/Board Game/Normal Mode.svg',h:108},
-  gauntlet:{src:'assets/Board Game/Gauntlet.svg',h:108},
+  normal:{src:'assets/Board Game/Normal Mode.svg?v=11281',h:108},
+  gauntlet:{src:'assets/Board Game/Gauntlet.svg?v=11281',h:108},
   classic:{src:'assets/Board Game/Classic.svg',h:108}
 };
+const GRAIN_SRC='assets/Board Game/grunge-distressed-grainy-texture_1409-3002.avif';
+function grainVars(){
+  const rot=Math.floor(Math.random()*360);
+  const sx=(1.15+Math.random()*1.85).toFixed(2);
+  const sy=(1.15+Math.random()*1.85).toFixed(2);
+  const flip=Math.random()<0.5?-1:1;
+  return `--g-rot:${rot}deg;--g-sx:${sx};--g-sy:${sy};--g-flip:${flip}`;
+}
+function grainMarkup(){return `<span class="mc-grain" style="${grainVars()}" aria-hidden="true"><span></span></span>`;}
 const MODE_SIGILS={
   conquest:'<path d="M12 56V22h8v8h6v-8h12v8h6v-8h8v34z" fill="currentColor"/><path d="M28 56V44a4 4 0 018 0v12" fill="#0a0c10" opacity=".55"/>'
 };
@@ -3601,6 +3732,14 @@ function paintMeBanner(h){
     cloth.setAttribute('fill',art.fill);
     const vb=art.viewBox.split(/[\s,]+/).map(Number);
     const W=vb[2],H=vb[3],crop=ME_KING_CROP;
+    if(!art.grain)art.grain={rot:Math.random()*360,sx:1.2+Math.random()*1.5,sy:1.2+Math.random()*1.5,flip:Math.random()<0.5?-1:1};
+    const grain=$('meGrain'),g=art.grain;
+    grain.setAttribute('href',encodeURI(GRAIN_SRC));
+    grain.setAttribute('width',W*2.4);
+    grain.setAttribute('height',H*2.4);
+    grain.setAttribute('x',-W*0.7);
+    grain.setAttribute('y',-H*0.7);
+    grain.setAttribute('transform',`translate(${W/2} ${H/2}) rotate(${g.rot.toFixed(1)}) scale(${(g.sx*g.flip).toFixed(2)} ${g.sy.toFixed(2)}) translate(${-W/2} ${-H/2})`);
     const img=$('meKing');
     const src=encodeURI(KINGDOM_RULER[h]);
     img.setAttribute('href',src);
@@ -3647,7 +3786,7 @@ function renderSetup(){
     card.className='modecard kseat'+(seatLit[h]?' is-on':'');
     card.style.setProperty('--mc',KINGDOM_CLOTH[h]);
     kingdomArtStyle(card,h);
-    card.innerHTML='<div class="mc-face"><span class="k-castle" aria-hidden="true"></span><span class="mc-banner k-banner" aria-hidden="true"><img class="k-icon" alt="" decoding="async"></span><img class="k-ruler" alt="" decoding="async"><span class="mc-head"><span class="mc-name"></span></span></div><span class="mc-ink" aria-hidden="true"></span>';
+    card.innerHTML='<div class="mc-face"><span class="k-castle" aria-hidden="true"></span>'+grainMarkup()+'<span class="mc-banner k-banner" aria-hidden="true">'+grainMarkup()+'<img class="k-icon" alt="" decoding="async"></span><img class="k-ruler" alt="" decoding="async"><span class="mc-head"><span class="mc-name"></span></span></div><span class="mc-ink" aria-hidden="true"></span>';
     card.querySelector('.k-icon').src=KINGDOM_ICON[h];
     card.querySelector('.k-ruler').src=encodeURI(KINGDOM_RULER[h]);
     card.querySelector('.mc-name').textContent=HOUSES[h].name;
@@ -4416,11 +4555,13 @@ function renderModeCards(){
     const backId='modeBack-'+m.id;
     card.innerHTML=`<div class="mc-inner">
       <button type="button" class="mc-face mc-front" aria-expanded="false" aria-controls="${backId}">
-        <span class="mc-banner" aria-hidden="true">${modeSigilMarkup(m.id)}</span>
+        ${grainMarkup()}
+        <span class="mc-banner" aria-hidden="true">${grainMarkup()}${modeSigilMarkup(m.id)}</span>
         <span class="mc-head"><span class="mc-name">${m.label}</span><span class="mc-tag">${m.tagline||''}</span></span>
         ${m.available?'':'<span class="mc-soon">Coming soon</span>'}
       </button>
       <div class="mc-face mc-back" id="${backId}" role="group" aria-label="${m.label}">
+        ${grainMarkup()}
         <span class="mc-head"><span class="mc-name">${m.label}</span><span class="mc-tag">${m.tagline||''}</span></span>
         <p class="mc-desc">${m.desc}</p>
         <p class="err" role="alert"></p>
@@ -4574,7 +4715,7 @@ function makeLobbyBanner(H,h){
   b.style.setProperty('--c',H.css);
   b.style.setProperty('--mc',KINGDOM_CLOTH[h]);
   kingdomArtStyle(b,h);
-  b.innerHTML=`<span class="mc-face"><span class="k-castle" aria-hidden="true"></span><span class="mc-banner k-banner" aria-hidden="true"><img class="k-icon" alt="" decoding="async"></span><img class="k-ruler" alt="" decoding="async"><span class="mc-head"><span class="mc-name"></span><span class="mc-tag pname"></span><span class="ktags"></span></span></span><span class="mc-ink" aria-hidden="true"></span>`;
+  b.innerHTML=`<span class="mc-face"><span class="k-castle" aria-hidden="true"></span>${grainMarkup()}<span class="mc-banner k-banner" aria-hidden="true">${grainMarkup()}<img class="k-icon" alt="" decoding="async"></span><img class="k-ruler" alt="" decoding="async"><span class="mc-head"><span class="mc-name"></span><span class="mc-tag pname"></span><span class="ktags"></span></span></span><span class="mc-ink" aria-hidden="true"></span>`;
   b.querySelector('.k-icon').src=KINGDOM_ICON[h];
   b.querySelector('.k-ruler').src=encodeURI(KINGDOM_RULER[h]);
   b.querySelector('.mc-name').textContent=H.name;
@@ -4591,7 +4732,7 @@ function paintLobbyMode(room){
   hang.dataset.mode=sig;
   hang.style.setProperty('--mc',MODE_TINT[id]||MODE_TINT.normal);
   hang.style.setProperty('--bn',MODE_BANNER[id]||'');
-  hang.innerHTML=`<span class="mc-banner" aria-hidden="true">${modeSigilMarkup(id)}</span>`;
+  hang.innerHTML=`<span class="mc-banner" aria-hidden="true">${grainMarkup()}${modeSigilMarkup(id)}</span>`;
 }
 function renderLobby(room){
   const me=room.seats.find(s=>s.pid===NET.pid);
@@ -4694,7 +4835,7 @@ function promptFor(pl){
   if(!pl)return'';const mine=isMine(pl),nm=shortName(pl);
   if(S.phase==='orderRoll')return mine?'Roll for turn order.':`${nm} is rolling for turn order.`;
   if(S.phase==='roll')return mine?'Your turn. Roll the dice.':`It's ${nm}'s turn.`;
-  if(S.phase==='fate')return mine?'Choose a Fate Card to keep.':`${nm} is choosing a Fate Card.`;
+  if(S.phase==='fate')return mine?'Choose a Fate Card to keep':`${nm} is choosing a Fate Card.`;
   if(S.phase==='decree')return mine?'Royal Decree: choose a troop in your keep to bring onto the board.':`${nm} is choosing a troop to bring out of the keep.`;
   if(S.phase==='choose'&&S.canReroll)return mine?(options().length?'Reroll both dice, or choose a die and a troop.':'No legal move. Reroll both dice.'):`${nm} can reroll both dice.`;
   if(S.phase==='choose')return mine?'Choose a die, then tap a highlighted troop.':`${nm} is choosing a move.`;

@@ -516,6 +516,30 @@ What made play harder: the pieces look alike, world events and banners move too 
 | 07 | [2026-11-29-07-kingdom-rulers-eased-desktop.png](./screenshots/2026-11-29-07-kingdom-rulers-eased-desktop.png) | Local setup, 1920 wide | **V1.12.32.** The crop eases back a little. More of the cloak and the hands show, and the card still cuts the edges |
 | 08 | [2026-11-29-08-kingdom-banners-desktop.png](./screenshots/2026-11-29-08-kingdom-banners-desktop.png) | Local setup, 1920 wide | **V1.12.33.** The kingdom banner hangs from the top with its white mark. Castle, then the color wash, then the banner, then the king, then the name and the Human/Computer toggle |
 | 09 | [2026-11-29-09-kingdom-banner-gradient-desktop.png](./screenshots/2026-11-29-09-kingdom-banner-gradient-desktop.png) | Local setup, 1920 wide | **V1.12.34.** The marks share one height and sit a little lower, with no shadow. A dark gradient sits under the kingdom name, and the Human/Computer toggle has more room beneath it |
+| 10 | [2026-11-29-10-mode-title-brush-desktop.png](./screenshots/2026-11-29-10-mode-title-brush-desktop.png) | Local setup, mode title | **V1.12.39.** The chosen mode's mark sits left of the name, on the button brush painted in that mode's color |
+| 11 | [2026-11-29-11-mode-title-brush-longer-desktop.png](./screenshots/2026-11-29-11-mode-title-brush-longer-desktop.png) | Local setup, mode title | **V1.12.40.** The brush runs longer past the mark and the name, and the title has no shadow |
+
+**V1.12.41.** The mode heading is the name alone again. The mark and the brush in 10 and 11 were set aside.
+
+## Session: 2026-11-30 — Thornwald and Solmere marks
+
+**Trigger:** New banner marks for Thornwald and Solmere.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 01 | [2026-11-30-01-thornwald-solmere-marks-desktop.png](./screenshots/2026-11-30-01-thornwald-solmere-marks-desktop.png) | Local setup, kingdom banners | **V1.12.42.** Both banners carry the new white stag. The two files that were pasted are the same drawing |
+| 02 | [2026-11-30-02-solmere-mark-desktop.png](./screenshots/2026-11-30-02-solmere-mark-desktop.png) | Local setup, Solmere banner | **V1.12.43.** Solmere has its own white mark. Thornwald keeps the stag. Both marks share one height |
+| 03 | [2026-11-30-03-kingdom-icons-larger-desktop.png](./screenshots/2026-11-30-03-kingdom-icons-larger-desktop.png) | Local setup, Tidereach banner | **V1.12.44.** The four marks are larger and still share one height. The widest mark stays on the cloth |
+| 04 | [2026-11-30-04-player-banner-desktop.png](./screenshots/2026-11-30-04-player-banner-desktop.png) | In-game, your player | **V1.12.45.** Your mark is the kingdom banner. The ruler's head and shoulders are clipped to that cloth |
+| 05 | [2026-11-30-05-player-banner-crop-desktop.png](./screenshots/2026-11-30-05-player-banner-crop-desktop.png) | In-game, your player | **V1.12.46.** The ruler is farther back, with the head toward the middle of the banner. The kingdom name is in capitals, and Computer uses the button face |
+| 06 | [2026-11-30-06-player-banner-mark-desktop.png](./screenshots/2026-11-30-06-player-banner-mark-desktop.png) | In-game, your player | **V1.12.47.** The banner hangs from the top of the screen. The kingdom mark sits behind the ruler, clipped to the cloth, and the name is set in Cinder |
+| 07 | [2026-11-30-07-player-banner-face-desktop.png](./screenshots/2026-11-30-07-player-banner-face-desktop.png) | In-game, your player | **V1.12.48.** The kingdom mark is lighter, at 40%, so the ruler's face stays clear. Emberhold has its new mark |
+| 08 | [2026-11-30-08-player-banner-icon-faces-desktop.png](./screenshots/2026-11-30-08-player-banner-icon-faces-desktop.png) | In-game, your player | **V1.12.49.** Each kingdom mark is placed so its own face shows around the ruler. Computer is a smaller size of the button face |
+| 09 | [2026-11-30-09-play-modes-mobile.png](./screenshots/2026-11-30-09-play-modes-mobile.png) | Play, phone | **V1.12.77.** On a phone the side column becomes a header with the three tabs in one row, the mode cards fill the rest, and Back sits at the bottom. Local setup and the room show the kingdoms two by two |
+| 10 | [2026-11-30-10-fate-offer-grid-mobile.png](./screenshots/2026-11-30-10-fate-offer-grid-mobile.png) | Fate Card offer, phone | **V1.12.77.** On a portrait screen the four offered cards sit in a centered 2×2 grid. The held card still peeks from the right edge |
+| 11 | [2026-11-30-11-title-buttons-mobile.png](./screenshots/2026-11-30-11-title-buttons-mobile.png) | Title, phone | **V1.12.79.** You and Settings are larger, and so are the settings and menu buttons during a match |
+| 12 | [2026-11-30-12-fate-offer-mobile.png](./screenshots/2026-11-30-12-fate-offer-mobile.png) | Fate Card offer, phone | **V1.12.79.** The overlay is black. The prompt is larger and breaks onto two lines, and the four cards fill the width |
+| 13 | [2026-11-30-13-fate-offer-veil-mobile.png](./screenshots/2026-11-30-13-fate-offer-veil-mobile.png) | Fate Card offer, phone | **V1.12.80.** The veil matches Settings: translucent black with a blur. The prompt has no period, and the four cards have more space between them |
 
 ---
 
