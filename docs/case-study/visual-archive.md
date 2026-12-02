@@ -542,6 +542,19 @@ What made play harder: the pieces look alike, world events and banners move too 
 | 13 | [2026-11-30-13-fate-offer-veil-mobile.png](./screenshots/2026-11-30-13-fate-offer-veil-mobile.png) | Fate Card offer, phone | **V1.12.80.** The veil matches Settings: translucent black with a blur. The prompt has no period, and the four cards have more space between them |
 | 14 | [2026-11-30-14-win-dialog-desktop.png](./screenshots/2026-11-30-14-win-dialog-desktop.png) | Win dialog | **V1.12.85.** The victory dialog leaves the card. It sits on the Settings veil: the kingdom mark, the name in Cinder in that kingdom's color, a gold rule, and the two brush buttons |
 
+## Session: 2026-12-02 — Phone buttons, kingdom color, lobby banner
+
+**Trigger:** Phone layout bugs. Fate Cards were off-center and cramped, the Wanderer banner showed for every player, the Mist hid your own troops, and the mist rule repeated every time it arrived. Buttons were small, the mode banner sat off-center on Choose a kingdom, and selecting a kingdom recolored the castle photo.
+
+**Environment:** Local static server, 390×844.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 01 | [2026-12-02-01-play-buttons-mobile.png](./screenshots/2026-12-02-01-play-buttons-mobile.png) | Play, phone | **V1.12.90.** Online, Local Game, Join Room, and Back share the title brush size. The mode cards shrink so the buttons stay on screen |
+| 02 | [2026-12-02-02-kingdom-blend-mobile.png](./screenshots/2026-12-02-02-kingdom-blend-mobile.png) | Local setup, kingdom cards | **V1.12.90.** A selected kingdom keeps the grayscale castle and lays a kingdom-color blend over it. Emberhold reads red; the others stay grey until chosen |
+| 03 | [2026-12-02-03-lobby-banner-mobile.png](./screenshots/2026-12-02-03-lobby-banner-mobile.png) | Choose a kingdom | **V1.12.90.** The mode banner hangs in the middle of the screen, with the mode name on the left and the room code on the right |
+| 04 | [2026-12-02-04-toast-banner-desktop.png](./screenshots/2026-12-02-04-toast-banner-desktop.png) | Notification banner | **V1.12.91.** The star is gone. The line under the title is smaller than the title |
+
 ---
 
 ## How new entries get added

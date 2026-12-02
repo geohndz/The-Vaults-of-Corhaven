@@ -321,8 +321,6 @@ body {
 }
 
 .msg,
-#toast .st,
-#linkBanner .st,
 .openroom .spots,
 .openroom .who,
 .seat .who small,
@@ -389,6 +387,15 @@ body {
   text-transform: uppercase;
   color: var(--gold-bright);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+#toast .st,
+#linkBanner .st {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(16px, calc(18 * 100vw / 1920), 20px);
+  line-height: 1.35;
+  letter-spacing: 0;
 }
 
 #toast.num .tt {
@@ -860,10 +867,10 @@ button.btn-text-skip:focus-visible {
     .hintclose,
     .aboutback
   ) {
-    padding: 0 clamp(40px, 10vw, 72px);
+    padding: 2px clamp(28px, 8vw, 56px);
     min-height: 0;
-    font-size: clamp(calc(30px * 0.51), calc(18 * 100vw / 1920), calc(28.5px));
-    letter-spacing: 0.06em;
+    font-size: clamp(20px, 5.6vw, 26px);
+    letter-spacing: 0.07em;
   }
 }
 

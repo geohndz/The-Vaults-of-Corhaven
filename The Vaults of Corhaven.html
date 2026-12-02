@@ -37,7 +37,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif+Display&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
-<link href="assets/type.css?v=1.8.29" rel="stylesheet">
+<link href="assets/type.css?v=1.8.33" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -121,14 +121,8 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 #toast .rule,#linkBanner .rule{position:absolute;left:6%;right:6%;height:2px;background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold) 82%,transparent);filter:url(#ink-edge)}
 #toast .rule.t,#linkBanner .rule.t{top:9px}
 #toast .rule.b,#linkBanner .rule.b{bottom:9px}
-#toast .orn,#linkBanner .orn{display:block;width:34px;height:34px;margin:0 auto 10px;color:var(--c,var(--gold-bright));filter:drop-shadow(0 0 6px rgba(0,0,0,.6))}
 #toast .st,#linkBanner .st{margin-top:6px;color:var(--parch);text-shadow:0 1px 2px rgba(0,0,0,.9)}
 #toast .st:empty,#linkBanner .st:empty{display:none}
-#linkBanner .wifi .arc{opacity:.28;animation:wifi 1.35s ease-in-out infinite}
-#linkBanner .wifi .a1{animation-delay:.15s}
-#linkBanner .wifi .a2{animation-delay:.3s}
-#linkBanner .wifi .a3{animation-delay:.45s}
-@keyframes wifi{0%,45%{opacity:.18}70%,100%{opacity:1}}
 .roster{left:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);margin:0;padding:0;list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .roster li{--seat-h:56px;position:relative;overflow:hidden;display:flex;align-items:stretch;gap:14px;height:var(--seat-h);min-width:174px;padding:0 28px 0 calc(env(safe-area-inset-left,0px) + 18px);background:linear-gradient(90deg,#161616 0%,rgba(22,22,22,.72) 58%,rgba(22,22,22,0) 100%);color:#E6E1D6;text-shadow:0 1px 2px rgba(0,0,0,.75);transition:height .48s cubic-bezier(.22,1,.36,1),min-width .48s cubic-bezier(.22,1,.36,1),background .48s ease}
 .roster li.cur{--seat-h:66px;min-width:202px;background:linear-gradient(90deg,var(--c) 0%,color-mix(in srgb,var(--c) 62%,transparent) 58%,transparent 100%)}
@@ -428,18 +422,19 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 #play:not(.local-setup) .localcount,#play:not(.local-setup) #btnPlayStart,#play:not(.local-setup) #btnXRSetup{display:none}
 .kseat .mc-face{background:none;transform-style:flat}
 .kseat .mc-face::before{content:"";position:absolute;inset:0;z-index:4;height:auto;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,transparent 68%,rgba(5,6,9,.5) 82%,rgba(5,6,9,.9) 94%,#050609 100%);filter:none}
-.k-castle{position:absolute;inset:0;z-index:0;border-radius:inherit;background:var(--castle) center 42%/cover no-repeat;filter:grayscale(1) contrast(1.05) brightness(.5);transition:filter .28s ease;pointer-events:none}
+.k-castle{position:absolute;inset:0;z-index:0;border-radius:inherit;background:var(--castle) center 42%/cover no-repeat;filter:grayscale(1) contrast(1.08) brightness(.72);transition:filter .28s ease;pointer-events:none}
 .k-ruler{position:absolute;left:50%;top:20%;z-index:3;width:132%;height:118%;transform:translateX(-50%);transform-origin:center top;object-fit:cover;object-position:center top;pointer-events:none;transition:transform .32s cubic-bezier(.4,0,.2,1)}
 .kseat:is(:hover,:focus-within) .k-ruler{transform:translateX(-50%) scale(1.08);transition:transform .48s cubic-bezier(.22,1,.36,1)}
 .kseat .k-banner,.banner .k-banner{position:absolute;top:0;left:50%;z-index:2;display:flex;align-items:flex-start;justify-content:center;width:auto;height:clamp(112px,34%,300px);max-width:54%;aspect-ratio:63 / 103;margin:0;padding:7% 0 0;transform:translateX(-50%);pointer-events:none;text-align:center}
 .k-icon{position:relative;z-index:2;display:block;flex:none;width:auto;height:54%;max-width:88%;margin:5px 0 0;object-fit:contain;object-position:center center;transform-origin:center center;transition:transform .32s cubic-bezier(.4,0,.2,1)}
 .kseat:is(:hover,:focus-within) .k-icon,.banner:not(.claimed):is(:hover,:focus-visible) .k-icon{transform:scale(1.08);transition:transform .48s cubic-bezier(.22,1,.36,1)}
-.kseat .mc-face::after{content:"";position:absolute;inset:0 0 -2px;z-index:1;border-radius:inherit;pointer-events:none;opacity:0;mix-blend-mode:screen;transition:opacity .22s ease;background:linear-gradient(0deg,var(--mc) 0%,color-mix(in srgb,var(--mc) 42%,#000) 100%)}
+.kseat .mc-face::after{content:"";position:absolute;inset:0 0 -2px;z-index:1;border-radius:inherit;pointer-events:none;opacity:0;mix-blend-mode:color;transition:opacity .22s ease;background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 48%,#fff) 0%,var(--mc) 42%,color-mix(in srgb,var(--mc) 82%,#120604) 100%)}
 .kseat .mc-head,.kseat .toggle{position:relative;z-index:5}
 .kseat .mc-head{flex:none;margin-top:auto}
 .kseat:is(:hover,:focus-within) .mc-face{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),var(--mc-shadow-hover)}
-.kseat:is(:hover,:focus-within) .mc-face::after,.kseat.is-on .mc-face::after{opacity:.4}
-.kseat.is-on .k-castle{filter:brightness(.5)}
+.kseat:is(:hover,:focus-within) .mc-face::after{opacity:.62}
+.kseat.is-on .mc-face::after{opacity:1}
+.kseat.is-on .k-castle{filter:grayscale(1) contrast(1.16) brightness(.96)}
 .kseat:is(:hover,:focus-within) .mc-ink,.kseat.is-on .mc-ink{border-color:color-mix(in srgb,var(--mc) 72%,#F2F5F8)}
 .kseat>.mc-ink{z-index:6}
 .kseat .toggle{position:relative;z-index:5;align-self:center;margin-top:10px;border:1.5px solid rgba(236,240,246,.42);border-radius:4px;background:rgba(5,6,9,.45)}
@@ -513,11 +508,11 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.titlepage.intro .titlelogo{transform:translate(-50%,0)}.titlepage.intro .titlemenu,.titlepage.intro .titlecorners,.titlepage.intro .titlever,.nameintro,.titlepage.intro-leaving .nameintro{transition:none;transform:none}}
 #online .sheet::before{content:none}
 .lobby{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;min-height:0;padding:0 clamp(16px,3vw,40px) calc(env(safe-area-inset-bottom,0px) + 16px)}
-.lobbytop{position:absolute;top:0;left:50%;z-index:5;display:flex;align-items:flex-start;justify-content:center;gap:clamp(18px,3vw,44px);width:max-content;max-width:calc(100% - 32px);transform:translateX(-50%);pointer-events:none}
-.modehang{position:relative;z-index:4;width:96px;flex:none;pointer-events:none}
+.lobbytop{position:absolute;top:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;column-gap:clamp(10px,2vw,28px);width:auto;max-width:none;transform:none;padding:0 clamp(10px,2vw,24px);pointer-events:none}
+.modehang{position:relative;z-index:4;justify-self:center;width:96px;flex:none;pointer-events:none}
 .modehang .mc-banner{width:100%;max-width:96px;margin-top:-12px;--mc-sigil-h:clamp(44px,11vw,58px)}
 .modehang .mc-sigil-art{height:var(--mc-sigil-h);max-width:72%;width:auto}
-.modeid{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin:clamp(34px,4.2vh,50px) 0 0}
+.modeid{display:flex;flex-direction:column;align-items:flex-end;justify-self:end;min-width:0;gap:2px;margin:clamp(34px,4.2vh,50px) 0 0}
 .sheet .lobbymode{margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(42px,5.2vw,72px);line-height:.9;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85);text-align:right}
 .lobbyhead{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:clamp(164px,17.5vh,188px);text-align:center}
 .sheet .lobbyprompt{margin:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-cinder);font-weight:400;font-size:clamp(34px,3.4vw,58px);line-height:1;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
@@ -526,7 +521,7 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .lobby .banner{height:100%;aspect-ratio:auto;min-height:0}
 .lobby .banner .mc-name{font-size:clamp(22px,12cqw,48px)}
 .lobby .banner .pname{font-size:clamp(13px,4.4cqw,18px);letter-spacing:.14em;color:#F2F5F8}
-.lobby .roomcode{flex-direction:column;align-items:flex-start;gap:2px;margin:clamp(34px,4.2vh,50px) 0 0;padding:0;border:0;color:#F2F5F8;text-align:left}
+.lobby .roomcode{flex-direction:column;align-items:flex-start;justify-self:start;min-width:0;gap:2px;margin:clamp(34px,4.2vh,50px) 0 0;padding:0;border:0;color:#F2F5F8;text-align:left}
 .lobby .roomcode b{font-family:var(--font-cinder);font-weight:400;font-size:clamp(42px,5.2vw,72px);line-height:.9;letter-spacing:.12em;color:#F2F5F8;text-shadow:0 2px 16px rgba(0,0,0,.8)}
 .codetag{font-family:var(--font-display);font-size:13px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:#F2F5F8;text-shadow:0 1px 2px rgba(0,0,0,.85)}
 .roomopts{display:flex;flex-direction:column;gap:14px;margin-top:8px}
@@ -553,7 +548,7 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .lobbystatus:empty{display:none}
 .banner{position:relative;isolation:isolate;container-type:inline-size;display:block;width:100%;aspect-ratio:3 / 4.15;padding:0;border:0;border-radius:3px;background:none;color:inherit}
 .kb-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;margin:0;padding:0 clamp(8px,1vw,16px) clamp(12px,2vh,22px);border-radius:inherit;overflow:hidden;color:var(--parch);text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.9);background:linear-gradient(180deg,rgba(8,10,14,.15) 0%,rgba(8,10,14,.38) 30%,rgba(5,6,9,.74) 56%,rgba(5,6,9,.9) 100%),url("assets/title-background.jpg") var(--art-pos,center)/cover no-repeat,#0a0c10;background-size:100% calc(100% + 2px),cover,auto;background-position:center top,var(--art-pos,center),center;background-repeat:no-repeat;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 18px rgba(0,0,0,.24),0 16px 42px rgba(0,0,0,.26),0 32px 80px rgba(0,0,0,.18);transition:box-shadow .22s ease}
-.kb-face::after{content:"";position:absolute;inset:0 0 -2px;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;mix-blend-mode:screen;transition:opacity .22s ease;background:linear-gradient(0deg,var(--mc) 0%,color-mix(in srgb,var(--mc) 42%,#000) 100%)}
+.kb-face::after{content:"";position:absolute;inset:0 0 -2px;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;mix-blend-mode:color;transition:opacity .22s ease;background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 48%,#fff) 0%,var(--mc) 42%,color-mix(in srgb,var(--mc) 82%,#120604) 100%)}
 .kb-face>*{position:relative;z-index:1}
 .banner .mc-banner{width:auto;max-width:54%;height:clamp(112px,34%,300px)}
 .banner .mc-ink{border-radius:4px}
@@ -573,8 +568,10 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .banner .kb-face>.mc-head{z-index:5;flex:none;margin-top:auto}
 .banner .kb-face::after{z-index:1}
 .banner>.mc-ink{z-index:6}
-.banner:not(.claimed):is(:hover,:focus-visible) .kb-face::after,.banner.is-on .kb-face::after{opacity:.4}
-.banner.is-on .k-castle,.banner.claimed .k-castle{filter:brightness(.5)}
+.banner:not(.claimed):is(:hover,:focus-visible) .kb-face::after{opacity:.62}
+.banner.is-on .kb-face::after{opacity:1}
+.banner.is-on .k-castle{filter:grayscale(1) contrast(1.16) brightness(.96)}
+.banner.claimed .k-castle{filter:grayscale(1) contrast(1.02) brightness(.42)}
 .banner.claimed:is(:hover,:focus-within) .k-ruler{transform:translateX(-50%)}
 .banner.claimed:is(:hover,:focus-within) .k-icon{transform:none}
 .banner:is(:hover,:focus-visible,.claimed) .mc-ink{border-color:color-mix(in srgb,var(--mc) 72%,#F2F5F8)}
@@ -592,7 +589,6 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
   #meCard{top:0}
   #meCard .av{width:46px;height:auto;margin-bottom:5px}
   #toast,#linkBanner{top:calc(env(safe-area-inset-top,0px) + 140px);padding:18px 22px 16px}
-  #toast .orn,#linkBanner .orn{width:28px;height:28px;margin-bottom:6px}
   .roster{left:0;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);gap:4px}
   .roster li{--seat-h:48px;gap:10px;min-width:142px;padding-right:18px;padding-left:calc(env(safe-area-inset-left,0px) + 14px)}
   .roster li.cur{--seat-h:56px;min-width:162px}
@@ -629,7 +625,7 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
   #setup :is(.lobbyside,.joinside),#online .joinside{padding-bottom:28px}
   #setup :is(.lobbymain,.joinmain),#online .joinmain{padding-top:32px}
   #play.join .openrooms{width:100%}
-  #play .mc-back :is(button.primary,button.secondary){padding:0 8px;font-size:16px}
+  #play .mc-back :is(button.primary,button.secondary){padding:2px clamp(18px,5vw,36px);font-size:clamp(20px,5.4vw,26px)}
   #play .openlist{max-height:none}
   #setup .lobbyactions,#setup .localactions,#online .lobbyactions{grid-column:1;grid-row:3}
   #setup .sheet::before,#online .sheet::before{width:100%}
@@ -651,7 +647,8 @@ body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
 .titlemain .titlever{margin:18px 0 0;color:rgba(232,238,244,.55);opacity:.9}
 @media (max-width:640px){
   .titlelogo{top:clamp(48px,9vh,96px);width:min(100%,96vw)}
-  .titlemenu{padding-top:min(40vh,340px);gap:24px}
+  .titlemenu{padding-top:min(36vh,300px);gap:18px}
+  .titleitem--primary{font-size:clamp(24px,6.6vw,32px)}
 }
 .aboutpage{position:fixed;inset:0;z-index:15;display:none;overflow:auto;background:var(--leather);padding:calc(env(safe-area-inset-top,0px) + 72px) 24px calc(env(safe-area-inset-bottom,0px) + 28px)}
 .aboutpage.open{display:block}
@@ -707,37 +704,35 @@ body.at-lesson #hintDock{z-index:21}
   #play .sheet::before{width:100%;background:linear-gradient(180deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 78%,rgba(0,0,0,.82) 100%)}
   #play .joinside{grid-column:1;grid-row:1;gap:6px;overflow:visible;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 0}
   #play .joinside h1{height:auto;font-size:40px}
-  #play .playside-choices{flex-direction:row;justify-content:center;gap:2px;margin-top:0}
-  #play :is(.playside-choices,#playFoot) :is(.primary,.secondary){padding-inline:14px}
-  #play .playside-choices .primary{font-size:15px}
+  #play .playside-choices{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 8px;margin-top:0}
+  #play :is(.playside-choices,#playFoot,.roomsearch) :is(.primary,.secondary){padding:2px clamp(28px,8vw,56px);font-size:clamp(20px,5.6vw,26px)}
   #play .joinmain,#play .playmain{grid-column:1;grid-row:2;padding:10px 14px 8px;row-gap:16px}
   #play.join .playmain{padding-top:18px}
   #play .playmodes>h2,#play.local.local-setup .localseats>h2{height:auto;font-size:24px}
   #play .playmodes,#play.local.local-setup .localseats{gap:12px}
   #play .modecards,#play:not(.local) .modecards,#play.local:not(.local-setup) .modecards{gap:12px}
-  #play #playFoot{grid-column:1;grid-row:3;flex-direction:row;justify-content:center;gap:8px;padding:6px 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
-  #play.local-setup #playFoot{gap:4px}
+  #play #playFoot{grid-column:1;grid-row:3;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:12px 16px;padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
+  #play.local-setup #playFoot{gap:10px 14px}
   .modecard{container-type:inline-size}
-  .mc-name{font-size:clamp(26px,15cqw,44px)}
-  .mc-banner{max-width:64px;padding-top:12px;--mc-sigil-h:34px}
+  .mc-name{font-size:clamp(22px,13cqw,36px)}
+  .mc-banner{max-width:56px;padding-top:10px;--mc-sigil-h:30px}
   .mc-tag{font-size:11px}
-  .mc-back{gap:8px;padding:30px 10px 12px}
-  .mc-back .mc-name{font-size:clamp(24px,14cqw,40px)}
+  .mc-back{gap:6px;padding:22px 8px 8px}
+  .mc-back .mc-name{font-size:clamp(20px,12cqw,32px)}
   .mc-back .mc-tag{font-size:12px}
-  .mc-back .mc-desc,#play:not(.join):not(.local-setup) .mc-back .mc-desc{font-size:15px;line-height:1.4}
+  .mc-back .mc-desc,#play:not(.join):not(.local-setup) .mc-back .mc-desc{font-size:14px;line-height:1.35}
   #play .mc-back .roommeta,#play .mc-back .err{font-size:13px}
-  .mc-back .mc-actions{gap:12px}
-  #play .mc-back :is(button.primary,button.secondary){font-size:17px}
+  .mc-back .mc-actions{gap:10px}
   #play.local.local-setup .localseats{gap:10px}
-  #play.local.local-setup #seats{gap:10px}
+  #play.local.local-setup #seats{gap:12px}
   #play.local.local-setup #seats .kseat{container-type:inline-size}
-  #play.local.local-setup #seats .kseat .mc-name{font-size:clamp(20px,14cqw,34px)}
-  .kseat .k-banner{height:30%}
-  .kseat .toggle button{min-width:0;padding:4px 7px;font-size:10px}
+  #play.local.local-setup #seats .kseat .mc-name{font-size:clamp(16px,12cqw,28px)}
+  .kseat .k-banner{height:26%}
+  .kseat .toggle button{min-width:0;min-height:36px;padding:8px 10px;font-size:13px}
   #play.local.local-setup .localseats #btnPlayStart{align-self:center;margin-top:0}
   #play.local.local-setup .localseats::after{content:none}
   #play.local.local-setup .localseats .localcount{width:min(180px,56%)}
-  #play.local.local-setup .localseats .localcount button{padding:6px 0;font-size:14px}
+  #play.local.local-setup .localseats .localcount button{min-height:40px;padding:10px 0;font-size:16px}
   #profile .join{grid-template-columns:minmax(0,1fr)}
   #profile .sheet::before{width:100%}
   #profile .joinside{padding:calc(env(safe-area-inset-top,0px) + 28px) 20px 8px}
@@ -745,23 +740,24 @@ body.at-lesson #hintDock{z-index:21}
   #online .sheet{overflow:hidden}
   #online .lobby{height:100%;min-height:0;padding:0 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
   #online .lobbystatus{font-size:14px}
-  .lobbytop{gap:12px;max-width:calc(100% - 16px)}
-  .modehang{width:56px}
-  .modehang .mc-banner{max-width:56px;margin-top:-8px;padding-top:10px;--mc-sigil-h:30px}
-  .modeid,.lobby .roomcode{margin-top:22px}
-  .sheet .lobbymode,.lobby .roomcode b{font-size:30px}
+  .lobbytop{column-gap:8px;max-width:none}
+  .modehang{width:64px}
+  .modehang .mc-banner{max-width:64px;margin-top:-8px;padding-top:10px;--mc-sigil-h:32px}
+  .modeid,.lobby .roomcode{margin-top:18px}
+  .sheet .lobbymode,.lobby .roomcode b{font-size:clamp(16px,4.4vw,26px)}
   .codetag{font-size:10px}
   .lobbyhead{margin-top:104px;gap:4px}
   .sheet .lobbyprompt{font-size:24px}
-  .lobbymain{padding:6px 0}
-  .lobbymain .kingdoms{height:auto;align-self:stretch;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px}
-  .lobby .banner .mc-name{font-size:clamp(20px,14cqw,34px)}
+  .lobbymain{flex:1;min-height:0;padding:4px 0}
+  .lobbymain .kingdoms{height:100%;min-height:0;align-self:stretch;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px}
+  .lobby .banner{min-height:0}
+  .lobby .banner .mc-name{font-size:clamp(16px,11cqw,28px)}
   .lobby .banner .pname{font-size:11px}
   .banner .k-banner{height:30%}
-  .lobbyactions{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px 12px}
+  .lobbyactions{flex:none;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:12px 16px}
   .lobbyactions .roomopts,#lobbyErrHold{flex-basis:100%}
 }
-@media (prefers-reduced-motion: reduce){.roll,.dchip,.kb-face,.av,.turnpie,.roster li,.roster b,.roster .seat-tag,.roster .seat-mark,.roster .seat-king,#hintSheet,.lessonside{transition:none}.menu:not([hidden]),.taparrow,#linkBanner .wifi .arc{animation:none}#linkBanner .wifi .arc{opacity:1}#toast,#linkBanner{transform:translate(-50%,0);transition:opacity .2s ease,visibility 0s linear .2s}#hintSheet{transform:none;opacity:1;transition:none}#hintDock:not(.open) #hintSheet{opacity:0;visibility:hidden}#lesson.demo .lessonside{opacity:1}}
+@media (prefers-reduced-motion: reduce){.roll,.dchip,.kb-face,.av,.turnpie,.roster li,.roster b,.roster .seat-tag,.roster .seat-mark,.roster .seat-king,#hintSheet,.lessonside{transition:none}.menu:not([hidden]),.taparrow{animation:none}#toast,#linkBanner{transform:translate(-50%,0);transition:opacity .2s ease,visibility 0s linear .2s}#hintSheet{transform:none;opacity:1;transition:none}#hintDock:not(.open) #hintSheet{opacity:0;visibility:hidden}#lesson.demo .lessonside{opacity:1}}
 </style>
 </head>
 <body class="at-title at-lobby">
@@ -848,7 +844,6 @@ body.at-lesson #hintDock{z-index:21}
 
 <div class="hud" id="toast" aria-hidden="true">
   <span class="rule t"></span>
-  <svg class="orn" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="17" cy="17" r="3.2" fill="currentColor"/></svg>
   <div class="tt"></div>
   <div class="st"></div>
   <span class="rule b"></span>
@@ -863,12 +858,6 @@ body.at-lesson #hintDock{z-index:21}
 </div>
 <div class="hud" id="linkBanner" role="status" aria-live="polite" aria-hidden="true">
   <span class="rule t"></span>
-  <svg class="orn wifi" viewBox="0 0 24 24" aria-hidden="true">
-    <path class="arc a3" d="M4.2 9.2a11.2 11.2 0 0 1 15.6 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-    <path class="arc a2" d="M7.2 12.4a7 7 0 0 1 9.6 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-    <path class="arc a1" d="M10 15.4a3.1 3.1 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-    <circle class="arc a0" cx="12" cy="18.5" r="1.15" fill="currentColor"/>
-  </svg>
   <div class="tt">Connection lost</div>
   <div class="st">Trying to reconnect…</div>
   <span class="rule b"></span>
@@ -1188,15 +1177,15 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./The Vaults of Corhaven_files/OrbitControls.js"></script>
 <script src="./The Vaults of Corhaven_files/cannon.min.js"></script>
 <script src="./lib/rules.js?v=copy1"></script>
-<script src="./lib/siege-fx.js?v=siege20"></script>
+<script src="./lib/siege-fx.js?v=siege21"></script>
 <script src="./lib/smoke-embers.js?v=5"></script>
-<script src="./lib/fate-view.js?v=fate12"></script>
+<script src="./lib/fate-view.js?v=fate15"></script>
 <script src="./lib/game-modes.js?v=copy1"></script>
 <script src="./lib/player-profile.js?v=ia1"></script>
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.12.89';
+const GAME_VERSION='1.12.91';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -1903,7 +1892,7 @@ function makePiece(h){
   const ghost=new THREE.Mesh(pawnGeo,new THREE.MeshBasicMaterial({color:HOUSES[h].color,transparent:true,opacity:0.32,depthTest:false,depthWrite:false,fog:false}));
   ghost.renderOrder=24;ghost.visible=false;inner.add(ghost);
   grp.renderOrder=12;
-  grp.userData={inner,ring,mat,beacon,ghost,band,plume};return grp;
+  grp.userData={inner,ring,mat,body:b,beacon,ghost,band,plume};return grp;
 }
 /* Conquest: a troop takes its kingdom's color. One that changed sides keeps a band and plume in the color it first marched under. */
 const originMats={};
@@ -2467,7 +2456,9 @@ async function playWander(pc,gid){
   const land=R.wanderSquare(allPieces(),pc,Math.random);
   if(!land||gid!==S.gid)return;
   delete pc.at;pc.p=land.np;
-  toast(...COPY.wanderer,pc.h);
+  const who=playerOfH(pc.h);
+  if(isMine(who))toast(...COPY.wanderer,pc.h);
+  else say(COPY.wanderer[0]+'. '+COPY.wanderer[1]);
   await hop(pc.mesh,posOf(pc),720,2.2);
   if(gid!==S.gid)return;
   await settleAll();
@@ -3290,7 +3281,7 @@ let localDue=0,localDueKey='',rollAuto=false;
 function resetBoard(){
   stopOneShots();ensureTheme();
   diceArmed=false;S.gid++;dropMotion();clearPieces();
-  S.players=[];S.cur=0;S.pending=[];S.sel=0;S.dbl=false;S.doubles=0;S.ordering=false;S.orderAnnounced=false;S.phase='idle';S.world=null;S.worlds=0;S.noWorlds=false;S.noFate=false;S.mode='normal';S.ranked=false;S.places=[];S.fallen=[];S.hintFirst={};S.lessonPick=false;S.lessonArrow=null;lidTarget=-0.22;
+  S.players=[];S.cur=0;S.pending=[];S.sel=0;S.dbl=false;S.doubles=0;S.ordering=false;S.orderAnnounced=false;S.phase='idle';S.world=null;S.worlds=0;S.mistTold=false;S.mistClearTold=false;S.noWorlds=false;S.noFate=false;S.mode='normal';S.ranked=false;S.places=[];S.fallen=[];S.hintFirst={};S.lessonPick=false;S.lessonArrow=null;lidTarget=-0.22;
   S.fate=null;S.canReroll=false;S.decreeRes=null;
   localDue=0;localDueKey='';rollAuto=false;
   localMe=-1;S.lesson=false;$('meCard').hidden=true;ui.tally.innerHTML='';ui.roll.hidden=true;hideToast();hideHint();closeModal('lesson');document.body.classList.remove('at-lesson');
@@ -5300,7 +5291,8 @@ async function playEvent(e,epoch){
         const troop=pl.pieces.find(p=>p.idx===e.wander.idx);
         if(troop){
           delete troop.at;troop.p=e.wander.to;
-          toast(...COPY.wanderer,e.h);
+          if(isMine(pl))toast(...COPY.wanderer,e.h);
+          else say(COPY.wanderer[0]+'. '+COPY.wanderer[1]);
           await hop(troop.mesh,posOf(troop),720,2.2);
           if(gone())return;
           await settleAll();
@@ -5715,7 +5707,7 @@ function applyWorldLook(){
   else if(id==='flood'){hemi.color.set(0xD5E7FF);sun.color.set(0xC5D6EE);}
   else if(id==='ash'){const d=isDark();skyU.top.value.set(d?0x4A160E:0xE7A07A);skyU.bottom.value.set(d?0x2A100C:0xF0C2A4);hemi.color.set(0xFFB088);sun.color.set(0xFF8A4A);sun.intensity+=0.45;}
   else if(id==='wild'){hemi.color.set(0xD7EEC8);}
-  else if(id==='mist'){scene.fog.color.set(0xC5CED6);scene.fog.near=70;scene.fog.far=150;skyU.top.value.set(0x8E9AA6);skyU.bottom.value.set(0xD5DDE4);}
+  else if(id==='mist'){scene.fog.color.set(0xC5CED6);scene.fog.near=160;scene.fog.far=320;skyU.top.value.set(0x8E9AA6);skyU.bottom.value.set(0xD5DDE4);}
   else if(id==='ways'){hemi.color.set(0xE4D0FF);sun.color.set(0xD4B8F0);}
 }
 function viewerH(){
@@ -5755,8 +5747,16 @@ function applyVeil(){
     if(!pc.mesh)return;
     const hide=veilHides(pc);
     pc.mesh.visible=!hide;
-    /* Fog must not swallow a troop you are allowed to see, or the dice, when the camera pulls back. */
-    if(pc.mesh.userData.mat)pc.mesh.userData.mat.fog=!mist;
+    const mat=pc.mesh.userData.mat,body=pc.mesh.userData.body;
+    /* A troop you may see draws after the mist sheets, so the fog cannot cover your own pieces. */
+    if(mat){
+      const lift=mist&&!hide;
+      mat.fog=!mist;
+      mat.transparent=lift;
+      mat.opacity=1;
+      mat.depthWrite=true;
+      if(body)body.renderOrder=lift?28:0;
+    }
     if(pc.mesh.userData.ring){
       pc.mesh.userData.ring.material.fog=!mist;
       pc.mesh.userData.ring.position.y=0.02;
@@ -5782,6 +5782,8 @@ function presentWorld(id){
   if(!w){
     if(!S.world)return Promise.resolve();
     setWorld(null);
+    if(S.mistClearTold)return wait(reduced?400:800);
+    S.mistClearTold=true;
     toast('The Mist clears','You can see every troop on the board again.',null,reduced?900:MIST_LIFT_MS,null,true);
     return wait(reduced?900:MIST_LIFT_MS);
   }
@@ -5790,7 +5792,10 @@ function presentWorld(id){
   S.worlds=(S.worlds||0)+1;
   bumpWorldPick(id);
   sfx.spell();
-  const hold=reduced?900:(WORLD_INTRO[id]||2000);
+  const first=id!=='mist'||!S.mistTold;
+  if(id==='mist')S.mistTold=true;
+  const hold=reduced?900:(first?(WORLD_INTRO[id]||2000):1600);
+  if(!first)return wait(hold);
   toast(w.name,w.rule,null,hold,null,true);
   noteHint(w.name,w.lore+' '+w.rule+' It clears after one round.',null,'world');
   return wait(hold);
@@ -5918,6 +5923,7 @@ function loop(now,frame){
     if(u.ghost){u.ghost.visible=lit;if(lit)u.ghost.material.opacity=0.22+0.12*Math.sin(time*3.1);}
     if(u.hl){u.mat.emissive.setHex(HOUSES[pc?pc.h:0].color);u.mat.emissiveIntensity=0.58+0.22*Math.sin(time*3.1);}
     else if(mineGlow){u.mat.emissive.setHex(HOUSES[pc.h].color);u.mat.emissiveIntensity=0.42+0.18*Math.sin(time*3.1);}
+    else if(S.world==='mist'&&pc&&m.visible&&pc.h===viewerH()){u.mat.emissive.setHex(HOUSES[pc.h].color);u.mat.emissiveIntensity=0.38;}
     else if(S.world==='sun'&&siege){u.mat.emissiveIntensity=1;const heat=siege.lanceHeat(m.position.x,m.position.z);if(heat>0.08)u.mat.emissive.setRGB(1.4*heat,0.85*heat,0.3*heat);else u.mat.emissive.setHex(0x000000);}
     else{u.mat.emissiveIntensity=1;u.mat.emissive.setHex(0x000000);}});
   labClipUp.set(0,1,0).transformDirection(board.matrixWorld);board.localToWorld(labClipAt.set(0,TILE_TOP-0.02,0));labClip.setFromNormalAndCoplanarPoint(labClipUp,labClipAt);
