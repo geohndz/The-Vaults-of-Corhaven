@@ -38,8 +38,8 @@
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
 <link href="assets/type.css?v=1.8.35" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Pirata+One&display=swap" rel="stylesheet">
-<link href="assets/button-system.css?v=1" rel="stylesheet">
+<link href="assets/button-system.css?v=2" rel="stylesheet">
+<link href="assets/card-system.css?v=5" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -322,13 +322,13 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 .roommeta{margin:0;color:var(--parch-dim);font-size:15px;line-height:1.5}
 .roommeta strong{color:var(--parch);font-weight:600}
 .roommode{margin:0;padding:0;font-size:15px;font-weight:600;color:var(--gold-bright)}
-#play,#online,#setup,#profile.menu-page{position:fixed;padding:0;align-items:stretch;overflow:hidden;background:#050608}
+#play,#online,#setup,#profile,#about.menu-page{position:fixed;padding:0;align-items:stretch;overflow:hidden;background:#050608}
 #play .playlayout{position:relative;z-index:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:100%;height:100%;min-height:0;padding:calc(env(safe-area-inset-top,0px) + 28px) clamp(20px,3vw,48px) calc(env(safe-area-inset-bottom,0px) + 18px)}
 #play .playhead{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-#play .playhead h1{margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(40px,4.6vw,72px);line-height:.92;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
-#play .playlead{margin:0;font-family:var(--font-serif,var(--font-sans));font-size:clamp(15px,1.05vw,18px);line-height:1.35;color:var(--parch);text-shadow:0 1px 2px rgba(0,0,0,.85)}
+#play .playhead h1,#about .playhead h1{margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(40px,4.6vw,72px);line-height:.92;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
+#play .playlead,#about .playlead{margin:0;font-family:var(--font-serif,var(--font-sans));font-size:clamp(15px,1.05vw,18px);line-height:1.35;color:var(--parch);text-shadow:0 1px 2px rgba(0,0,0,.85)}
 .playtabs{justify-content:center;margin-top:6px;padding-bottom:14px}
-#play .playmain{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;min-height:0;padding:clamp(16px,2.4vh,28px) 0 8px}
+#play .playmain,#about .playmain{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;min-height:0;padding:clamp(16px,2.4vh,28px) 0 8px}
 #play.join .openrooms{align-self:center;width:min(720px,100%)}
 #play.join .openlist{max-height:none}
 #play .openhead{margin:22px 0 0;font-family:var(--font-sans);font-weight:600;font-size:clamp(13px,.85vw,15px);line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:#E3B663}
@@ -632,14 +632,38 @@ body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
   .titlelogo{top:clamp(48px,9vh,96px);width:min(100%,96vw)}
   .titlemenu{padding-top:min(36vh,300px);gap:.7rem}
 }
-.aboutpage{position:fixed;inset:0;z-index:15;display:none;overflow:auto;background:var(--leather);padding:calc(env(safe-area-inset-top,0px) + 72px) 24px calc(env(safe-area-inset-bottom,0px) + 28px)}
-.aboutpage.open{display:block}
-.aboutinner{width:min(720px,100%);margin:0 auto}
-.aboutinner h1{margin:0 0 16px}
-.aboutnav{flex-wrap:wrap;padding-bottom:12px}
-.aboutbody section h2{margin:8px 0 8px;color:var(--gold-bright)}
-.aboutbody p{margin:0 0 12px;color:var(--parch-dim)}
-.aboutbody h3{margin:16px 0 4px;color:var(--parch)}
+#about:not(.open){display:none}
+#about.open{display:flex}
+#about .sheet::before{width:100%;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.15) 38%,rgba(0,0,0,.42) 100%)}
+.abouttabs{justify-content:center;margin-top:6px;padding-bottom:14px}
+#about .aboutmain{flex:1;display:grid;grid-template-columns:minmax(152px,220px) minmax(0,1fr) minmax(0,32%);gap:clamp(14px,2vw,28px);width:100%;min-height:0;align-content:stretch;padding-top:clamp(8px,1.6vh,18px)}
+.aboutside{min-height:0;display:flex;flex-direction:column;gap:10px}
+.aboutside-kicker{margin:0;padding:0 0 0 1.4rem;color:var(--gold);text-shadow:0 1px 2px rgba(0,0,0,.85)}
+.aboutnested-panel{min-height:0}
+.aboutnested-panel .tab-group--vertical{width:100%}
+.aboutnested-panel .tab-children{margin-top:0}
+.aboutcopy{min-width:0;min-height:0;overflow:auto;padding:clamp(4px,1vh,12px) clamp(4px,1vw,8px) 12px 0;-webkit-overflow-scrolling:touch}
+.aboutbody section[hidden]{display:none}
+.aboutbody section h2{margin:0 0 clamp(10px,1.6vh,16px);color:var(--gold-bright);text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.aboutbody p{margin:0 0 12px;color:var(--parch);text-shadow:0 1px 2px rgba(0,0,0,.85)}
+.aboutbody p:last-child{margin-bottom:0}
+.aboutart{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;padding:clamp(8px,1.2vh,20px) 0}
+.aboutart-frame{position:relative;width:100%;max-height:100%;aspect-ratio:3/4;max-width:min(100%,420px);padding:clamp(10px,1.4vw,18px);background:linear-gradient(165deg,rgba(243,234,214,.14),rgba(120,108,88,.08) 42%,rgba(8,10,14,.55)),linear-gradient(180deg,rgba(52,46,38,.85),rgba(18,16,14,.92));border:1px solid rgba(212,175,95,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 42px rgba(0,0,0,.45)}
+.aboutart-frame::before{content:"";position:absolute;inset:8px;border:1px solid rgba(212,175,95,.22);pointer-events:none}
+.aboutart img{width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:saturate(.92) contrast(1.02)}
+#about #aboutFoot{display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:16px;padding:4px 0 0}
+@media (max-width:1080px){
+  #about .aboutmain{grid-template-columns:minmax(136px,188px) minmax(0,1fr)}
+  .aboutart{display:none}
+}
+@media (max-width:720px){
+  #about .aboutmain{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .aboutside{order:1}
+  .aboutcopy{order:2}
+  .aboutnested-panel .tab-group--vertical{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+  .aboutnested-panel .tab-group--vertical .tab{height:3rem;padding-right:2.4rem}
+  .aboutnested-panel .tab-children{grid-column:1 / -1;margin:.2rem 0 .5rem;border-left:none;border-top:1px solid var(--edge);padding-top:6px}
+}
 #gate{position:fixed;inset:0;z-index:18;display:none;flex-direction:column;overflow:hidden;background:#050608;padding:0}
 #gate.open{display:flex}
 #gate .gatebackdrop{position:absolute;inset:0;z-index:0;overflow:hidden}
@@ -803,6 +827,20 @@ body.at-lesson #hintDock{z-index:21}
     </filter>
   </defs>
 </svg>
+<template id="tpl-mode-card">
+  <article class="mode-card js-mode-card">
+    <span class="mode-card-art-clip" aria-hidden="true"><span class="mode-card-art"></span><span class="mode-card-tint"></span></span>
+    <span class="mode-card-rod" aria-hidden="true"><span class="notch"></span></span>
+    <span class="mode-card-flag" aria-hidden="true"><span class="mode-card-banner" aria-hidden="true"></span><span class="mode-card-sigil js-slot-sigil"></span></span>
+    <div class="mode-card-body">
+      <p class="mode-card-eyebrow js-slot-eyebrow"></p>
+      <h3 class="mode-card-title js-slot-title"></h3>
+      <span class="mode-card-divider" aria-hidden="true"></span>
+      <p class="mode-card-desc js-slot-desc"></p>
+      <button type="button" class="btn btn--secondary btn--sm mode-card-cta js-cta"><span class="btn-label"><span class="js-cta-text">Create room</span><span class="sr-only js-cta-context"></span></span><span class="btn-loader" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    </div>
+  </article>
+</template>
 <canvas id="scene" aria-label="3D ludo board" width="1589" height="1288"></canvas>
 
 <div id="gate" aria-hidden="true">
@@ -1077,62 +1115,131 @@ body.at-lesson #hintDock{z-index:21}
   </div>
 </div>
 
-<div class="aboutpage" id="about">
-  <div class="aboutinner">
-    <h1>About the Vaults of Corhaven</h1>
-    <nav class="subtab-group aboutnav" aria-label="Lore">
-      <button class="subtab" type="button" data-lore="chronicle" aria-pressed="true">The chronicle</button>
-      <button class="subtab" type="button" data-lore="kingdoms" aria-pressed="false">The kingdoms</button>
-      <button class="subtab" type="button" data-lore="march" aria-pressed="false">The Sundered March</button>
-      <button class="subtab" type="button" data-lore="kings" aria-pressed="false">The kings</button>
-      <button class="subtab" type="button" data-lore="events" aria-pressed="false">The Veil of Mist</button>
-    </nav>
-    <div class="aboutbody">
-      <section data-lore="chronicle">
-        <h2>The chronicle</h2>
-        <p>Five kingdoms once shared the realm, and one of them ruled the rest. From its white towers at the heart of the land, Corhaven took tribute from the four kingdoms around it: iron from Emberhold, timber from Thornwald, grain from Solmere and salt from Tidereach. All of it was locked away in the vaults beneath the city.</p>
-        <p>In time the four refused to pay. They rose together, broke Corhaven's walls and burned its streets. Then they turned on one another, because each meant to rule in Corhaven's place. The war lasted three hundred years and none of them won. The city was fought over so many times that nothing was left standing, and its vaults vanished under the rubble.</p>
-        <p>At last, among the ruins, the four monarchs signed the Pact of Four Stones. The realm was divided into four equal kingdoms, and the land around the dead city became the Sundered March, a no man's land no army would ever enter again. If no kingdom could grow, none could rule the others.</p>
-        <p>The peace held for a hundred years, and still the March did not heal. Storms came down under clear skies, rivers rose and swallowed whole roads in a night, and unnatural mists hid the stones from anyone a few paces off. The kingdoms left it alone. It was a scar on the map, and a warning, until the vaults were worth the risk.</p>
-        <p>Then, over four nights, a hooded rider came to each court in turn with the same message. The vaults of Corhaven survived. A hidden passage runs from each kingdom's old road down to the gold, and whoever reaches it first will be rich enough to rule the realm without lifting a sword.</p>
-        <p>Each monarch burned the letter, swore their council to silence and sent their troops to the border keeps.</p>
-        <p>Each believed they were the only one who knew.</p>
-      </section>
-      <section data-lore="kingdoms" hidden>
-        <h2>The kingdoms</h2>
-        <h3>Emberhold</h3>
-        <p>Emberhold's tribute was iron, and the keep still smells of the forge. Its gate is the colour of a cooling brand. The troops who leave it march for the passage that runs back under their own walls, and for the gold that was smelted from their hills.</p>
-        <h3>Thornwald</h3>
-        <p>Thornwald paid in timber. The forest has taken back most of the old cuts, and the roads out of the green keep are narrower than the maps say. Thornwald wants the vault because a kingdom that holds Corhaven's gold can buy what the trees no longer give.</p>
-        <h3>Solmere</h3>
-        <p>Solmere's fields paid Corhaven in grain. The harvest still comes, and the court still eats well, which is why the other kingdoms trust Solmere least. A full store and a secret passage are enough to outlast a siege without ever fighting one.</p>
-        <h3>Tidereach</h3>
-        <p>Tidereach's tribute was salt, taken from the reaches where the rivers go brackish. The blue keep watches the water the way Emberhold watches the fire. If the vaults open, Tidereach means to hold the roads that feed them, and to charge every wagon that passes.</p>
-      </section>
-      <section data-lore="march" hidden>
-        <h2>The Sundered March</h2>
-        <p>The March is the ring of land around the dead city. No kingdom claims it. The Pact of Four Stones forbade armies from entering, and for a hundred years they obeyed, because the ground itself did not.</p>
-        <p>The old King's Road still runs there: sixty-eight squares around the ruins, counted the long way, past shrines where no blood may be spilled and past the four gates that open back into the keeps. Each kingdom's hidden passage leaves that road and drops seven squares to its own vault.</p>
-        <p>The road does not stay quiet. Every third time the kingdoms have all marched, a mist comes down over the March and hides the road beyond a few paces. It lifts once every kingdom has marched again. The troops are already on the road when it happens. They march through it.</p>
-      </section>
-      <section data-lore="kings" hidden>
-        <h2>The kings</h2>
-        <p>Four monarchs signed the Pact, and four sit the keeps now. None of them has said the rider's message aloud.</p>
-        <h3>King Halric of Emberhold</h3>
-        <p>Halric keeps the forges lit whether or not there is an order to fill. He burned the rider's letter in the mouth of a furnace and told his council the iron would be enough. He has sent four troops to the border anyway.</p>
-        <h3>Queen Briar of Thornwald</h3>
-        <p>Briar read the letter under the trees and burned it there, where the smoke would look like a clearing fire. She has not told the court what the rider said. The troops she sent out were ordered to gather timber. They were not given saws.</p>
-        <h3>King Oswin of Solmere</h3>
-        <p>Oswin smiled at the rider, fed him, and burned the letter with the kitchen coals. Solmere can afford to wait. He would rather the other kingdoms spend their troops on the road while his grain keeps, and his own four riders go out looking like a tax party.</p>
-        <h3>Queen Lirra of Tidereach</h3>
-        <p>Lirra took the letter to the salt stairs, where the wind pulls paper apart, and let it go. She has posted her troops on the roads that lead into the March and called it a watch against smugglers. The vault, if it is there, will have to pay her to pass.</p>
-      </section>
-      <section data-lore="events" hidden>
-        <h2>The Veil of Mist</h2>
-        <p>An unnatural fog hides everything beyond a short distance. In play, it covers the board after every third round and clears after one round. While it lasts, you can see all of your own troops, but enemy troops on the road only when they're on or next to a square with one of yours.</p>
-      </section>
+<div class="modal menu-page" id="about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div class="menubackdrop" aria-hidden="true">
+    <img class="menubg" src="assets/enhance_upscale_image_03.png" alt="" decoding="async">
+    <div class="menuveil"></div>
+  </div>
+  <div class="sheet">
+    <div class="playlayout">
+      <header class="playhead">
+        <h1 id="aboutTitle">About Corhaven</h1>
+        <p class="playlead" id="aboutLead">How the vaults were lost and found again</p>
+        <div class="tab-group tab-group--horizontal abouttabs" role="tablist" aria-label="Lore">
+          <button class="tab" type="button" data-about-section="chronicle" role="tab" aria-selected="true" aria-pressed="true"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Chronicle</span><span class="notch" aria-hidden="true"></span></button>
+          <button class="tab" type="button" data-about-section="kingdoms" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Kingdoms</span><span class="notch" aria-hidden="true"></span></button>
+          <button class="tab" type="button" data-about-section="march" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The March</span><span class="notch" aria-hidden="true"></span></button>
+          <button class="tab" type="button" data-about-section="kings" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The kings</span><span class="notch" aria-hidden="true"></span></button>
+          <button class="tab" type="button" data-about-section="events" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Mist</span><span class="notch" aria-hidden="true"></span></button>
+        </div>
+      </header>
+      <div class="playmain aboutmain">
+        <aside class="aboutside">
+          <p class="aboutside-kicker type-ui-status-label" id="aboutSideKicker">Entries</p>
+          <nav class="aboutnested-panel" data-about-section="chronicle" aria-label="Chronicle entries">
+            <div class="tab-group tab-group--vertical">
+              <button class="tab" type="button" data-lore="chronicle" aria-selected="true" aria-pressed="true"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The chronicle</span><span class="notch" aria-hidden="true"></span></button>
+            </div>
+          </nav>
+          <nav class="aboutnested-panel" data-about-section="kingdoms" aria-label="Kingdom entries" hidden>
+            <div class="tab-group tab-group--vertical">
+              <button class="tab has-current-child" type="button" aria-expanded="true" aria-selected="true" tabindex="-1"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The kingdoms</span><span class="notch" aria-hidden="true"></span></button>
+              <div class="tab-children">
+                <button class="subtab" type="button" data-lore="emberhold" aria-pressed="true">Emberhold</button>
+                <button class="subtab" type="button" data-lore="thornwald" aria-pressed="false">Thornwald</button>
+                <button class="subtab" type="button" data-lore="solmere" aria-pressed="false">Solmere</button>
+                <button class="subtab" type="button" data-lore="tidereach" aria-pressed="false">Tidereach</button>
+              </div>
+            </div>
+          </nav>
+          <nav class="aboutnested-panel" data-about-section="march" aria-label="March entries" hidden>
+            <div class="tab-group tab-group--vertical">
+              <button class="tab" type="button" data-lore="march" aria-selected="true" aria-pressed="true"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The Sundered March</span><span class="notch" aria-hidden="true"></span></button>
+            </div>
+          </nav>
+          <nav class="aboutnested-panel" data-about-section="kings" aria-label="Ruler entries" hidden>
+            <div class="tab-group tab-group--vertical">
+              <button class="tab has-current-child" type="button" aria-expanded="true" aria-selected="true" tabindex="-1"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The kings</span><span class="notch" aria-hidden="true"></span></button>
+              <div class="tab-children">
+                <button class="subtab" type="button" data-lore="halric" aria-pressed="true">King Halric</button>
+                <button class="subtab" type="button" data-lore="briar" aria-pressed="false">Queen Briar</button>
+                <button class="subtab" type="button" data-lore="oswin" aria-pressed="false">King Oswin</button>
+                <button class="subtab" type="button" data-lore="lirra" aria-pressed="false">Queen Lirra</button>
+              </div>
+            </div>
+          </nav>
+          <nav class="aboutnested-panel" data-about-section="events" aria-label="Mist entries" hidden>
+            <div class="tab-group tab-group--vertical">
+              <button class="tab" type="button" data-lore="events" aria-selected="true" aria-pressed="true"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The Veil of Mist</span><span class="notch" aria-hidden="true"></span></button>
+            </div>
+          </nav>
+        </aside>
+        <div class="aboutcopy">
+          <div class="aboutbody">
+            <section data-lore="chronicle">
+              <h2>The chronicle</h2>
+              <p>Five kingdoms once shared the realm, and one of them ruled the rest. From its white towers at the heart of the land, Corhaven took tribute from the four kingdoms around it: iron from Emberhold, timber from Thornwald, grain from Solmere and salt from Tidereach. All of it was locked away in the vaults beneath the city.</p>
+              <p>In time the four refused to pay. They rose together, broke Corhaven's walls and burned its streets. Then they turned on one another, because each meant to rule in Corhaven's place. The war lasted three hundred years and none of them won. The city was fought over so many times that nothing was left standing, and its vaults vanished under the rubble.</p>
+              <p>At last, among the ruins, the four monarchs signed the Pact of Four Stones. The realm was divided into four equal kingdoms, and the land around the dead city became the Sundered March, a no man's land no army would ever enter again. If no kingdom could grow, none could rule the others.</p>
+              <p>The peace held for a hundred years, and still the March did not heal. Storms came down under clear skies, rivers rose and swallowed whole roads in a night, and unnatural mists hid the stones from anyone a few paces off. The kingdoms left it alone. It was a scar on the map, and a warning, until the vaults were worth the risk.</p>
+              <p>Then, over four nights, a hooded rider came to each court in turn with the same message. The vaults of Corhaven survived. A hidden passage runs from each kingdom's old road down to the gold, and whoever reaches it first will be rich enough to rule the realm without lifting a sword.</p>
+              <p>Each monarch burned the letter, swore their council to silence and sent their troops to the border keeps.</p>
+              <p>Each believed they were the only one who knew.</p>
+            </section>
+            <section data-lore="emberhold" hidden>
+              <h2>Emberhold</h2>
+              <p>Emberhold's tribute was iron, and the keep still smells of the forge. Its gate is the colour of a cooling brand. The troops who leave it march for the passage that runs back under their own walls, and for the gold that was smelted from their hills.</p>
+            </section>
+            <section data-lore="thornwald" hidden>
+              <h2>Thornwald</h2>
+              <p>Thornwald paid in timber. The forest has taken back most of the old cuts, and the roads out of the green keep are narrower than the maps say. Thornwald wants the vault because a kingdom that holds Corhaven's gold can buy what the trees no longer give.</p>
+            </section>
+            <section data-lore="solmere" hidden>
+              <h2>Solmere</h2>
+              <p>Solmere's fields paid Corhaven in grain. The harvest still comes, and the court still eats well, which is why the other kingdoms trust Solmere least. A full store and a secret passage are enough to outlast a siege without ever fighting one.</p>
+            </section>
+            <section data-lore="tidereach" hidden>
+              <h2>Tidereach</h2>
+              <p>Tidereach's tribute was salt, taken from the reaches where the rivers go brackish. The blue keep watches the water the way Emberhold watches the fire. If the vaults open, Tidereach means to hold the roads that feed them, and to charge every wagon that passes.</p>
+            </section>
+            <section data-lore="march" hidden>
+              <h2>The Sundered March</h2>
+              <p>The March is the ring of land around the dead city. No kingdom claims it. The Pact of Four Stones forbade armies from entering, and for a hundred years they obeyed, because the ground itself did not.</p>
+              <p>The old King's Road still runs there: sixty-eight squares around the ruins, counted the long way, past shrines where no blood may be spilled and past the four gates that open back into the keeps. Each kingdom's hidden passage leaves that road and drops seven squares to its own vault.</p>
+              <p>The road does not stay quiet. Every third time the kingdoms have all marched, a mist comes down over the March and hides the road beyond a few paces. It lifts once every kingdom has marched again. The troops are already on the road when it happens. They march through it.</p>
+            </section>
+            <section data-lore="halric" hidden>
+              <h2>King Halric of Emberhold</h2>
+              <p>Halric keeps the forges lit whether or not there is an order to fill. He burned the rider's letter in the mouth of a furnace and told his council the iron would be enough. He has sent four troops to the border anyway.</p>
+            </section>
+            <section data-lore="briar" hidden>
+              <h2>Queen Briar of Thornwald</h2>
+              <p>Briar read the letter under the trees and burned it there, where the smoke would look like a clearing fire. She has not told the court what the rider said. The troops she sent out were ordered to gather timber. They were not given saws.</p>
+            </section>
+            <section data-lore="oswin" hidden>
+              <h2>King Oswin of Solmere</h2>
+              <p>Oswin smiled at the rider, fed him, and burned the letter with the kitchen coals. Solmere can afford to wait. He would rather the other kingdoms spend their troops on the road while his grain keeps, and his own four riders go out looking like a tax party.</p>
+            </section>
+            <section data-lore="lirra" hidden>
+              <h2>Queen Lirra of Tidereach</h2>
+              <p>Lirra took the letter to the salt stairs, where the wind pulls paper apart, and let it go. She has posted her troops on the roads that lead into the March and called it a watch against smugglers. The vault, if it is there, will have to pay her to pass.</p>
+            </section>
+            <section data-lore="events" hidden>
+              <h2>The Veil of Mist</h2>
+              <p>An unnatural fog hides everything beyond a short distance. In play, it covers the board after every third round and clears after one round. While it lasts, you can see all of your own troops, but enemy troops on the road only when they're on or next to a square with one of yours.</p>
+            </section>
+          </div>
+        </div>
+        <figure class="aboutart">
+          <div class="aboutart-frame">
+            <img id="aboutArt" src="assets/title-background.jpg" alt="" width="640" height="853" decoding="async">
+          </div>
+        </figure>
+      </div>
+      <footer class="playfoot" id="aboutFoot">
+        <button class="btn btn--secondary secondary" type="button" id="btnAboutBack">Back</button>
+      </footer>
     </div>
-    <button class="btn btn--secondary secondary aboutback" id="btnAboutBack" type="button">Back</button>
   </div>
 </div>
 
@@ -1171,10 +1278,12 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./lib/fate-view.js?v=fate15"></script>
 <script src="./lib/game-modes.js?v=copy1"></script>
 <script src="./lib/player-profile.js?v=ia1"></script>
+<script src="./lib/cloth.js?v=stub1"></script>
+<script src="./lib/cloth-mount.js?v=1"></script>
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.12.94';
+const GAME_VERSION='1.12.102';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -3734,6 +3843,12 @@ const MODE_SIGILS={
   conquest:'<path d="M12 56V22h8v8h6v-8h12v8h6v-8h8v34z" fill="currentColor"/><path d="M28 56V44a4 4 0 018 0v12" fill="#0a0c10" opacity=".55"/>'
 };
 const MODE_TINT={normal:'#DC742A',gauntlet:'#3BAC98',conquest:'#7D5E9E',classic:'#7D5E9E'};
+const MODE_BANNER={
+  normal:'url("assets/banners/general-1.svg")',
+  gauntlet:'url("assets/banners/general-2.svg")',
+  classic:'url("assets/banners/general-3.svg")',
+  conquest:'url("assets/banners/general-2.svg")'
+};
 function modeSigilMarkup(id){
   const art=MODE_SIGIL_ART[id];
   if(art)return `<img class="mc-sigil-art" src="${encodeURI(art.src)}" height="${art.h}" alt="" decoding="async">`;
@@ -3975,6 +4090,11 @@ function syncPlayFoot(){
   $('btnPlayOnline').setAttribute('aria-selected',String(playMode==='online'));
   $('btnPlayLocal').setAttribute('aria-selected',String(playMode==='local'));
   $('btnPlayJoin').setAttribute('aria-selected',String(playMode==='join'));
+  syncModeCardCtas();
+}
+function syncModeCardCtas(){
+  const label=playMode==='local'?'Continue':'Create room';
+  document.querySelectorAll('#modeCards .js-cta-text').forEach(el=>{el.textContent=label;});
 }
 $('btnPlayStart').onclick=()=>beginLocal();
 $('btnPlayBack').onclick=()=>{
@@ -3983,6 +4103,7 @@ $('btnPlayBack').onclick=()=>{
 };
 $('btnPlayConfirm').onclick=()=>{
   $('playGoErr').textContent='';
+  if(!modeCardIsPicked()){$('playGoErr').textContent='Choose a game mode first.';return;}
   if(playMode==='local'){setLocalStep('setup');return;}
   createRoom(selectedModeId,$('playGoErr'));
 };
@@ -4003,13 +4124,55 @@ $('btnLesson').onclick=()=>startLesson();
 $('btnRules').onclick=()=>openModal('rules');
 $('btnStory').onclick=()=>openAbout();
 $('btnStory2').onclick=()=>openAbout();
-document.querySelectorAll('.aboutnav button').forEach(b=>b.onclick=()=>showLore(b.dataset.lore));
+const ABOUT_SECTION_ITEMS={chronicle:'chronicle',kingdoms:'emberhold',march:'march',kings:'halric',events:'events'};
+const ABOUT_SECTION_LEADS={
+  chronicle:'How the vaults were lost and found again',
+  kingdoms:'Iron, timber, grain, and salt',
+  march:'The road around the dead city',
+  kings:"Four monarchs signed the Pact; none has spoken the rider's message aloud",
+  events:'How the Mist moves on the board'
+};
+document.querySelectorAll('#about .abouttabs .tab').forEach(b=>{b.onclick=()=>showAboutSection(b.dataset.aboutSection);});
+document.querySelectorAll('#about [data-lore]').forEach(b=>{
+  if(b.classList.contains('subtab')||(b.classList.contains('tab')&&b.dataset.lore))b.onclick=()=>showAboutItem(b.dataset.lore);
+});
 $('btnAboutBack').onclick=()=>$('about').classList.remove('open');
-function showLore(id){
-  document.querySelectorAll('#about .aboutbody section').forEach(s=>{s.hidden=s.dataset.lore!==id;});
-  document.querySelectorAll('.aboutnav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lore===id)));
+function aboutArtSrc(id){
+  const kingdoms=['emberhold','thornwald','solmere','tidereach'];
+  const ki=kingdoms.indexOf(id);
+  if(ki>=0)return KINGDOM_CASTLE[ki];
+  const rulers=['halric','briar','oswin','lirra'];
+  const ri=rulers.indexOf(id);
+  if(ri>=0)return KINGDOM_RULER[ri];
+  if(id==='chronicle')return 'assets/title-background.jpg';
+  if(id==='march')return 'assets/modes/normal.jpg';
+  if(id==='events')return 'assets/modes/classic.jpg';
+  return 'assets/title-background.jpg';
 }
-function openAbout(){showLore('chronicle');$('about').classList.add('open');}
+function showAboutSection(section){
+  const item=ABOUT_SECTION_ITEMS[section]||'chronicle';
+  document.querySelectorAll('#about .abouttabs .tab').forEach(t=>{
+    const on=t.dataset.aboutSection===section;
+    t.setAttribute('aria-selected',String(on));
+    t.setAttribute('aria-pressed',String(on));
+  });
+  document.querySelectorAll('#about .aboutnested-panel').forEach(p=>{p.hidden=p.dataset.aboutSection!==section;});
+  const lead=ABOUT_SECTION_LEADS[section];
+  if(lead)$('aboutLead').textContent=lead;
+  showAboutItem(item);
+}
+function showAboutItem(id){
+  document.querySelectorAll('#about .aboutbody section').forEach(s=>{s.hidden=s.dataset.lore!==id;});
+  document.querySelectorAll('#about .subtab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lore===id)));
+  document.querySelectorAll('#about .aboutnested-panel:not([hidden]) .tab[data-lore]').forEach(t=>{
+    const on=t.dataset.lore===id;
+    t.setAttribute('aria-selected',String(on));
+    t.setAttribute('aria-pressed',String(on));
+  });
+  const art=$('aboutArt');
+  if(art){const src=aboutArtSrc(id);art.src=encodeURI(src);art.alt='';}
+}
+function openAbout(){showAboutSection('chronicle');$('about').classList.add('open');}
 function applyAudio(restartBed){
   saveAudioPrefs();
   const finish=()=>{
@@ -4608,48 +4771,89 @@ function setPlayMode(mode){
 }
 function selectMode(id){
   selectedModeId=id;
-  document.querySelectorAll('#modeCards .pltile').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.mode===id)));
+  document.querySelectorAll('#modeCards .mode-card').forEach(card=>{
+    const on=!card.classList.contains('is-locked')&&card.dataset.mode===id;
+    card.setAttribute('aria-checked',String(on));
+    card.setAttribute('tabindex',on?'0':'-1');
+  });
   $('playGoErr').textContent='';
 }
-const TILE_MODE={normal:'crucible',gauntlet:'gauntlet',classic:'classic',conquest:'classic'};
+const MODE_CARD_KEY={normal:'crucible',gauntlet:'gauntlet',classic:'classic',conquest:'upcoming'};
+function lockModeCard(card){
+  const btn=card.querySelector('.js-cta');
+  card.classList.add('is-locked');
+  if(btn){btn.disabled=true;card.querySelector('.js-cta-text').textContent='Coming soon';}
+}
+function buildModeCard(m){
+  const key=MODE_CARD_KEY[m.id]||'crucible';
+  const card=$('tpl-mode-card').content.firstElementChild.cloneNode(true);
+  const titleId='mode-'+m.id+'-title';
+  card.classList.add('mode-'+key);
+  card.dataset.mode=m.id;
+  card.setAttribute('role','radio');
+  card.setAttribute('aria-labelledby',titleId);
+  card.style.setProperty('--mode-banner',MODE_BANNER[m.id]||MODE_BANNER.normal);
+  const title=card.querySelector('.js-slot-title');
+  title.id=titleId;
+  title.textContent=m.label;
+  card.querySelector('.js-slot-eyebrow').textContent=m.tagline||'';
+  card.querySelector('.js-slot-desc').textContent=m.desc;
+  const sigil=card.querySelector('.js-slot-sigil');
+  sigil.innerHTML=modeSigilMarkup(m.id);
+  sigil.querySelectorAll('img.mc-sigil-art').forEach(img=>{img.removeAttribute('height');});
+  card.querySelector('.js-cta-context').textContent=' for '+m.label;
+  if(!m.available){
+    lockModeCard(card);
+    card.setAttribute('aria-label',m.label+', coming soon');
+  }else{
+    card.setAttribute('aria-label',m.label+'. '+m.tagline+'. '+m.desc);
+    card.addEventListener('click',e=>{
+      if(e.target.closest('.mode-card-cta'))return;
+      selectMode(m.id);
+    });
+    const cta=card.querySelector('.mode-card-cta');
+    cta.addEventListener('click',e=>{
+      e.stopPropagation();
+      selectMode(m.id);
+      if(playMode==='local')setLocalStep('setup');
+      else createRoom(m.id,$('playGoErr'));
+    });
+  }
+  return card;
+}
+function modeCardIsPicked(){
+  return!!document.querySelector('#modeCards .mode-card[aria-checked="true"]');
+}
+function clearModeCardSelection(){
+  const cards=[...document.querySelectorAll('#modeCards .mode-card')];
+  let firstFocus=null;
+  cards.forEach(card=>{
+    card.setAttribute('aria-checked','false');
+    if(card.classList.contains('is-locked'))card.setAttribute('tabindex','-1');
+    else if(!firstFocus)firstFocus=card;
+    else card.setAttribute('tabindex','-1');
+  });
+  if(firstFocus)firstFocus.setAttribute('tabindex','0');
+}
 function renderModeCards(){
+  if(window.CorhavenCloth)CorhavenCloth.destroyAll();
   const box=$('modeCards');box.innerHTML='';
   const modes=MODES.MODES.filter(m=>!m.hidden);
-  if(!modes.some(m=>m.available&&m.id===selectedModeId)){
-    const first=modes.find(m=>m.available);
-    if(first)selectedModeId=first.id;
-  }
-  modes.forEach(m=>{
-    const b=document.createElement('button');
-    b.type='button';
-    b.className='tile tile--'+(TILE_MODE[m.id]||'crucible')+' pltile'+(m.available?'':' soon');
-    b.dataset.mode=m.id;
-    b.setAttribute('role','radio');
-    b.setAttribute('aria-checked',String(m.available&&m.id===selectedModeId));
-    b.innerHTML=`<img class="tile-art" alt="" decoding="async"><span class="tile-banner" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5z"/><path class="icon-cut" d="M7.5 14h9l-.9-5-2.4 2.1L12 7.5l-1.2 3.6-2.4-2.1z"/></svg></span><span class="tile-strip" aria-hidden="true"><span class="notch"></span></span><span class="tile-text"><span class="tile-eyebrow"></span><span class="tile-title"></span><span class="tile-desc"></span></span><span class="tile-lock"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1Zm2 0h4V5a2 2 0 0 0-4 0v2Z"/></svg>Coming soon</span>`;
-    b.querySelector('.tile-art').src='assets/modes/'+m.id+'.jpg';
-    b.querySelector('.tile-eyebrow').textContent=m.tagline||'';
-    b.querySelector('.tile-title').textContent=m.label;
-    b.querySelector('.tile-desc').textContent=m.desc;
-    if(!m.available){
-      b.disabled=true;
-      b.setAttribute('aria-disabled','true');
-      b.setAttribute('aria-label',m.label+', coming soon');
-    }else{
-      b.setAttribute('aria-label',m.label+'. '+m.tagline+'. '+m.desc);
-      b.onclick=()=>selectMode(m.id);
-    }
-    box.appendChild(b);
-  });
+  modes.forEach(m=>box.appendChild(buildModeCard(m)));
+  syncModeCardCtas();
+  clearModeCardSelection();
+  if(window.CorhavenCloth)CorhavenCloth.mountModeCards(box);
 }
 $('modeCards').addEventListener('keydown',e=>{
   if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'&&e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;
-  const list=[...e.currentTarget.querySelectorAll('.pltile:not(:disabled)')];
+  const list=[...e.currentTarget.querySelectorAll('.mode-card:not(.is-locked)')];
   const i=list.indexOf(document.activeElement);
   if(i<0)return;
   e.preventDefault();
   const prev=e.key==='ArrowLeft'||e.key==='ArrowUp';
-  list[(i+(prev?-1:1)+list.length)%list.length].focus();
+  const next=list[(i+(prev?-1:1)+list.length)%list.length];
+  selectMode(next.dataset.mode);
+  next.focus();
 });
 function createRoom(modeId,errEl){
   const opts=MODES.applyToRoomOpts(modeId);

@@ -1,5 +1,4 @@
-/* Button system. Tokens already on :root in the game stay there.
-   These only add what the components need, without replacing --font-display. */
+/* Button system — chrome only. Typography uses --font-sans / --font-cinder from assets/type.css. */
 :root {
     --screen: #050608;
     --fill: linear-gradient(90deg, var(--leather), var(--leather-2));
@@ -7,8 +6,6 @@
     --divider: rgba(154, 171, 188, .18);
     --glow: rgba(230, 237, 244, .45);
     --text-disabled: color-mix(in srgb, var(--parch-dim) 40%, var(--screen));
-    --font-ui: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
-    --font-tile: "Pirata One", Georgia, serif;
     --crucible: #dc742a;
     --gauntlet: #3bac98;
     --classic: #7d5e9e;
@@ -53,7 +50,7 @@
             border: 0;
             background: transparent;
             color: var(--parch-dim);
-            font: 600 1.25rem/1 var(--font-ui);
+            font: 600 1.25rem/1 var(--font-sans);
             text-align: left;
             white-space: nowrap;
             cursor: pointer;
@@ -107,7 +104,7 @@
             border-radius: 50%;
             background: var(--pip);
             color: var(--bone);
-            font: 800 .8rem/1 var(--font-ui);
+            font: 800 .8rem/1 var(--font-sans);
             letter-spacing: 0;
             box-shadow: 0 0 0 1px rgba(228, 231, 236, .25);
             animation: badge-pulse 1.8s ease-out infinite;
@@ -234,7 +231,7 @@
             border: 0;
             background: none;
             color: var(--parch-dim);
-            font: 700 .95rem/1 var(--font-ui);
+            font: 700 .95rem/1 var(--font-sans);
             letter-spacing: .08em;
             text-transform: uppercase;
             text-align: left;
@@ -309,7 +306,7 @@
             border-radius: 2px;
             background: none;
             color: var(--parch);
-            font: 700 var(--btn-font-size)/1 var(--font-ui);
+            font: 700 var(--btn-font-size)/1 var(--font-sans);
             letter-spacing: .12em;
             text-transform: uppercase;
             white-space: nowrap;
@@ -510,7 +507,7 @@
             border-left: 1px solid var(--edge);
             background: none;
             color: var(--parch-dim);
-            font: 600 .95rem/1 var(--font-ui);
+            font: 600 .95rem/1 var(--font-sans);
             letter-spacing: .06em;
             cursor: pointer;
             transition: background-color var(--motion) ease, color var(--motion) ease;
@@ -564,7 +561,7 @@
             border: 0;
             background: none;
             color: var(--parch-dim);
-            font: 600 1rem/1 var(--font-ui);
+            font: 600 1rem/1 var(--font-sans);
             text-align: left;
             white-space: nowrap;
             cursor: pointer;
@@ -664,7 +661,7 @@
 
         .tile-eyebrow {
             display: block;
-            font: 700 .78rem/1.2 var(--font-ui);
+            font: 700 .78rem/1.2 var(--font-sans);
             letter-spacing: .14em;
             text-transform: uppercase;
             color: var(--gold);
@@ -673,8 +670,9 @@
         .tile-title {
             display: block;
             margin-top: .2rem;
-            font: 400 2.3rem/1 var(--font-tile);
-            letter-spacing: .04em;
+            font: 400 2.3rem/1 var(--font-cinder);
+            letter-spacing: .08em;
+            text-transform: uppercase;
             color: var(--gold-bright);
         }
 
@@ -718,7 +716,7 @@
             align-items: center;
             justify-content: center;
             gap: .5rem;
-            font: 700 .95rem/1 var(--font-ui);
+            font: 700 .95rem/1 var(--font-sans);
             letter-spacing: .1em;
             text-transform: uppercase;
         }

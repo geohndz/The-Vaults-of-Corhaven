@@ -584,6 +584,24 @@ What made play harder: the pieces look alike, world events and banners move too 
 |---|------|-------------------|--------|
 | 04 | [2026-12-06-04-title-button-system-desktop.png](./screenshots/2026-12-06-04-title-button-system-desktop.png) | Title | **V1.12.94.** Play is a primary button. Tutorial and About are ghost. You and settings are steel icon buttons |
 | 05 | [2026-12-06-05-play-button-system-desktop.png](./screenshots/2026-12-06-05-play-button-system-desktop.png) | Play | **V1.12.94.** The tab bar carries a fill and a diamond notch. Mode tiles are grayscale, with a colored pennant, and the chosen tile opens its description |
+| 06 | [2026-12-06-06-play-libertinus-buttons-desktop.png](./screenshots/2026-12-06-06-play-libertinus-buttons-desktop.png) | Play | **V1.12.95.** Button-system chrome unchanged; labels use Libertinus Sans and Cinder instead of Barlow / Pirata One |
+
+## Session: 2026-12-06 — About journal layout
+
+**Trigger:** Match Play full-window overlay; add horizontal lore tabs, vertical nested entries, text column, and parchment art panel (journal-style).
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 07 | [2026-12-06-07-about-journal-layout-desktop.png](./screenshots/2026-12-06-07-about-journal-layout-desktop.png) | About Corhaven | **V1.12.96.** Same menu backdrop as Play. Top tabs for lore sections; left rail with nested kingdom and ruler lists; chronicle copy and castle art on the right |
+
+## Session: 2026-12-06 — Mode card system (Play)
+
+**Trigger:** Replace legacy `.tile` playlist with `card-system.html` mode cards; wire Canvas UI Cloth on flags with CSS sway fallback.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 08 | [2026-12-06-08-play-mode-cards-desktop.png](./screenshots/2026-12-06-08-play-mode-cards-desktop.png) | Play | **V1.12.97.** Rod, heraldic flag, mode art wash, Cinder titles, and in-card CTA; radiogroup selection with footer Create room |
+| 09 | [2026-12-06-09-play-mode-cards-banners-type-desktop.png](./screenshots/2026-12-06-09-play-mode-cards-banners-type-desktop.png) | Play modes | **V1.12.102.** Per-mode `general-1/2/3` ragged banners, centered Board Game sigils, flip-card type scale (small tags, large title, readable desc) |
 
 ---
 

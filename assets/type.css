@@ -415,7 +415,7 @@ body {
 
 .sheet h1,
 .gatecard h1,
-.aboutinner h1,
+#about .playhead h1,
 .joinside h1,
 .localside h1,
 .lobbyside h1,
@@ -527,7 +527,8 @@ body {
 .menu button,
 .seg button,
 .toggle button,
-.aboutnav button,
+#about .abouttabs .tab,
+#about .aboutnested-panel .subtab,
 #hintSheet p,
 #hintSheet h2,
 .lessonside p,

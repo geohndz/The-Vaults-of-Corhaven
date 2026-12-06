@@ -1,0 +1,388 @@
+/* Mode cards — Play overlay playlist (from card-system.html, wired to assets/modes/*.jpg) */
+
+#modeCards.playlist {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  justify-content: center;
+  align-content: start;
+  gap: clamp(1.25rem, 2vw, 2.5rem);
+  width: 100%;
+  min-height: 0;
+  margin: clamp(12px, 3vh, 36px) 0 0;
+  padding-top: 0.6rem;
+  perspective: none;
+}
+
+#modeCards.playlist .mode-card {
+  width: 100%;
+  max-width: 17.5rem;
+  justify-self: center;
+}
+
+.mode-card {
+  --mode-color: var(--leather-2);
+  --card-tint-opacity: 0.3;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  aspect-ratio: 2 / 3.1;
+  padding: 0 1.3rem 1.3rem;
+  border: 1px solid var(--edge);
+  background: linear-gradient(180deg, var(--leather) 0%, var(--iron) 45%, var(--screen) 100%);
+  color: var(--parch);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--motion) ease, box-shadow var(--motion) ease, transform 260ms var(--ease-out);
+}
+
+.mode-card.is-locked { cursor: default; }
+
+.mode-card-art-clip {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mode-card-art {
+  position: absolute;
+  inset: 0;
+  background: var(--art, none) center / cover no-repeat;
+  filter: grayscale(1) brightness(0.75) contrast(1.05);
+  opacity: 0.26;
+  -webkit-mask-image: linear-gradient(180deg, transparent 20%, #000 75%);
+  mask-image: linear-gradient(180deg, transparent 20%, #000 75%);
+  transform: scale(1.02);
+  transition: opacity 400ms ease, transform 700ms var(--ease-out);
+}
+
+.mode-card-tint {
+  position: absolute;
+  inset: 0;
+  background: var(--mode-color);
+  mix-blend-mode: color;
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+.mode-card-rod {
+  position: absolute;
+  top: -7px;
+  left: -10px;
+  right: -10px;
+  z-index: 2;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 45%, var(--leather-2) 100%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6);
+}
+
+.mode-card-rod::before,
+.mode-card-rod::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  background: var(--gold);
+  border: 1.5px solid var(--gold-bright);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.mode-card-rod::before { left: -7px; }
+.mode-card-rod::after { right: -7px; }
+
+.mode-card-rod .notch {
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  margin: -8px 0 0 -8px;
+  transform: rotate(45deg) scale(0.8);
+  transition: transform 280ms var(--ease-pop), box-shadow var(--motion) ease;
+}
+
+.mode-card-flag {
+  --mode-cloth: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--mode-color) 85%, #fff) 0%,
+    var(--mode-color) 40%,
+    color-mix(in srgb, var(--mode-color) 60%, #000) 100%
+  );
+  --mode-sigil-h: clamp(40px, 12.5cqw, 52px);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: start center;
+  align-content: start;
+  justify-items: center;
+  width: 46%;
+  max-width: 96px;
+  aspect-ratio: 63 / 103;
+  margin-top: -2px;
+  padding: clamp(16px, 2vh, 24px) 0 22px;
+  box-sizing: border-box;
+  container-type: inline-size;
+  transform-origin: 50% 0;
+  transition: transform 500ms var(--ease-out), filter var(--motion) ease;
+}
+
+.mode-card-banner {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--mode-cloth);
+  -webkit-mask: var(--mode-banner) center top / contain no-repeat;
+  mask: var(--mode-banner) center top / contain no-repeat;
+}
+
+.mode-card-banner::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--mode-cloth);
+  -webkit-mask: var(--mode-banner) center / calc(100% - 20px) calc(100% - 20px) no-repeat;
+  mask: var(--mode-banner) center / calc(100% - 20px) calc(100% - 20px) no-repeat;
+  filter: url(#ink-banner);
+}
+
+.mode-card-sigil {
+  position: absolute;
+  z-index: 1;
+  top: 34%;
+  left: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 72%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.mode-card-sigil .mc-sigil-art,
+.mode-card-sigil svg {
+  display: block;
+  height: var(--mode-sigil-h);
+  width: auto;
+  max-width: 72%;
+  margin: 0;
+  color: #f2f5f8;
+  object-fit: contain;
+}
+
+.mode-card-flag--cloth {
+  clip-path: none;
+  background: none;
+  padding-bottom: 0;
+  overflow: visible;
+}
+
+.mode-card-flag--cloth .cloth-source {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mode-card-flag--cloth .cloth-output {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mode-card-flag-surface {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 63 / 103;
+  display: grid;
+  place-items: start center;
+  justify-items: center;
+  align-content: start;
+  padding: clamp(16px, 2vh, 24px) 0 22px;
+  overflow: hidden;
+}
+
+.mode-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  margin-top: 1rem;
+  padding-inline: 0.35rem;
+}
+
+.mode-card-eyebrow {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(10px, 0.78vw, 13px);
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.mode-card-title {
+  margin: 0;
+  font-family: var(--font-cinder);
+  font-weight: 400;
+  font-size: clamp(42px, 3.6vw, 62px);
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: var(--gold-bright);
+}
+
+.mode-card-divider {
+  position: relative;
+  width: 72%;
+  height: 1px;
+  margin: 0.15rem 0 0.45rem;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.mode-card-divider::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  background: var(--screen);
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+  transition: background-color var(--motion) ease, border-color var(--motion) ease;
+}
+
+.mode-card-desc {
+  margin: 0;
+  max-width: 28ch;
+  font-family: var(--font-serif, var(--font-sans));
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(18px, 1.55vw, 26px);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--parch-dim);
+  transition: color var(--motion) ease;
+}
+
+.mode-card-cta {
+  width: 100%;
+  margin-top: auto;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 260ms ease,
+    transform 420ms var(--ease-out),
+    border-color var(--motion) ease,
+    background-color var(--motion) ease,
+    color var(--motion) ease,
+    box-shadow var(--motion) ease;
+}
+
+.mode-card:not(.is-locked):is(:hover, :focus-within, .is-open, [aria-checked="true"]) {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 30px -8px var(--glow);
+  transform: translateY(-4px);
+}
+
+.mode-card:not(.is-locked):is(:hover, :focus-within, .is-open, [aria-checked="true"]) .mode-card-art {
+  opacity: 0.45;
+  transform: scale(1.1);
+}
+
+.mode-card:not(.is-locked):is(:hover, :focus-within, .is-open, [aria-checked="true"]) .mode-card-tint {
+  opacity: var(--card-tint-opacity);
+}
+
+.mode-card:not(.is-locked):is(:hover, :focus-within, .is-open, [aria-checked="true"]) .mode-card-rod .notch {
+  transform: rotate(45deg) scale(1.15);
+  box-shadow: 0 0 14px rgba(230, 237, 244, 0.7);
+}
+
+.mode-card:not(.is-locked):is(:hover, :focus-within, .is-open, [aria-checked="true"]) .mode-card-flag:not(.mode-card-flag--cloth) {
+  animation: card-flag-sway 2.6s ease-in-out infinite;
+}
+
+.mode-card:not(.is-locked):is(:hover, :focus-within, .is-open, [aria-checked="true"]) .mode-card-divider::after {
+  background: var(--gold-bright);
+  border-color: var(--gold-bright);
+}
+
+.mode-card:not(.is-locked):is(:hover, :focus-within, .is-open, [aria-checked="true"]) .mode-card-desc {
+  color: var(--parch);
+}
+
+.mode-card:not(.is-locked):is(:hover, :focus-within, .is-open, [aria-checked="true"]) .mode-card-cta {
+  border-color: var(--gold-bright);
+  background: var(--fill);
+  color: var(--gold-bright);
+  opacity: 1;
+  transform: none;
+  transition-delay: 60ms;
+}
+
+.mode-card:not(.is-locked):active { transform: translateY(-1px); }
+
+.mode-card.is-locked .mode-card-flag { filter: grayscale(1) brightness(0.55); }
+.mode-card.is-locked .mode-card-desc { opacity: 0.45; }
+.mode-card.is-locked .mode-card-art { opacity: 0.12; }
+
+.mode-card.is-locked .mode-card-cta {
+  opacity: 1;
+  transform: none;
+}
+
+.mode-card:focus-visible {
+  outline: 3px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+@keyframes card-flag-sway {
+  0%, 100% { transform: rotate(0deg) scaleY(1.04); }
+  25% { transform: rotate(1.6deg) scaleY(1.06); }
+  75% { transform: rotate(-1.6deg) scaleY(1.03); }
+}
+
+.mode-card.mode-crucible { --mode-color: var(--crucible); --mode-banner: url("banners/general-1.svg"); --art: url("modes/normal.jpg"); }
+.mode-card.mode-gauntlet { --mode-color: var(--gauntlet); --mode-banner: url("banners/general-2.svg"); --art: url("modes/gauntlet.jpg"); }
+.mode-card.mode-classic { --mode-color: var(--classic); --mode-banner: url("banners/general-3.svg"); --art: url("modes/classic.jpg"); }
+.mode-card.mode-upcoming { --mode-color: var(--leather-2); --mode-banner: url("banners/general-1.svg"); --art: url("modes/conquest.jpg"); }
+
+@media (max-width: 640px) {
+  #modeCards.playlist {
+    flex: none;
+    grid-template-columns: minmax(0, 20rem);
+    justify-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode-card,
+  .mode-card *,
+  .mode-card::before,
+  .mode-card::after,
+  .mode-card-rod::before,
+  .mode-card-rod::after,
+  .mode-card-divider::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}

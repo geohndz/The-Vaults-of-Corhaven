@@ -60,7 +60,7 @@ v3/
 └── .cursor/rules/                Project rules for the agent (versioning, no cards, case-study captures)
 ```
 
-`The Vaults of Corhaven_files/` also holds `saved_resource.html`, `saved_resource(1).html` and `frame-shell-*.js`. These came from saving the page out of a browser and nothing loads them.
+`The Vaults of Corhaven_files/` vendors **three.js**, **OrbitControls**, and **cannon.js** for the board and dice. Keep that folder; do not treat it as disposable cache.
 
 ## The game file
 
