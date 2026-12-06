@@ -555,6 +555,36 @@ What made play harder: the pieces look alike, world events and banners move too 
 | 03 | [2026-12-02-03-lobby-banner-mobile.png](./screenshots/2026-12-02-03-lobby-banner-mobile.png) | Choose a kingdom | **V1.12.90.** The mode banner hangs in the middle of the screen, with the mode name on the left and the room code on the right |
 | 04 | [2026-12-02-04-toast-banner-desktop.png](./screenshots/2026-12-02-04-toast-banner-desktop.png) | Notification banner | **V1.12.91.** The star is gone. The line under the title is smaller than the title |
 
+## Session: 2026-12-06 — Grunge off the cards
+
+**Trigger:** Remove the grunge texture from the UI.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 01 | [2026-12-06-01-mode-cards-no-grunge-desktop.png](./screenshots/2026-12-06-01-mode-cards-no-grunge-desktop.png) | Play, mode cards | **V1.12.92.** The grain overlay is gone from the mode cards, the kingdom cards, and the player banner. The banners stay a flat cloth |
+
+## Session: 2026-12-06 — Playlist Play, solid buttons
+
+**Trigger:** Replace the brush stroke on buttons with a solid rectangle, and lay Play out as a playlist.
+
+**Environment:** Local static server.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 02 | [2026-12-06-02-play-playlist-desktop.png](./screenshots/2026-12-06-02-play-playlist-desktop.png) | Play | **V1.12.93.** Online, Local, and Join are a tab bar. Crucible, Gauntlet, and Classic are a row of art tiles. The chosen tile has a gold edge and its description. Create room is a solid button |
+| 03 | [2026-12-06-03-title-buttons-desktop.png](./screenshots/2026-12-06-03-title-buttons-desktop.png) | Title | **V1.12.93.** Play, Tutorial, and About are plain labels. The brush stroke is gone |
+
+## Session: 2026-12-06 — Button system
+
+**Trigger:** Follow the steel button system: gradient fill, steel edge, diamond notch.
+
+**Environment:** Local static server.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 04 | [2026-12-06-04-title-button-system-desktop.png](./screenshots/2026-12-06-04-title-button-system-desktop.png) | Title | **V1.12.94.** Play is a primary button. Tutorial and About are ghost. You and settings are steel icon buttons |
+| 05 | [2026-12-06-05-play-button-system-desktop.png](./screenshots/2026-12-06-05-play-button-system-desktop.png) | Play | **V1.12.94.** The tab bar carries a fill and a diamond notch. Mode tiles are grayscale, with a colored pennant, and the chosen tile opens its description |
+
 ---
 
 ## How new entries get added
