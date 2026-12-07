@@ -240,6 +240,7 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 .keytag{display:inline-flex;align-items:center;justify-content:center;min-width:1.55rem;height:1.55rem;padding:0 .38rem;border-radius:5px;background:linear-gradient(180deg,#f7f9fb,#c5ced8);color:#1a212b;font-family:var(--font-sans);font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 4px rgba(0,0,0,.55);pointer-events:none;user-select:none}
 .keytag.ps{width:1.7rem;height:1.7rem;padding:3px;border-radius:50%;background:#14181e;color:#f4f7fb;border:1.5px solid #d5dee8;box-shadow:0 2px 4px rgba(0,0,0,.55)}
 .keytag.ps.sq{border-radius:5px}
+.keytag.ps.wide{width:auto;min-width:2rem;padding:0 .42rem;border-radius:999px;font-size:10px;letter-spacing:.02em}
 .keytag.ps svg{display:block;width:100%;height:100%}
 .keytag.dim{opacity:.38}
 .keytag[hidden]{display:none !important}
@@ -1138,7 +1139,7 @@ body.at-lesson #hintDock{z-index:21}
     <p><strong>Mist.</strong> After every third round, Mist covers the board for one round. You can always see your own troops. Enemy troops on the road are hidden unless they're on or next to a square with one of your troops, and move previews won't reveal them.</p>
     <p><strong>Classic.</strong> Classic matches have no Mist and no Fate Cards. The board is plain, with no castles, treasure or ruins, and shrines are the grey squares with a star. Every other rule is the same.</p>
     <p><strong>Conquest.</strong> Conquest has no vault, Mist, Fate Cards or phalanxes. The passages are closed, so troops keep circling the road. Shrines are the grey squares with a star. Landing on a square captures every enemy troop there, unless it's a shrine or a gate. When a troop leaves your keep and another of your troops is on the gate, the troop on the gate moves one square ahead. A captured troop joins your keep and marches for you, and it wears a band in its first kingdom's color. A kingdom falls when it holds none of its four original troops. Any troops it still has join the kingdom that captured the last one. The last kingdom remaining wins.</p>
-    <p>Keyboard: Space rolls the dice, the Left and Right arrows choose a die, and 1 to 4 move a troop. On a menu, the arrow keys move, Enter confirms, and Esc goes back. A connected PlayStation controller uses Cross to roll or confirm, Circle to go back, the D-pad to move, and Square, Triangle, Circle, and Cross for troops 1 to 4.</p>
+    <p>Keyboard: Space rolls the dice, the Left and Right arrows choose a die, and 1 to 4 move a troop. On a menu, the arrow keys move, Enter confirms, and Esc goes back. Up on a peeking hand opens your Fate Cards. A connected PlayStation controller uses Cross to roll or confirm, Circle to go back, and the D-pad to move. L1 and R1 change the tabs. The right stick turns the board and the left stick zooms. Options opens the menu and Create opens settings. Square, Triangle, Circle, and Cross move troops 1 to 4.</p>
     <button class="btn btn--primary primary" id="btnRulesClose" type="button">Close</button>
   </div>
 </div>
@@ -1450,7 +1451,7 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./lib/rules.js?v=copy1"></script>
 <script src="./lib/siege-fx.js?v=siege21"></script>
 <script src="./lib/smoke-embers.js?v=5"></script>
-<script src="./lib/fate-view.js?v=fate15"></script>
+<script src="./lib/fate-view.js?v=fate16"></script>
 <script src="./lib/game-modes.js?v=copy1"></script>
 <script src="./lib/player-profile.js?v=ia1"></script>
 <script src="./lib/cloth.js?v=3"></script>
@@ -1458,7 +1459,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.14.0';
+const GAME_VERSION='1.15.0';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -3104,9 +3105,9 @@ const PS_GLYPH={
   up:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 13.8 12 9.2l3.8 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   down:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 10.2 12 14.8l3.8-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
-const KEY_WORD={roll:'Space',choose:'Enter',back:'Esc',left:'Left arrow',right:'Right arrow',up:'Up arrow',down:'Down arrow',1:'1',2:'2',3:'3',4:'4'};
-const PS_WORD={roll:'Cross',choose:'Cross',back:'Circle',left:'D-pad left',right:'D-pad right',up:'D-pad up',down:'D-pad down',1:'Square',2:'Triangle',3:'Circle',4:'Cross'};
-const PAD_WORD={roll:'A',choose:'A',back:'B',left:'D-pad left',right:'D-pad right',up:'D-pad up',down:'D-pad down',1:'X',2:'Y',3:'B',4:'A'};
+const KEY_WORD={roll:'Space',choose:'Enter',back:'Esc',left:'Left arrow',right:'Right arrow',up:'Up arrow',down:'Down arrow',l1:'L1',r1:'R1',1:'1',2:'2',3:'3',4:'4'};
+const PS_WORD={roll:'Cross',choose:'Cross',back:'Circle',left:'D-pad left',right:'D-pad right',up:'D-pad up',down:'D-pad down',l1:'L1',r1:'R1',1:'Square',2:'Triangle',3:'Circle',4:'Cross'};
+const PAD_WORD={roll:'A',choose:'A',back:'B',left:'D-pad left',right:'D-pad right',up:'D-pad up',down:'D-pad down',l1:'LB',r1:'RB',1:'X',2:'Y',3:'B',4:'A'};
 const PS_SHAPE={roll:'cross',choose:'cross',back:'circle',left:'left',right:'right',up:'up',down:'down',1:'square',2:'triangle',3:'circle',4:'cross'};
 const KEY_FACE={roll:'Space',choose:'Enter',back:'Esc',left:'←',right:'→',up:'↑',down:'↓',1:'1',2:'2',3:'3',4:'4'};
 const PAD_FACE={roll:'A',choose:'A',back:'B',left:'←',right:'→',up:'↑',down:'↓',1:'X',2:'Y',3:'B',4:'A'};
@@ -3117,10 +3118,12 @@ function showKeyTags(){
 function keyWord(name){return (padKind==='ps'?PS_WORD:padKind==='pad'?PAD_WORD:KEY_WORD)[name]||'';}
 function keyTag(name){
   const el=document.createElement('span');
-  el.className='keytag'+(padKind==='ps'?' ps':'')+(padKind==='ps'&&PS_SHAPE[name]==='square'?' sq':'');
+  const shoulder=name==='l1'||name==='r1';
+  el.className='keytag'+(padKind==='ps'?' ps':'')+(padKind==='ps'&&PS_SHAPE[name]==='square'?' sq':'')+(shoulder?' wide':'');
   el.setAttribute('aria-hidden','true');
   el.title=keyWord(name);
-  if(padKind==='ps')el.innerHTML=PS_GLYPH[PS_SHAPE[name]]||'';
+  if(shoulder)el.textContent=padKind==='pad'?(name==='l1'?'LB':'RB'):(name==='l1'?'L1':'R1');
+  else if(padKind==='ps'&&PS_GLYPH[PS_SHAPE[name]])el.innerHTML=PS_GLYPH[PS_SHAPE[name]];
   else el.textContent=(padKind==='pad'?PAD_FACE:KEY_FACE)[name]||String(name);
   return el;
 }
@@ -6007,6 +6010,7 @@ window.addEventListener('keydown',e=>{
     }
     if(e.key==='Escape'&&backMenu()){e.preventDefault();return;}
   }
+  if(!typing&&fateView&&fateView.pad&&fateKeys(e))return;
   if(typing)return;
   if((e.code==='Space'||e.key==='Enter')&&(S.phase==='roll'||S.phase==='orderRoll')){e.preventDefault();pressRoll();return;}
   if(S.phase==='decree'){const n=parseInt(e.key,10);if(n>=1&&n<=4)doTroop(n);return;}
@@ -6131,7 +6135,8 @@ function paintMenuKeys(){
   box.hidden=!show;
   if(!show){box.dataset.sig='';return;}
   const back=root.id==='menu'||!!MENU_BACK[root.id];
-  const sig=padKind+'|'+root.id+'|'+(back?1:0);
+  const tabs=(padKind==='ps'||padKind==='pad')&&!!visibleTabs(root);
+  const sig=padKind+'|'+root.id+'|'+(back?1:0)+'|'+(tabs?1:0);
   if(box.dataset.sig===sig)return;
   box.dataset.sig=sig;
   box.replaceChildren();
@@ -6144,12 +6149,126 @@ function paintMenuKeys(){
   add(['up','down','left','right'],'Move');
   add(['choose'],'Choose');
   if(back)add(['back'],'Back');
+  if(tabs)add(['l1','r1'],'Tabs');
 }
 function holdMenu(dir){
   const now=performance.now();
   if(!dir){padHold='';return;}
   if(padHold!==dir){padHold=dir;padHoldNext=now+420;moveMenu(dir);return;}
   if(now>=padHoldNext){padHoldNext=now+150;moveMenu(dir);}
+}
+function visibleTabs(root){
+  const lists=[...root.querySelectorAll('[role="tablist"]')];
+  for(const list of lists){
+    const tabs=[...list.querySelectorAll('[role="tab"]')].filter(el=>{
+      if(el.disabled||el.hidden||el.closest('[hidden]'))return false;
+      const s=getComputedStyle(el);
+      if(s.display==='none'||s.visibility==='hidden')return false;
+      const r=el.getBoundingClientRect();
+      return r.width>1&&r.height>1;
+    });
+    if(tabs.length>1)return tabs;
+  }
+  return null;
+}
+function shiftTab(dir){
+  const root=menuRoot();if(!root)return false;
+  const tabs=visibleTabs(root);if(!tabs)return false;
+  let i=tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');
+  if(i<0)i=Math.max(0,tabs.indexOf(document.activeElement));
+  const next=tabs[(i+dir+tabs.length)%tabs.length];
+  focusMenu(next);
+  next.click();
+  return true;
+}
+function fieldFocus(){
+  const ae=document.activeElement;
+  return !!(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.isContentEditable));
+}
+function toggleOptions(){
+  if($('settings').classList.contains('open'))return;
+  setMenu(menu.hidden);
+}
+function openGear(){
+  if($('settings').classList.contains('open')){$('settings').classList.remove('open');return;}
+  if(typeof menu!=='undefined'&&menu&&!menu.hidden)setMenu(false);
+  $('btnGear').click();
+}
+function fateKeys(e){
+  const pad=fateView.pad;
+  if(pad.open()){
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();pad.move(-1);return true;}
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();pad.move(1);return true;}
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();pad.confirm();return true;}
+    if(e.key==='Escape'&&pad.back()){e.preventDefault();return true;}
+    return false;
+  }
+  if(!pad.peeking())return false;
+  if(!pad.armed()&&(e.key==='ArrowUp'||e.key==='ArrowDown'||e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();pad.arm();return true;}
+  if(!pad.armed())return false;
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();pad.move(-1);return true;}
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();pad.move(1);return true;}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();pad.confirm();return true;}
+  if(e.key==='Escape'){e.preventDefault();pad.back();return true;}
+  return false;
+}
+const camOffset=new THREE.Vector3(),camSph=new THREE.Spherical();
+function nudgeCamera(yaw,pitch,dolly){
+  if(!controls)return;
+  camOffset.copy(camera.position).sub(controls.target);
+  camSph.setFromVector3(camOffset);
+  camSph.theta-=yaw;
+  const maxP=controls.maxPolarAngle||1.2;
+  camSph.phi=Math.max(0.2,Math.min(maxP,camSph.phi-pitch));
+  const minD=controls.minDistance||7,maxD=controls.maxDistance||42;
+  camSph.radius=Math.max(minD,Math.min(maxD,camSph.radius*dolly));
+  camOffset.setFromSpherical(camSph);
+  camera.position.copy(controls.target).add(camOffset);
+  camera.lookAt(controls.target);
+}
+function boardFree(){
+  if(renderer.xr&&renderer.xr.isPresenting)return false;
+  if(!controls)return false;
+  if(menuRoot())return false;
+  if(fateView&&fateView.pad&&(fateView.pad.open()||fateView.pad.armed()))return false;
+  const title=$('title');
+  if(title&&title.classList.contains('open'))return false;
+  return true;
+}
+function stickCamera(gp){
+  if(!boardFree())return;
+  const ax=gp.axes||[];
+  const dead=v=>Math.abs(v)<0.18?0:v;
+  const ly=dead(ax.length>1?ax[1]:0);
+  const rx=dead(ax.length>2?ax[2]:0);
+  const ry=dead(ax.length>3?ax[3]:0);
+  if(!ly&&!rx&&!ry)return;
+  nudgeCamera(rx*0.045,ry*0.028,1+ly*0.02);
+}
+function pollFate(gp,edge){
+  const pad=fateView&&fateView.pad;
+  if(!pad)return false;
+  const ax=gp.axes&&gp.axes.length?gp.axes[0]:0;
+  const stick=ax<-0.55?-1:ax>0.55?1:0;
+  if(pad.open()){
+    if(edge(0))pad.confirm();
+    else if(edge(1))pad.back();
+    let dir=edge(14)||edge(12)?-1:edge(15)||edge(13)?1:0;
+    if(!dir&&stick&&stick!==padStick)dir=stick;
+    if(dir)pad.move(dir);
+    return true;
+  }
+  if(!pad.peeking())return false;
+  if(!pad.armed()){
+    if(edge(12)||edge(13)||edge(14)||edge(15)){pad.arm();return true;}
+    return false;
+  }
+  if(edge(0))pad.confirm();
+  else if(edge(1))pad.back();
+  else if(edge(14)||edge(12))pad.move(-1);
+  else if(edge(15)||edge(13))pad.move(1);
+  else if(stick&&stick!==padStick)pad.move(stick);
+  return true;
 }
 function pollPad(gp){
   const btns=[];
@@ -6160,15 +6279,25 @@ function pollPad(gp){
   const stickX=ax<-0.55?-1:ax>0.55?1:0;
   const stickY=ay<-0.55?-1:ay>0.55?1:0;
   const mapped=gp.mapping==='standard'||gp.mapping==='';
+  const typing=fieldFocus();
+  if(mapped){
+    if(edge(9))toggleOptions();
+    else if(edge(8))openGear();
+  }
   if(mapped&&menuRoot()){
-    if(edge(0))pressMenu();
+    if(edge(4))shiftTab(-1);
+    else if(edge(5))shiftTab(1);
+    else if(edge(0))pressMenu();
     else if(edge(1))backMenu();
-    const held=btns[12]?'up':btns[13]?'down':btns[14]?'left':btns[15]?'right':stickY<0?'up':stickY>0?'down':stickX<0?'left':stickX>0?'right':'';
+    const shoulder=btns[4]||btns[5];
+    const held=shoulder?'':btns[12]?'up':btns[13]?'down':btns[14]?'left':btns[15]?'right':stickY<0?'up':stickY>0?'down':stickX<0?'left':stickX>0?'right':'';
     holdMenu(held);
     padButtons=btns;padStick=stickX;
     return;
   }
   padHold='';
+  if(mapped&&!typing&&pollFate(gp,edge)){padButtons=btns;padStick=stickX;return;}
+  if(mapped&&!typing)stickCamera(gp);
   if(!inputBlocked()&&mapped){
     if(edge(0)&&(S.phase==='roll'||S.phase==='orderRoll'))pressRoll();
     else if(edge(2))doTroop(1);

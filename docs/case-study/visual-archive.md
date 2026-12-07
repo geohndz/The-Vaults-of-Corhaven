@@ -671,6 +671,16 @@ What made play harder: the pieces look alike, world events and banners move too 
 | 02 | [2026-12-07-02-menu-key-legend-desktop.png](./screenshots/2026-12-07-02-menu-key-legend-desktop.png) | Play modes | **V1.14.0.** Arrow keys, Enter, and Esc sit under the cards |
 | 03 | [2026-12-07-03-menu-playstation-legend-desktop.png](./screenshots/2026-12-07-03-menu-playstation-legend-desktop.png) | Play modes | Same legend switches to D-pad, Cross, and Circle when a controller is connected |
 
+## Session: 2026-12-07 — Fate Done uses the button system
+
+**Trigger:** The Done control on a Fate Card was unstyled type, and the controller could not open the cards, the menu, or settings.
+
+**Environment:** Local static server, 1440×900.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 04 | [2026-12-07-04-fate-done-button-desktop.png](./screenshots/2026-12-07-04-fate-done-button-desktop.png) | Fate Cards | **V1.15.0.** Done is a primary button, centered under the prompt |
+
 ---
 
 ## How new entries get added
