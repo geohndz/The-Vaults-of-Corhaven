@@ -38,8 +38,8 @@
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
 <link href="assets/type.css?v=1.8.35" rel="stylesheet">
-<link href="assets/button-system.css?v=3" rel="stylesheet">
-<link href="assets/card-system.css?v=11" rel="stylesheet">
+<link href="assets/button-system.css?v=4" rel="stylesheet">
+<link href="assets/card-system.css?v=12" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -327,6 +327,7 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 #play .playhead{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 #play .playhead h1,#about .playhead h1{margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(40px,4.6vw,72px);line-height:.92;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
 #play .playlead,#about .playlead{margin:0;font-family:var(--font-serif,var(--font-sans));font-size:clamp(15px,1.05vw,18px);line-height:1.35;color:var(--parch);text-shadow:0 1px 2px rgba(0,0,0,.85)}
+#play #playLead{display:flex;align-items:center;justify-content:center;height:calc(1.3 * clamp(calc(64px * 0.85), calc(64 * 100vw / 1920), calc(64px * 1.25)));margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(34px,3.4vw,58px);line-height:1;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
 .playtabs{justify-content:center;margin-top:6px;padding-bottom:14px}
 #play .playmain,#about .playmain{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;min-height:0;padding:clamp(16px,2.4vh,28px) 0 8px}
 #play.join .openrooms{align-self:center;width:min(720px,100%)}
@@ -338,7 +339,7 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 #play .openrooms h2{font-size:clamp(22px,1.6vw,30px)}
 .modecards{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:clamp(22px,1.8vw,32px);width:100%;max-width:720px;perspective:1800px}
 #play.local.local-setup #seats{max-width:960px;gap:clamp(26px,2vw,40px)}
-#modeCards.playlist{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-content:stretch;gap:clamp(12px,1.6vw,28px);width:100%;height:100%;min-height:0;margin:0;perspective:none}
+#modeCards.playlist{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-content:stretch;gap:clamp(28px,3.2vw,56px);width:100%;height:100%;min-height:0;margin:0;perspective:none}
 .modecard{--mc:#DC742A;--mc-shadow:0 4px 18px rgba(0,0,0,.24),0 16px 42px rgba(0,0,0,.26),0 32px 80px rgba(0,0,0,.18);--mc-shadow-hover:0 4px 18px rgba(0,0,0,.24),0 16px 42px rgba(0,0,0,.26),0 32px 80px rgba(0,0,0,.18),0 0 52px 14px color-mix(in srgb,var(--mc) 26%,transparent);position:relative;min-width:0;min-height:0}
 .mc-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,.8,.24,1);will-change:transform}
 .modecard.flipped .mc-inner{transform:rotateY(180deg)}
@@ -408,7 +409,7 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 #play.local.local-setup #seats{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}
 #play.local.local-setup #seats[data-n="3"] .kseat:first-child{grid-column:1 / -1}
 #play.local.local-setup .roommode{text-align:center}
-.localcount{display:flex;flex:none;align-self:center;width:min(280px,80%);margin:0;overflow:visible}
+.localcount{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;flex:none;align-self:center;width:max-content;max-width:100%;margin:0;overflow:visible}
 .kseat .toggle button{font-family:var(--font-display);font-weight:400;letter-spacing:.08em;text-transform:uppercase}
 #play:not(.local-setup) .localcount,#play:not(.local-setup) #btnPlayStart,#play:not(.local-setup) #btnXRSetup{display:none}
 .kseat .mc-face{background:none;transform-style:flat}
@@ -715,7 +716,7 @@ body.at-lesson #hintDock{z-index:21}
   #play .playmain{padding:12px 0 8px}
   #play .playmodes{flex:none;height:auto}
   #modeCards.playlist{flex:none;height:auto;grid-template-columns:1fr;grid-template-rows:none;align-content:start}
-  #play .playmodes>h2,#play.local.local-setup .localseats>h2{height:auto;font-size:24px}
+  #play .playmodes>h2,#play.local.local-setup .localseats>h2,#play #playLead{height:auto;font-size:24px}
   #play .playmodes,#play.local.local-setup .localseats{gap:12px}
   #play.local.local-setup #seats{gap:12px;max-width:none}
   #play #playFoot{flex-wrap:wrap;gap:12px 16px;padding:8px 0 0}
@@ -739,7 +740,7 @@ body.at-lesson #hintDock{z-index:21}
   .kseat .toggle button{min-width:0;min-height:36px;padding:8px 10px;font-size:13px}
   #play.local.local-setup .localseats #btnPlayStart{align-self:center;margin-top:0}
   #play.local.local-setup .localseats::after{content:none}
-  #play.local.local-setup .localseats .localcount{width:min(180px,56%)}
+  #play.local.local-setup .localseats .localcount{width:max-content;max-width:100%}
   #play.local.local-setup .localseats .localcount button{min-height:40px;padding:10px 0;font-size:16px}
   #profile .join{grid-template-columns:minmax(0,1fr)}
   #profile .sheet::before{width:100%}
@@ -957,12 +958,12 @@ body.at-lesson #hintDock{z-index:21}
     <div class="playlayout">
       <header class="playhead">
         <h1 id="playTitle">Play</h1>
-        <p class="playlead" id="playLead">Choose a game mode</p>
         <div class="tab-group tab-group--horizontal playtabs" role="tablist" aria-label="How to play">
           <button class="tab" type="button" id="btnPlayOnline" role="tab" aria-selected="true" aria-pressed="true" aria-controls="modeCards"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Online</span><span class="notch" aria-hidden="true"></span></button>
           <button class="tab" type="button" id="btnPlayLocal" role="tab" aria-selected="false" aria-pressed="false" aria-controls="modeCards"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Local game</span><span class="notch" aria-hidden="true"></span></button>
           <button class="tab" type="button" id="btnPlayJoin" role="tab" aria-selected="false" aria-pressed="false" aria-controls="openRooms"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Join room</span><span class="notch" aria-hidden="true"></span></button>
         </div>
+        <p class="playlead" id="playLead">Choose a game mode</p>
       </header>
       <div class="playmain">
         <section class="playmodes" aria-labelledby="modeCardsTitle">
@@ -985,9 +986,9 @@ body.at-lesson #hintDock{z-index:21}
           <h2 id="localSeatsTitle"></h2>
           <div class="modecards" id="seats" data-n="4"></div>
           <div class="segmented localcount" id="countSeg" role="radiogroup" aria-label="How many players">
-            <button class="segment" role="radio" data-n="2" aria-checked="false">2<span class="notch" aria-hidden="true"></span></button>
-            <button class="segment" role="radio" data-n="3" aria-checked="false">3<span class="notch" aria-hidden="true"></span></button>
-            <button class="segment" role="radio" data-n="4" aria-checked="true">4<span class="notch" aria-hidden="true"></span></button>
+            <button class="segment" role="radio" data-n="2" aria-checked="false">2 players<span class="notch" aria-hidden="true"></span></button>
+            <button class="segment" role="radio" data-n="3" aria-checked="false">3 players<span class="notch" aria-hidden="true"></span></button>
+            <button class="segment" role="radio" data-n="4" aria-checked="true">4 players<span class="notch" aria-hidden="true"></span></button>
           </div>
         </section>
       </div>
@@ -1284,7 +1285,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.12.106';
+const GAME_VERSION='1.12.107';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';

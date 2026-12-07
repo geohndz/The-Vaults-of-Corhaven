@@ -604,6 +604,7 @@ What made play harder: the pieces look alike, world events and banners move too 
 | 09 | [2026-12-06-09-play-mode-cards-banners-type-desktop.png](./screenshots/2026-12-06-09-play-mode-cards-banners-type-desktop.png) | Play modes | **V1.12.102.** Per-mode `general-1/2/3` ragged banners, centered Board Game sigils, flip-card type scale (small tags, large title, readable desc) |
 | 10 | [2026-12-06-10-mode-cards-fill-desktop.png](./screenshots/2026-12-06-10-mode-cards-fill-desktop.png) | Play modes | **V1.12.105.** Cards fill the play area. Banner ink shadow removed. Footer Create room is gone |
 | 11 | [2026-12-06-11-mode-banners-clear-desktop.png](./screenshots/2026-12-06-11-mode-banners-clear-desktop.png) | Play modes | **V1.12.106.** Banner cloth stays in the mode color; the card art shows through the ragged edge. Mode copy sits lower. Text buttons share the same vertical padding |
+| 12 | [2026-12-06-12-mode-cards-solid-desktop.png](./screenshots/2026-12-06-12-mode-cards-solid-desktop.png) | Play modes | **V1.12.107.** Cards are opaque again. Banner cloth stays the mode color through the ragged edge. Heading sits under equal-width tabs |
 
 ---
 

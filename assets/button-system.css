@@ -40,7 +40,14 @@
 
         /* ---------- Tab ---------- */
         .tab-group { display: flex; }
-        .tab-group--horizontal { flex-direction: row; }
+        .tab-group--horizontal {
+            display: inline-grid;
+            grid-auto-flow: column;
+            grid-auto-columns: 1fr;
+            width: max-content;
+            max-width: 100%;
+            margin-inline: auto;
+        }
         .tab-group--vertical { flex-direction: column; min-width: 15rem; }
 
         .tab {
@@ -116,6 +123,7 @@
         /* Horizontal: edge along the bottom, notch points down */
         .tab-group--horizontal .tab {
             height: 3.2rem;
+            justify-content: center;
             padding: 0 1.7rem;
         }
 
@@ -506,7 +514,11 @@
 
         /* ---------- Segmented control ---------- */
         .segmented {
-            display: inline-flex;
+            display: inline-grid;
+            grid-auto-flow: column;
+            grid-auto-columns: 1fr;
+            width: max-content;
+            max-width: 100%;
             border: 1px solid var(--gold);
             border-radius: 2px;
         }
@@ -521,6 +533,7 @@
             color: var(--parch-dim);
             font: 600 .95rem/1 var(--font-sans);
             letter-spacing: .06em;
+            text-align: center;
             cursor: pointer;
             transition: background-color var(--motion) ease, color var(--motion) ease;
         }
