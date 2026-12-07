@@ -620,6 +620,16 @@ What made play harder: the pieces look alike, world events and banners move too 
 | 16 | [2026-12-06-16-about-fate-blessings-desktop.png](./screenshots/2026-12-06-16-about-fate-blessings-desktop.png) | Fate | **V1.12.109.** Blessings listed beside The King's Favor. Shrines, Tactical, and Curses are the other entries |
 | 17 | [2026-12-06-17-about-chronicle-mobile.png](./screenshots/2026-12-06-17-about-chronicle-mobile.png) | About, phone | **V1.12.109.** Lore tabs wrap to three rows. The entry list scrolls above the chapter |
 
+## Session: 2026-12-06 — Mode heading and banner holes
+
+**Trigger:** The banner hem stayed black, the mode heading was too large, and the mode descriptions were too narrow.
+
+**Environment:** Local static server. Cloth runs in the player’s browser; this capture is the CSS banner.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 18 | [2026-12-06-18-play-mode-heading-desktop.png](./screenshots/2026-12-06-18-play-mode-heading-desktop.png) | Play modes | **V1.12.111.** “Choose a game mode” is smaller. Descriptions use the card width |
+
 ---
 
 ## How new entries get added

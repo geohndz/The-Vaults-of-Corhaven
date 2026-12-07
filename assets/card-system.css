@@ -284,7 +284,8 @@
 
 .mode-card .mode-card-desc {
   margin: 0;
-  max-width: 28ch;
+  width: 100%;
+  max-width: none;
   font-family: var(--font-serif, var(--font-sans));
   font-style: italic;
   font-weight: 500;

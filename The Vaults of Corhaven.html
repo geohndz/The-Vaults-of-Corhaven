@@ -39,7 +39,7 @@
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
 <link href="assets/type.css?v=1.8.35" rel="stylesheet">
 <link href="assets/button-system.css?v=4" rel="stylesheet">
-<link href="assets/card-system.css?v=13" rel="stylesheet">
+<link href="assets/card-system.css?v=14" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -327,7 +327,7 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 #play .playhead,#about .playhead{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 #play .playhead h1,#about .playhead h1{margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(40px,4.6vw,72px);line-height:.92;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
 #play .playlead,#about .playlead{margin:0;font-family:var(--font-serif,var(--font-sans));font-size:clamp(15px,1.05vw,18px);line-height:1.35;color:var(--parch);text-shadow:0 1px 2px rgba(0,0,0,.85)}
-#play #playLead{display:flex;align-items:center;justify-content:center;height:calc(1.3 * clamp(calc(64px * 0.85), calc(64 * 100vw / 1920), calc(64px * 1.25)));margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(34px,3.4vw,58px);line-height:1;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
+#play #playLead{display:flex;align-items:center;justify-content:center;height:auto;margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(20px,1.8vw,30px);line-height:1;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
 .playtabs{justify-content:center;margin-top:6px;padding-bottom:14px}
 #play .playmain,#about .playmain{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;min-height:0;padding:clamp(16px,2.4vh,28px) 0 8px}
 #play.join .openrooms{align-self:center;width:min(720px,100%)}
@@ -1432,12 +1432,12 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./lib/fate-view.js?v=fate15"></script>
 <script src="./lib/game-modes.js?v=copy1"></script>
 <script src="./lib/player-profile.js?v=ia1"></script>
-<script src="./lib/cloth.js?v=2"></script>
+<script src="./lib/cloth.js?v=3"></script>
 <script src="./lib/cloth-mount.js?v=1"></script>
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.12.110';
+const GAME_VERSION='1.12.111';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
