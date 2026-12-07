@@ -39,7 +39,7 @@
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
 <link href="assets/type.css?v=1.8.35" rel="stylesheet">
 <link href="assets/button-system.css?v=2" rel="stylesheet">
-<link href="assets/card-system.css?v=5" rel="stylesheet">
+<link href="assets/card-system.css?v=8" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -1278,12 +1278,12 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./lib/fate-view.js?v=fate15"></script>
 <script src="./lib/game-modes.js?v=copy1"></script>
 <script src="./lib/player-profile.js?v=ia1"></script>
-<script src="./lib/cloth.js?v=stub1"></script>
+<script src="./lib/cloth.js?v=2"></script>
 <script src="./lib/cloth-mount.js?v=1"></script>
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.12.102';
+const GAME_VERSION='1.12.104';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -4792,7 +4792,6 @@ function buildModeCard(m){
   card.dataset.mode=m.id;
   card.setAttribute('role','radio');
   card.setAttribute('aria-labelledby',titleId);
-  card.style.setProperty('--mode-banner',MODE_BANNER[m.id]||MODE_BANNER.normal);
   const title=card.querySelector('.js-slot-title');
   title.id=titleId;
   title.textContent=m.label;

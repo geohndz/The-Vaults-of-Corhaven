@@ -147,8 +147,12 @@ def post_process(js: str) -> str:
     js = re.sub(r"new Set<Element>\(\)", "new Set()", js)
     js = js.replace("requestPaint!()", "requestPaint()")
     js = re.sub(r"\s+as [A-Za-z0-9_]+\s*;", ";", js)
-    js = re.sub(r"\s+as [A-Za-z0-9_|<>,\[\].&'\"? ]+", "", js)
-    js = re.sub(r"new WeakMap<[^>]+>", "new WeakMap()", js)
+    js = re.sub(
+        r"\s+as (?:keyof\s+)?(?:typeof\s+)?(?:[A-Za-z0-9_]+)(?:\s*\|\s*[A-Za-z0-9_<>\[\]]+)*",
+        "",
+        js,
+    )
+    js = re.sub(r"new WeakMap<[^>]+>\(\)", "new WeakMap()", js)
     js = re.sub(
         r"function getCanvasPixelRatio\(\s*element: HTMLElement,\s*context\?:[^)]+\): number \{",
         "function getCanvasPixelRatio(element, context) {",
@@ -212,12 +216,12 @@ def post_process(js: str) -> str:
     js = re.sub(r"const uniforms: Record = \{\};", "const uniforms = {};", js)
     js = re.sub(r"^\s*type Hit = \{ x: number; y: number; front: boolean \};\s*$", "", js, flags=re.M)
     js = re.sub(
-        r"function caretAt\(clientX: number, clientY: number\) \{\s*const doc = document\{[\s\S]*?\};\s*",
-        "function caretAt(clientX, clientY) {\n    const doc = document;\n    ",
+        r"function caretAt\(clientX: number, clientY: number\) \{\s*const doc = document & \{[\s\S]*?\};",
+        "function caretAt(clientX, clientY) {\n    const doc = document;",
         js,
     )
     js = re.sub(
-        r"const modify = \(selection\{[\s\S]*?\}\)\.modify\?\.bind\(selection\);",
+        r"const modify = \(selection & \{[\s\S]*?\}\)\.modify\?\.bind\(selection\);",
         "const modify = selection.modify?.bind(selection);",
         js,
     )
