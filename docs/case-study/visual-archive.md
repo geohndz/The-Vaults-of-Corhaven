@@ -660,6 +660,17 @@ What made play harder: the pieces look alike, world events and banners move too 
 |---|------|-------------------|--------|
 | 01 | [2026-12-07-01-ps5-roll-tag-desktop.png](./screenshots/2026-12-07-01-ps5-roll-tag-desktop.png) | Your roll | **V1.13.0.** The roll control carries a Cross button. With no controller connected, that tag reads Space |
 
+## Session: 2026-12-07 — Controller moves the menus
+
+**Trigger:** The shortcut tags were missing on Choose a game mode, and a connected controller could not move through that screen.
+
+**Environment:** Local static server, 1440×900. PlayStation glyphs were checked by reporting a DualSense to the page.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 02 | [2026-12-07-02-menu-key-legend-desktop.png](./screenshots/2026-12-07-02-menu-key-legend-desktop.png) | Play modes | **V1.14.0.** Arrow keys, Enter, and Esc sit under the cards |
+| 03 | [2026-12-07-03-menu-playstation-legend-desktop.png](./screenshots/2026-12-07-03-menu-playstation-legend-desktop.png) | Play modes | Same legend switches to D-pad, Cross, and Circle when a controller is connected |
+
 ---
 
 ## How new entries get added

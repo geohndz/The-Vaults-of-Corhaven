@@ -246,10 +246,16 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 .troopkeys{position:fixed;inset:0;z-index:6;pointer-events:none}
 .troopkeys .keytag{position:fixed;transform:translate(-50%,-145%)}
 .troopkeys[hidden]{display:none !important}
+.menukeys{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px;width:min(920px,calc(100vw - 32px));transform:translateX(-50%);color:var(--parch);font-family:var(--font-sans);font-size:14px;font-weight:650;letter-spacing:.04em;text-shadow:0 1px 3px rgba(0,0,0,.9);pointer-events:none}
+.menukeys[hidden]{display:none !important}
+body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 36px))}
+.menukeys .mk{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.mode-card.is-focus{outline:3px solid var(--gold-bright);outline-offset:3px}
 @media (pointer:coarse){
-  .keytag,.troopkeys{display:none}
-  html[data-pad="ps"] .keytag{display:inline-flex}
-  html[data-pad="ps"] .troopkeys{display:block}
+  .keytag,.troopkeys,.menukeys{display:none}
+  html[data-pad="ps"] .keytag,html[data-pad="pad"] .keytag{display:inline-flex}
+  html[data-pad="ps"] .troopkeys,html[data-pad="pad"] .troopkeys{display:block}
+  html[data-pad="ps"] .menukeys,html[data-pad="pad"] .menukeys{display:flex}
 }
 .modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,8,14,.55);backdrop-filter:blur(2px)}
 .modal.open{display:flex}
@@ -931,6 +937,7 @@ body.at-lesson #hintDock{z-index:21}
   <div class="hint" id="hint"></div>
 </div>
 <div id="troopKeys" class="troopkeys" hidden></div>
+<div id="menuKeys" class="menukeys" hidden></div>
 
 <div class="titlepage open" id="title">
   <div class="titlebackdrop" aria-hidden="true">
@@ -1131,7 +1138,7 @@ body.at-lesson #hintDock{z-index:21}
     <p><strong>Mist.</strong> After every third round, Mist covers the board for one round. You can always see your own troops. Enemy troops on the road are hidden unless they're on or next to a square with one of your troops, and move previews won't reveal them.</p>
     <p><strong>Classic.</strong> Classic matches have no Mist and no Fate Cards. The board is plain, with no castles, treasure or ruins, and shrines are the grey squares with a star. Every other rule is the same.</p>
     <p><strong>Conquest.</strong> Conquest has no vault, Mist, Fate Cards or phalanxes. The passages are closed, so troops keep circling the road. Shrines are the grey squares with a star. Landing on a square captures every enemy troop there, unless it's a shrine or a gate. When a troop leaves your keep and another of your troops is on the gate, the troop on the gate moves one square ahead. A captured troop joins your keep and marches for you, and it wears a band in its first kingdom's color. A kingdom falls when it holds none of its four original troops. Any troops it still has join the kingdom that captured the last one. The last kingdom remaining wins.</p>
-    <p>Keyboard: Space rolls the dice, the Left and Right arrows choose a die, and 1 to 4 move a troop. A connected PlayStation controller uses Cross to roll, the D-pad to choose a die, and Square, Triangle, Circle, and Cross for troops 1 to 4.</p>
+    <p>Keyboard: Space rolls the dice, the Left and Right arrows choose a die, and 1 to 4 move a troop. On a menu, the arrow keys move, Enter confirms, and Esc goes back. A connected PlayStation controller uses Cross to roll or confirm, Circle to go back, the D-pad to move, and Square, Triangle, Circle, and Cross for troops 1 to 4.</p>
     <button class="btn btn--primary primary" id="btnRulesClose" type="button">Close</button>
   </div>
 </div>
@@ -1451,7 +1458,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.13.0';
+const GAME_VERSION='1.14.0';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -3086,42 +3093,54 @@ function tapArrow(){
   arrow.innerHTML='<svg viewBox="0 0 16 10"><path d="M1.2 1.4 8 8.2 14.8 1.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   return arrow;
 }
-let padKind='key',padIndex=-1,padButtons=[],padStick=0;
+let padKind='key',padIndex=-1,padButtons=[],padStick=0,padHold='',padHoldNext=0;
 const PS_GLYPH={
   cross:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
   circle:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>',
   square:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="7.3" y="7.3" width="9.4" height="9.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>',
   triangle:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 6.8 17.4 16.2H6.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
   left:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.8 8.2 9.2 12l4.6 3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  right:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.2 8.2 14.8 12l-4.6 3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  right:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.2 8.2 14.8 12l-4.6 3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  up:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 13.8 12 9.2l3.8 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  down:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 10.2 12 14.8l3.8-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
-const KEY_WORD={roll:'Space',left:'Left arrow',right:'Right arrow',1:'1',2:'2',3:'3',4:'4'};
-const PS_WORD={roll:'Cross',left:'D-pad left',right:'D-pad right',1:'Square',2:'Triangle',3:'Circle',4:'Cross'};
-const PS_SHAPE={roll:'cross',left:'left',right:'right',1:'square',2:'triangle',3:'circle',4:'cross'};
+const KEY_WORD={roll:'Space',choose:'Enter',back:'Esc',left:'Left arrow',right:'Right arrow',up:'Up arrow',down:'Down arrow',1:'1',2:'2',3:'3',4:'4'};
+const PS_WORD={roll:'Cross',choose:'Cross',back:'Circle',left:'D-pad left',right:'D-pad right',up:'D-pad up',down:'D-pad down',1:'Square',2:'Triangle',3:'Circle',4:'Cross'};
+const PAD_WORD={roll:'A',choose:'A',back:'B',left:'D-pad left',right:'D-pad right',up:'D-pad up',down:'D-pad down',1:'X',2:'Y',3:'B',4:'A'};
+const PS_SHAPE={roll:'cross',choose:'cross',back:'circle',left:'left',right:'right',up:'up',down:'down',1:'square',2:'triangle',3:'circle',4:'cross'};
+const KEY_FACE={roll:'Space',choose:'Enter',back:'Esc',left:'←',right:'→',up:'↑',down:'↓',1:'1',2:'2',3:'3',4:'4'};
+const PAD_FACE={roll:'A',choose:'A',back:'B',left:'←',right:'→',up:'↑',down:'↓',1:'X',2:'Y',3:'B',4:'A'};
 function showKeyTags(){
   if(typeof renderer!=='undefined'&&renderer.xr&&renderer.xr.isPresenting)return false;
-  return padKind==='ps'||window.matchMedia('(pointer:fine)').matches;
+  return padKind!=='key'||window.matchMedia('(pointer:fine)').matches;
 }
-function keyWord(name){return (padKind==='ps'?PS_WORD:KEY_WORD)[name]||'';}
+function keyWord(name){return (padKind==='ps'?PS_WORD:padKind==='pad'?PAD_WORD:KEY_WORD)[name]||'';}
 function keyTag(name){
   const el=document.createElement('span');
   el.className='keytag'+(padKind==='ps'?' ps':'')+(padKind==='ps'&&PS_SHAPE[name]==='square'?' sq':'');
   el.setAttribute('aria-hidden','true');
   el.title=keyWord(name);
   if(padKind==='ps')el.innerHTML=PS_GLYPH[PS_SHAPE[name]]||'';
-  else el.textContent=name==='roll'?'Space':name==='left'?'←':name==='right'?'→':String(name);
+  else el.textContent=(padKind==='pad'?PAD_FACE:KEY_FACE)[name]||String(name);
   return el;
 }
-function sonyPad(){
+function padFamily(gp){
+  const id=(gp.id||'').toLowerCase();
+  if(/xbox|xinput|045e/.test(id))return 'pad';
+  if(/dualsense|dualshock|054c|playstation|0ce6|0df2|09cc|05c4|wireless controller/.test(id))return 'ps';
+  return 'pad';
+}
+function activePad(){
   if(!navigator.getGamepads)return null;
   const pads=navigator.getGamepads();
+  let any=null;
   for(let i=0;i<pads.length;i++){
     const gp=pads[i];
     if(!gp||!gp.connected)continue;
-    const id=(gp.id||'').toLowerCase();
-    if(/dualsense|dualshock|054c|playstation/.test(id))return gp;
+    if(!any)any=gp;
+    if(padFamily(gp)==='ps')return gp;
   }
-  return null;
+  return any;
 }
 function inputBlocked(){
   const lessonOpen=S.lesson&&$('lesson').classList.contains('open');
@@ -4261,7 +4280,7 @@ function startTitleFx(){
   TITLE_FX.run=requestAnimationFrame(tick);
 }
 function setMatchView(inMatch){document.body.classList.toggle('at-lobby',!inMatch);}
-function openModal(id){$(id).classList.add('open');if(id==='title'){document.body.classList.add('at-title');startTitleFx();}const f=[...$(id).querySelectorAll('button')].find(b=>!b.disabled&&!b.hidden&&!b.closest('[hidden]'));if(f)setTimeout(()=>f.focus(),30);}
+function openModal(id){$(id).classList.add('open');if(id==='title'){document.body.classList.add('at-title');startTitleFx();}const root=$(id);const intro=$('nameIntro');const prefer=id==='title'&&(!intro||intro.hidden)?$('btnPlay'):null;const f=prefer&&!prefer.disabled&&!prefer.hidden?prefer:[...root.querySelectorAll('button')].find(b=>!b.disabled&&!b.hidden&&!b.closest('[hidden]'));if(f)setTimeout(()=>f.focus(),30);}
 function closeModal(id){$(id).classList.remove('open');if(id==='title'){document.body.classList.remove('at-title');stopTitleFx();}if(id==='online')document.body.classList.remove('in-room');}
 function openProfile(backToTitle){
   $('profileErr').textContent='';
@@ -4345,14 +4364,6 @@ $('btnPlayConfirm').onclick=()=>{
   if(playMode==='local'){setLocalStep('setup');return;}
   createRoom(selectedModeId,$('playGoErr'));
 };
-document.querySelector('#play .playtabs').addEventListener('keydown',e=>{
-  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
-  const list=[...e.currentTarget.querySelectorAll('.playtab')];
-  const i=list.indexOf(document.activeElement);
-  if(i<0)return;
-  e.preventDefault();
-  list[(i+(e.key==='ArrowLeft'?-1:1)+list.length)%list.length].focus();
-});
 $('btnPlayOnline').onclick=()=>{if(playMode!=='online'){stopBrowse();openPlay();}};
 $('btnPlayLocal').onclick=()=>{if(playMode!=='local')openPlayLocal();};
 $('btnPlayJoin').onclick=()=>{if(playMode!=='join')openPlay({mode:'join'});};
@@ -5097,17 +5108,6 @@ function renderModeCards(){
   clearModeCardSelection();
   if(window.CorhavenCloth)CorhavenCloth.mountModeCards(box);
 }
-$('modeCards').addEventListener('keydown',e=>{
-  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'&&e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;
-  const list=[...e.currentTarget.querySelectorAll('.mode-card:not(.is-locked)')];
-  const i=list.indexOf(document.activeElement);
-  if(i<0)return;
-  e.preventDefault();
-  const prev=e.key==='ArrowLeft'||e.key==='ArrowUp';
-  const next=list[(i+(prev?-1:1)+list.length)%list.length];
-  selectMode(next.dataset.mode);
-  next.focus();
-});
 function createRoom(modeId,errEl){
   const opts=MODES.applyToRoomOpts(modeId);
   if(!opts){errEl.textContent='That mode is not available yet.';return;}
@@ -5994,6 +5994,20 @@ canvas.addEventListener('pointerup',e=>{if(!downAt)return;const moved=Math.hypot
 canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;canvas.style.cursor=pick(e)?'pointer':'';});
 window.addEventListener('keydown',e=>{
   if(e.target&&e.target.closest&&e.target.closest('#diceChips'))return;
+  const typing=e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.isContentEditable);
+  const ranging=e.target&&e.target.type==='range'&&(e.key==='ArrowLeft'||e.key==='ArrowRight');
+  if(!typing&&!ranging&&menuRoot()&&!e.defaultPrevented){
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key==='ArrowUp'||e.key==='ArrowDown'){
+      e.preventDefault();
+      moveMenu(e.key==='ArrowLeft'?'left':e.key==='ArrowRight'?'right':e.key==='ArrowUp'?'up':'down');
+      return;
+    }
+    if((e.key==='Enter'||e.key===' ')&&document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('mode-card')){
+      e.preventDefault();pressMenu();return;
+    }
+    if(e.key==='Escape'&&backMenu()){e.preventDefault();return;}
+  }
+  if(typing)return;
   if((e.code==='Space'||e.key==='Enter')&&(S.phase==='roll'||S.phase==='orderRoll')){e.preventDefault();pressRoll();return;}
   if(S.phase==='decree'){const n=parseInt(e.key,10);if(n>=1&&n<=4)doTroop(n);return;}
   if(S.phase!=='choose')return;
@@ -6027,34 +6041,163 @@ function placeTroopKeys(){
   });
   for(let i=Math.min(4,pl.pieces.length);i<box.children.length;i++)box.children[i].hidden=true;
 }
+const MENU_BACK={play:'btnPlayBack',online:'btnOnlineBack',about:'btnAboutBack',settings:'btnSettingsClose',rules:'btnRulesClose',profile:'btnProfileBack',leave:'btnLeaveNo'};
+function menuRoot(){
+  if(typeof renderer!=='undefined'&&renderer.xr&&renderer.xr.isPresenting)return null;
+  const mods=[...document.querySelectorAll('.modal.open')].filter(el=>el.id!=='lesson');
+  if(mods.length)return mods[mods.length-1];
+  if(typeof menu!=='undefined'&&menu&&!menu.hidden)return menu;
+  const title=$('title');
+  if(title&&title.classList.contains('open'))return title;
+  return null;
+}
+function surfaceItems(root){
+  const sel='button, a[href], input:not([type="hidden"]), select, textarea, .mode-card';
+  return [...root.querySelectorAll(sel)].filter(el=>{
+    if(el.disabled||el.hidden)return false;
+    if(el.closest('[hidden]'))return false;
+    if(el.classList.contains('mode-card')&&el.classList.contains('is-locked'))return false;
+    if(el.closest('.mode-card')&&!el.classList.contains('mode-card'))return false;
+    const s=getComputedStyle(el);
+    if(s.display==='none'||s.visibility==='hidden'||s.pointerEvents==='none'||parseFloat(s.opacity)===0)return false;
+    const r=el.getBoundingClientRect();
+    return r.width>1&&r.height>1;
+  });
+}
+function preferredItem(items){
+  return items.find(el=>el.id==='btnPlay')
+    ||items.find(el=>el.classList.contains('mode-card'))
+    ||items.find(el=>el.classList.contains('tab')&&el.getAttribute('aria-selected')==='true')
+    ||items[0];
+}
+function focusMenu(el){
+  document.querySelectorAll('.is-focus').forEach(n=>n.classList.remove('is-focus'));
+  el.classList.add('is-focus');
+  if(el.classList.contains('mode-card'))selectMode(el.dataset.mode);
+  try{el.focus({preventScroll:true});}catch(err){el.focus();}
+}
+function moveMenu(dir){
+  const root=menuRoot();if(!root)return;
+  const items=surfaceItems(root);if(!items.length)return;
+  const cur=items.includes(document.activeElement)?document.activeElement:null;
+  if(!cur){focusMenu(preferredItem(items));return;}
+  const cr=cur.getBoundingClientRect();
+  const cx=cr.left+cr.width/2,cy=cr.top+cr.height/2;
+  let best=null,score=1e9;
+  items.forEach(el=>{
+    if(el===cur)return;
+    const r=el.getBoundingClientRect();
+    const dx=r.left+r.width/2-cx,dy=r.top+r.height/2-cy;
+    if(dir==='left'&&dx>=-4)return;
+    if(dir==='right'&&dx<=4)return;
+    if(dir==='up'&&dy>=-4)return;
+    if(dir==='down'&&dy<=4)return;
+    const primary=dir==='left'||dir==='right'?Math.abs(dx):Math.abs(dy);
+    const cross=dir==='left'||dir==='right'?Math.abs(dy):Math.abs(dx);
+    if(cross>primary*1.15+48)return;
+    const s=primary+cross*2.2;
+    if(s<score){score=s;best=el;}
+  });
+  if(best)focusMenu(best);
+}
+function pressMenu(){
+  const root=menuRoot();if(!root)return;
+  const items=surfaceItems(root);
+  const el=document.activeElement;
+  const card=el&&el.closest?el.closest('.mode-card'):null;
+  if(card&&root.contains(card)&&!card.classList.contains('is-locked')){
+    const cta=card.querySelector('.mode-card-cta');
+    if(cta&&!cta.disabled){cta.click();return;}
+  }
+  if(!el||!root.contains(el)||(items.length&&!items.includes(el)&&!(card&&items.includes(card)))){
+    if(items[0])focusMenu(preferredItem(items));
+    return;
+  }
+  if(el.tagName==='INPUT'||el.tagName==='TEXTAREA'){if(el.form&&el.form.requestSubmit)el.form.requestSubmit();return;}
+  if(typeof el.click==='function')el.click();
+}
+function backMenu(){
+  const root=menuRoot();if(!root)return false;
+  if(root.id==='menu'){setMenu(false,true);return true;}
+  const id=MENU_BACK[root.id];
+  const btn=id&&$(id);
+  if(btn&&!btn.hidden&&!btn.disabled&&getComputedStyle(btn).display!=='none'){btn.click();return true;}
+  return false;
+}
+function paintMenuKeys(){
+  const box=$('menuKeys');if(!box)return;
+  const root=menuRoot();
+  const show=!!(root&&showKeyTags());
+  box.hidden=!show;
+  if(!show){box.dataset.sig='';return;}
+  const back=root.id==='menu'||!!MENU_BACK[root.id];
+  const sig=padKind+'|'+root.id+'|'+(back?1:0);
+  if(box.dataset.sig===sig)return;
+  box.dataset.sig=sig;
+  box.replaceChildren();
+  const add=(names,word)=>{
+    const item=document.createElement('span');item.className='mk';
+    names.forEach(n=>item.appendChild(keyTag(n)));
+    const t=document.createElement('span');t.textContent=word;item.appendChild(t);
+    box.appendChild(item);
+  };
+  add(['up','down','left','right'],'Move');
+  add(['choose'],'Choose');
+  if(back)add(['back'],'Back');
+}
+function holdMenu(dir){
+  const now=performance.now();
+  if(!dir){padHold='';return;}
+  if(padHold!==dir){padHold=dir;padHoldNext=now+420;moveMenu(dir);return;}
+  if(now>=padHoldNext){padHoldNext=now+150;moveMenu(dir);}
+}
 function pollPad(gp){
   const btns=[];
   for(let i=0;i<gp.buttons.length;i++){const b=gp.buttons[i];btns[i]=!!(b&&(b.pressed||b.value>0.5));}
   const edge=i=>btns[i]&&!padButtons[i];
   const ax=gp.axes&&gp.axes.length?gp.axes[0]:0;
-  const stick=ax<-0.55?-1:ax>0.55?1:0;
-  if(!inputBlocked()&&(gp.mapping==='standard'||gp.mapping==='')){
+  const ay=gp.axes&&gp.axes.length>1?gp.axes[1]:0;
+  const stickX=ax<-0.55?-1:ax>0.55?1:0;
+  const stickY=ay<-0.55?-1:ay>0.55?1:0;
+  const mapped=gp.mapping==='standard'||gp.mapping==='';
+  if(mapped&&menuRoot()){
+    if(edge(0))pressMenu();
+    else if(edge(1))backMenu();
+    const held=btns[12]?'up':btns[13]?'down':btns[14]?'left':btns[15]?'right':stickY<0?'up':stickY>0?'down':stickX<0?'left':stickX>0?'right':'';
+    holdMenu(held);
+    padButtons=btns;padStick=stickX;
+    return;
+  }
+  padHold='';
+  if(!inputBlocked()&&mapped){
     if(edge(0)&&(S.phase==='roll'||S.phase==='orderRoll'))pressRoll();
     else if(edge(2))doTroop(1);
     else if(edge(3))doTroop(2);
     else if(edge(1))doTroop(3);
     else if(edge(0))doTroop(4);
     let dir=edge(14)?-1:edge(15)?1:0;
-    if(!dir&&stick&&stick!==padStick)dir=stick;
+    if(!dir&&stickX&&stickX!==padStick)dir=stickX;
     if(dir)doShiftDie(dir);
   }
-  padButtons=btns;padStick=stick;
+  padButtons=btns;padStick=stickX;
 }
 function syncPad(){
   if(renderer.xr&&renderer.xr.isPresenting)return;
-  const gp=sonyPad();
-  const kind=gp?'ps':'key';
+  const gp=activePad();
+  const kind=gp?padFamily(gp):'key';
   const idx=gp?gp.index:-1;
   if(kind!==padKind||idx!==padIndex){
-    padKind=kind;padIndex=idx;padButtons=[];padStick=0;
+    padKind=kind;padIndex=idx;padButtons=[];padStick=0;padHold='';
+    if(gp){for(let i=0;i<gp.buttons.length;i++){const b=gp.buttons[i];padButtons[i]=!!(b&&(b.pressed||b.value>0.5));}}
     document.documentElement.dataset.pad=kind;
     if(S.players.length&&S.phase!=='idle')renderTurn();
+    const root=menuRoot();
+    if(gp&&root){
+      const items=surfaceItems(root);
+      if(items.length&&!items.includes(document.activeElement))focusMenu(preferredItem(items));
+    }
   }
+  paintMenuKeys();
   if(gp)pollPad(gp);
 }
 window.addEventListener('gamepadconnected',syncPad);
