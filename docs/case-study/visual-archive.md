@@ -605,6 +605,20 @@ What made play harder: the pieces look alike, world events and banners move too 
 | 10 | [2026-12-06-10-mode-cards-fill-desktop.png](./screenshots/2026-12-06-10-mode-cards-fill-desktop.png) | Play modes | **V1.12.105.** Cards fill the play area. Banner ink shadow removed. Footer Create room is gone |
 | 11 | [2026-12-06-11-mode-banners-clear-desktop.png](./screenshots/2026-12-06-11-mode-banners-clear-desktop.png) | Play modes | **V1.12.106.** Banner cloth stays in the mode color; the card art shows through the ragged edge. Mode copy sits lower. Text buttons share the same vertical padding |
 | 12 | [2026-12-06-12-mode-cards-solid-desktop.png](./screenshots/2026-12-06-12-mode-cards-solid-desktop.png) | Play modes | **V1.12.107.** Cards are opaque again. Banner cloth stays the mode color through the ragged edge. Heading sits under equal-width tabs |
+| 13 | [2026-12-06-13-banner-no-black-plate-desktop.png](./screenshots/2026-12-06-13-banner-no-black-plate-desktop.png) | Play modes | **V1.12.108.** Banner mask is luminance, so the torn hem no longer paints a black plate on the banner element |
+
+## Session: 2026-12-06 — Chronicle on the about page
+
+**Trigger:** The full chronicle of the five kingdoms, written into the journal layout: chronicle, kingdoms, the March, the four named kings, the Mist, and Fate Cards.
+
+**Environment:** Local static server.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 14 | [2026-12-06-14-about-chronicle-desktop.png](./screenshots/2026-12-06-14-about-chronicle-desktop.png) | About Corhäven | **V1.12.109.** Chronicle opens on the five kingdoms. Left rail runs from the realm through the return. Castle art stays on the right |
+| 15 | [2026-12-06-15-about-king-roderic-desktop.png](./screenshots/2026-12-06-15-about-king-roderic-desktop.png) | The kings | **V1.12.109.** King Roderic Varn of Emberhold, with Edrin, Cassian, and Seiran in the rail. Portrait sits in the parchment frame |
+| 16 | [2026-12-06-16-about-fate-blessings-desktop.png](./screenshots/2026-12-06-16-about-fate-blessings-desktop.png) | Fate | **V1.12.109.** Blessings listed beside The King's Favor. Shrines, Tactical, and Curses are the other entries |
+| 17 | [2026-12-06-17-about-chronicle-mobile.png](./screenshots/2026-12-06-17-about-chronicle-mobile.png) | About, phone | **V1.12.109.** Lore tabs wrap to three rows. The entry list scrolls above the chapter |
 
 ---
 

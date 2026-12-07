@@ -146,11 +146,13 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: var(--mode-cloth);
+  background-color: transparent;
+  background-image: var(--mode-cloth);
   -webkit-mask-image: var(--mode-banner);
   mask-image: var(--mode-banner);
-  -webkit-mask-mode: alpha;
-  mask-mode: alpha;
+  /* Luminance: the SVG's clear hem stays clear. Alpha mode paints those holes black. */
+  -webkit-mask-mode: luminance;
+  mask-mode: luminance;
   -webkit-mask-position: center top;
   mask-position: center top;
   -webkit-mask-size: contain;

@@ -12,7 +12,7 @@
   }catch(e){}
 })();
 </script>
-<audio id="theme" src="assets/Music/main-theme.m4a" loop autoplay preload="auto"></audio>
+<audio id="theme" src="assets/Florews_Medieval_Main.wav" loop autoplay preload="auto"></audio>
 <script>
 (function(){
   var t=document.getElementById('theme');
@@ -39,7 +39,7 @@
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
 <link href="assets/type.css?v=1.8.35" rel="stylesheet">
 <link href="assets/button-system.css?v=4" rel="stylesheet">
-<link href="assets/card-system.css?v=12" rel="stylesheet">
+<link href="assets/card-system.css?v=13" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -323,8 +323,8 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 .roommeta strong{color:var(--parch);font-weight:600}
 .roommode{margin:0;padding:0;font-size:15px;font-weight:600;color:var(--gold-bright)}
 #play,#online,#setup,#profile,#about.menu-page{position:fixed;padding:0;align-items:stretch;overflow:hidden;background:#050608}
-#play .playlayout{position:relative;z-index:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:100%;height:100%;min-height:0;padding:calc(env(safe-area-inset-top,0px) + 28px) clamp(20px,3vw,48px) calc(env(safe-area-inset-bottom,0px) + 18px)}
-#play .playhead{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+#play .playlayout,#about .playlayout{position:relative;z-index:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:100%;height:100%;min-height:0;padding:calc(env(safe-area-inset-top,0px) + 28px) clamp(20px,3vw,48px) calc(env(safe-area-inset-bottom,0px) + 18px)}
+#play .playhead,#about .playhead{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 #play .playhead h1,#about .playhead h1{margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(40px,4.6vw,72px);line-height:.92;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
 #play .playlead,#about .playlead{margin:0;font-family:var(--font-serif,var(--font-sans));font-size:clamp(15px,1.05vw,18px);line-height:1.35;color:var(--parch);text-shadow:0 1px 2px rgba(0,0,0,.85)}
 #play #playLead{display:flex;align-items:center;justify-content:center;height:calc(1.3 * clamp(calc(64px * 0.85), calc(64 * 100vw / 1920), calc(64px * 1.25)));margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(34px,3.4vw,58px);line-height:1;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
@@ -639,15 +639,19 @@ body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
 .abouttabs{justify-content:center;margin-top:6px;padding-bottom:14px}
 #about .tab,#about .subtab{box-sizing:border-box;height:auto;min-height:0;line-height:1;padding-block:.85rem;align-items:center}
 #about .aboutmain{flex:1;display:grid;grid-template-columns:minmax(152px,220px) minmax(0,1fr) minmax(0,32%);gap:clamp(14px,2vw,28px);width:100%;min-height:0;align-content:stretch;padding-top:clamp(8px,1.6vh,18px)}
-.aboutside{min-height:0;display:flex;flex-direction:column;gap:10px}
+.aboutside{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
 .aboutside-kicker{margin:0;padding:0 0 0 1.4rem;color:var(--gold);text-shadow:0 1px 2px rgba(0,0,0,.85)}
-.aboutnested-panel{min-height:0}
-.aboutnested-panel .tab-group--vertical{width:100%}
-.aboutnested-panel .tab-children{margin-top:0}
+.aboutnested-panel{min-height:0;min-width:0}
+.aboutnested-panel .tab-group--vertical{width:100%;min-width:0}
+.aboutnested-panel .tab{white-space:normal}
+.aboutnested-panel .tab-children{margin-top:0;min-width:0}
+#about .subtab{white-space:normal;line-height:1.25;min-width:0}
 .aboutcopy{min-width:0;min-height:0;overflow:auto;padding:clamp(4px,1vh,12px) clamp(4px,1vw,8px) 12px 0;-webkit-overflow-scrolling:touch}
 .aboutbody section[hidden]{display:none}
 .aboutbody section h2{margin:0 0 clamp(10px,1.6vh,16px);color:var(--gold-bright);text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.aboutbody h3{margin:16px 0 4px;font-style:italic;font-weight:400;color:var(--gold-bright);text-shadow:0 1px 2px rgba(0,0,0,.85)}
 .aboutbody p{margin:0 0 12px;color:var(--parch);text-shadow:0 1px 2px rgba(0,0,0,.85)}
+.aboutbody p.loreline{margin:-2px 0 14px;font-family:var(--font-serif);font-style:italic;color:var(--gold)}
 .aboutbody p:last-child{margin-bottom:0}
 .aboutart{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;padding:clamp(8px,1.2vh,20px) 0}
 .aboutart-frame{position:relative;width:100%;max-height:100%;aspect-ratio:3/4;max-width:min(100%,420px);padding:clamp(10px,1.4vw,18px);background:linear-gradient(165deg,rgba(243,234,214,.14),rgba(120,108,88,.08) 42%,rgba(8,10,14,.55)),linear-gradient(180deg,rgba(52,46,38,.85),rgba(18,16,14,.92));border:1px solid rgba(212,175,95,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 42px rgba(0,0,0,.45)}
@@ -659,8 +663,9 @@ body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
   .aboutart{display:none}
 }
 @media (max-width:720px){
+  #about .abouttabs{display:flex;flex-wrap:wrap;justify-content:center;width:100%;max-width:100%}
   #about .aboutmain{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
-  .aboutside{order:1}
+  .aboutside{order:1;max-height:34vh}
   .aboutcopy{order:2}
   .aboutnested-panel .tab-group--vertical{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
   .aboutnested-panel .tab-group--vertical .tab{height:auto;padding-right:2.4rem}
@@ -1125,7 +1130,7 @@ body.at-lesson #hintDock{z-index:21}
   <div class="sheet">
     <div class="playlayout">
       <header class="playhead">
-        <h1 id="aboutTitle">About Corhaven</h1>
+        <h1 id="aboutTitle">About Corhäven</h1>
         <p class="playlead" id="aboutLead">How the vaults were lost and found again</p>
         <div class="tab-group tab-group--horizontal abouttabs" role="tablist" aria-label="Lore">
           <button class="tab" type="button" data-about-section="chronicle" role="tab" aria-selected="true" aria-pressed="true"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Chronicle</span><span class="notch" aria-hidden="true"></span></button>
@@ -1133,6 +1138,7 @@ body.at-lesson #hintDock{z-index:21}
           <button class="tab" type="button" data-about-section="march" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The March</span><span class="notch" aria-hidden="true"></span></button>
           <button class="tab" type="button" data-about-section="kings" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The kings</span><span class="notch" aria-hidden="true"></span></button>
           <button class="tab" type="button" data-about-section="events" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Mist</span><span class="notch" aria-hidden="true"></span></button>
+          <button class="tab" type="button" data-about-section="fate" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Fate</span><span class="notch" aria-hidden="true"></span></button>
         </div>
       </header>
       <div class="playmain aboutmain">
@@ -1140,7 +1146,14 @@ body.at-lesson #hintDock{z-index:21}
           <p class="aboutside-kicker type-ui-status-label" id="aboutSideKicker">Entries</p>
           <nav class="aboutnested-panel" data-about-section="chronicle" aria-label="Chronicle entries">
             <div class="tab-group tab-group--vertical">
-              <button class="tab" type="button" data-lore="chronicle" aria-selected="true" aria-pressed="true"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The chronicle</span><span class="notch" aria-hidden="true"></span></button>
+              <button class="tab has-current-child" type="button" aria-expanded="true" aria-selected="true" tabindex="-1"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The chronicle</span><span class="notch" aria-hidden="true"></span></button>
+              <div class="tab-children">
+                <button class="subtab" type="button" data-lore="realm" aria-pressed="true">The five kingdoms</button>
+                <button class="subtab" type="button" data-lore="empire" aria-pressed="false">Corhäven</button>
+                <button class="subtab" type="button" data-lore="fall" aria-pressed="false">The fall</button>
+                <button class="subtab" type="button" data-lore="pact" aria-pressed="false">The pact</button>
+                <button class="subtab" type="button" data-lore="return" aria-pressed="false">The return</button>
+              </div>
             </div>
           </nav>
           <nav class="aboutnested-panel" data-about-section="kingdoms" aria-label="Kingdom entries" hidden>
@@ -1156,17 +1169,22 @@ body.at-lesson #hintDock{z-index:21}
           </nav>
           <nav class="aboutnested-panel" data-about-section="march" aria-label="March entries" hidden>
             <div class="tab-group tab-group--vertical">
-              <button class="tab" type="button" data-lore="march" aria-selected="true" aria-pressed="true"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The Sundered March</span><span class="notch" aria-hidden="true"></span></button>
+              <button class="tab has-current-child" type="button" aria-expanded="true" aria-selected="true" tabindex="-1"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The March</span><span class="notch" aria-hidden="true"></span></button>
+              <div class="tab-children">
+                <button class="subtab" type="button" data-lore="march" aria-pressed="true">The Sundered March</button>
+                <button class="subtab" type="button" data-lore="banished" aria-pressed="false">The Banished</button>
+                <button class="subtab" type="button" data-lore="ruins" aria-pressed="false">The ruins</button>
+              </div>
             </div>
           </nav>
           <nav class="aboutnested-panel" data-about-section="kings" aria-label="Ruler entries" hidden>
             <div class="tab-group tab-group--vertical">
               <button class="tab has-current-child" type="button" aria-expanded="true" aria-selected="true" tabindex="-1"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The kings</span><span class="notch" aria-hidden="true"></span></button>
               <div class="tab-children">
-                <button class="subtab" type="button" data-lore="halric" aria-pressed="true">King Halric</button>
-                <button class="subtab" type="button" data-lore="briar" aria-pressed="false">Queen Briar</button>
-                <button class="subtab" type="button" data-lore="oswin" aria-pressed="false">King Oswin</button>
-                <button class="subtab" type="button" data-lore="lirra" aria-pressed="false">Queen Lirra</button>
+                <button class="subtab" type="button" data-lore="roderic" aria-pressed="true">King Roderic</button>
+                <button class="subtab" type="button" data-lore="edrin" aria-pressed="false">King Edrin</button>
+                <button class="subtab" type="button" data-lore="cassian" aria-pressed="false">King Cassian</button>
+                <button class="subtab" type="button" data-lore="seiran" aria-pressed="false">King Seiran</button>
               </div>
             </div>
           </nav>
@@ -1175,60 +1193,194 @@ body.at-lesson #hintDock{z-index:21}
               <button class="tab" type="button" data-lore="events" aria-selected="true" aria-pressed="true"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The Veil of Mist</span><span class="notch" aria-hidden="true"></span></button>
             </div>
           </nav>
+          <nav class="aboutnested-panel" data-about-section="fate" aria-label="Fate entries" hidden>
+            <div class="tab-group tab-group--vertical">
+              <button class="tab has-current-child" type="button" aria-expanded="true" aria-selected="true" tabindex="-1"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Fate Cards</span><span class="notch" aria-hidden="true"></span></button>
+              <div class="tab-children">
+                <button class="subtab" type="button" data-lore="shrines" aria-pressed="true">The shrines</button>
+                <button class="subtab" type="button" data-lore="blessings" aria-pressed="false">Blessings</button>
+                <button class="subtab" type="button" data-lore="tactical" aria-pressed="false">Tactical</button>
+                <button class="subtab" type="button" data-lore="curses" aria-pressed="false">Curses</button>
+              </div>
+            </div>
+          </nav>
         </aside>
         <div class="aboutcopy">
           <div class="aboutbody">
-            <section data-lore="chronicle">
-              <h2>The chronicle</h2>
-              <p>Five kingdoms once shared the realm, and one of them ruled the rest. From its white towers at the heart of the land, Corhaven took tribute from the four kingdoms around it: iron from Emberhold, timber from Thornwald, grain from Solmere and salt from Tidereach. All of it was locked away in the vaults beneath the city.</p>
-              <p>In time the four refused to pay. They rose together, broke Corhaven's walls and burned its streets. Then they turned on one another, because each meant to rule in Corhaven's place. The war lasted three hundred years and none of them won. The city was fought over so many times that nothing was left standing, and its vaults vanished under the rubble.</p>
-              <p>At last, among the ruins, the four monarchs signed the Pact of Four Stones. The realm was divided into four equal kingdoms, and the land around the dead city became the Sundered March, a no man's land no army would ever enter again. If no kingdom could grow, none could rule the others.</p>
-              <p>The peace held for a hundred years, and still the March did not heal. Storms came down under clear skies, rivers rose and swallowed whole roads in a night, and unnatural mists hid the stones from anyone a few paces off. The kingdoms left it alone. It was a scar on the map, and a warning, until the vaults were worth the risk.</p>
-              <p>Then, over four nights, a hooded rider came to each court in turn with the same message. The vaults of Corhaven survived. A hidden passage runs from each kingdom's old road down to the gold, and whoever reaches it first will be rich enough to rule the realm without lifting a sword.</p>
-              <p>Each monarch burned the letter, swore their council to silence and sent their troops to the border keeps.</p>
-              <p>Each believed they were the only one who knew.</p>
+            <section data-lore="realm">
+              <h2>The five kingdoms</h2>
+              <p>Long before borders and treaties, five realms stood at the center of the known world. Corhäven held the middle of them: an empire of white stone and golden roofs, and the seat of government, trade, scholarship, and craft.</p>
+              <p>Four kingdoms surrounded it and kept it fed, armed, and moving. Emberhold, the Kingdom of Iron. Thornwald, the Kingdom of the Wild. Solmere, the Kingdom of the Sun. Tidereach, the Kingdom of the Tide. Each kept its own people, land, and customs. All of them answered to the imperial crown.</p>
+              <p>Emberhold sent iron and the weapons forged from it. Thornwald sent timber. Solmere sent grain. Tidereach sent salt, fish, and whatever its ships brought in from farther coasts. The tribute was locked away in the vaults beneath the capital.</p>
+              <p>Together the five were wealthy enough to seem permanent. That wealth is what broke them.</p>
+            </section>
+            <section data-lore="empire" hidden>
+              <h2>Corhäven</h2>
+              <p class="loreline">The imperial kingdom</p>
+              <p>The capital was a planned city. Columns held up great halls, bridges joined the districts, and towers rose over the avenues. At the center stood the Imperial Palace, with gardens, courtyards, and the houses of the royal family around it.</p>
+              <p>Beyond the walls, the markets filled with goods from the four kingdoms. Scholars kept the libraries and watched the sky. Artisans worked gold, steel, cloth, and stone. A circular highway, the King's Road, tied the capital to the kingdoms around it. Armies, merchants, and travelers all used that one road.</p>
+              <p>Corhäven's scholars spent generations on a magic older than the empire. They learned that it could move the physical world, and that it would answer the mechanisms under the palace. That study became the city's greatest work, and the thing that ruined it.</p>
+              <p>The imperial family claimed descent from the founders. Their blood was bound to the locks on the vaults. They held the city's wealth, its armies, and the learning in its schools.</p>
+              <p>Under the palace, the vaults kept the empire's gold, stones, relics, and royal treasures. The entrances were hidden, and the locks answered only to those founding bloodlines. When Corhäven fell, the doors were sealed. What was inside stayed inside.</p>
+            </section>
+            <section data-lore="fall" hidden>
+              <h2>The fall</h2>
+              <p>As the crown asked for more, the four kingdoms stopped paying in silence. Their rulers made a secret alliance.</p>
+              <p>Emberhold sent weapons, armor, and soldiers. Thornwald sent timber and supplies. Solmere fed the armies. Tidereach held the harbors and the roads that moved them. Together they were enough to march on the capital.</p>
+              <p>They took the city. The defenses failed, the towers came down, and the Imperial Palace was broken.</p>
+              <p>In the last hours the empire used a magic it had forbidden. No one outside the palace agrees what the ritual was for. Some say it was meant to seal the vaults. Others say the rulers would rather destroy their enemies than give up the crown.</p>
+              <p>The magic tore the land around the city apart. The four kingdoms won the assault, and still could not repair what the ritual left behind.</p>
+            </section>
+            <section data-lore="pact" hidden>
+              <h2>The Pact of Four Stones</h2>
+              <p>With the empire gone, the alliance had nothing left to hold it. Each kingdom wanted the old imperial lands. Borders were argued, stores were seized, and the fear of a new Corhäven kept the fighting alive.</p>
+              <p>The war lasted three hundred years. Fortresses rose and fell. Settlements changed hands. Children grew up inside the fighting. No kingdom could hold the advantage long enough to finish it.</p>
+              <p>When another year of war would cost more than a victory could return, the four rulers sat down. The Pact of Four Stones split the former imperial territory in equal shares. Each kingdom kept its own borders and its own crown. None could claim the others.</p>
+              <p>The ground around the dead city was left to no one. It became the Sundered March, a forbidden region, and a reminder of the empire and of the war that followed it. The rulers swore to keep the peace, and to stop another empire from rising. The pact held for a hundred years.</p>
+            </section>
+            <section data-lore="return" hidden>
+              <h2>The return</h2>
+              <p>A hundred years of peace rebuilt the cities, the stores, and the borders. The kings still measured one another. The peace lasted while no kingdom could dominate the rest.</p>
+              <p>Then a hooded rider came to each court, under no banner, and gave each monarch the same news. The vaults of Corhäven had survived. The blood of the four royal houses could open them. Each ruler was left to think the message had come to no one else.</p>
+              <p>Whoever took the vaults could break the balance the pact had kept. Leaving them meant another kingdom might not. Going after them meant risking a century of peace. Each monarch swore the court to silence and sent champions toward the ruins.</p>
+              <p>It is not a war of armies. It is a race along the old King's Road for what the empire buried. The March does not stay still. The old magic still crosses it, and the paths through the ruins are not reliable. The champions have the other kingdoms to answer, and whatever is still awake under the stones.</p>
+              <p>The Banished watch from the ruins. They are the ones who sent the rider. They cannot choose what the kings do with the secret.</p>
+              <p>One kingdom may take the treasure and try to raise Corhäven again. The race may start another war. Or the four may learn that some things were sealed for a reason.</p>
+              <p>The vaults have survived. The kingdoms have returned. The history of the realm is about to be written again.</p>
             </section>
             <section data-lore="emberhold" hidden>
               <h2>Emberhold</h2>
-              <p>Emberhold's tribute was iron, and the keep still smells of the forge. Its gate is the colour of a cooling brand. The troops who leave it march for the passage that runs back under their own walls, and for the gold that was smelted from their hills.</p>
+              <p class="loreline">The Kingdom of Iron. Sigil, the Bear.</p>
+              <p>Emberhold stands in mountain ranges and rocky valleys, behind stone walls, beside furnaces that have not gone quiet. The hills hold iron. Generations of smiths have turned that iron into tools, weapons, and armor.</p>
+              <p>Under Corhäven, those forges armed the imperial armies. The crown kept asking for more, and offered little back. When the rebellion came, much of its strength walked out of Emberhold.</p>
+              <p>The bear is the kingdom's mark: hard to move, and harder to frighten, made for country that does not forgive a weak season. Emberhold says strength is the ability to last through what others cannot.</p>
+              <p>Its king, Roderic Varn, wants the vaults so that no other crown can stand over his people the way Corhäven did.</p>
             </section>
             <section data-lore="thornwald" hidden>
               <h2>Thornwald</h2>
-              <p>Thornwald paid in timber. The forest has taken back most of the old cuts, and the roads out of the green keep are narrower than the maps say. Thornwald wants the vault because a kingdom that holds Corhaven's gold can buy what the trees no longer give.</p>
+              <p class="loreline">The Kingdom of the Wild. Sigil, the Stag.</p>
+              <p>Thornwald is ancient forest, river, and clearing, with settlements set among the trees. Its people hunt, track, work wood, and build, and they pass that knowledge down inside the communities that keep the woods.</p>
+              <p>The empire took timber for halls, walls, ships, and roads, and it cut faster than the forest could return. Thornwald joined the rebellion to get its independence back, then spent the years after the fall keeping any new crown out of the trees.</p>
+              <p>The stag stands for awareness, and for a strength that does not have to be shown. Its antlers are the branches of the old woods.</p>
+              <p>Its king, Edrin Rowan, would rather keep the peace. He will not watch another kingdom spend Corhäven's gold on a claim over his.</p>
             </section>
             <section data-lore="solmere" hidden>
               <h2>Solmere</h2>
-              <p>Solmere's fields paid Corhaven in grain. The harvest still comes, and the court still eats well, which is why the other kingdoms trust Solmere least. A full store and a secret passage are enough to outlast a siege without ever fighting one.</p>
+              <p class="loreline">The Kingdom of the Sun. Sigil, the Phoenix.</p>
+              <p>Solmere is golden plains, open valleys, and fields that grow some of the richest harvests in the realm. Its towns live by those harvests and by the markets they support. The people there measure a year by the work in it, and by whether the next one can be better.</p>
+              <p>Corhäven lived on Solmere's grain. Tribute took more of each harvest, and the towns paid for a capital they rarely saw. Solmere fed the rebellion, then rebuilt. It is one of the most prosperous kingdoms in the divided realm.</p>
+              <p>The phoenix is renewal. Solmere treats its own recovery as proof that a land can flourish after a catastrophe. The sun on its banners is the color of the plains.</p>
+              <p>Its king, Cassian Aurell, sees the vaults as a way to set that future down for generations. He may believe Solmere would use the gold with more care than the empire did. The other courts have not decided whether to believe him.</p>
             </section>
             <section data-lore="tidereach" hidden>
               <h2>Tidereach</h2>
-              <p>Tidereach's tribute was salt, taken from the reaches where the rivers go brackish. The blue keep watches the water the way Emberhold watches the fire. If the vaults open, Tidereach means to hold the roads that feed them, and to charge every wagon that passes.</p>
+              <p class="loreline">The Kingdom of the Tide. Sigil, the Kraken.</p>
+              <p>Tidereach is coast, island, harbor, and the routes between them. Its people sail, navigate, trade, and build ships. The sea gives them food, salt, and markets the old empire could not reach on its own.</p>
+              <p>The crown wanted those harbors. It put tighter rules on Tidereach's merchants and on its rulers. In the rebellion, Tidereach held the coasts and moved the other kingdoms' supplies. After the fall it rebuilt the trade it had lost.</p>
+              <p>The kraken is the sea's power, and the reach of a kingdom whose influence travels farther than its shores. Tidereach trusts adaptability ahead of brute strength.</p>
+              <p>Its king, Seiran Vey, cares less about new land than about remaining the kingdom no one can cut out of the realm's trade. The vaults could build his fleets. He will negotiate. He does not expect the others to stop at negotiation.</p>
             </section>
             <section data-lore="march" hidden>
               <h2>The Sundered March</h2>
-              <p>The March is the ring of land around the dead city. No kingdom claims it. The Pact of Four Stones forbade armies from entering, and for a hundred years they obeyed, because the ground itself did not.</p>
-              <p>The old King's Road still runs there: sixty-eight squares around the ruins, counted the long way, past shrines where no blood may be spilled and past the four gates that open back into the keeps. Each kingdom's hidden passage leaves that road and drops seven squares to its own vault.</p>
-              <p>The road does not stay quiet. Every third time the kingdoms have all marched, a mist comes down over the March and hides the road beyond a few paces. It lifts once every kingdom has marched again. The troops are already on the road when it happens. They march through it.</p>
+              <p>The March is the ruined territory around Corhäven. The Pact of Four Stones left it to no kingdom. Crossing into it can be read as a break in that pact, and the ground itself gives armies a reason to stay out.</p>
+              <p>Old roads still cross it. Bridges have dropped, walls have split, and the foundations of forgotten settlements show through the grass. Strange weather comes down without warning: disturbances in the air, unnatural mists, and stretches where the distance ahead stops agreeing with the map. The four kingdoms avoid it for the danger, and because entering could be called a violation of the peace.</p>
+              <p>The King's Road is still the way through. On the board it is sixty-eight squares around the ruins, counted the long way, past shrines where no blood may be spilled and past the four gates that open back into the keeps. Each kingdom's passage leaves that road and runs seven squares to its own vault.</p>
+              <p>The road does not stay clear. In Crucible and Gauntlet, once every kingdom has marched three times, a mist comes down over the March. It lifts once every kingdom has marched again. The troops are already on the road when it happens. They march through it.</p>
             </section>
-            <section data-lore="halric" hidden>
-              <h2>King Halric of Emberhold</h2>
-              <p>Halric keeps the forges lit whether or not there is an order to fill. He burned the rider's letter in the mouth of a furnace and told his council the iron would be enough. He has sent four troops to the border anyway.</p>
+            <section data-lore="banished" hidden>
+              <h2>The Banished</h2>
+              <p>Not everyone in Corhäven died with the city. Some lived through the destruction and stayed among the ruins. Others were pushed out of their homes and, over generations, settled in the territory the kingdoms had agreed to abandon.</p>
+              <p>The four kingdoms call them the remnant of a tyranny. They call themselves the inheritors of a civilization that was broken and then forgotten. They have kept pieces of Corhäven's history, its customs, and its study of the old magic.</p>
+              <p>They know where parts of the empire's wealth are still hidden. They also know the vaults will not open for them. The locks want the founding bloodlines, and those lines continued in the royal families of the four kingdoms.</p>
+              <p>They have the knowledge. They do not have the key. So they wait, and the hooded rider is how the waiting ends. They can reveal the vaults. They cannot control what the kings will do once the secret is out.</p>
             </section>
-            <section data-lore="briar" hidden>
-              <h2>Queen Briar of Thornwald</h2>
-              <p>Briar read the letter under the trees and burned it there, where the smoke would look like a clearing fire. She has not told the court what the rider said. The troops she sent out were ordered to gather timber. They were not given saws.</p>
+            <section data-lore="ruins" hidden>
+              <h2>The ruins</h2>
+              <p>Before the fall, the capital was known by five places. The Imperial Palace was the seat of the family and the city's administration: ceremonial halls, royal chambers, private courts, and the stairs down to the vaults. The royal gardens around it were the wealth of the court, planted. The grand markets were where the four kingdoms met to trade. The Scholar's Quarter held the libraries, the workshops, and the observatories. The King's Road was the claim that five realms were one network.</p>
+              <p>Little of that is standing. Towers are broken against the sky. The palace lies under stone and debris. Courtyards have gone to vegetation and to centuries of weather. Some structures can still be named. Others are only a line of foundation.</p>
+              <p>The champions are sent there anyway. The vaults were built to outlast the capital, under the palace, with their entrances hidden and their locks bound to the founding blood. The road that once stood for imperial unity is now the route the four kingdoms use to race for what it buried.</p>
             </section>
-            <section data-lore="oswin" hidden>
-              <h2>King Oswin of Solmere</h2>
-              <p>Oswin smiled at the rider, fed him, and burned the letter with the kitchen coals. Solmere can afford to wait. He would rather the other kingdoms spend their troops on the road while his grain keeps, and his own four riders go out looking like a tax party.</p>
+            <section data-lore="roderic" hidden>
+              <h2>King Roderic Varn</h2>
+              <p class="loreline">Emberhold</p>
+              <p>Roderic's authority sits on the forges and on the loyalty of the people who work them. He carries himself as a man who has counted what Emberhold already paid, to Corhäven and in the wars after it.</p>
+              <p>He knows his kingdom helped destroy the empire. He also knows that the same wealth, in another kingdom's hands, could threaten everyone who survived it. He hunts the vaults so Emberhold can refuse the next crown that tries to rule it.</p>
+              <p>What he fears is another kingdom rising to the place Corhäven held.</p>
             </section>
-            <section data-lore="lirra" hidden>
-              <h2>Queen Lirra of Tidereach</h2>
-              <p>Lirra took the letter to the salt stairs, where the wind pulls paper apart, and let it go. She has posted her troops on the roads that lead into the March and called it a watch against smugglers. The vault, if it is there, will have to pay her to pass.</p>
+            <section data-lore="edrin" hidden>
+              <h2>King Edrin Rowan</h2>
+              <p class="loreline">Thornwald</p>
+              <p>Edrin is measured, and he talks about the woods as something a ruler can lose. The ruin of Corhäven is his example of what happens when power outruns the duty that came with it.</p>
+              <p>He is slow to start a conflict. He will not hand a rival an advantage that cannot be answered. If another kingdom takes the vaults, Thornwald could end under a foreign crown again, which is the thing his ancestors fought to end.</p>
+              <p>What he fears is that the chase for that wealth will spend the independence the pact was written to protect.</p>
+            </section>
+            <section data-lore="cassian" hidden>
+              <h2>King Cassian Aurell</h2>
+              <p class="loreline">Solmere</p>
+              <p>Cassian is ambitious, and proud of a kingdom that recovered. He does not think Solmere has reached what it can be. To him the vaults are a way to secure that future, and a chance to hold an influence the empire wasted.</p>
+              <p>He may believe Solmere would use the gold more carefully than Corhäven did. The other courts have not decided whether that belief is duty or ambition wearing a better coat.</p>
+              <p>What he fears is that Solmere's prosperity becomes the reason a stronger rival comes for it.</p>
+            </section>
+            <section data-lore="seiran" hidden>
+              <h2>King Seiran Vey</h2>
+              <p class="loreline">Tidereach</p>
+              <p>Seiran watches routes, harbors, and the bargains that keep them open. He is less interested in taking territory than in making sure Tidereach cannot be dictated to.</p>
+              <p>The vaults could strengthen his fleets and his trade, and put the kingdom where the next threat has to negotiate. He will talk. He assumes the other kings may not.</p>
+              <p>What he fears is another kingdom gaining enough power to control the realm's trade, and to decide Tidereach's future for it.</p>
             </section>
             <section data-lore="events" hidden>
               <h2>The Veil of Mist</h2>
-              <p>An unnatural fog hides everything beyond a short distance. In play, it covers the board after every third round and clears after one round. While it lasts, you can see all of your own troops, but enemy troops on the road only when they're on or next to a square with one of yours.</p>
+              <p>The Mist is not weather. It comes down over the Sundered March, hides parts of the ruins, and leaves without following the wind. It is one of the clearest signs of the magic that has lingered since Corhäven fell. It is not always there. It arrives, and then it is gone.</p>
+              <p>Most accounts tie it to the ritual at the fall. Some call it what the ritual left behind. Others call it a guard over something still buried. The Banished have lived inside it for generations, and they do not claim to know its purpose.</p>
+              <p>In Crucible and Gauntlet it follows a cycle. Two rounds are clear. The third is Mist. Then the cycle starts again. A round is finished when every kingdom has taken its turn.</p>
+              <p>During a Mist round you can always see your own troops. Enemy troops on the road show only when they are on or next to a square that holds one of yours, and a move preview will not give the hidden ones away. Squares, shrines, gates, and phalanx marks stay readable. The Mist changes what you can see. It does not change how a troop moves, or any other rule.</p>
+              <p>Classic and Conquest are played without it.</p>
+            </section>
+            <section data-lore="shrines" hidden>
+              <h2>The shrines</h2>
+              <p>Eight shrines still stand along the old imperial road, marked with the star Corhäven used for places tied to its study of magic. They are older than the destruction of the capital. Whatever they were built to do, they still answer the forces left in the March.</p>
+              <p>Landing exactly on a shrine deals four Fate Cards. You keep one. A hand holds two, so a full hand means discarding one to make room. Each card is a Blessing, a Tactical card, or a Curse. Some help at once. Some wait until you choose to use them. Some work against the person who drew them.</p>
+              <p>No kingdom agrees where they came from: the imperial scholars, the Banished, or the magic itself. A card can arrive at the moment it is needed, or it can stop a march that was going well. The shrines do not explain the difference.</p>
+              <p>Classic and Conquest do not deal them.</p>
+            </section>
+            <section data-lore="blessings" hidden>
+              <h2>Blessings</h2>
+              <p>Blessings are the March offering help: a longer step, a troop that survives a capture, a clear look through the Mist.</p>
+              <h3>The King's Favor</h3>
+              <p>Add 1 to your next die, if the higher number is still a legal move. Bonus moves are not affected. It lasts until you use that die, or until your next turn ends.</p>
+              <h3>Phantom March</h3>
+              <p>Through your next turn, your troops can move through enemy phalanxes. They still cannot land on them.</p>
+              <h3>The Unbroken</h3>
+              <p>The next time one of your troops would be captured, it stays on its square. The effect then ends. If it has not protected a troop by the end of your next turn, it passes.</p>
+              <h3>Wayfarer's Grace</h3>
+              <p>Through your next turn, your troops can move through your own phalanxes. They still cannot land on them.</p>
+              <h3>True Sight</h3>
+              <p>You can see every enemy troop while the Mist covers the board. It lasts through the next Mist.</p>
+            </section>
+            <section data-lore="tactical" hidden>
+              <h2>Tactical</h2>
+              <p>Tactical cards are advantages that depend on when you spend them: a capture, a reroll, a troop leaving the keep, a step into the passage.</p>
+              <h3>The Hunter's Mark</h3>
+              <p>Your next capture gives a bonus move of 30 squares instead of 20.</p>
+              <h3>Second Chance</h3>
+              <p>Reroll both dice once, before you move a troop. The card is spent when you do.</p>
+              <h3>Royal Decree</h3>
+              <p>Bring one troop out of your keep without rolling a 1 or a 6. Your gate needs room for it. It takes effect at once.</p>
+              <h3>The Pilgrim</h3>
+              <p>The next time one of your troops moves into or along its passage, it moves 2 extra squares.</p>
+            </section>
+            <section data-lore="curses" hidden>
+              <h2>Curses</h2>
+              <p>Curses are the same old forces, turned against the champion who drew them.</p>
+              <h3>The King's Burden</h3>
+              <p>Your next bonus move is 10 squares instead of 20. If you have not taken that bonus by the end of your next turn, the curse passes.</p>
+              <h3>Broken Formation</h3>
+              <p>Through your next turn, you cannot form new phalanxes. Phalanxes already on the board stay.</p>
+              <h3>The Wanderer</h3>
+              <p>The troop that landed on the shrine moves at once to a random empty square on its road.</p>
+              <h3>Sealed Gates</h3>
+              <p>Through your next turn, you cannot bring troops out of your keep.</p>
+              <p>No kingdom understands the cards, and no one knows whether they are leftover experiments from Corhäven or something older than the empire. The shrines deal both kinds, and they do not explain themselves.</p>
             </section>
           </div>
         </div>
@@ -1285,7 +1437,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.12.107';
+const GAME_VERSION='1.12.110';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -4126,13 +4278,20 @@ $('btnLesson').onclick=()=>startLesson();
 $('btnRules').onclick=()=>openModal('rules');
 $('btnStory').onclick=()=>openAbout();
 $('btnStory2').onclick=()=>openAbout();
-const ABOUT_SECTION_ITEMS={chronicle:'chronicle',kingdoms:'emberhold',march:'march',kings:'halric',events:'events'};
+const ABOUT_SECTION_ITEMS={chronicle:'realm',kingdoms:'emberhold',march:'march',kings:'roderic',events:'events',fate:'shrines'};
 const ABOUT_SECTION_LEADS={
   chronicle:'How the vaults were lost and found again',
-  kingdoms:'Iron, timber, grain, and salt',
-  march:'The road around the dead city',
-  kings:"Four monarchs signed the Pact; none has spoken the rider's message aloud",
-  events:'How the Mist moves on the board'
+  kingdoms:'Iron, timber, grain, and the tide',
+  march:'The land no kingdom is allowed to claim',
+  kings:'Four rulers, and the same secret',
+  events:'What the Mist hides, and what it leaves alone',
+  fate:'Cards the shrines still deal'
+};
+const ABOUT_CARD_ART={
+  shrines:'assets/Board Game/Back.png',
+  blessings:"assets/Board Game/The King's Favor.png",
+  tactical:"assets/Board Game/The Hunter's Mark.png",
+  curses:"assets/Board Game/The King's Burden.png"
 };
 document.querySelectorAll('#about .abouttabs .tab').forEach(b=>{b.onclick=()=>showAboutSection(b.dataset.aboutSection);});
 document.querySelectorAll('#about [data-lore]').forEach(b=>{
@@ -4143,12 +4302,12 @@ function aboutArtSrc(id){
   const kingdoms=['emberhold','thornwald','solmere','tidereach'];
   const ki=kingdoms.indexOf(id);
   if(ki>=0)return KINGDOM_CASTLE[ki];
-  const rulers=['halric','briar','oswin','lirra'];
+  const rulers=['roderic','edrin','cassian','seiran'];
   const ri=rulers.indexOf(id);
   if(ri>=0)return KINGDOM_RULER[ri];
-  if(id==='chronicle')return 'assets/title-background.jpg';
-  if(id==='march')return 'assets/modes/normal.jpg';
-  if(id==='events')return 'assets/modes/classic.jpg';
+  if(ABOUT_CARD_ART[id])return ABOUT_CARD_ART[id];
+  if(id==='march'||id==='banished'||id==='ruins')return 'assets/modes/normal.jpg';
+  if(id==='events')return 'assets/Kingdoms/Thornwald/Sunset Castle Above Misty Waterfalls.png';
   return 'assets/title-background.jpg';
 }
 function showAboutSection(section){
@@ -4172,7 +4331,16 @@ function showAboutItem(id){
     t.setAttribute('aria-pressed',String(on));
   });
   const art=$('aboutArt');
-  if(art){const src=aboutArtSrc(id);art.src=encodeURI(src);art.alt='';}
+  if(art){
+    const src=aboutArtSrc(id);
+    const card=!!ABOUT_CARD_ART[id];
+    art.src=encodeURI(src);
+    art.alt='';
+    art.style.objectFit=card?'contain':'cover';
+    art.style.objectPosition=card?'center center':'center 22%';
+  }
+  const copy=document.querySelector('#about .aboutcopy');
+  if(copy)copy.scrollTop=0;
 }
 function openAbout(){showAboutSection('chronicle');$('about').classList.add('open');}
 function applyAudio(restartBed){
