@@ -640,6 +640,26 @@ What made play harder: the pieces look alike, world events and banners move too 
 |---|------|-------------------|--------|
 | 19 | [2026-12-06-19-play-mode-lead-desktop.png](./screenshots/2026-12-06-19-play-mode-lead-desktop.png) | Play modes | **V1.12.112.** The Play title is gone. The mode line sits between the tabs and the cards with more space, a little larger |
 
+## Session: 2026-12-06 — Larger mode marks and names
+
+**Trigger:** The icon on each mode banner was small, and the mode name needed to be larger.
+
+**Environment:** Local static server, 1440×900.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 20 | [2026-12-06-20-mode-icon-name-desktop.png](./screenshots/2026-12-06-20-mode-icon-name-desktop.png) | Play modes | **V1.12.113.** Banner icons are about twice as tall. Crucible, Gauntlet, and Classic names are larger and still one line |
+
+## Session: 2026-12-07 — Shortcut tags and PlayStation
+
+**Trigger:** Show the keyboard shortcuts on the controls, and use PlayStation buttons when a controller is connected.
+
+**Environment:** Local static server, 1440×900. The controller was reported to the page as a DualSense.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 01 | [2026-12-07-01-ps5-roll-tag-desktop.png](./screenshots/2026-12-07-01-ps5-roll-tag-desktop.png) | Your roll | **V1.13.0.** The roll control carries a Cross button. With no controller connected, that tag reads Space |
+
 ---
 
 ## How new entries get added

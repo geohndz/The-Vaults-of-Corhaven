@@ -39,7 +39,7 @@
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
 <link href="assets/type.css?v=1.8.35" rel="stylesheet">
 <link href="assets/button-system.css?v=4" rel="stylesheet">
-<link href="assets/card-system.css?v=14" rel="stylesheet">
+<link href="assets/card-system.css?v=15" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -237,6 +237,20 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 #btnRoll[hidden],#btnReroll[hidden],#btnPass[hidden],.roll[hidden]{display:none}
 .hint{font-size:14px;color:var(--parch);text-shadow:0 1px 3px rgba(0,0,0,.9);text-align:center}
 .hint:empty{display:none}
+.keytag{display:inline-flex;align-items:center;justify-content:center;min-width:1.55rem;height:1.55rem;padding:0 .38rem;border-radius:5px;background:linear-gradient(180deg,#f7f9fb,#c5ced8);color:#1a212b;font-family:var(--font-sans);font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 4px rgba(0,0,0,.55);pointer-events:none;user-select:none}
+.keytag.ps{width:1.7rem;height:1.7rem;padding:3px;border-radius:50%;background:#14181e;color:#f4f7fb;border:1.5px solid #d5dee8;box-shadow:0 2px 4px rgba(0,0,0,.55)}
+.keytag.ps.sq{border-radius:5px}
+.keytag.ps svg{display:block;width:100%;height:100%}
+.keytag.dim{opacity:.38}
+.keytag[hidden]{display:none !important}
+.troopkeys{position:fixed;inset:0;z-index:6;pointer-events:none}
+.troopkeys .keytag{position:fixed;transform:translate(-50%,-145%)}
+.troopkeys[hidden]{display:none !important}
+@media (pointer:coarse){
+  .keytag,.troopkeys{display:none}
+  html[data-pad="ps"] .keytag{display:inline-flex}
+  html[data-pad="ps"] .troopkeys{display:block}
+}
 .modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,8,14,.55);backdrop-filter:blur(2px)}
 .modal.open{display:flex}
 #lab{position:fixed;z-index:40;left:14px;top:14px;width:min(440px,calc(100vw - 28px));display:flex;flex-direction:column;gap:8px;padding:12px 14px;background:rgba(14,18,24,.9);border:1px solid var(--gold);border-radius:12px;color:var(--parch)}
@@ -916,6 +930,7 @@ body.at-lesson #hintDock{z-index:21}
   <button class="btn btn--secondary roll" id="btnPass" hidden="" type="button">End turn</button>
   <div class="hint" id="hint"></div>
 </div>
+<div id="troopKeys" class="troopkeys" hidden></div>
 
 <div class="titlepage open" id="title">
   <div class="titlebackdrop" aria-hidden="true">
@@ -1116,7 +1131,7 @@ body.at-lesson #hintDock{z-index:21}
     <p><strong>Mist.</strong> After every third round, Mist covers the board for one round. You can always see your own troops. Enemy troops on the road are hidden unless they're on or next to a square with one of your troops, and move previews won't reveal them.</p>
     <p><strong>Classic.</strong> Classic matches have no Mist and no Fate Cards. The board is plain, with no castles, treasure or ruins, and shrines are the grey squares with a star. Every other rule is the same.</p>
     <p><strong>Conquest.</strong> Conquest has no vault, Mist, Fate Cards or phalanxes. The passages are closed, so troops keep circling the road. Shrines are the grey squares with a star. Landing on a square captures every enemy troop there, unless it's a shrine or a gate. When a troop leaves your keep and another of your troops is on the gate, the troop on the gate moves one square ahead. A captured troop joins your keep and marches for you, and it wears a band in its first kingdom's color. A kingdom falls when it holds none of its four original troops. Any troops it still has join the kingdom that captured the last one. The last kingdom remaining wins.</p>
-    <p>Keyboard: Space rolls the dice, the Left and Right arrows choose a die, and 1 to 4 move a troop.</p>
+    <p>Keyboard: Space rolls the dice, the Left and Right arrows choose a die, and 1 to 4 move a troop. A connected PlayStation controller uses Cross to roll, the D-pad to choose a die, and Square, Triangle, Circle, and Cross for troops 1 to 4.</p>
     <button class="btn btn--primary primary" id="btnRulesClose" type="button">Close</button>
   </div>
 </div>
@@ -1436,7 +1451,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.12.112';
+const GAME_VERSION='1.13.0';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -3071,6 +3086,71 @@ function tapArrow(){
   arrow.innerHTML='<svg viewBox="0 0 16 10"><path d="M1.2 1.4 8 8.2 14.8 1.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   return arrow;
 }
+let padKind='key',padIndex=-1,padButtons=[],padStick=0;
+const PS_GLYPH={
+  cross:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  circle:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>',
+  square:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="7.3" y="7.3" width="9.4" height="9.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>',
+  triangle:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 6.8 17.4 16.2H6.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+  left:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.8 8.2 9.2 12l4.6 3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  right:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.2 8.2 14.8 12l-4.6 3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const KEY_WORD={roll:'Space',left:'Left arrow',right:'Right arrow',1:'1',2:'2',3:'3',4:'4'};
+const PS_WORD={roll:'Cross',left:'D-pad left',right:'D-pad right',1:'Square',2:'Triangle',3:'Circle',4:'Cross'};
+const PS_SHAPE={roll:'cross',left:'left',right:'right',1:'square',2:'triangle',3:'circle',4:'cross'};
+function showKeyTags(){
+  if(typeof renderer!=='undefined'&&renderer.xr&&renderer.xr.isPresenting)return false;
+  return padKind==='ps'||window.matchMedia('(pointer:fine)').matches;
+}
+function keyWord(name){return (padKind==='ps'?PS_WORD:KEY_WORD)[name]||'';}
+function keyTag(name){
+  const el=document.createElement('span');
+  el.className='keytag'+(padKind==='ps'?' ps':'')+(padKind==='ps'&&PS_SHAPE[name]==='square'?' sq':'');
+  el.setAttribute('aria-hidden','true');
+  el.title=keyWord(name);
+  if(padKind==='ps')el.innerHTML=PS_GLYPH[PS_SHAPE[name]]||'';
+  else el.textContent=name==='roll'?'Space':name==='left'?'←':name==='right'?'→':String(name);
+  return el;
+}
+function sonyPad(){
+  if(!navigator.getGamepads)return null;
+  const pads=navigator.getGamepads();
+  for(let i=0;i<pads.length;i++){
+    const gp=pads[i];
+    if(!gp||!gp.connected)continue;
+    const id=(gp.id||'').toLowerCase();
+    if(/dualsense|dualshock|054c|playstation/.test(id))return gp;
+  }
+  return null;
+}
+function inputBlocked(){
+  const lessonOpen=S.lesson&&$('lesson').classList.contains('open');
+  if((document.querySelector('.modal.open')&&!lessonOpen)||$('about').classList.contains('open')||!menu.hidden)return true;
+  const ae=document.activeElement;
+  return !!(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.isContentEditable));
+}
+function pressRoll(){
+  if(inputBlocked())return;
+  const pl=curP();if(!pl||!isMine(pl))return;
+  if(S.phase==='roll'||S.phase==='orderRoll')requestRoll();
+}
+function doShiftDie(dir){
+  if(inputBlocked())return;
+  const pl=curP();if(!pl||!isMine(pl)||S.phase!=='choose')return;
+  const dis=[...new Set(options().map(o=>o.di))].sort();
+  if(dis.length<2)return;
+  const i=Math.max(0,dis.indexOf(S.sel));
+  S.sel=dis[(i+(dir>0?1:dis.length-1))%dis.length];
+  refreshChoice();
+}
+function doTroop(n){
+  if(inputBlocked())return;
+  const pl=curP();if(!pl||!isMine(pl))return;
+  const pc=pl.pieces[n-1];if(!pc)return;
+  if(S.phase==='decree'){if(decreeTroops(pl).includes(pc))requestDecree(pc);return;}
+  if(S.phase!=='choose')return;
+  const o=options().find(x=>x.pc===pc&&x.di===S.sel);if(o)requestMove(o);
+}
 function renderChips(){
   const pl=curP(),human=isMine(pl);
   const pie=dieClock;
@@ -3084,18 +3164,22 @@ function renderChips(){
     ui.chips.hidden=false;
     if(canRoll)ui.chips.appendChild(tapArrow());
     const b=document.createElement('button');b.type='button';b.className='rollpair';b.disabled=spinning;
-    b.setAttribute('aria-label',S.phase==='orderRoll'?'Roll for order':spinning?'Rolling':'Roll the dice');
+    const rollWord=showKeyTags()&&canRoll?keyWord('roll'):'';
+    b.setAttribute('aria-label',(S.phase==='orderRoll'?'Roll for order':spinning?'Rolling':'Roll the dice')+(rollWord?', '+rollWord:''));
     b.onclick=()=>{if((S.phase==='roll'||S.phase==='orderRoll')&&isMine(curP()))requestRoll();};
     [5,3].forEach(face=>{
       const die=document.createElement('span');die.className='dchip';die.innerHTML=pipSVG(face);die.setAttribute('aria-hidden','true');b.appendChild(die);
     });
     ui.chips.appendChild(b);
+    if(rollWord)ui.chips.appendChild(keyTag('roll'));
     return;
   }
   if(!S.pending.length||!human){ui.chips.hidden=true;return;}
   ui.chips.hidden=false;
   const opts=S.phase==='choose'?options():[];
   const pick=!!(S.lesson&&S.lessonPick&&S.phase==='choose');
+  const dieKeys=showKeyTags()&&new Set(opts.map(o=>o.di)).size>1;
+  if(dieKeys)ui.chips.appendChild(keyTag('left'));
   S.pending.forEach((d,di)=>{
     const b=document.createElement('button');b.className='dchip'+(d.bonus?' bonus':'')+(d.used?' used':'');
     const can=opts.some(o=>o.di===di);if(!d.used&&S.phase==='choose'&&!can&&!S.lesson)b.classList.add('stuck');
@@ -3111,6 +3195,7 @@ function renderChips(){
     if(opts.some(o=>o.di===di&&o.favor)){const tag=document.createElement('span');tag.className='favortag';tag.textContent='+1';b.appendChild(tag);}
     if(pick&&S.lessonArrow===di&&!d.used)b.appendChild(tapArrow());
     ui.chips.appendChild(b);});
+  if(dieKeys)ui.chips.appendChild(keyTag('right'));
   const fresh=S.canReroll&&human&&S.phase==='choose'&&S.pending.length&&S.pending.every(d=>!d.used)&&S.pending.some(d=>!d.bonus);
   if(fresh){
     const b=document.createElement('button');b.type='button';b.className='dchip reroll';
@@ -5907,12 +5992,73 @@ canvas.addEventListener('pointerup',e=>{if(!downAt)return;const moved=Math.hypot
   const hit=pick(e);if(!hit)return;
   if(hit.die)requestRoll();else if(hit.marker)requestMove(hit.marker);else if(hit.piece)choosePiece(hit.piece);});
 canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;canvas.style.cursor=pick(e)?'pointer':'';});
-window.addEventListener('keydown',e=>{const lessonOpen=S.lesson&&$('lesson').classList.contains('open');if((document.querySelector('.modal.open')&&!lessonOpen)||$('about').classList.contains('open')||!menu.hidden)return;const pl=curP();if(!isMine(pl))return;
-  if((e.code==='Space'||e.key==='Enter')&&(S.phase==='roll'||S.phase==='orderRoll')&&!(e.target&&e.target.closest&&e.target.closest('#diceChips'))){e.preventDefault();requestRoll();}
-  if(S.phase==='decree'){const n=parseInt(e.key,10);if(n>=1&&n<=4){const pc=pl.pieces[n-1];if(pc&&decreeTroops(pl).includes(pc))requestDecree(pc);}return;}
+window.addEventListener('keydown',e=>{
+  if(e.target&&e.target.closest&&e.target.closest('#diceChips'))return;
+  if((e.code==='Space'||e.key==='Enter')&&(S.phase==='roll'||S.phase==='orderRoll')){e.preventDefault();pressRoll();return;}
+  if(S.phase==='decree'){const n=parseInt(e.key,10);if(n>=1&&n<=4)doTroop(n);return;}
   if(S.phase!=='choose')return;
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const opts=options();const dis=[...new Set(opts.map(o=>o.di))].sort();if(dis.length>1){const i=dis.indexOf(S.sel);S.sel=dis[(i+(e.key==='ArrowRight'?1:dis.length-1))%dis.length];refreshChoice();}e.preventDefault();}
-  const n=parseInt(e.key,10);if(n>=1&&n<=4){const pc=pl.pieces[n-1];const o=options().find(x=>x.pc===pc&&x.di===S.sel);if(o)requestMove(o);}});
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();doShiftDie(e.key==='ArrowRight'?1:-1);return;}
+  const n=parseInt(e.key,10);if(n>=1&&n<=4)doTroop(n);
+});
+const keyV=new THREE.Vector3();
+function placeTroopKeys(){
+  const box=$('troopKeys');if(!box)return;
+  const pl=S.players.length?curP():null;
+  const show=showKeyTags()&&pl&&isMine(pl)&&!pl.out&&(S.phase==='choose'||S.phase==='decree')&&!(renderer.xr&&renderer.xr.isPresenting);
+  box.hidden=!show;
+  if(!show)return;
+  const r=canvas.getBoundingClientRect();
+  const legal=S.phase==='decree'?decreeTroops(pl):options().filter(o=>o.di===S.sel).map(o=>o.pc);
+  pl.pieces.forEach((pc,i)=>{
+    if(i>3)return;
+    let tag=box.children[i];
+    if(!tag){tag=keyTag(String(i+1));box.appendChild(tag);}
+    else if(tag.dataset.face!==padKind){const next=keyTag(String(i+1));box.replaceChild(next,tag);tag=next;}
+    tag.dataset.face=padKind;
+    const mesh=pc.mesh;
+    const veiled=typeof veilHides==='function'&&veilHides(pc);
+    if(!mesh||!mesh.visible||veiled){tag.hidden=true;return;}
+    tag.hidden=false;
+    tag.classList.toggle('dim',!legal.includes(pc));
+    mesh.getWorldPosition(keyV);keyV.y+=1.2;keyV.project(camera);
+    if(keyV.z>1){tag.hidden=true;return;}
+    tag.style.left=(keyV.x*0.5+0.5)*r.width+r.left+'px';
+    tag.style.top=(-keyV.y*0.5+0.5)*r.height+r.top+'px';
+  });
+  for(let i=Math.min(4,pl.pieces.length);i<box.children.length;i++)box.children[i].hidden=true;
+}
+function pollPad(gp){
+  const btns=[];
+  for(let i=0;i<gp.buttons.length;i++){const b=gp.buttons[i];btns[i]=!!(b&&(b.pressed||b.value>0.5));}
+  const edge=i=>btns[i]&&!padButtons[i];
+  const ax=gp.axes&&gp.axes.length?gp.axes[0]:0;
+  const stick=ax<-0.55?-1:ax>0.55?1:0;
+  if(!inputBlocked()&&(gp.mapping==='standard'||gp.mapping==='')){
+    if(edge(0)&&(S.phase==='roll'||S.phase==='orderRoll'))pressRoll();
+    else if(edge(2))doTroop(1);
+    else if(edge(3))doTroop(2);
+    else if(edge(1))doTroop(3);
+    else if(edge(0))doTroop(4);
+    let dir=edge(14)?-1:edge(15)?1:0;
+    if(!dir&&stick&&stick!==padStick)dir=stick;
+    if(dir)doShiftDie(dir);
+  }
+  padButtons=btns;padStick=stick;
+}
+function syncPad(){
+  if(renderer.xr&&renderer.xr.isPresenting)return;
+  const gp=sonyPad();
+  const kind=gp?'ps':'key';
+  const idx=gp?gp.index:-1;
+  if(kind!==padKind||idx!==padIndex){
+    padKind=kind;padIndex=idx;padButtons=[];padStick=0;
+    document.documentElement.dataset.pad=kind;
+    if(S.players.length&&S.phase!=='idle')renderTurn();
+  }
+  if(gp)pollPad(gp);
+}
+window.addEventListener('gamepadconnected',syncPad);
+window.addEventListener('gamepaddisconnected',()=>{padButtons=[];syncPad();});
 
 /* ================= The March ================= */
 function clearWorldFx(){
@@ -6293,6 +6439,8 @@ function loop(now,frame){
   stepBarricades(dt);stepWorldFx(dt);if(S.world==='mist')applyVeil();
   applyBoardLift();
   if(controls&&!renderer.xr.isPresenting){limitTilt();controls.update();}
+  try{syncPad();}catch(err){console.error(err);}
+  try{placeTroopKeys();}catch(err){console.error(err);}
   renderer.render(scene,camera);
 }
 renderer.setAnimationLoop(loop);
