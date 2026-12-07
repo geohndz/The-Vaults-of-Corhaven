@@ -320,8 +320,20 @@
                 transform var(--motion-fast) ease;
         }
 
-        .btn--sm { --btn-height: 2.25rem; --btn-padding: 1.1rem; --btn-font-size: .8rem; }
+        .btn--sm { --btn-height: 2.9rem; --btn-padding: 1.1rem; --btn-font-size: .95rem; }
         .btn--lg { --btn-height: 3.5rem; --btn-padding: 2.2rem; --btn-font-size: 1.1rem; }
+
+        /* Same vertical padding on every text button. Type scale must not change the line box. */
+        .btn.primary,
+        .btn.secondary,
+        .btn.btn--primary,
+        .btn.btn--secondary,
+        .btn.btn--ghost {
+            box-sizing: border-box;
+            font-size: var(--btn-font-size);
+            line-height: 1;
+            padding-block: 0.85rem;
+        }
 
         .btn-label {
             position: relative;
