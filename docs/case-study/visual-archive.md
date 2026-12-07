@@ -602,6 +602,7 @@ What made play harder: the pieces look alike, world events and banners move too 
 |---|------|-------------------|--------|
 | 08 | [2026-12-06-08-play-mode-cards-desktop.png](./screenshots/2026-12-06-08-play-mode-cards-desktop.png) | Play | **V1.12.97.** Rod, heraldic flag, mode art wash, Cinder titles, and in-card CTA; radiogroup selection with footer Create room |
 | 09 | [2026-12-06-09-play-mode-cards-banners-type-desktop.png](./screenshots/2026-12-06-09-play-mode-cards-banners-type-desktop.png) | Play modes | **V1.12.102.** Per-mode `general-1/2/3` ragged banners, centered Board Game sigils, flip-card type scale (small tags, large title, readable desc) |
+| 10 | [2026-12-06-10-mode-cards-fill-desktop.png](./screenshots/2026-12-06-10-mode-cards-fill-desktop.png) | Play modes | **V1.12.105.** Cards fill the play area. Banner ink shadow removed. Footer Create room is gone |
 
 ---
 
