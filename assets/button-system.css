@@ -58,6 +58,8 @@
             background: transparent;
             color: var(--parch-dim);
             font: 600 1.25rem/1 var(--font-sans);
+            letter-spacing: .08em;
+            text-transform: uppercase;
             text-align: left;
             white-space: nowrap;
             cursor: pointer;
@@ -532,7 +534,8 @@
             background: none;
             color: var(--parch-dim);
             font: 600 .95rem/1 var(--font-sans);
-            letter-spacing: .06em;
+            letter-spacing: .08em;
+            text-transform: uppercase;
             text-align: center;
             cursor: pointer;
             transition: background-color var(--motion) ease, color var(--motion) ease;

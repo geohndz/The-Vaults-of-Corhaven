@@ -17,7 +17,8 @@
 (function(){
   var t=document.getElementById('theme');
   var saved=null;
-  try{saved=JSON.parse(localStorage.getItem('corhaven-audio')||'null');}catch(e){}
+    try{saved=JSON.parse(localStorage.getItem('corhaven-audio')||'null');}catch(e){}
+    try{if(localStorage.getItem('corhaven-contrast')==='high')document.documentElement.setAttribute('data-contrast','high');}catch(e){}
   var themeOn=!saved||saved.themeOn!==false;
   var themeVol=saved&&typeof saved.themeVol==='number'?saved.themeVol:0.22;
   var start=function(){
@@ -37,9 +38,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif+Display&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
-<link href="assets/type.css?v=1.8.35" rel="stylesheet">
-<link href="assets/button-system.css?v=4" rel="stylesheet">
-<link href="assets/card-system.css?v=15" rel="stylesheet">
+<link href="assets/type.css?v=1.17" rel="stylesheet">
+<link href="assets/button-system.css?v=5" rel="stylesheet">
+<link href="assets/card-system.css?v=16" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -52,6 +53,12 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12171E;}}
 :root[data-theme="dark"]{--bg:#12171E;}
+html[data-contrast="high"],html[data-contrast="high"][data-theme]{--parch:#FFFFFF;--parch-dim:#F4F7FB;--bg:#000000;--gold:#FFFFFF;--gold-bright:#FFFFFF;--iron:#000000;--leather:#000000;--leather-2:#12161C;}
+html[data-contrast="high"] body{background:#000}
+html[data-contrast="high"] :is(.btn,.tab,.segment,.field,.toggle){border-width:2px}
+html[data-contrast="high"] :focus-visible{outline:3px solid #fff;outline-offset:3px}
+html[data-contrast="high"] #play .menubg,html[data-contrast="high"] #online .menubg{filter:none;transform:none;opacity:0}
+html[data-contrast="high"] #play .menuveil,html[data-contrast="high"] #online .menuveil{background:#000}
 *,*::before,*::after{box-sizing:inherit}
 html{height:100%;height:100dvh;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{height:100%;height:100dvh;margin:0;overflow:hidden;background:var(--bg);color:var(--parch)}
@@ -280,7 +287,7 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 .seat{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(154,171,188,.2)}
 .seat .name{flex:1;font-weight:600}
 .toggle{display:flex;border:1.5px solid rgba(154,171,188,.7);border-radius:8px;overflow:hidden}
-.toggle button{background:transparent;border:0;padding:5px 11px;font-size:15px;color:var(--parch-dim)}
+.toggle button{background:transparent;border:0;padding:5px 11px;font-size:15px;color:var(--parch-dim);letter-spacing:.06em;text-transform:uppercase}
 .toggle button[aria-pressed="true"]{background:rgba(186,204,220,.9);color:var(--iron);font-weight:600}
 .rules p{color:var(--parch);margin:0 0 10px}
 .rules p strong{color:var(--gold-bright)}
@@ -349,6 +356,9 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 #play .playhead h1,#about .playhead h1{margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(40px,4.6vw,72px);line-height:.92;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
 #play .playlead,#about .playlead{margin:0;font-family:var(--font-serif,var(--font-sans));font-size:clamp(15px,1.05vw,18px);line-height:1.35;color:var(--parch);text-shadow:0 1px 2px rgba(0,0,0,.85)}
 #play #playLead{display:flex;align-items:center;justify-content:center;height:auto;margin:clamp(28px,4vh,52px) 0 clamp(22px,3.2vh,40px);font-family:var(--font-cinder);font-weight:400;font-size:clamp(24px,2.15vw,36px);line-height:1;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
+#play #playLead.is-mode{margin-bottom:8px;font-size:clamp(48px,4.3vw,72px)}
+#play .playsub{margin:0 0 clamp(22px,3.2vh,40px);font-family:var(--font-cinder);font-weight:400;font-size:clamp(24px,2.15vw,36px);line-height:1;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
+#play .playsub[hidden]{display:none !important}
 .playtabs{justify-content:center;margin-top:6px;padding-bottom:14px}
 #play .playmain,#about .playmain{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;min-height:0;padding:clamp(16px,2.4vh,28px) 0 8px}
 #play.join .openrooms{align-self:center;width:min(720px,100%)}
@@ -356,7 +366,8 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 #play .openhead{margin:22px 0 0;font-family:var(--font-sans);font-weight:600;font-size:clamp(13px,.85vw,15px);line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:#E3B663}
 .playmodes{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,2.6vh,32px);width:100%;min-width:0}
 #play .playmain h2{margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(26px,2.2vw,42px);line-height:1.05;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
-#play .playmodes>h2,#play.local.local-setup .localseats>h2{display:flex;align-items:center;justify-content:center;height:calc(1.3 * clamp(calc(64px * 0.85), calc(64 * 100vw / 1920), calc(64px * 1.25)));font-size:clamp(34px,3.4vw,58px);line-height:1;letter-spacing:.05em}
+#play .playmodes>h2{display:flex;align-items:center;justify-content:center;height:calc(1.3 * clamp(calc(64px * 0.85), calc(64 * 100vw / 1920), calc(64px * 1.25)));font-size:clamp(34px,3.4vw,58px);line-height:1;letter-spacing:.05em}
+#play.local.local-setup .localseats>h2{display:none}
 #play .openrooms h2{font-size:clamp(22px,1.6vw,30px)}
 .modecards{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:clamp(22px,1.8vw,32px);width:100%;max-width:720px;perspective:1800px}
 #play.local.local-setup #seats{max-width:960px;gap:clamp(26px,2vw,40px)}
@@ -484,7 +495,9 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 #play .playfoot-go .playstatus,#play .playfoot-go .err{margin:0;text-align:right}
 .menu-page .menubackdrop{position:absolute;inset:0;z-index:0;overflow:hidden}
 .menu-page .menubg{width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(1.04) contrast(1.03)}
+#play .menubg,#online .menubg{filter:blur(36px) saturate(1.2) contrast(1.05);transform:scale(1.14)}
 .menu-page .menuveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,10,.5) 0%,rgba(4,6,10,.18) 36%,rgba(4,6,10,.42) 62%,rgba(2,3,6,.78) 100%),radial-gradient(ellipse 92% 70% at 50% 40%,transparent 8%,rgba(3,4,8,.5) 100%)}
+#play .menuveil,#online .menuveil{background:linear-gradient(180deg,rgba(44,51,60,.78) 0%,rgba(62,72,84,.46) 38%,rgba(20,24,30,.82) 100%)}
 .menu-page .sheet{position:relative;z-index:1;width:100%;height:100%;max-height:none;padding:0;overflow:hidden;border:0;border-radius:0;box-shadow:none;background:transparent}
 .menu-page .join,.menu-page .lobby,.menu-page .local{position:relative;z-index:1}
 .menu-page .sheet::before{content:"";position:absolute;z-index:0;inset:0 auto 0 0;width:40%;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,0) 100%);pointer-events:none}
@@ -507,7 +520,7 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .nameintro-banner .rule{position:absolute;left:6%;right:6%;height:2px;background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold) 82%,transparent);filter:url(#ink-edge)}
 .nameintro-banner .rule.t{top:9px}
 .nameintro-banner .rule.b{bottom:9px}
-.nameintro-logo{display:block;width:min(220px,46vw);height:auto;margin:0 auto 10px;filter:drop-shadow(0 8px 28px rgba(0,0,0,.75))}
+.nameintro-logo{display:block;width:auto;height:min(22vh,168px);max-width:70vw;margin:0 auto 10px;filter:drop-shadow(0 8px 28px rgba(0,0,0,.75))}
 .nameintro-blurb{margin:0 auto 16px;max-width:min(72ch,88vw);color:var(--parch-dim);font-size:15px;line-height:1.5;text-shadow:0 1px 2px rgba(0,0,0,.85)}
 .nameintro-label{display:block;margin:0 0 6px;font-weight:600;font-size:15px;color:var(--parch);text-align:left;text-shadow:0 1px 2px rgba(0,0,0,.85)}
 #nameIntroForm{display:flex;flex-direction:column;gap:10px;align-items:stretch;margin:0 auto;max-width:min(360px,88vw)}
@@ -645,13 +658,13 @@ body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
 .titlebg{width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(1.05) contrast(1.04)}
 .titleveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,10,.42) 0%,rgba(4,6,10,.12) 32%,rgba(4,6,10,.38) 58%,rgba(2,3,6,.82) 100%),radial-gradient(ellipse 95% 75% at 50% 38%,transparent 10%,rgba(3,4,8,.55) 100%)}
 .titlemain{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:100%;min-height:100dvh;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 20px calc(env(safe-area-inset-bottom,0px) + 22px)}
-.titlelogo{position:absolute;top:clamp(56px,11vh,128px);left:50%;transform:translate(-50%,0);width:min(760px,94vw);height:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 10px 40px rgba(0,0,0,.72));transition:opacity .55s ease,transform .55s ease}
+.titlelogo{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,0);width:auto;height:min(42vh,500px);max-width:92vw;pointer-events:none;user-select:none;filter:drop-shadow(0 10px 40px rgba(0,0,0,.72));transition:opacity .55s ease,transform .55s ease}
 #titleErr{margin:0 0 10px;max-width:36ch;color:#ffb8a8;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .titlemenu{display:flex;flex-direction:column;align-items:center;gap:.85rem;width:min(100%,440px);margin-top:auto;padding-top:min(46vh,420px)}
 .titleitem{max-width:min(100%,540px)}
 .titlemain .titlever{margin:18px 0 0;color:rgba(232,238,244,.55);opacity:.9}
 @media (max-width:640px){
-  .titlelogo{top:clamp(48px,9vh,96px);width:min(100%,96vw)}
+  .titlelogo{top:max(8px,env(safe-area-inset-top,0px));height:min(38vh,420px);max-width:94vw}
   .titlemenu{padding-top:min(36vh,300px);gap:.7rem}
 }
 #about:not(.open){display:none}
@@ -698,7 +711,7 @@ body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
 #gate .gatebg{width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(1.05) contrast(1.04)}
 #gate .gateveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,10,.42) 0%,rgba(4,6,10,.12) 32%,rgba(4,6,10,.38) 58%,rgba(2,3,6,.82) 100%),radial-gradient(ellipse 95% 75% at 50% 38%,transparent 10%,rgba(3,4,8,.55) 100%)}
 #gate .gatemain{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 28px)}
-#gate .gatelogo{width:min(920px,92vw);height:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 10px 40px rgba(0,0,0,.72))}
+#gate .gatelogo{width:auto;height:min(42vh,440px);max-width:86vw;pointer-events:none;user-select:none;filter:drop-shadow(0 10px 40px rgba(0,0,0,.72))}
 #gate .gatecopy{margin:22px auto 0;max-width:min(38ch,88vw);color:var(--parch-dim);font-size:clamp(15px,2vw,17px);line-height:1.5;text-shadow:0 1px 2px rgba(0,0,0,.85)}
 #gate .gatebar{width:min(320px,68vw);height:3px;margin:32px auto 0;background:rgba(154,171,188,.28)}
 #gate .gatebar span{display:block;height:100%;width:100%;background:var(--gold-bright);transform:scaleX(0);transform-origin:left center}
@@ -741,8 +754,10 @@ body.at-lesson #hintDock{z-index:21}
   #play .playmain{padding:12px 0 8px}
   #play .playmodes{flex:none;height:auto}
   #modeCards.playlist{flex:none;height:auto;grid-template-columns:1fr;grid-template-rows:none;align-content:start}
-  #play .playmodes>h2,#play.local.local-setup .localseats>h2{height:auto;font-size:24px}
+  #play .playmodes>h2{height:auto;font-size:24px}
   #play #playLead{height:auto;margin:22px 0 18px;font-size:30px}
+  #play #playLead.is-mode{margin-bottom:6px;font-size:60px}
+  #play .playsub{margin-bottom:18px;font-size:30px}
   #play .playmodes,#play.local.local-setup .localseats{gap:12px}
   #play.local.local-setup #seats{gap:12px;max-width:none}
   #play #playFoot{flex-wrap:wrap;gap:12px 16px;padding:8px 0 0}
@@ -877,7 +892,7 @@ body.at-lesson #hintDock{z-index:21}
     <div class="gateveil"></div>
   </div>
   <div class="gatemain">
-    <img class="gatelogo" src="assets/main-logo.svg" alt="The Vaults of Corhaven" width="276" height="192" decoding="async">
+    <img class="gatelogo" src="assets/main-logo.svg?v=3" alt="The Vaults of Corhaven" width="1366" height="1229" decoding="async">
     <p class="gatecopy">Setting up the board…</p>
     <div class="gatebar" aria-hidden="true"><span id="gateBar"></span></div>
   </div>
@@ -950,7 +965,7 @@ body.at-lesson #hintDock{z-index:21}
     <div id="nameIntro" class="nameintro" role="dialog" aria-modal="true" aria-labelledby="nameIntroBlurb" hidden>
       <div class="nameintro-banner">
         <span class="rule t" aria-hidden="true"></span>
-        <img class="nameintro-logo" src="assets/main-logo.svg" alt="" width="276" height="192" decoding="async">
+        <img class="nameintro-logo" src="assets/main-logo.svg?v=3" alt="" width="1366" height="1229" decoding="async">
         <p class="nameintro-blurb" id="nameIntroBlurb">A race game for 2 to 4 players. Move all four of your troops into your vault before the other kingdoms do.</p>
         <form id="nameIntroForm" autocomplete="on">
           <label class="nameintro-label" for="nameIntroInput">Name</label>
@@ -965,10 +980,10 @@ body.at-lesson #hintDock{z-index:21}
       <button class="btn btn--secondary titleicon" type="button" id="btnTitleProfile" title="Profile" aria-label="Profile">You</button>
       <button class="btn btn--secondary btn--icon titleicon" type="button" id="btnTitleSettings" title="Settings" aria-label="Settings"><span class="settings-icon" aria-hidden="true"></span></button>
     </div>
-    <img class="titlelogo" src="assets/main-logo.svg" alt="The Vaults of Corhaven" width="276" height="192" decoding="async" fetchpriority="high">
+    <img class="titlelogo" src="assets/main-logo.svg?v=3" alt="The Vaults of Corhaven" width="1366" height="1229" decoding="async" fetchpriority="high">
     <p class="err" id="titleErr" role="alert"></p>
     <nav class="titlemenu" aria-label="Main menu">
-      <button class="btn btn--primary btn--lg titleitem titleitem--primary" type="button" id="btnPlay"><span class="btn-label">Play</span></button>
+      <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnPlay"><span class="btn-label">Play</span></button>
       <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnLesson"><span class="btn-label">Tutorial</span></button>
       <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnStory2"><span class="btn-label">About Corhäven</span></button>
       <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnXRTitle" hidden><span class="btn-label">Play in Mixed Reality</span></button>
@@ -991,6 +1006,7 @@ body.at-lesson #hintDock{z-index:21}
           <button class="tab" type="button" id="btnPlayJoin" role="tab" aria-selected="false" aria-pressed="false" aria-controls="openRooms"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Join room</span><span class="notch" aria-hidden="true"></span></button>
         </div>
         <p class="playlead" id="playLead">Choose a game mode</p>
+        <p class="playsub" id="playSub" hidden>Set each kingdom</p>
       </header>
       <div class="playmain">
         <section class="playmodes" aria-labelledby="modeCardsTitle">
@@ -1422,7 +1438,8 @@ body.at-lesson #hintDock{z-index:21}
 <div class="modal" id="settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="sheet">
     <h1 id="settingsTitle">Settings</h1>
-    <p>Turn the music and sound effects down or off. Your settings are saved on this device.</p>
+    <p>Turn the music and sound effects down or off, or raise the contrast. Your settings are saved on this device.</p>
+    <label class="check">High contrast <input type="checkbox" id="contrastOn"></label>
     <label class="check">Music <input type="checkbox" id="themeOn" checked></label>
     <input class="vol" id="themeVol" type="range" min="0" max="100" value="22" aria-label="Music volume">
     <label class="check">Sound effects <input type="checkbox" id="fxOn" checked></label>
@@ -1459,7 +1476,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.16.0';
+const GAME_VERSION='1.17.1';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -2229,24 +2246,23 @@ function skinPiece(pc){
 const coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
 const labClip=new THREE.Plane(new THREE.Vector3(0,1,0),-TILE_TOP);
 const labClipUp=new THREE.Vector3();const labClipAt=new THREE.Vector3();
-const markerRingGeo=coarse?new THREE.RingGeometry(0.2,0.4,32):new THREE.RingGeometry(0.16,0.3,32);
-const MARKER_POLE_H=1.62;
-const markerPoleGeo=new THREE.CylinderGeometry(coarse?0.07:0.055,coarse?0.075:0.06,MARKER_POLE_H,16);
-const markerHeadGeo=new THREE.SphereGeometry(coarse?0.2:0.17,16,12);
-const markerRingMat=new THREE.MeshBasicMaterial({color:0xFFE08A,transparent:true,opacity:0.85,side:THREE.DoubleSide,depthTest:false,depthWrite:false,fog:false});
-const markerGlowMat=new THREE.MeshBasicMaterial({color:0xFFE08A,transparent:true,opacity:0.8,depthTest:false,depthWrite:false,fog:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,clippingPlanes:[labClip]});
-const markerHeadMat=new THREE.MeshBasicMaterial({color:0xFFE08A,transparent:true,opacity:0.95,depthTest:false,depthWrite:false,fog:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
+const markerRingGeo=coarse?new THREE.RingGeometry(0.28,0.52,32):new THREE.RingGeometry(0.22,0.42,32);
+const markerBeamGeo=new THREE.BoxGeometry(1,0.08,0.26);
+const markerRingMat=new THREE.MeshBasicMaterial({color:0xFFE08A,transparent:true,opacity:0.92,side:THREE.DoubleSide,depthTest:false,depthWrite:false,fog:false});
+const markerBeamMat=new THREE.MeshBasicMaterial({color:0xFFE08A,transparent:true,opacity:0.9,depthTest:false,depthWrite:false,fog:false});
 const markers=[];
+let markSel=0;
 function makeMarker(){
   const g=new THREE.Group();
-  const ring=new THREE.Mesh(markerRingGeo,markerRingMat);ring.rotation.x=-Math.PI/2;ring.position.y=0.04;ring.renderOrder=39;
-  const post=new THREE.Group();
-  const pole=new THREE.Mesh(markerPoleGeo,markerGlowMat);pole.position.y=MARKER_POLE_H/2;pole.renderOrder=40;
-  const head=new THREE.Mesh(markerHeadGeo,markerHeadMat);head.position.y=MARKER_POLE_H;head.renderOrder=41;
-  post.add(pole,head);g.add(ring,post);
-  g.userData.marker=true;g.userData.post=post;board.add(g);return g;
+  const ring=new THREE.Mesh(markerRingGeo,markerRingMat);ring.rotation.x=-Math.PI/2;ring.position.y=0.06;ring.renderOrder=39;
+  const beam=new THREE.Mesh(markerBeamGeo,markerBeamMat.clone());beam.position.y=0.1;beam.renderOrder=38;
+  g.add(ring,beam);
+  g.userData.marker=true;g.userData.ring=ring;g.userData.beam=beam;board.add(g);return g;
 }
-function showMarkers(list){markers.forEach(m=>{m.visible=false;m.userData.move=null;});list.forEach((item,i)=>{const move=item.move||null;if(move&&move.pc&&veilHides(move.pc))return;const p=item.pos||item;let m=markers[i];if(!m){m=makeMarker();markers.push(m);}m.userData.move=move;m.userData.phase=i*1.1;m.position.set(p.x,p.y,p.z);m.visible=true;});}
+function showMarkers(list){markers.forEach(m=>{m.visible=false;m.userData.move=null;});list.forEach((item,i)=>{const move=item.move||null;if(move&&move.pc&&veilHides(move.pc))return;const p=item.pos||item;let m=markers[i];if(!m){m=makeMarker();markers.push(m);}m.userData.move=move;m.userData.phase=i*1.1;m.position.set(p.x,p.y,p.z);m.visible=true;});if(markSel>=visibleMarkers().length)markSel=0;}
+function visibleMarkers(){return markers.filter(m=>m.visible&&m.userData.move);}
+function shiftMark(dir){const list=visibleMarkers();if(!list.length)return;markSel=(markSel+dir+list.length)%list.length;}
+function confirmMark(){const list=visibleMarkers();const m=list[Math.max(0,Math.min(markSel,list.length-1))];if(m&&m.userData.move)requestMove(m.userData.move);}
 
 /* ================= Animation helpers ================= */
 let anims=[];
@@ -3181,7 +3197,7 @@ const KEY_FACE={roll:'Space',choose:'Enter',back:'Esc',left:'←',right:'→',up
 const PAD_FACE={roll:'A',choose:'A',back:'B',left:'←',right:'→',up:'↑',down:'↓',1:'X',2:'Y',3:'B',4:'A'};
 function showKeyTags(){
   if(typeof renderer!=='undefined'&&renderer.xr&&renderer.xr.isPresenting)return false;
-  return padKind!=='key'||window.matchMedia('(pointer:fine)').matches;
+  return padKind!=='key';
 }
 function keyWord(name){return (padKind==='ps'?PS_WORD:padKind==='pad'?PAD_WORD:KEY_WORD)[name]||'';}
 function keyTag(name){
@@ -3436,7 +3452,11 @@ function refreshChoice(){
   if(!S.lessonPick&&!opts.some(o=>o.di===S.sel)&&opts.length)S.sel=opts[0].di;
   const mine=opts.filter(o=>o.di===S.sel);
   setHighlights(mine.filter(o=>!veilHides(o.pc)).map(o=>o.pc));
-  const seen=new Set();showMarkers(mine.filter(o=>!veilHides(o.pc)).filter(o=>{const k=(o.r.at!=null?'a'+o.r.at:o.r.np)+':'+o.pc.p;if(seen.has(k))return false;seen.add(k);return true;}).map(o=>({pos:resultPos(o.pc,o.r),move:o})));
+  const seen=new Set();
+  const lands=mine.filter(o=>!veilHides(o.pc)).filter(o=>{const k=(o.r.at!=null?'a'+o.r.at:o.r.np)+':'+o.pc.h+':'+o.pc.idx;if(seen.has(k))return false;seen.add(k);return true;});
+  const sig=S.sel+'|'+lands.map(o=>o.pc.h+':'+o.pc.idx+':'+(o.r.at!=null?'a'+o.r.at:o.r.np)).join(',');
+  if(refreshChoice.sig!==sig){refreshChoice.sig=sig;markSel=0;}
+  showMarkers(lands.map(o=>({pos:resultPos(o.pc,o.r),move:o})));
   renderTurn();
 }
 
@@ -3889,7 +3909,7 @@ async function continueTurn(){
       await wait(1200);if(gid!==S.gid)return;}
     return endTurn();
   }
-  if(chance&&!pl.cpu){S.phase='choose';refreshChoice();return;}
+  if(chance&&!pl.cpu){S.phase='choose';refreshChoice();say(promptFor(pl));return;}
   if(chance&&pl.cpu)S.canReroll=false;
   if(S.dbl){const open=R.phalanxDouble(allPieces(),pl.h,S.pending,rulesWorld(),fateHands());if(open){S.phase='moving';renderTurn();await wait(420);if(gid!==S.gid)return;return doMove(open);}}
   if(pl.cpu){
@@ -3901,7 +3921,7 @@ async function continueTurn(){
     return doMove(best);}
   const uniq=new Set(opts.map(o=>o.v+':'+o.pc.p+':'+(o.pc.at!=null?o.pc.at:'')));
   if(uniq.size===1){S.phase='moving';renderTurn();await wait(420);if(gid!==S.gid)return;return doMove(opts[0]);}
-  S.phase='choose';refreshChoice();
+  S.phase='choose';refreshChoice();say(promptFor(pl));
   }catch(err){
     console.error(err);
     if(S.phase==='rolling'&&S.pending.length)S.phase='choose';
@@ -3986,6 +4006,12 @@ async function walkMove(pc,spec,alive){
   if(spec.exit){delete pc.at;pc.p=0;await hop(m,cellPos(pc.h,0,pc.idx),440,1.4);if(!alive())return false;sfx.step();return true;}
   const res={np:spec.to,at:spec.at,shift:spec.shift,land:spec.land};
   const steps=R.walkSpan(pc,res),dur=steps>8?95:165;
+  /* A bonus of 30 squares arrives in one hop, on the road and in Conquest alike. */
+  if(spec.leap){
+    delete pc.at;pc.p=spec.to;if(spec.at!=null)pc.at=spec.at;
+    await hop(m,posOf(pc),520,2.2);if(!alive())return false;sfx.step();
+    return true;
+  }
   /* A Conquest march never turns into the passage, so it follows the track like a troop on a foreign stone. */
   if(pc.at!=null||conquest()){
     let ti=pc.at!=null?pc.at:trackIndex(pc.h,pc.p);
@@ -4023,7 +4049,7 @@ async function doMove(opt){
   if(!r){return continueTurn();}
   S.phase='moving';d.used=true;S.canReroll=false;if(!d.bonus)R.noteDry(curP(),true);setHighlights();showMarkers([]);renderTurn();
   if(r.push&&!await makeWay(r.push,()=>gid===S.gid))return;
-  if(!await walkMove(pc,{exit:!!r.exit,shift:!!r.shift,land:r.land,to:r.np,at:r.at},()=>gid===S.gid))return;
+  if(!await walkMove(pc,{exit:!!r.exit,shift:!!r.shift,land:r.land,to:r.np,at:r.at,leap:!!(d&&d.bonus&&d.v>=30)},()=>gid===S.gid))return;
   const goal=pc.p===GOAL;
   const resolved=R.fateResolve(ensureFate().hands,pc.h,{favor:!!opt.favor,pilgrim:!!r.pilgrim,spared:(r.spared||[]).map(o=>o.h),captures:r.captures.length,goal});
   S.fate.hands=resolved.hands;
@@ -4414,7 +4440,12 @@ function syncPlayFoot(){
     confirm.textContent=playMode==='local'?'Continue':'Create room';
   }
   const lead=$('playLead');
-  if(lead)lead.textContent=playMode==='join'?'Join a room':setup?'Set each kingdom':'Choose a game mode';
+  if(lead){
+    lead.textContent=playMode==='join'?'Join a room':setup?MODES.byId(selectedModeId).label:'Choose a game mode';
+    lead.classList.toggle('is-mode',setup);
+  }
+  const sub=$('playSub');
+  if(sub)sub.hidden=!setup;
   $('btnPlayOnline').setAttribute('aria-selected',String(playMode==='online'));
   $('btnPlayLocal').setAttribute('aria-selected',String(playMode==='local'));
   $('btnPlayJoin').setAttribute('aria-selected',String(playMode==='join'));
@@ -4525,8 +4556,18 @@ function applyAudio(restartBed){
   if(ctx&&ctx.state==='suspended'){const p=ctx.resume();if(p&&p.then)p.then(finish,finish);else finish();}
   else finish();
 }
+const CONTRAST_KEY='corhaven-contrast';
+let contrastOn=false;
+try{contrastOn=localStorage.getItem(CONTRAST_KEY)==='high';}catch(e){}
+function applyContrast(){
+  if(contrastOn)document.documentElement.setAttribute('data-contrast','high');
+  else document.documentElement.removeAttribute('data-contrast');
+  try{localStorage.setItem(CONTRAST_KEY,contrastOn?'high':'');}catch(e){}
+  if(typeof applyTheme==='function')applyTheme();
+}
 function syncSettingsForm(){
   $('themeOn').checked=themeOn;$('fxOn').checked=fxOn;
+  if($('contrastOn'))$('contrastOn').checked=contrastOn;
   if(document.activeElement!==$('themeVol'))$('themeVol').value=String(Math.round(themeVol*100));
   if(document.activeElement!==$('fxVol'))$('fxVol').value=String(Math.round(fxVol*100));
   $('themeVol').disabled=!themeOn;$('fxVol').disabled=!fxOn;
@@ -4534,6 +4575,7 @@ function syncSettingsForm(){
 function setSound(on){themeOn=!!on;fxOn=!!on;applyAudio(!!on);}
 $('btnGear').onclick=()=>{syncSettingsForm();$('settings').classList.add('open');setTimeout(()=>$('themeOn').focus(),30);};
 $('btnSettingsClose').onclick=()=>$('settings').classList.remove('open');
+$('contrastOn').onchange=()=>{contrastOn=$('contrastOn').checked;applyContrast();};
 $('themeOn').onchange=()=>{themeOn=$('themeOn').checked;applyAudio(false);};
 $('fxOn').onchange=()=>{const back=fxOn;fxOn=$('fxOn').checked;applyAudio(!back&&fxOn);};
 $('themeVol').addEventListener('input',()=>{themeVol=+$('themeVol').value/100;applyAudio(false);});
@@ -5428,8 +5470,8 @@ function promptFor(pl){
   if(S.phase==='roll')return mine?'Your turn. Roll the dice.':`It's ${nm}'s turn.`;
   if(S.phase==='fate')return mine?'Choose a Fate Card to keep':`${nm} is choosing a Fate Card.`;
   if(S.phase==='decree')return mine?'Royal Decree: choose a troop in your keep to bring onto the board.':`${nm} is choosing a troop to bring out of the keep.`;
-  if(S.phase==='choose'&&S.canReroll)return mine?(options().length?'Reroll both dice, or choose a die and a troop.':'No legal move. Reroll both dice.'):`${nm} can reroll both dice.`;
-  if(S.phase==='choose')return mine?'Choose a die, then tap a highlighted troop.':`${nm} is choosing a move.`;
+  if(S.phase==='choose'&&S.canReroll)return mine?(options().length?'Reroll both dice, or choose a die and a square.':'No legal move. Reroll both dice.'):`${nm} can reroll both dice.`;
+  if(S.phase==='choose')return mine?'Choose a die, then tap a highlighted square.':`${nm} is choosing a move.`;
   return'';
 }
 function settleUi(snapMsg){
@@ -5712,7 +5754,7 @@ async function playEvent(e,epoch){
       if(e.auto)say(autoNote(e,`a move was made for ${nm}`).trim());
       pc.p=e.from;if(e.fromAt!=null)pc.at=e.fromAt;else delete pc.at;
       if(e.push&&!await makeWay(e.push.map(q=>pl.pieces.find(p=>p.idx===q.idx)).filter(Boolean),()=>!gone()))return;
-      if(!await walkMove(pc,{exit:!!e.exit,shift:!!e.shift,land:e.land,to:e.to,at:e.at},()=>!gone()))return;
+      if(!await walkMove(pc,{exit:!!e.exit,shift:!!e.shift,land:e.land,to:e.to,at:e.at,leap:!!(d&&d.bonus&&d.v>=30)},()=>!gone()))return;
       if(e.captures.length){
         const bonus=e.captureBonus||BONUS;
         sfx.capture();
@@ -6032,9 +6074,8 @@ function tapTargets(){
     return out;
   }
   if(S.phase!=='choose')return[];
-  const opts=options(),out=[];
+  const out=[];
   markers.forEach(m=>{if(m.visible&&m.userData.move)out.push({obj:m,hit:{marker:m.userData.move}});});
-  pieceMeshes.forEach(m=>{const pc=m.userData.piece;if(pc&&opts.some(o=>o.pc===pc))out.push({obj:m,hit:{piece:pc}});});
   return out;
 }
 const pickV=new THREE.Vector3();
@@ -6062,7 +6103,7 @@ let downAt=null;
 canvas.addEventListener('pointerdown',e=>{downAt={x:e.clientX,y:e.clientY,t:e.pointerType};});
 canvas.addEventListener('pointerup',e=>{if(!downAt)return;const moved=Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y);const slop=controls&&controls.rotateThreshold>0?controls.rotateThreshold:(downAt.t==='mouse'?7:14);downAt=null;if(moved>slop)return;
   const hit=pick(e);if(!hit)return;
-  if(hit.die)requestRoll();else if(hit.marker)requestMove(hit.marker);else if(hit.piece)choosePiece(hit.piece);});
+  if(hit.die)requestRoll();else if(hit.marker)requestMove(hit.marker);else if(hit.piece&&S.phase==='decree')choosePiece(hit.piece);});
 canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;canvas.style.cursor=pick(e)?'pointer':'';});
 window.addEventListener('keydown',e=>{
   if(e.target&&e.target.closest&&e.target.closest('#diceChips'))return;
@@ -6095,22 +6136,40 @@ function placeTroopKeys(){
   box.hidden=!show;
   if(!show)return;
   const r=canvas.getBoundingClientRect();
-  const legal=S.phase==='decree'?decreeTroops(pl):options().filter(o=>o.di===S.sel).map(o=>o.pc);
+  const pin=(tag,obj,lift)=>{
+    if(!obj){tag.hidden=true;return;}
+    obj.getWorldPosition(keyV);keyV.y+=lift;keyV.project(camera);
+    if(keyV.z>1){tag.hidden=true;return;}
+    tag.hidden=false;
+    tag.style.left=(keyV.x*0.5+0.5)*r.width+r.left+'px';
+    tag.style.top=(-keyV.y*0.5+0.5)*r.height+r.top+'px';
+  };
+  if(S.phase==='choose'){
+    const list=visibleMarkers();
+    const focus=list[Math.max(0,Math.min(markSel,list.length-1))];
+    let tag=box.children[0];
+    if(!tag||tag.dataset.key!=='choose'||tag.dataset.face!==padKind){
+      const next=keyTag('choose');next.dataset.key='choose';next.dataset.face=padKind;
+      if(tag)box.replaceChild(next,tag);else box.appendChild(next);
+      tag=next;
+    }
+    pin(tag,focus,0.55);
+    for(let i=1;i<box.children.length;i++)box.children[i].hidden=true;
+    return;
+  }
+  const legal=decreeTroops(pl);
   pl.pieces.forEach((pc,i)=>{
     if(i>3)return;
     let tag=box.children[i];
-    if(!tag){tag=keyTag(String(i+1));box.appendChild(tag);}
-    else if(tag.dataset.face!==padKind){const next=keyTag(String(i+1));box.replaceChild(next,tag);tag=next;}
-    tag.dataset.face=padKind;
-    const mesh=pc.mesh;
+    if(!tag||tag.dataset.key!==String(i+1)||tag.dataset.face!==padKind){
+      const next=keyTag(String(i+1));next.dataset.key=String(i+1);next.dataset.face=padKind;
+      if(tag)box.replaceChild(next,tag);else box.appendChild(next);
+      tag=next;
+    }
     const veiled=typeof veilHides==='function'&&veilHides(pc);
-    if(!mesh||!mesh.visible||veiled){tag.hidden=true;return;}
-    tag.hidden=false;
+    if(!pc.mesh||!pc.mesh.visible||veiled){tag.hidden=true;return;}
     tag.classList.toggle('dim',!legal.includes(pc));
-    mesh.getWorldPosition(keyV);keyV.y+=1.2;keyV.project(camera);
-    if(keyV.z>1){tag.hidden=true;return;}
-    tag.style.left=(keyV.x*0.5+0.5)*r.width+r.left+'px';
-    tag.style.top=(-keyV.y*0.5+0.5)*r.height+r.top+'px';
+    pin(tag,pc.mesh,1.2);
   });
   for(let i=Math.min(4,pl.pieces.length);i<box.children.length;i++)box.children[i].hidden=true;
 }
@@ -6369,13 +6428,14 @@ function pollPad(gp){
   if(mapped&&!typing)stickCamera(gp);
   if(!inputBlocked()&&mapped){
     if(edge(0)&&(S.phase==='roll'||S.phase==='orderRoll'))pressRoll();
-    else if(edge(2))doTroop(1);
-    else if(edge(3))doTroop(2);
-    else if(edge(1))doTroop(3);
-    else if(edge(0))doTroop(4);
+    else if(S.phase==='decree'){
+      if(edge(2))doTroop(1);else if(edge(3))doTroop(2);else if(edge(1))doTroop(3);else if(edge(0))doTroop(4);
+    }else if(S.phase==='choose'&&edge(0))confirmMark();
     let dir=edge(14)?-1:edge(15)?1:0;
     if(!dir&&stickX&&stickX!==padStick)dir=stickX;
     if(dir)doShiftDie(dir);
+    const vdir=edge(12)?-1:edge(13)?1:0;
+    if(vdir&&S.phase==='choose')shiftMark(vdir);
   }
   padButtons=btns;padStick=stickX;
 }
@@ -6641,11 +6701,12 @@ function presentWorld(id){
 /* ================= Theme ================= */
 function isDark(){const t=document.documentElement.getAttribute('data-theme');if(t==='dark')return true;if(t==='light')return false;return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);}
 let torchBase=1;
-function applyTheme(){const d=isDark();skyU.top.value.set(d?0x0B1030:0x5E93CC);skyU.bottom.value.set(d?0x3A2C4A:0xE7D6B0);if(scene.fog){scene.fog.color.set(d?0x2A2238:0xE7D6B0);scene.fog.near=40;scene.fog.far=120;}
-  hemi.intensity=d?0.38:0.72;hemi.color.set(d?0x9FB0E0:0xFFF1D6);sun.intensity=d?0.42:0.95;sun.color.set(d?0xA8B8FF:0xFFF0D0);torchBase=d?1.25:0.3;stars.visible=d&&!xrActive;applyWorldLook();}
+function highContrast(){return document.documentElement.getAttribute('data-contrast')==='high';}
+function applyTheme(){const d=isDark(),hi=highContrast();skyU.top.value.set(hi?0x071018:d?0x0B1030:0x5E93CC);skyU.bottom.value.set(hi?0x1A2430:d?0x3A2C4A:0xE7D6B0);if(scene.fog){scene.fog.color.set(hi?0x000000:d?0x2A2238:0xE7D6B0);scene.fog.near=hi?90:40;scene.fog.far=hi?240:120;}
+  hemi.intensity=hi?1.05:d?0.38:0.72;hemi.color.set(hi?0xFFFFFF:d?0x9FB0E0:0xFFF1D6);sun.intensity=hi?1.35:d?0.42:0.95;sun.color.set(hi?0xFFFFFF:d?0xA8B8FF:0xFFF0D0);torchBase=hi?0.55:d?1.25:0.3;stars.visible=d&&!hi&&!xrActive;applyWorldLook();}
 applyTheme();
 if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
-new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-contrast']});
 
 /* Keep the frame on the table. The corner rays have to meet the tabletop, so the sky stays out of view. */
 function limitTilt(){
@@ -6764,11 +6825,26 @@ function loop(now,frame){
     else if(S.world==='sun'&&siege){u.mat.emissiveIntensity=1;const heat=siege.lanceHeat(m.position.x,m.position.z);if(heat>0.08)u.mat.emissive.setRGB(1.4*heat,0.85*heat,0.3*heat);else u.mat.emissive.setHex(0x000000);}
     else{u.mat.emissiveIntensity=1;u.mat.emissive.setHex(0x000000);}});
   labClipUp.set(0,1,0).transformDirection(board.matrixWorld);board.localToWorld(labClipAt.set(0,TILE_TOP-0.02,0));labClip.setFromNormalAndCoplanarPoint(labClipUp,labClipAt);
-  markerGlowMat.opacity=0.62+Math.sin(time*5+1)*0.18;markerHeadMat.opacity=0.78+Math.sin(time*5+1)*0.2;markerRingMat.opacity=0.72+Math.sin(time*5+1)*0.13;
+  markerRingMat.opacity=0.72+Math.sin(time*5+1)*0.13;
   if(tileInk){tileInk.visible=S.world==='ash';tileInk.position.y=S.world==='ash'?0.18:0;}
   applyBoardLook(S.mode);
   if(warFlags.visible)warPoles.forEach(w=>{const pl=S.players.find(p=>p.h===w.h);w.group.visible=!!pl;if(pl)w.cloth.position.y+=((pl.fallen?w.low:w.top)-w.cloth.position.y)*Math.min(1,dt*2.5);});
-  markers.forEach(mk=>{if(!mk.visible||!mk.userData.post)return;mk.userData.post.position.y=reduced?0.16:0.18+(0.5+0.5*Math.sin(time*2.05+Math.PI+(mk.userData.phase||0)))*0.2;});
+  let markShown=0;
+  markers.forEach(mk=>{
+    if(!mk.visible||!mk.userData.beam)return;
+    const move=mk.userData.move,from=move&&move.pc&&move.pc.mesh;
+    const beam=mk.userData.beam;
+    const shown=markShown++;
+    if(!from){beam.visible=false;return;}
+    const dx=from.position.x-mk.position.x,dz=from.position.z-mk.position.z,len=Math.hypot(dx,dz);
+    beam.visible=len>0.05;
+    beam.position.set(dx*0.5,0.1,dz*0.5);
+    beam.scale.set(Math.max(0.04,len),1,1);
+    beam.rotation.y=Math.atan2(-dz,dx);
+    const hot=padKind!=='key'&&shown===markSel;
+    beam.material.opacity=hot?1:0.88;
+    if(mk.userData.ring)mk.userData.ring.scale.setScalar(hot?1.28:1);
+  });
   lidPivot.rotation.x+=(lidTarget-lidPivot.rotation.x)*Math.min(1,dt*3);
   glow.intensity=(lidTarget<-1?2.2:0.55)+Math.sin(time*2)*0.12;
   torches.forEach(t=>{const f=reduced?1:0.85+Math.sin(time*11+t.seed)*0.08+Math.sin(time*23+t.seed*3)*0.06;t.light.intensity=torchBase*f;t.flame.scale.set(1,f,1);});
@@ -6868,7 +6944,7 @@ function xrInstruction(){
   if(!isMine(pl))return '';
   if(heldDice.length)return 'Toss and release. The dice land on the board.';
   if(S.phase==='roll'||S.phase==='orderRoll')return NET.on?'Press the trigger, or pinch your right hand, to roll.':'Press the trigger, or pinch your right hand. The dice come to that hand.';
-  if(S.phase==='choose')return 'Tap a troop or a move marker with your hand, or point and press the trigger.';
+  if(S.phase==='choose')return 'Tap a highlighted square with your hand, or point and press the trigger.';
   return 'Tap X, or pinch your left hand, for settings.';
 }
 function paintViewHud(){
@@ -7145,7 +7221,7 @@ function actOnHit(hit){
     const d=S.pending[hit.dieIndex];
     if(d&&!d.used&&options().some(o=>o.di===hit.dieIndex)){S.sel=hit.dieIndex;refreshChoice();}
   }else if(hit.marker&&S.phase==='choose')requestMove(hit.marker);
-  else if(hit.piece&&S.phase==='choose')choosePiece(hit.piece);
+  else if(hit.piece&&S.phase==='decree')choosePiece(hit.piece);
 }
 function nearestSelectable(point){
   const reach=Math.min(0.035,Math.max(0.015,0.7*currentBoardScale()));
@@ -7156,8 +7232,8 @@ function nearestSelectable(point){
     const d=point.distanceTo(q);
     if(d<dist){dist=d;best=hit;}
   };
-  pieceMeshes.forEach(m=>{if(m.userData.piece)test(m,{piece:m.userData.piece,key:'p'+m.id});});
-  markers.forEach(m=>{if(m.visible&&m.userData.move)test(m,{marker:m.userData.move,key:'m'+m.id});});
+  if(S.phase!=='choose')pieceMeshes.forEach(m=>{if(m.userData.piece)test(m,{piece:m.userData.piece,key:'p'+m.id});});
+  if(S.phase!=='decree')markers.forEach(m=>{if(m.visible&&m.userData.move)test(m,{marker:m.userData.move,key:'m'+m.id});});
   dice.forEach((d,i)=>test(d,{die:true,dieIndex:i,key:'d'+i}));
   return best;
 }

@@ -701,6 +701,19 @@ What made play harder: the pieces look alike, world events and banners move too 
 |---|------|-------------------|--------|
 | 06 | [2026-12-07-06-kingdom-pieces-mobile.png](./screenshots/2026-12-07-06-kingdom-pieces-mobile.png) | Board, keeps | **V1.16.0.** Emberhold bears, Thornwald stags, Solmere phoenixes, Tidereach krakens, in the kingdom colors |
 
+## Session: 2026-12-08 — Play screen, moves, contrast
+
+**Trigger:** A move is chosen on the square it lands on, and the play screens and contrast settings were restyled.
+
+**Environment:** Local static server, phone width.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 01 | [2026-12-08-01-title-ghost-play-mobile.png](./screenshots/2026-12-08-01-title-ghost-play-mobile.png) | Title | **V1.17.0.** Play matches Tutorial and About |
+| 03 | [2026-12-08-03-kingdom-mode-heading-mobile.png](./screenshots/2026-12-08-03-kingdom-mode-heading-mobile.png) | Kingdom setup | The chosen mode leads, at twice the size of “Set each kingdom” |
+| 04 | [2026-12-08-04-move-beams-mobile.png](./screenshots/2026-12-08-04-move-beams-mobile.png) | Choosing a move | A gold beam runs from the troop to the square you tap |
+| 07 | [2026-12-08-07-new-logo-mobile.png](./screenshots/2026-12-08-07-new-logo-mobile.png) | Title | **V1.17.1.** The arch crest sits above the wordmark |
+
 ---
 
 ## How new entries get added

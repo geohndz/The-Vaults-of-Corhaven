@@ -245,7 +245,7 @@
   line-height: 1.2;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--mode-color);
 }
 
 .mode-card .mode-card-title {
