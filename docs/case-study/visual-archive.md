@@ -681,6 +681,26 @@ What made play harder: the pieces look alike, world events and banners move too 
 |---|------|-------------------|--------|
 | 04 | [2026-12-07-04-fate-done-button-desktop.png](./screenshots/2026-12-07-04-fate-done-button-desktop.png) | Fate Cards | **V1.15.0.** Done is a primary button, centered under the prompt |
 
+## Session: 2026-12-07 — Fate Cards in one row
+
+**Trigger:** On a wide screen the four dealt cards sat in a grid.
+
+**Environment:** Local static server, 1440×900.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 05 | [2026-12-07-05-fate-deal-row-desktop.png](./screenshots/2026-12-07-05-fate-deal-row-desktop.png) | Fate Cards | **V1.15.1.** A deal on a wide screen is one row. A phone still uses the grid |
+
+## Session: 2026-12-07 — Kingdom pieces
+
+**Trigger:** Each kingdom needed its own sculpt on the board. Classic stays with the old pawn.
+
+**Environment:** Local static server, phone width.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 06 | [2026-12-07-06-kingdom-pieces-mobile.png](./screenshots/2026-12-07-06-kingdom-pieces-mobile.png) | Board, keeps | **V1.16.0.** Emberhold bears, Thornwald stags, Solmere phoenixes, Tidereach krakens, in the kingdom colors |
+
 ---
 
 ## How new entries get added

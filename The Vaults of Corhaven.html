@@ -1451,7 +1451,7 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./lib/rules.js?v=copy1"></script>
 <script src="./lib/siege-fx.js?v=siege21"></script>
 <script src="./lib/smoke-embers.js?v=5"></script>
-<script src="./lib/fate-view.js?v=fate16"></script>
+<script src="./lib/fate-view.js?v=fate17"></script>
 <script src="./lib/game-modes.js?v=copy1"></script>
 <script src="./lib/player-profile.js?v=ia1"></script>
 <script src="./lib/cloth.js?v=3"></script>
@@ -1459,7 +1459,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.15.0';
+const GAME_VERSION='1.16.0';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -2152,30 +2152,77 @@ diceBodies.forEach(b=>b.addEventListener('collide',e=>{
 const pawnGeo=new THREE.LatheGeometry([[0,0],[0.3,0],[0.31,0.05],[0.27,0.1],[0.19,0.17],[0.14,0.3],[0.13,0.44],[0.21,0.49],[0.21,0.54],[0.11,0.58],[0.16,0.64],[0.175,0.74],[0.13,0.84],[0.04,0.88],[0,0.885]].map(p=>new THREE.Vector2(p[0],p[1])),32);
 const visorGeo=new THREE.BoxGeometry(0.26,0.035,0.06),ringGeo=new THREE.RingGeometry(0.33,0.43,40),bandGeo=new THREE.TorusGeometry(0.2,0.028,8,28),plumeGeo=new THREE.ConeGeometry(0.05,0.16,10);
 const beaconGeo=new THREE.SphereGeometry(0.13,16,12);
+/* Kingdom animals, simplified from the sculpts. Classic keeps the pawn. */
+const PIECE_SRC=['assets/pieces/emberhold.pce?v=2','assets/pieces/thornwald.pce?v=2','assets/pieces/solmere.pce?v=2','assets/pieces/tidereach.pce?v=2'];
+const pieceGeo=[null,null,null,null];
+function decodePiece(buf){
+  const v=new DataView(buf);
+  if(v.byteLength<12||v.getUint32(0,false)!==0x50434531)return null;
+  let o=4;
+  o+=2;
+  const nv=v.getUint16(o,true);o+=2;
+  const nt=v.getUint32(o,true);o+=4;
+  const pos=new Float32Array(nv*3);
+  for(let i=0;i<pos.length;i++){pos[i]=v.getFloat32(o,true);o+=4;}
+  const idx=new Uint16Array(nt*3);
+  for(let i=0;i<idx.length;i++){idx[i]=v.getUint16(o,true);o+=2;}
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  g.setIndex(new THREE.BufferAttribute(idx,1));
+  g.computeVertexNormals();
+  return g;
+}
+function useCreature(){return lookOf(S.mode)!=='classic';}
 function makePiece(h){
   const grp=new THREE.Group(),inner=new THREE.Group();grp.add(inner);
-  const mat=new THREE.MeshStandardMaterial({color:HOUSES[h].color,roughness:0.38,metalness:0.2});
-  const b=new THREE.Mesh(pawnGeo,mat);b.castShadow=true;inner.add(b);
-  const band=new THREE.Mesh(bandGeo,M.gold);band.rotation.x=Math.PI/2;band.position.y=0.515;inner.add(band);
-  const visor=new THREE.Mesh(visorGeo,M.iron);visor.position.set(0,0.72,0.155);inner.add(visor);
-  const plume=new THREE.Mesh(plumeGeo,M.gold);plume.position.y=0.95;inner.add(plume);
+  const creature=useCreature();
+  const geo=(creature&&pieceGeo[h])||pawnGeo;
+  const mat=new THREE.MeshStandardMaterial({color:HOUSES[h].color,roughness:creature?0.48:0.38,metalness:creature?0.06:0.2});
+  const b=new THREE.Mesh(geo,mat);b.castShadow=true;inner.add(b);
+  const band=new THREE.Mesh(bandGeo,M.gold);band.rotation.x=Math.PI/2;band.position.y=creature?0.045:0.515;inner.add(band);
+  const visor=new THREE.Mesh(visorGeo,M.iron);visor.position.set(0,0.72,0.155);visor.visible=!creature;inner.add(visor);
+  const plume=new THREE.Mesh(plumeGeo,M.gold);plume.position.y=0.95;plume.visible=!creature;inner.add(plume);
   const ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:0xFFD66B,transparent:true,opacity:0.9,side:THREE.DoubleSide,depthWrite:false}));
   ring.rotation.x=-Math.PI/2;ring.position.y=0.02;ring.renderOrder=8;ring.visible=false;grp.add(ring);
   const beacon=new THREE.Mesh(beaconGeo,new THREE.MeshBasicMaterial({color:HOUSES[h].color,transparent:true,opacity:0,depthTest:false,depthWrite:false,fog:false}));
   beacon.position.y=1.34;beacon.scale.setScalar(1.2);beacon.renderOrder=22;beacon.visible=false;grp.add(beacon);
-  const ghost=new THREE.Mesh(pawnGeo,new THREE.MeshBasicMaterial({color:HOUSES[h].color,transparent:true,opacity:0.32,depthTest:false,depthWrite:false,fog:false}));
+  const ghost=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:HOUSES[h].color,transparent:true,opacity:0.32,depthTest:false,depthWrite:false,fog:false}));
   ghost.renderOrder=24;ghost.visible=false;inner.add(ghost);
+  if(creature)band.visible=false;
   grp.renderOrder=12;
-  grp.userData={inner,ring,mat,body:b,beacon,ghost,band,plume};return grp;
+  grp.userData={inner,ring,mat,body:b,beacon,ghost,band,plume,visor,creature};return grp;
 }
-/* Conquest: a troop takes its kingdom's color. One that changed sides keeps a band and plume in the color it first marched under. */
+function loadPieceGeos(){
+  PIECE_SRC.forEach((src,h)=>{
+    fetch(src).then(r=>{if(!r.ok)throw new Error(src);return r.arrayBuffer();}).then(buf=>{
+      const g=decodePiece(buf);if(!g)return;
+      pieceGeo[h]=g;
+      pieceMeshes.forEach(m=>{
+        if(!m.userData.creature||!m.userData.piece||m.userData.piece.h!==h)return;
+        m.userData.body.geometry=g;
+        m.userData.ghost.geometry=g;
+      });
+    }).catch(err=>{console.warn('Kingdom piece failed',src,err);});
+  });
+}
+/* Conquest: a troop takes its kingdom's color. One that changed sides keeps a band in the color it first marched under. */
 const originMats={};
 function originMat(h){return originMats[h]||(originMats[h]=new THREE.MeshStandardMaterial({color:HOUSES[h].color,roughness:0.45,metalness:0.25}));}
 function skinPiece(pc){
   const u=pc.mesh.userData,col=HOUSES[pc.h].color;
   u.mat.color.setHex(col);u.beacon.material.color.setHex(col);u.ghost.material.color.setHex(col);
   const turned=pc.o!=null&&pc.o!==pc.h,trim=turned?originMat(pc.o):M.gold;
+  if(u.creature){
+    u.visor.visible=false;u.plume.visible=false;
+    u.band.visible=turned;
+    u.band.material=trim;
+    u.band.position.y=0.045;
+    u.band.scale.set(1.45,1.45,turned?1.7:1);
+    return;
+  }
+  u.visor.visible=true;u.plume.visible=true;u.band.visible=true;
   u.band.material=trim;u.plume.material=trim;
+  u.band.position.y=0.515;
   u.band.scale.set(1,1,turned?1.9:1);
 }
 /* destination markers. Touch screens get a wider ring: it is a tap target, not just a hint. */
@@ -2307,6 +2354,12 @@ const START_SRC='assets/Music/Start Game 1.wav';
 const PRESS_SRC='assets/Music/Start Game 3.wav';
 const SPELL_SRC='assets/Music/Magic Spell 1.wav';
 const SHRINE_SRC='assets/Music/Holy Magic Resurrection Spell Cast 2.wav';
+const DEAL_SRC='assets/Music/Cards Dealing.wav';
+const FLIP_SRC='assets/Music/GAMECas_Playing Cards Flip Single Card_GENHD1-06499.wav';
+const PLACE_SRC='assets/Music/Cards Card Placed.wav';
+const USED_SRC='assets/Music/disappear.wav';
+/* Three flicks in the dealing file. A fourth card repeats the first. */
+const DEAL_HITS=[[0.02,0.4],[0.5,0.4],[0.96,0.42]];
 const winAudio=new Audio('assets/Music/win.wav');
 winAudio.preload='auto';
 const bannerAudio=new Audio('assets/Music/Appear Magic.wav');
@@ -2315,7 +2368,7 @@ const startAudio=new Audio(START_SRC);
 startAudio.preload='auto';
 function loadBuffers(){
   const ctx=audioCtx();if(!ctx)return;
-  STEP_SRCS.concat(DICE_SRCS,[TURN_SRC,HOVER_SRC,CANNON_SRC,AXE_SRC,KINGDOM_SRC,START_SRC,PRESS_SRC,SPELL_SRC,SHRINE_SRC]).forEach(src=>{
+  STEP_SRCS.concat(DICE_SRCS,[TURN_SRC,HOVER_SRC,CANNON_SRC,AXE_SRC,KINGDOM_SRC,START_SRC,PRESS_SRC,SPELL_SRC,SHRINE_SRC,DEAL_SRC,FLIP_SRC,PLACE_SRC,USED_SRC]).forEach(src=>{
     if(buffers.has(src))return;
     buffers.set(src,null);
     fetch(src).then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(buf=>{buffers.set(src,buf);}).catch(()=>buffers.delete(src));
@@ -2436,7 +2489,7 @@ function startWorldBed(id,intro){
   if(bed.loop){worldLoop=playWorldClip(bed.loop,primed&&primed.loop,true,0);fadeAudio(worldLoop,bed.loop.vol,600);}
   else if(primed&&primed.loop)dropBedAudio(primed.loop);
 }
-function playClip(src,volume,delay,kind,rate,offset){
+function playClip(src,volume,delay,kind,rate,offset,duration){
   if(!fxOn)return;
   const epoch=clipEpoch;
   const a=new Audio(src);
@@ -2453,11 +2506,12 @@ function playClip(src,volume,delay,kind,rate,offset){
     if(epoch!==clipEpoch||!fxOn||!clips.has(a))return;
     seek();
     const p=a.play();
+    if(duration)setTimeout(()=>{try{a.pause();}catch(e){}drop();},duration*1000);
     if(p)p.catch(()=>{a.addEventListener('canplay',()=>{if(epoch===clipEpoch&&fxOn&&clips.has(a)){seek();const q=a.play();if(q)q.catch(drop);}},{once:true});});
   };
   if(delay)setTimeout(start,delay);else start();
 }
-function playBuffer(src,base,delay,rate,offset){
+function playBuffer(src,base,delay,rate,offset,duration){
   if(!fxOn)return false;
   const ctx=audioCtx();const buf=buffers.get(src);
   if(!ctx||!buf)return false;
@@ -2470,7 +2524,10 @@ function playBuffer(src,base,delay,rate,offset){
   liveSources.add(node);
   node.onended=()=>liveSources.delete(node);
   const when=ctx.currentTime+Math.max(0,delay||0)/1000;
-  if(offset)node.start(when,offset);else node.start(when);
+  const off=offset||0;
+  if(duration)node.start(when,off,duration);
+  else if(off)node.start(when,off);
+  else node.start(when);
   return true;
 }
 function tone(f,d,type,vol,slide,delay){if(!fxOn)return;const ctx=audioCtx();if(!ctx)return;const gain=Math.max(0.0001,vol||0.12);try{const t=ctx.currentTime+(delay||0);const o=ctx.createOscillator(),g=ctx.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,t+d);g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(0.0005,t+d);o.connect(g);g.connect(fxGain||ctx.destination);o.start(t);o.stop(t+d+0.02);liveSources.add(o);o.onended=()=>liveSources.delete(o);}catch(e){}}
@@ -2552,6 +2609,16 @@ const sfx={
     if(!fxOn||winPlaying)return;
     if(!playBuffer(SPELL_SRC,0.55))playClip(SPELL_SRC,0.55);
   },
+  fateDeal(count,step){
+    const vol=0.85,gap=step==null?500:step,n=Math.max(0,count|0);
+    for(let i=0;i<n;i++){
+      const slice=DEAL_HITS[i]||DEAL_HITS[0];
+      if(!playBuffer(DEAL_SRC,vol,i*gap,1,slice[0],slice[1]))playClip(DEAL_SRC,vol,i*gap,'fate',1,slice[0],slice[1]);
+    }
+  },
+  fateFlip(delay){if(!playBuffer(FLIP_SRC,0.7,delay||0,1,0.16))playClip(FLIP_SRC,0.7,delay||0,'fate',1,0.16);},
+  fatePlace(){if(!playBuffer(PLACE_SRC,0.78))playClip(PLACE_SRC,0.78,'fate');},
+  fateUsed(){if(!playBuffer(USED_SRC,0.7,0,1,0.48))playClip(USED_SRC,0.7,0,'fate',1,0.48);},
   win(){
     if(!fxOn)return;
     clipEpoch++;stopBuffers();clips.forEach(a=>a.pause());clips.clear();
@@ -2599,6 +2666,7 @@ const S={players:[],cur:0,phase:'idle',pending:[],sel:0,dbl:false,doubles:0,gid:
 const NET={on:false,playing:false,ws:null,code:null,pid:null,myH:null,room:null,seen:0,busy:0,chain:Promise.resolve(),epoch:0,offset:0,retry:0,retryTimer:null,ended:false,act:0,pending:null,pendingTimer:null,forceSnap:false,stale:false};
 let playGen=0,pumping=false,linkMode='ok',linkRtt=0,linkSent=0,linkPong=0,gateFrame=0;
 const pieceMeshes=[];
+loadPieceGeos();
 const curP=()=>S.players[S.cur];
 const isMine=pl=>!!pl&&!pl.cpu&&!pl.out&&(!NET.on||pl.h===NET.myH);
 function fatePeekH(){
@@ -2652,7 +2720,7 @@ function onShrine(pc){
   return R.SAFE.has(ti)&&R.STARTS.indexOf(ti)<0;
 }
 let shownHand='';
-const fateView=window.CorhavenFateView?CorhavenFateView.mount(THREE):null;
+const fateView=window.CorhavenFateView?CorhavenFateView.mount(THREE,sfx):null;
 function ensureFate(){
   if(!S.fate)S.fate={hands:R.emptyHands(),seq:0,turns:[0,0,0,0],offer:null};
   return S.fate;
@@ -5315,6 +5383,7 @@ function applySeats(room){
 /* Makes the board match the server exactly. Runs when no event animation is pending. */
 function syncFromRoom(room){
   const g=room.game;
+  S.mode=g.mode||MODES.inferMode(room);
   const byH=new Map(S.players.map(p=>[p.h,p]));
   S.players=g.players.map(sp=>{const pl=byH.get(sp.h)||{h:sp.h,cpu:false,pieces:[]};pl.orderRoll=sp.orderRoll;return pl;});
   applySeats(room);
@@ -5345,7 +5414,7 @@ function syncFromRoom(room){
     };
   }
   S.canReroll=!!g.canReroll;
-  S.mode=g.mode||MODES.inferMode(room);S.noFate=g.fateOn===false;
+  S.noFate=g.fateOn===false;
   S.fallen=(g.fallen||[]).slice();S.players.forEach(pl=>{pl.fallen=S.fallen.includes(pl.h);});
   syncPlaces(g);
 }
