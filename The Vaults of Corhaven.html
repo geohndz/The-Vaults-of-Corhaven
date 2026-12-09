@@ -122,7 +122,7 @@ button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 .track-shard{position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border:1.5px solid var(--gold-bright);opacity:0;transform:rotate(45deg)}
 .portrait{--size:3.6rem;position:relative;display:block;width:var(--size);height:var(--size);transition:width 440ms var(--ease-out),height 440ms var(--ease-out)}
 .portrait-frame{position:absolute;inset:14%;overflow:hidden;border:2px solid var(--gold);background:var(--iron);box-shadow:0 0 0 3px #050608;transform:rotate(45deg);transition:border-color 200ms ease,box-shadow 400ms ease}
-.portrait-img{--face-drop:22%;position:absolute;left:50%;top:50%;width:168%;height:168%;max-width:none;object-fit:cover;object-position:center top;filter:grayscale(1) brightness(.92);transform:translate(-50%,calc(-50% + var(--face-drop))) rotate(-45deg);transition:filter 400ms ease,transform 500ms var(--ease-out)}
+.portrait-img{--face-drop:22%;--face-slide:16%;position:absolute;left:50%;top:50%;width:168%;height:168%;max-width:none;object-fit:cover;object-position:center top;filter:grayscale(1) brightness(.92);transform:translate(calc(-50% + var(--face-slide)),calc(-50% + var(--face-drop))) rotate(-45deg);transition:filter 400ms ease,transform 500ms var(--ease-out)}
 .you-tag{display:none;align-items:center;gap:.35rem;padding:.22rem .75rem .24rem;background:var(--gold-bright);color:var(--iron);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%)}
 /* A waiting You sits under its own diamond, above the active name, so the name cannot run through the tag. */
 .track-item:not(.is-active) .you-tag{position:absolute;left:50%;top:calc(50% + 1.45rem);z-index:2;transform:translateX(-50%)}
@@ -150,7 +150,7 @@ button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 .track-item.is-next .track-next{display:block}
 .track-item.is-finished{opacity:.4}
 .portrait.is-lit .portrait-frame{border-color:var(--gold-bright);box-shadow:0 0 0 3px #050608,0 0 16px rgba(230,237,244,.45)}
-.portrait.is-lit .portrait-img{filter:none;transform:translate(-50%,calc(-50% + var(--face-drop))) rotate(-45deg) scale(1.06)}
+.portrait.is-lit .portrait-img{filter:none;transform:translate(calc(-50% + var(--face-slide)),calc(-50% + var(--face-drop))) rotate(-45deg) scale(1.06)}
 .track-item.is-arriving .portrait-frame{animation:track-frame-spin 780ms var(--ease-pop) both}
 .track-item.is-arriving .portrait-img{animation:track-face-steady 780ms var(--ease-pop) both}
 .track-item.is-arriving .track-glow{animation:track-glow-flash 1000ms ease-out both}
@@ -163,9 +163,9 @@ button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 @keyframes track-rise{from{opacity:0;transform:translateY(10px)}}
 @keyframes you-tag-in{0%{opacity:0;transform:translateY(-6px) scale(.8)}70%{opacity:1;transform:translateY(0) scale(1.08)}100%{transform:none}}
 @keyframes track-frame-spin{0%{transform:rotate(45deg) scale(.8)}100%{transform:rotate(405deg) scale(1)}}
-@keyframes track-face-steady{0%{transform:translate(-50%,calc(-50% + var(--face-drop))) rotate(-45deg)}100%{transform:translate(-50%,calc(-50% + var(--face-drop))) rotate(-405deg) scale(1.06)}}
+@keyframes track-face-steady{0%{transform:translate(calc(-50% + var(--face-slide)),calc(-50% + var(--face-drop))) rotate(-45deg)}100%{transform:translate(calc(-50% + var(--face-slide)),calc(-50% + var(--face-drop))) rotate(-405deg) scale(1.06)}}
 @keyframes track-frame-settle{from{transform:rotate(135deg)}}
-@keyframes track-face-settle{from{transform:translate(-50%,calc(-50% + var(--face-drop))) rotate(-135deg)}}
+@keyframes track-face-settle{from{transform:translate(calc(-50% + var(--face-slide)),calc(-50% + var(--face-drop))) rotate(-135deg)}}
 @keyframes track-glow-flash{0%{opacity:0;transform:scale(.6)}35%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
 @keyframes track-burst{0%{opacity:.95;transform:rotate(45deg) scale(.7)}100%{opacity:0;transform:rotate(45deg) scale(1.75)}}
 @keyframes track-shard{0%{opacity:1;transform:translate(0,0) rotate(45deg) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(225deg) scale(.3)}}
@@ -533,9 +533,9 @@ body.at-lobby canvas#scene,body.at-lobby .hud{visibility:hidden}
 body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .titlecorners{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 14px);right:calc(env(safe-area-inset-right,0px) + 16px);display:flex;gap:10px}
 .titleicon{position:relative;z-index:0;margin:0}
-.titlepage.intro .titlelogo{opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .55s ease,transform .55s ease}
+.titlepage.intro .titlelockup{opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .55s ease,transform .55s ease}
 .titlepage.intro .titlemenu,.titlepage.intro .titlecorners,.titlepage.intro .titlever,.titlepage.intro #titleErr{opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
-.titlepage.title-revealed .titlelogo{opacity:1;pointer-events:none;transform:translate(-50%,0)}
+.titlepage.title-revealed .titlelockup{opacity:1;pointer-events:none;transform:translate(-50%,0)}
 .titlepage.title-revealed .titlemenu,.titlepage.title-revealed .titlecorners,.titlepage.title-revealed .titlever{opacity:1;pointer-events:auto;transform:translateY(0)}
 .nameintro{position:absolute;z-index:2;left:50%;top:clamp(72px,14vh,160px);width:95vw;max-width:95vw;transform:translate(-50%,0);text-align:center;color:var(--parch);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
 .nameintro[hidden]{display:none !important}
@@ -550,7 +550,7 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 #nameIntroForm{display:flex;flex-direction:column;gap:10px;align-items:stretch;margin:0 auto;max-width:min(360px,88vw)}
 #nameIntroInput{width:100%;margin:0;text-align:left;font-size:17px}
 #nameIntroErr{margin:10px 0 0;min-height:1.3em}
-@media (prefers-reduced-motion:reduce){.titlepage.intro .titlelogo{transform:translate(-50%,0)}.titlepage.intro .titlemenu,.titlepage.intro .titlecorners,.titlepage.intro .titlever,.nameintro,.titlepage.intro-leaving .nameintro{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.titlepage.intro .titlelockup{transform:translate(-50%,0)}.titlepage.intro .titlemenu,.titlepage.intro .titlecorners,.titlepage.intro .titlever,.nameintro,.titlepage.intro-leaving .nameintro{transition:none;transform:none}}
 #online .sheet::before{content:none}
 .lobby{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;min-height:0;padding:0 clamp(16px,3vw,40px) calc(env(safe-area-inset-bottom,0px) + 16px)}
 .lobbytop{position:absolute;top:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;column-gap:clamp(10px,2vw,28px);width:auto;max-width:none;transform:none;padding:0 clamp(10px,2vw,24px);pointer-events:none}
@@ -684,13 +684,19 @@ body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
 .titlefx{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;display:block}
 .titleveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,10,.42) 0%,rgba(4,6,10,.12) 32%,rgba(4,6,10,.38) 58%,rgba(2,3,6,.82) 100%),radial-gradient(ellipse 95% 75% at 50% 38%,transparent 10%,rgba(3,4,8,.55) 100%)}
 .titlemain{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:100%;min-height:100dvh;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 20px calc(env(safe-area-inset-bottom,0px) + 22px)}
-.titlelogo{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,0);width:auto;height:min(42vh,500px);max-width:92vw;pointer-events:none;user-select:none;filter:drop-shadow(0 10px 40px rgba(0,0,0,.72));transition:opacity .55s ease,transform .55s ease}
+.titlelockup{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,0);pointer-events:none;user-select:none;filter:drop-shadow(0 10px 40px rgba(0,0,0,.72));transition:opacity .55s ease,transform .55s ease}
+.titlelogo{display:block;position:relative;z-index:2;width:auto;height:min(42vh,500px);max-width:92vw}
+.titlebanners{position:absolute;left:50%;top:96%;z-index:1;display:flex;align-items:flex-start;justify-content:center;gap:9.1%;width:78%;transform:translateX(-50%)}
+.titlebanner{width:calc((100% - 3 * 9.1%) / 4);max-width:none;aspect-ratio:115 / 222;margin:0;padding:0;background:none;flex:0 0 auto}
+.titlebanner-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top}
+.titlelockup .mode-card-flag-surface{padding:0;aspect-ratio:115 / 222;background:none}
 #titleErr{margin:0 0 10px;max-width:36ch;color:#ffb8a8;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .titlemenu{display:flex;flex-direction:column;align-items:center;gap:.85rem;width:min(100%,440px);margin-top:auto;padding-top:min(46vh,420px)}
 .titleitem{max-width:min(100%,540px)}
 .titlemain .titlever{margin:18px 0 0;color:rgba(232,238,244,.55);opacity:.9}
 @media (max-width:640px){
-  .titlelogo{top:max(8px,env(safe-area-inset-top,0px));height:min(38vh,420px);max-width:94vw}
+  .titlelockup{top:max(8px,env(safe-area-inset-top,0px))}
+  .titlelogo{height:min(38vh,420px);max-width:94vw}
   .titlemenu{padding-top:min(36vh,300px);gap:.7rem}
 }
 #about:not(.open){display:none}
@@ -1049,7 +1055,15 @@ body.at-lesson #hintDock{z-index:21}
       <button class="btn btn--secondary btn--icon titleicon" type="button" id="btnTitleProfile" title="You" aria-label="You"><span class="you-icon" aria-hidden="true"></span></button>
       <button class="btn btn--secondary btn--icon titleicon" type="button" id="btnTitleSettings" title="Settings" aria-label="Settings"><span class="settings-icon" aria-hidden="true"></span></button>
     </div>
-    <img class="titlelogo" src="assets/main-logo.svg?v=3" alt="The Vaults of Corhaven" width="1366" height="1229" decoding="async" fetchpriority="high">
+    <div class="titlelockup" id="titleLockup">
+      <img class="titlelogo" src="assets/main-logo.svg?v=3" alt="The Vaults of Corhaven" width="1366" height="1229" decoding="async" fetchpriority="high">
+      <div class="titlebanners" aria-hidden="true">
+        <span class="mode-card-flag titlebanner" data-pin="top"><img class="titlebanner-art" src="assets/title-banners/emberhold.svg" alt=""></span>
+        <span class="mode-card-flag titlebanner" data-pin="top"><img class="titlebanner-art" src="assets/title-banners/thornwald.svg" alt=""></span>
+        <span class="mode-card-flag titlebanner" data-pin="top"><img class="titlebanner-art" src="assets/title-banners/solmere.svg" alt=""></span>
+        <span class="mode-card-flag titlebanner" data-pin="top"><img class="titlebanner-art" src="assets/title-banners/tidereach.svg" alt=""></span>
+      </div>
+    </div>
     <p class="err" id="titleErr" role="alert"></p>
     <nav class="titlemenu" aria-label="Main menu">
       <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnPlay"><span class="btn-label">Play</span></button>
@@ -1560,7 +1574,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.17';
+const GAME_VERSION='1.17.19';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -4814,6 +4828,11 @@ $('profileForm').onsubmit=e=>{e.preventDefault();const r=PROFILE.setUsername($('
 $('youForm').onsubmit=e=>{e.preventDefault();saveYouName($('youName').value);};
 $('youName').addEventListener('change',()=>saveYouName($('youName').value));
 initNameIntro();
+function mountTitleBanners(){
+  const lock=$('titleLockup');
+  if(lock&&window.CorhavenCloth)CorhavenCloth.mountModeCards(lock);
+}
+mountTitleBanners();
 $('btnProfileBack').onclick=()=>{profileContinue=null;closeModal('profile');};
 $('btnTitleProfile').onclick=()=>openProfile(true);
 $('btnPlay').onclick=()=>openPlay();

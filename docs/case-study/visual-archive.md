@@ -913,6 +913,30 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-09 — Kings in the diamonds
+
+**Trigger:** The kings sat on the left side of the turn-track diamonds.
+
+**Environment:** Local static server. Classic, order roll.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 30 | [2026-12-09-30-kings-right-desktop.png](./screenshots/2026-12-09-30-kings-right-desktop.png) | Turn track | **V1.17.18.** Each king sits in the middle of the diamond |
+
+---
+
+## Session: 2026-12-09 — Title banners
+
+**Trigger:** Hang the four kingdom banners from the title lockup, in card order, with Tidereach last.
+
+**Environment:** Local static server. Title screen.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 31 | [2026-12-09-31-title-banners-desktop.png](./screenshots/2026-12-09-31-title-banners-desktop.png) | Title | **V1.17.19.** Emberhold, Thornwald, Solmere, then Tidereach hang from the rule under the wordmark |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:
