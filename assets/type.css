@@ -340,22 +340,39 @@ body {
   color: var(--parch-dim);
 }
 
-#turnName {
+.track-name {
   font-family: var(--font-cinder);
   font-weight: 400;
   font-size: clamp(calc(28px * 0.85), calc(28 * 100vw / 1920), calc(28px * 1.25));
-  line-height: clamp(calc(36px * 0.85), calc(36 * 100vw / 1920), calc(36px * 1.25));
+  line-height: 1.05;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-#meKingdom {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(calc(15px * 0.85), calc(15 * 100vw / 1920), calc(15px * 1.25));
-  line-height: 1.05;
-  letter-spacing: 0.08em;
+.track-meta,
+.you-tag,
+.track-next {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.track-meta {
+  font-size: clamp(calc(13px * 0.85), calc(13 * 100vw / 1920), calc(13px * 1.25));
+  line-height: 1.1;
+}
+
+.you-tag {
+  font-size: clamp(calc(12px * 0.85), calc(12 * 100vw / 1920), calc(12px * 1.25));
+  line-height: 1;
+  letter-spacing: 0.16em;
+}
+
+.track-next {
+  font-size: clamp(calc(11px * 0.85), calc(11 * 100vw / 1920), calc(11px * 1.25));
+  line-height: 1;
+  letter-spacing: 0.16em;
 }
 
 .banner .kname {
@@ -444,23 +461,6 @@ body {
   letter-spacing: 0;
 }
 
-.roster b {
-  font-family: var(--font-cinder);
-  font-weight: 400;
-  font-size: clamp(calc(16px * 0.85), calc(16 * 100vw / 1920), calc(16px * 1.25));
-  line-height: 1.05;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.roster .seat-tag {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(calc(12px * 0.85), calc(12 * 100vw / 1920), calc(12px * 1.25));
-  line-height: 1.05;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
 
 .roll,
 .primary,

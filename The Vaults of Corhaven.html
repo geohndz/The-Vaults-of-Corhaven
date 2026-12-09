@@ -38,10 +38,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif+Display&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
-<link href="assets/type.css?v=1.18" rel="stylesheet">
+<link href="assets/type.css?v=1.19" rel="stylesheet">
 <link href="assets/notification-system.css?v=3" rel="stylesheet">
 <link href="assets/button-system.css?v=5" rel="stylesheet">
-<link href="assets/card-system.css?v=34" rel="stylesheet">
+<link href="assets/card-system.css?v=37" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -105,42 +105,69 @@ button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 .av .crest{width:42%;height:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
 .avslot{position:relative;display:grid;place-items:center}
 .avslot.blessed::after{content:'+2';position:absolute;top:-6px;right:-8px;z-index:2;padding:1px 5px 0;border-radius:999px;background:#E6EDF4;color:#14181E;font-size:11px;font-weight:800;line-height:16px;letter-spacing:.02em;box-shadow:0 1px 4px rgba(0,0,0,.5);pointer-events:none}
-#meCard .avslot.blessed::after{top:-2px;right:-10px;font-size:13px;line-height:18px;padding:1px 6px 0}
 .av.low{--ring:#E0603A}
 .away{color:#FFB8A8;font-size:12px;font-variant-numeric:tabular-nums}
-#meCard{top:0;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;width:max-content;max-width:min(320px,calc(100vw - 24px));text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.5)}
-#meCard[hidden]{display:none}
-#meCard .av{display:block;width:64px;height:auto;margin-bottom:8px;clip-path:none;background:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}
-#meCard .av::before{content:none}
-#meCard .me-banner{display:block;width:100%;height:auto;overflow:visible}
-#meCard .me-mark{mix-blend-mode:soft-light}
-#meCard .me-king-shade{filter:brightness(0) blur(1px);opacity:.4}
-#turnName{color:var(--parch);overflow-wrap:anywhere}
-#meKingdom{color:var(--gold-bright)}
-#meCoins{margin-top:6px;gap:5px}
-#meCoins .coin{width:9px;height:9px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.roster{left:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);margin:0;padding:0;list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.roster li{--seat-h:56px;position:relative;overflow:hidden;display:flex;align-items:stretch;gap:14px;height:var(--seat-h);min-width:174px;padding:0 28px 0 calc(env(safe-area-inset-left,0px) + 18px);background:linear-gradient(90deg,#161616 0%,rgba(22,22,22,.72) 58%,rgba(22,22,22,0) 100%);color:#E6E1D6;text-shadow:0 1px 2px rgba(0,0,0,.75);transition:height .48s cubic-bezier(.22,1,.36,1),min-width .48s cubic-bezier(.22,1,.36,1),background .48s ease}
-.roster li.cur{--seat-h:66px;min-width:202px;background:linear-gradient(90deg,var(--c) 0%,color-mix(in srgb,var(--c) 62%,transparent) 58%,transparent 100%)}
-.roster .avslot{display:block;position:relative;z-index:2;height:100%}
-.roster .av{display:block;position:relative;width:50px;height:100%;overflow:hidden;clip-path:none;background:none;transition:width .48s cubic-bezier(.22,1,.36,1)}
-.roster .av::before{content:none}
-.roster li.cur .av{width:58px}
-.roster .seat-king{position:absolute;left:50%;top:8px;height:118px;width:auto;max-width:none;transform:translateX(-50%);object-fit:contain;object-position:center top;filter:grayscale(1);pointer-events:none;transition:filter .48s ease,top .48s cubic-bezier(.22,1,.36,1),height .48s cubic-bezier(.22,1,.36,1)}
-.roster li.cur .seat-king{top:4px;height:150px;filter:none}
-.roster .who{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;min-width:0;align-self:center}
-.roster .seat-mark{position:absolute;z-index:0;left:-37px;top:42%;height:calc(var(--seat-h) * 1.35);width:auto;max-width:none;transform:translateY(-50%);opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 8%,rgba(0,0,0,.55) 46%,transparent 100%);mask-image:linear-gradient(90deg,#000 8%,rgba(0,0,0,.55) 46%,transparent 100%);transition:opacity .48s ease}
-.roster li.cur .seat-mark{opacity:.2}
-.roster b{position:relative;z-index:1;display:block;color:#E6E1D6;font-size:clamp(calc(13px * 0.85),calc(13 * 100vw / 1920),calc(13px * 1.25));transition:font-size .48s cubic-bezier(.22,1,.36,1),color .48s ease}
-.roster li.cur b{font-size:clamp(calc(16px * 0.85),calc(16 * 100vw / 1920),calc(16px * 1.25));color:#F7F4EE}
-.roster .seat-tag,.roster .away{position:relative;z-index:1;display:block;color:#C8C2B6;transition:font-size .48s cubic-bezier(.22,1,.36,1)}
-.roster li.cur .seat-tag{font-size:clamp(calc(12px * 0.85),calc(12 * 100vw / 1920),calc(12px * 1.25))}
-.roster small,.roster .away{display:block;color:#C8C2B6;font-size:11px;line-height:1.15}
-.roster .coins{position:relative;z-index:1;margin-top:4px}
-.roster .coins:empty{display:none}
-.roster li.out{opacity:.45}
-.roster li.out b{text-decoration:line-through}
+/* Turn track: every seat on one steel line at the top. The active kingdom is large. */
+#tally{--lane:7rem;--lane-top:2.2rem;--ease-out:cubic-bezier(.3,.8,.4,1);--ease-pop:cubic-bezier(.3,1.6,.5,1);top:calc(env(safe-area-inset-top,0px) + 4px);left:50%;display:flex;align-items:flex-start;justify-content:center;gap:1.6rem;width:max-content;max-width:calc(100vw - 160px);margin:0;padding:var(--lane-top) .4rem .2rem;list-style:none;pointer-events:none;transform:translateX(-50%)}
+#tally[hidden]{display:none}
+#tally::before{content:"";position:absolute;top:calc(var(--lane-top) + var(--lane) / 2);left:0;right:0;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,var(--gold) 8%,var(--gold) 92%,transparent);opacity:.45}
+.track-item{position:relative;display:grid;justify-items:center;gap:.4rem;opacity:.78;transition:opacity 300ms ease}
+.track-slot{position:relative;display:grid;place-items:center;width:3.8rem;height:var(--lane);transition:width 440ms var(--ease-out)}
+.track-glow{position:absolute;top:50%;left:50%;width:11rem;height:11rem;margin:-5.5rem 0 0 -5.5rem;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--cloth) 42%,transparent) 0%,transparent 62%);opacity:0;transition:opacity 500ms ease}
+.track-next{position:absolute;top:calc(50% - 3.2rem);left:50%;display:none;color:var(--gold);white-space:nowrap;transform:translateX(-50%)}
+.track-burst{position:absolute;top:50%;left:50%;width:6.6rem;height:6.6rem;margin:-3.3rem 0 0 -3.3rem;border:2px solid var(--gold-bright);opacity:0;transform:rotate(45deg) scale(.7)}
+.track-burst--late{border-color:var(--cloth)}
+.track-shard{position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border:1.5px solid var(--gold-bright);opacity:0;transform:rotate(45deg)}
+.portrait{--size:3.6rem;position:relative;display:block;width:var(--size);height:var(--size);transition:width 440ms var(--ease-out),height 440ms var(--ease-out)}
+.portrait-frame{position:absolute;inset:14%;overflow:hidden;border:2px solid var(--gold);background:var(--iron);box-shadow:0 0 0 3px #050608;transform:rotate(45deg);transition:border-color 200ms ease,box-shadow 400ms ease}
+.portrait-img{position:absolute;left:50%;top:50%;width:168%;height:168%;max-width:none;object-fit:cover;object-position:center 10%;filter:grayscale(1) brightness(.92);transform:translate(-50%,-50%) rotate(-45deg);transition:filter 400ms ease,transform 500ms var(--ease-out)}
+.you-tag{display:none;align-items:center;gap:.35rem;padding:.22rem .75rem .24rem;background:var(--gold-bright);color:var(--iron);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%)}
+/* A waiting You sits under its own diamond, above the active name, so the name cannot run through the tag. */
+.track-item:not(.is-active) .you-tag{position:absolute;left:50%;top:calc(50% + 1.45rem);z-index:2;transform:translateX(-50%)}
+.you-tag::before{content:"";width:5px;height:5px;background:var(--cloth);transform:rotate(45deg)}
+.track-info{display:none;justify-items:center;gap:.28rem;text-align:center}
+.track-name{max-width:min(12rem,calc(100vw - 168px));overflow:hidden;color:var(--gold-bright);white-space:nowrap;text-overflow:ellipsis;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.track-meta{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:.35rem .45rem;max-width:min(18rem,calc(100vw - 168px));margin:0;color:var(--parch);white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.track-sep{display:inline-block;width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex:none}
+.track-sep[hidden],.track-place[hidden],.track .away[hidden]{display:none}
+.track-place{position:relative;display:inline-block;overflow:hidden;color:var(--gold-bright)}
+.track-place.is-rolling .place-text{animation:place-roll 420ms var(--ease-out)}
+.track .coins{display:inline-flex;margin:0;color:inherit}
+.track .coins:empty{display:none}
+.track .coins .army{margin:0;font:inherit;letter-spacing:inherit;color:inherit;text-transform:inherit}
+.track .away{display:inline;color:#FFB8A8}
+.track .avslot.blessed::after{top:2px;right:-2px;font-size:11px;line-height:16px}
+.track-item.is-you .you-tag{display:inline-flex}
+.track-item.is-you .portrait-frame{border-color:var(--gold-bright)}
+.track-item.is-active{opacity:1}
+.track-item.is-active .track-slot{width:7rem}
+.track-item.is-active .portrait{--size:6.6rem}
+.track-item.is-active .track-glow{opacity:1}
+.track-item.is-active .track-info{display:grid;animation:track-rise 420ms var(--ease-out) 200ms both}
+.track-item.is-active .you-tag{animation:you-tag-in 520ms var(--ease-pop) 120ms both}
+.track-item.is-next .track-next{display:block}
+.track-item.is-finished{opacity:.4}
+.portrait.is-lit .portrait-frame{border-color:var(--gold-bright);box-shadow:0 0 0 3px #050608,0 0 16px rgba(230,237,244,.45)}
+.portrait.is-lit .portrait-img{filter:none;transform:translate(-50%,-50%) rotate(-45deg) scale(1.06)}
+.track-item.is-arriving .portrait-frame{animation:track-frame-spin 780ms var(--ease-pop) both}
+.track-item.is-arriving .portrait-img{animation:track-face-steady 780ms var(--ease-pop) both}
+.track-item.is-arriving .track-glow{animation:track-glow-flash 1000ms ease-out both}
+.track-item.is-arriving .track-burst{animation:track-burst 820ms var(--ease-out) 280ms both}
+.track-item.is-arriving .track-burst--late{animation:track-burst 820ms var(--ease-out) 440ms both}
+.track-item.is-arriving .track-shard{animation:track-shard 720ms var(--ease-out) 320ms both}
+.track-item.is-departing .portrait-frame{animation:track-frame-settle 460ms var(--ease-out) both}
+.track-item.is-departing .portrait-img{animation:track-face-settle 460ms var(--ease-out) both}
+@keyframes place-roll{from{opacity:0;transform:translateY(100%)}}
+@keyframes track-rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes you-tag-in{0%{opacity:0;transform:translateY(-6px) scale(.8)}70%{opacity:1;transform:translateY(0) scale(1.08)}100%{transform:none}}
+@keyframes track-frame-spin{0%{transform:rotate(45deg) scale(.8)}100%{transform:rotate(405deg) scale(1)}}
+@keyframes track-face-steady{0%{transform:translate(-50%,-50%) rotate(-45deg)}100%{transform:translate(-50%,-50%) rotate(-405deg) scale(1.06)}}
+@keyframes track-frame-settle{from{transform:rotate(135deg)}}
+@keyframes track-face-settle{from{transform:translate(-50%,-50%) rotate(-135deg)}}
+@keyframes track-glow-flash{0%{opacity:0;transform:scale(.6)}35%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+@keyframes track-burst{0%{opacity:.95;transform:rotate(45deg) scale(.7)}100%{opacity:0;transform:rotate(45deg) scale(1.75)}}
+@keyframes track-shard{0%{opacity:1;transform:translate(0,0) rotate(45deg) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(225deg) scale(.3)}}
 #menuWrap{right:calc(env(safe-area-inset-right,0px) + 14px);top:calc(env(safe-area-inset-top,0px) + 14px);z-index:31;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #menuWrap .menuBtn{z-index:2}
 #menu{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.85rem;min-width:0;margin:0;padding:calc(env(safe-area-inset-top,0px) + 28px) 24px calc(env(safe-area-inset-bottom,0px) + 28px);background:rgba(5,6,8,.82);backdrop-filter:blur(8px);border:0;border-radius:0;box-shadow:none;transform:none}
@@ -443,9 +470,9 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 .openlist .openempty{margin:4px 10px 0;font-size:15px}
 #play.local.local-setup .playmain{flex:1;min-height:0;align-items:stretch;align-content:stretch;justify-content:center;padding-top:clamp(4px,1vh,12px)}
 #play.local.local-setup .localseats{height:100%;min-height:0;align-self:stretch;max-width:none;width:100%;gap:0}
-#play.local.local-setup #seats{flex:1;min-height:0;width:min(1180px,100%);max-width:none;height:100%;margin:0 auto;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:clamp(28px,2.6vw,44px);padding-top:10px}
-#play.local.local-setup #seats[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
-#play.local.local-setup #seats[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#play.local.local-setup #seats{--seat-gap:clamp(28px,2.6vw,44px);flex:1;min-height:0;width:min(1180px,100%);max-width:none;height:100%;margin:0 auto;display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 3 * var(--seat-gap)) / 4);grid-template-rows:minmax(0,1fr);justify-content:center;gap:var(--seat-gap);padding-top:10px}
+#play.local.local-setup #seats[data-n="3"],
+#play.local.local-setup #seats[data-n="2"]{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--seat-gap)) / 4)}
 #play.local.local-setup #seats .kingdom-card{aspect-ratio:auto;min-height:0;height:100%}
 .localcount{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;flex:none;align-self:center;width:max-content;max-width:100%;margin:0;overflow:visible}
 .kseat .toggle button{font-family:var(--font-display);font-weight:400;letter-spacing:.08em;text-transform:uppercase}
@@ -536,7 +563,7 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .lobbyhead{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:clamp(164px,17.5vh,188px);text-align:center}
 .sheet .lobbyprompt{margin:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-cinder);font-weight:400;font-size:clamp(34px,3.4vw,58px);line-height:1;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
 .lobbymain{flex:1;display:flex;align-items:stretch;justify-content:center;width:100%;min-width:0;min-height:0;padding:clamp(4px,1vh,12px) 0}
-.lobbymain .kingdoms{width:min(1180px,100%);height:100%;margin:0;align-items:stretch;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:clamp(28px,2.6vw,44px);padding-top:10px}
+.lobbymain .kingdoms{--seat-gap:clamp(28px,2.6vw,44px);width:min(1180px,100%);height:100%;margin:0;align-items:stretch;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 3 * var(--seat-gap)) / 4);grid-template-rows:minmax(0,1fr);justify-content:center;gap:var(--seat-gap);padding-top:10px}
 .lobby .banner{height:100%;aspect-ratio:auto;min-height:0}
 .lobby .banner .mc-name{font-size:clamp(22px,12cqw,48px)}
 .lobby .banner .pname{font-size:clamp(13px,4.4cqw,18px);letter-spacing:.14em;color:#F2F5F8}
@@ -599,7 +626,7 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .banner.claimed,.banner:disabled{cursor:default;opacity:1}
 @media (max-width:1180px){
   .kingdoms{grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,22px)}
-  .lobbymain .kingdoms{height:100%;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lobbymain .kingdoms{height:100%;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--seat-gap)) / 4)}
   .lobby .banner{aspect-ratio:auto;height:100%;min-height:0}
 }
 .seat .who{flex:1;font-weight:600;overflow-wrap:anywhere}
@@ -607,15 +634,17 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .tag{flex:none;font-size:13px;border:1px solid var(--gold);border-radius:999px;padding:1px 8px;color:var(--gold-bright)}
 .roll .secs{font-weight:600;opacity:.85;font-variant-numeric:tabular-nums}
 @media (max-width:640px){
-  #meCard{top:0}
-  #meCard .av{width:46px;height:auto;margin-bottom:5px}
-  .roster{left:0;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);gap:4px}
-  .roster li{--seat-h:48px;gap:10px;min-width:142px;padding-right:18px;padding-left:calc(env(safe-area-inset-left,0px) + 14px)}
-  .roster li.cur{--seat-h:56px;min-width:162px}
-  .roster .seat-king{top:10px;height:108px}
-  .roster li.cur .seat-king{top:2px;height:126px}
-  .roster .av{width:40px}
-  .roster li.cur .av{width:46px}
+  #tally{--lane:4.5rem;--lane-top:1.15rem;gap:.4rem;max-width:calc(100vw - 148px)}
+  .track-slot{width:2.35rem}
+  .track-item.is-active .track-slot{width:4.15rem}
+  .portrait{--size:2.2rem}
+  .track-item.is-active .portrait{--size:4rem}
+  .track-glow{width:7rem;height:7rem;margin:-3.5rem 0 0 -3.5rem}
+  .track-next{top:0;transform:translate(-50%,-115%)}
+  .track-item:not(.is-active) .you-tag{top:calc(50% + .95rem)}
+  .track-name{max-width:9rem}
+  .track-burst{width:4rem;height:4rem;margin:-2rem 0 0 -2rem}
+  #hintDock{top:calc(env(safe-area-inset-top,0px) + 168px)}
   #menuWrap{right:10px;top:calc(env(safe-area-inset-top,0px) + 8px)}
   #menu{gap:24px}
   #gearWrap{left:10px;top:calc(env(safe-area-inset-top,0px) + 8px)}
@@ -624,10 +653,9 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
   .titlecorners{gap:6px;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 8px)}
   .titleicon.btn--icon{width:52px;height:52px}
   .titleicon .settings-icon,.titleicon .you-icon{width:32px;height:32px}
-  #meCard{max-width:calc(100vw - 176px)}
-  /* On a phone the dice sit at the bottom right, opposite the roster, and only on your turn. The roster stays at the bottom. The camera does not reframe when the dice appear. */
-  #bottomBar{left:auto;right:calc(env(safe-area-inset-right,0px) + 10px);transform:none;align-items:flex-end;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);gap:8px;max-width:46vw}
-  .hint{text-align:right}
+  /* The dice stay centered. The camera does not reframe when they appear. */
+  #bottomBar{bottom:calc(env(safe-area-inset-bottom,0px) + 10px);gap:8px}
+  .hint{text-align:center}
   .dchip{width:48px;height:48px}
   .hint:empty{display:none;min-height:0}
   .sheet{padding:18px 16px 16px}
@@ -712,7 +740,23 @@ body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
 #gate .gatecopy{margin:22px auto 0;max-width:min(38ch,88vw);color:var(--parch-dim);font-size:clamp(15px,2vw,17px);line-height:1.5;text-shadow:0 1px 2px rgba(0,0,0,.85)}
 #gate .gatebar{width:min(320px,68vw);height:3px;margin:32px auto 0;background:rgba(154,171,188,.28)}
 #gate .gatebar span{display:block;height:100%;width:100%;background:var(--gold-bright);transform:scaleX(0);transform-origin:left center}
-#hintDock{position:fixed;z-index:14;top:calc(env(safe-area-inset-top,0px) + 188px);right:0;display:flex;flex-direction:column;align-items:flex-end;max-width:min(360px,calc(100vw - 16px));max-height:min(70vh,520px);pointer-events:none;overflow:hidden}
+/* A phone meets the Sealed Gates instead of the board. Tablets, desktops, and VR pass. */
+#phoneSeal{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;overflow:hidden;background:#1a0c28;color:#f4eef8}
+@media (max-width:640px), (max-height:640px) and (max-width:1024px){
+  #phoneSeal{display:flex}
+}
+.phone-seal-art{flex:1.2;display:flex;align-items:center;justify-content:center;min-height:0;padding:calc(env(safe-area-inset-top,0px) + 28px) 24px 8px;background:radial-gradient(ellipse 78% 64% at 50% 46%,#5a2878 0%,transparent 64%),linear-gradient(180deg,#2c1248 0%,#1a0c28 100%)}
+.phone-seal-art img{width:min(52vw,210px);height:auto;filter:drop-shadow(0 16px 28px rgba(0,0,0,.5))}
+.phone-seal-band{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 20px 20px;background:linear-gradient(180deg,#4a1874 0%,#321050 100%);text-align:center}
+.phone-seal-band h1{margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(34px,10vw,48px);line-height:.95;letter-spacing:.06em;text-transform:uppercase;color:#f7f2fb}
+.phone-seal-band p{margin:0;font-family:var(--font-sans);font-weight:700;font-size:12px;line-height:1;letter-spacing:.22em;text-transform:uppercase;color:#e7b4ee}
+.phone-seal-copy{flex:0.85;display:flex;align-items:center;justify-content:center;margin:0;padding:28px 28px calc(env(safe-area-inset-bottom,0px) + 32px);background:linear-gradient(180deg,#f7f3ea 0%,#e7e0d4 100%);color:#2a2433;text-align:center;font-family:var(--font-serif);font-size:clamp(20px,5.2vw,26px);line-height:1.4}
+.phone-seal-copy span{max-width:18em}
+html[data-contrast="high"] #phoneSeal{background:#000;color:#fff}
+html[data-contrast="high"] .phone-seal-art,html[data-contrast="high"] .phone-seal-band{background:#000}
+html[data-contrast="high"] .phone-seal-band p{color:#fff}
+html[data-contrast="high"] .phone-seal-copy{background:#fff;color:#000}
+#hintDock{position:fixed;z-index:14;top:calc(env(safe-area-inset-top,0px) + 248px);right:0;display:flex;flex-direction:column;align-items:flex-end;max-width:min(360px,calc(100vw - 16px));max-height:min(70vh,520px);pointer-events:none;overflow:hidden}
 body.at-lesson #hintDock{z-index:21}
 #hintDock[hidden]{display:none}
 #hintChip{pointer-events:auto;position:relative;z-index:2;order:1;display:block;margin:0;padding:11px 22px;border:0;background:linear-gradient(180deg,rgba(8,12,16,.9),rgba(8,12,16,.78));color:var(--gold-bright);text-shadow:0 1px 2px rgba(0,0,0,.9)}
@@ -757,8 +801,8 @@ body.at-lesson #hintDock{z-index:21}
   #play .playsub{margin-bottom:18px;font-size:30px}
   #play .playmodes,#play.local.local-setup .localseats{gap:12px}
   #play.local.local-setup #seats,
-  #play.local.local-setup #seats[data-n="3"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:28px;max-width:none;padding-top:10px}
-  #play.local.local-setup #seats[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+  #play.local.local-setup #seats[data-n="3"],
+  #play.local.local-setup #seats[data-n="2"]{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:unset;grid-template-rows:none;grid-auto-rows:calc((100% - 28px) / 2);justify-content:center;align-content:center;gap:28px;max-width:none;padding-top:10px}
   #play #playFoot{flex-wrap:wrap;gap:12px 16px;padding:8px 0 0}
   #play.local-setup #playFoot{gap:10px 14px}
   #play .roomsearch :is(.primary,.secondary){padding:10px 16px;font-size:18px}
@@ -793,7 +837,7 @@ body.at-lesson #hintDock{z-index:21}
   .lobbyhead{margin-top:104px;gap:4px}
   .sheet .lobbyprompt{font-size:24px}
   .lobbymain{flex:1;min-height:0;padding:4px 0}
-  .lobbymain .kingdoms{height:100%;min-height:0;align-self:stretch;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:28px;padding-top:10px}
+  .lobbymain .kingdoms{height:100%;min-height:0;align-self:stretch;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:unset;grid-template-rows:none;grid-auto-rows:calc((100% - 28px) / 2);justify-content:center;align-content:center;gap:28px;padding-top:10px}
   .lobby .banner{min-height:0}
   .lobby .banner .mc-name{font-size:clamp(16px,11cqw,28px)}
   .lobby .banner .pname{font-size:11px}
@@ -801,10 +845,25 @@ body.at-lesson #hintDock{z-index:21}
   .lobbyactions{flex:none;justify-content:space-between;gap:12px 16px}
   .lobbyactions .roomopts,#lobbyErrHold{flex-basis:100%}
 }
-@media (prefers-reduced-motion: reduce){.roll,.dchip,.kb-face,.av,.turnpie,.roster li,.roster b,.roster .seat-tag,.roster .seat-mark,.roster .seat-king,#hintSheet,.lessonside{transition:none}.menu:not([hidden]),.taparrow{animation:none}#hintSheet{transform:none;opacity:1;transition:none}#hintDock:not(.open) #hintSheet{opacity:0;visibility:hidden}#lesson.demo .lessonside{opacity:1}}
+@media (max-width:380px){
+  #tally{--lane:3.6rem;--lane-top:.9rem;gap:.28rem}
+  .track-slot{width:1.85rem}
+  .track-item.is-active .track-slot{width:3.3rem}
+  .portrait{--size:1.75rem}
+  .track-item.is-active .portrait{--size:3.15rem}
+}
+@media (prefers-reduced-motion: reduce){.roll,.dchip,.kb-face,.av,.turnpie,#tally,#tally *,#hintSheet,.lessonside{transition:none;animation:none}#tally *{transition-duration:1ms;animation:none}.menu:not([hidden]),.taparrow{animation:none}#hintSheet{transform:none;opacity:1;transition:none}#hintDock:not(.open) #hintSheet{opacity:0;visibility:hidden}#lesson.demo .lessonside{opacity:1}}
 </style>
 </head>
 <body class="at-title at-lobby">
+<div id="phoneSeal" role="dialog" aria-modal="true" aria-labelledby="phoneSealTitle" aria-describedby="phoneSealCopy">
+  <div class="phone-seal-art"><img src="Sealed%20Gates.svg" alt="" width="80" height="91" decoding="async"></div>
+  <div class="phone-seal-band">
+    <h1 id="phoneSealTitle">Sealed Gates</h1>
+    <p>Phone</p>
+  </div>
+  <p class="phone-seal-copy" id="phoneSealCopy"><span>The Vaults of Corhaven is an experience for tablets, desktops, and VR.</span></p>
+</div>
 <svg class="inkdefs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
   <defs>
     <filter id="ink" x="-50%" y="-80%" width="200%" height="260%" color-interpolation-filters="sRGB">
@@ -890,13 +949,8 @@ body.at-lesson #hintDock{z-index:21}
   </div>
 </div>
 
-<div class="hud" id="meCard" hidden>
-  <span class="avslot" id="meSlot"><span class="av" id="meAv"><svg class="me-banner" viewBox="0 0 94 153" aria-hidden="true"><defs><clipPath id="meBannerClip" clipPathUnits="userSpaceOnUse"><path id="meBannerPath"/></clipPath></defs><g clip-path="url(#meBannerClip)"><path id="meBannerCloth"/><image id="meKingShade" class="me-king-shade" preserveAspectRatio="xMidYMax meet"/><image id="meKing" class="me-king" preserveAspectRatio="xMidYMax meet"/><image id="meMark" class="me-mark" opacity="0.8" preserveAspectRatio="xMidYMid meet"/></g></svg></span></span>
-  <span id="turnName"></span>
-  <span id="meKingdom"></span>
-  <span class="coins" id="meCoins"></span>
-</div>
 <div class="sr" id="turnMsg" aria-live="polite"></div>
+<ol class="hud track" id="tally" aria-label="Turn order" hidden></ol>
 
 <div class="nb-dim hud" id="nbDim" aria-hidden="true"></div>
 <div class="nb-region nb-region--center hud" id="heraldRegion" role="status" aria-live="polite"></div>
@@ -943,8 +997,6 @@ body.at-lesson #hintDock{z-index:21}
     </div>
   </div>
 </template>
-
-<ol class="hud roster" id="tally" aria-label="Other players"></ol>
 
 <div class="hud" id="gearWrap">
   <button class="btn btn--secondary btn--icon menuBtn" id="btnGear" aria-label="Settings" aria-haspopup="dialog" aria-controls="settings"><span class="settings-icon" aria-hidden="true"></span></button>
@@ -1507,7 +1559,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.12';
+const GAME_VERSION='1.17.16';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -2220,6 +2272,35 @@ function decodePiece(buf){
   g.computeVertexNormals();
   return g;
 }
+/* The sculpts differ in width. Size each token from its circular base so the four match. */
+const PIECE_BASE=0.242;
+function fitPieceBase(g){
+  const pos=g.attributes.position,n=pos.count;
+  let minY=Infinity,maxY=-Infinity;
+  for(let i=0;i<n;i++){const y=pos.getY(i);if(y<minY)minY=y;if(y>maxY)maxY=y;}
+  if(!(maxY>minY))return g;
+  const top=minY+Math.min(0.02, (maxY-minY)*0.04);
+  let c=0,cx=0,cz=0;
+  for(let i=0;i<n;i++){
+    if(pos.getY(i)>top)continue;
+    cx+=pos.getX(i);cz+=pos.getZ(i);c++;
+  }
+  if(!c)return g;
+  cx/=c;cz/=c;
+  const rads=[];
+  for(let i=0;i<n;i++){
+    if(pos.getY(i)>top)continue;
+    rads.push(Math.hypot(pos.getX(i)-cx,pos.getZ(i)-cz));
+  }
+  rads.sort((a,b)=>a-b);
+  const rim=rads[Math.floor(rads.length*0.95)];
+  if(!(rim>1e-4))return g;
+  const s=PIECE_BASE/rim;
+  for(let i=0;i<n;i++)pos.setXYZ(i,(pos.getX(i)-cx)*s,(pos.getY(i)-minY)*s,(pos.getZ(i)-cz)*s);
+  pos.needsUpdate=true;
+  g.computeVertexNormals();
+  return g;
+}
 function useCreature(){return lookOf(S.mode)!=='classic';}
 function makePiece(h){
   const grp=new THREE.Group(),inner=new THREE.Group();grp.add(inner);
@@ -2244,6 +2325,7 @@ function loadPieceGeos(){
   PIECE_SRC.forEach((src,h)=>{
     fetch(src).then(r=>{if(!r.ok)throw new Error(src);return r.arrayBuffer();}).then(buf=>{
       const g=decodePiece(buf);if(!g)return;
+      fitPieceBase(g);
       pieceGeo[h]=g;
       pieceMeshes.forEach(m=>{
         if(!m.userData.creature||!m.userData.piece||m.userData.piece.h!==h)return;
@@ -3129,7 +3211,7 @@ function settleAll(dur){return Promise.all(restLayout().map(({pc,pos,scale})=>{c
 /* ================= UI ================= */
 const $=id=>document.getElementById(id);
 $('titleVer').textContent='V'+GAME_VERSION;
-const ui={roll:$('btnRoll'),name:$('turnName'),msg:$('turnMsg'),tally:$('tally'),hint:$('hint'),chips:$('diceChips')};
+const ui={roll:$('btnRoll'),msg:$('turnMsg'),tally:$('tally'),hint:$('hint'),chips:$('diceChips')};
 /* say() is the quiet log: screen readers and the XR panel read it, nothing is drawn on screen. */
 const say=t=>{ui.msg.textContent=t;};
 /* A herald is the center band for a round or a match. A toast is the corner note for a troop or a seat. */
@@ -3590,54 +3672,140 @@ function coinsFor(pl,el){
   el.title=`Holds ${held} of its 4 original troops`;
   if(n&&!pl.fallen&&!pl.out){const a=document.createElement('span');a.className='army';a.textContent=`${n} ${n===1?'troop':'troops'}`;el.appendChild(a);}
 }
-function renderTally(){
-  const me=meP(),live=S.phase!=='over';
-  $('meCard').hidden=!me;
-  if(me){
-    const L=labelsFor(me),av=$('meAv');
-    av.className='av'+(me===curP()&&live&&!me.out?' cur':'');av.style.setProperty('--c',HOUSES[me.h].css);
-    paintMeBanner(me.h);
-    $('meSlot').classList.toggle('blessed',blessed(me));
-    ui.name.textContent=L.name;$('meKingdom').textContent=L.sub+seatRoll(me);
-    coinsFor(me,$('meCoins'));
+/* Active seat first, then the rest of the turn, finished kingdoms at the end. */
+function trackRows(){
+  const n=S.players.length,live=S.phase!=='over';
+  const start=live?((S.cur%n)+n)%n:0,rotated=[];
+  for(let step=0;step<n;step++){const i=(start+step)%n;rotated.push({pl:S.players[i],i});}
+  const done=r=>!!(r.pl.out||r.pl.fallen||r.pl.rank);
+  return rotated.filter(r=>!done(r)).concat(rotated.filter(done));
+}
+function trackPlace(pl){
+  const words=['','1st','2nd','3rd','4th'];
+  if(pl.rank)return words[pl.rank]||'';
+  if(pl.place)return words[pl.place]||'';
+  if(S.ordering&&pl.orderRoll)return String(pl.orderRoll);
+  if(!isMine(pl)&&pl.shownRoll&&pl.shownRoll.length)return pl.shownRoll.join(' · ');
+  return'';
+}
+function trackDetail(pl){
+  if(pl.out)return'Left';
+  if(pl.fallen)return'Fallen';
+  if(!NET.on&&pl.rank)return'Finished';
+  return labelsFor(pl).sub;
+}
+function createTrackItem(pl){
+  const li=document.createElement('li');
+  li.className='track-item';
+  li.dataset.h=String(pl.h);
+  li.style.setProperty('--c',HOUSES[pl.h].css);
+  li.style.setProperty('--cloth',KINGDOM_CLOTH[pl.h]);
+  li.innerHTML='<span class="track-slot"><span class="track-glow" aria-hidden="true"></span><span class="track-burst" aria-hidden="true"></span><span class="track-burst track-burst--late" aria-hidden="true"></span><span class="track-shards" aria-hidden="true"></span><span class="track-next">Next</span><span class="avslot portrait"><span class="portrait-frame"><img class="portrait-img" alt="" decoding="async"></span></span></span><span class="you-tag">You</span><span class="track-info"><span class="track-name"></span><span class="track-meta"><span class="track-detail"></span><span class="track-sep" aria-hidden="true"></span><span class="track-place"><span class="place-text"></span></span><span class="track-sep track-sep-army" aria-hidden="true"></span><span class="coins"></span><span class="away" hidden></span></span></span>';
+  li.querySelector('.portrait-img').src=encodeURI(KINGDOM_RULER[pl.h]);
+  const shards=li.querySelector('.track-shards');
+  for(let i=0;i<8;i++){
+    const shard=document.createElement('span');
+    const angle=(i/8)*Math.PI*2+Math.PI/8;
+    shard.className='track-shard';
+    shard.style.setProperty('--dx',(Math.cos(angle)*58).toFixed(1)+'px');
+    shard.style.setProperty('--dy',(Math.sin(angle)*58).toFixed(1)+'px');
+    shards.appendChild(shard);
   }
-  const rows=[];
-  S.players.forEach((pl,i)=>{if(pl!==me)rows.push({pl,i});});
-  const tally=ui.tally;
-  let reuse=tally.children.length===rows.length;
-  if(reuse){for(let n=0;n<rows.length;n++){if(tally.children[n].dataset.h!==String(rows[n].pl.h)){reuse=false;break;}}}
-  if(!reuse){
-    tally.replaceChildren();
-    rows.forEach(({pl})=>{
-      const li=document.createElement('li');li.dataset.h=String(pl.h);li.style.setProperty('--c',HOUSES[pl.h].css);
-      const slot=document.createElement('span');slot.className='avslot';
-      const av=document.createElement('span');av.className='av';
-      const king=document.createElement('img');king.className='seat-king';king.alt='';king.decoding='async';king.src=encodeURI(KINGDOM_RULER[pl.h]);
-      av.appendChild(king);slot.appendChild(av);li.appendChild(slot);
-      const who=document.createElement('div');who.className='who';
-      const mark=document.createElement('img');mark.className='seat-mark';mark.alt='';mark.decoding='async';mark.src=encodeURI(KINGDOM_ICON[pl.h]);
-      const b=document.createElement('b');
-      const tag=document.createElement('small');tag.className='seat-tag';
-      const cs=document.createElement('span');cs.className='coins';
-      who.append(mark,b,tag,cs);li.appendChild(who);tally.appendChild(li);
-    });
-  }
-  rows.forEach(({pl,i},n)=>{
-    const li=tally.children[n],cur=i===S.cur&&live&&!pl.out;
-    li.className=(cur?'cur':'')+(pl.out||pl.fallen?' out':'');
-    li.querySelector('.avslot').className='avslot'+(blessed(pl)?' blessed':'');
-    li.querySelector('.av').className='av'+(cur?' cur':'');
-    const L=labelsFor(pl);
-    li.querySelector('b').textContent=L.name;
-    li.querySelector('.seat-tag').textContent=pl.fallen?'Fallen':L.sub;
-    coinsFor(pl,li.querySelector('.coins'));
-    let away=li.querySelector('.away');
-    if(pl.away&&!pl.out){
-      if(!away){away=document.createElement('span');away.className='away';li.querySelector('.who').appendChild(away);}
-      away.dataset.awaySince=pl.awaySince;
-    }else if(away)away.remove();
-    li.title=pl.out?`${displayName(pl)} left the match`:pl.fallen?`${displayName(pl)} has fallen`:displayName(pl);
+  return li;
+}
+function replayTrack(el,name){
+  el.classList.remove(name);
+  void el.offsetWidth;
+  el.classList.add(name);
+}
+function ensureTrack(tally,rows){
+  const have=Array.from(tally.children).map(el=>el.dataset.h).sort().join(',');
+  const want=rows.map(r=>String(r.pl.h)).sort().join(',');
+  if(have===want&&tally.children.length===rows.length)return false;
+  tally.replaceChildren(...rows.map(({pl})=>createTrackItem(pl)));
+  return true;
+}
+function reorderTrack(tally,rows,animate){
+  const items=Array.from(tally.children);
+  if(!items.some((el,i)=>el.dataset.h!==String(rows[i].pl.h)))return false;
+  const before=new Map(items.map(el=>[el,el.getBoundingClientRect().left]));
+  const byH=new Map(items.map(el=>[el.dataset.h,el]));
+  rows.forEach(({pl})=>{const el=byH.get(String(pl.h));if(el)tally.appendChild(el);});
+  if(!animate||reduced)return true;
+  items.forEach(el=>{
+    el.style.transition='none';
+    el.style.transform='translateX('+(before.get(el)-el.getBoundingClientRect().left)+'px)';
   });
+  void tally.offsetWidth;
+  items.forEach(el=>{
+    el.style.transition='transform 440ms cubic-bezier(.3,.8,.4,1), opacity 300ms ease';
+    el.style.transform='';
+  });
+  return true;
+}
+function updateTrackItem(li,pl,i,view){
+  const L=labelsFor(pl),place=trackPlace(pl),detail=trackDetail(pl);
+  const active=i===S.cur&&view.live&&!pl.out&&!pl.fallen&&!pl.rank;
+  const finished=!!(pl.out||pl.fallen||pl.rank);
+  li.classList.toggle('is-active',active);
+  li.classList.toggle('is-you',!!(view.me&&pl===view.me));
+  li.classList.toggle('is-next',view.nextH===pl.h&&!active);
+  li.classList.toggle('is-finished',finished);
+  if(active)li.setAttribute('aria-current','true');else li.removeAttribute('aria-current');
+  li.querySelector('.portrait').classList.toggle('is-lit',active);
+  li.querySelector('.avslot').classList.toggle('blessed',blessed(pl));
+  const nameEl=li.querySelector('.track-name');
+  nameEl.textContent=L.name;nameEl.title=L.name;
+  li.querySelector('.track-detail').textContent=detail;
+  const placeEl=li.querySelector('.track-place'),placeText=placeEl.querySelector('.place-text');
+  if(placeText.textContent!==place){
+    placeText.textContent=place;
+    if(view.animate&&place){placeEl.classList.remove('is-rolling');void placeEl.offsetWidth;placeEl.classList.add('is-rolling');}
+  }
+  placeEl.hidden=!place;
+  li.querySelector('.track-sep').hidden=!place;
+  coinsFor(pl,li.querySelector('.coins'));
+  li.querySelector('.track-sep-army').hidden=!li.querySelector('.coins').childElementCount;
+  const away=li.querySelector('.away');
+  if(pl.away&&!pl.out){away.hidden=false;away.dataset.awaySince=pl.awaySince;}
+  else{away.hidden=true;away.textContent='';away.removeAttribute('data-away-since');}
+  const bits=[L.name];
+  if(NET.on)bits.push(HOUSES[pl.h].name);
+  if(view.me&&pl===view.me)bits.push('you');
+  if(finished)bits.push(detail.toLowerCase());
+  if(active)bits.push('playing now');
+  li.setAttribute('aria-label',bits.join(', '));
+}
+function renderTally(){
+  const tally=ui.tally;
+  const inMatch=S.players.length>0&&S.phase!=='idle';
+  if(!inMatch){tally.hidden=true;tally.replaceChildren();renderTally.activeH=null;return;}
+  tally.hidden=false;
+  const rows=trackRows();
+  const rebuilt=ensureTrack(tally,rows);
+  const prevActive=tally.querySelector('.is-active');
+  const orderChanged=reorderTrack(tally,rows,!rebuilt);
+  const live=S.phase!=='over',cur=live?curP():null;
+  let nextH=-1;
+  if(cur&&!cur.out&&!cur.fallen&&!cur.rank){
+    const n=S.players.length;
+    for(let step=1;step<=n;step++){
+      const p=S.players[(S.cur+step)%n];
+      if(!p.out&&!p.fallen&&!p.rank){if(p!==cur)nextH=p.h;break;}
+    }
+  }
+  const byH=new Map(Array.from(tally.children).map(el=>[el.dataset.h,el]));
+  const animate=!rebuilt&&!reduced;
+  rows.forEach(({pl,i})=>updateTrackItem(byH.get(String(pl.h)),pl,i,{me:meP(),live,nextH,animate}));
+  const nowActive=tally.querySelector('.is-active');
+  const activeH=nowActive?nowActive.dataset.h:null;
+  if(animate&&orderChanged&&activeH!==renderTally.activeH){
+    /* A seat that already took a turn still carries is-departing. That rule paints after the spin, so strip both before the new pair plays. */
+    tally.querySelectorAll('.is-arriving,.is-departing').forEach(el=>el.classList.remove('is-arriving','is-departing'));
+    if(nowActive)replayTrack(nowActive,'is-arriving');
+    if(prevActive&&prevActive!==nowActive)replayTrack(prevActive,'is-departing');
+  }
+  renderTally.activeH=activeH;
   if(NET.on)paintClock();
 }
 const dieClock=$('dieClock');
@@ -3974,7 +4142,7 @@ function resetBoard(){
   S.players=[];S.cur=0;S.pending=[];S.sel=0;S.dbl=false;S.doubles=0;S.ordering=false;S.orderAnnounced=false;S.phase='idle';S.world=null;S.worlds=0;S.mistTold=false;S.mistClearTold=false;S.noWorlds=false;S.noFate=false;S.mode='normal';S.ranked=false;S.places=[];S.fallen=[];S.hintFirst={};S.lessonPick=false;S.lessonArrow=null;lidTarget=-0.22;
   S.fate=null;S.canReroll=false;S.decreeRes=null;
   localDue=0;localDueKey='';rollAuto=false;
-  localMe=-1;S.lesson=false;$('meCard').hidden=true;ui.tally.innerHTML='';ui.roll.hidden=true;hideToast();hideHint();closeModal('lesson');document.body.classList.remove('at-lesson');
+  localMe=-1;S.lesson=false;ui.tally.hidden=true;ui.tally.replaceChildren();renderTally.activeH=null;ui.roll.hidden=true;hideToast();hideHint();closeModal('lesson');document.body.classList.remove('at-lesson');
   if(siege)siege.stop();
   clearWorldFx();applyTheme();showTurnMark();
 }
@@ -4481,58 +4649,6 @@ const KINGDOM_ICON=[
   'assets/Kingdoms/icons/solmere.svg',
   'assets/Kingdoms/icons/tidereach.svg'
 ];
-const KINGDOM_ICON_BOX=[[721,912],[973,1183],[973,1033],[178,180]];
-/* Where each sigil's face sits in its viewBox, how wide the mark is versus the banner, and where that face rests down the banner. Parked so the face stays visible around the king. */
-const KINGDOM_ICON_FACE=[
-  {x:0.50,y:0.42,scale:1.05,at:0.30},
-  {x:0.50,y:0.58,scale:1.45,at:0.20},
-  {x:0.50,y:0.50,scale:1.35,at:0.14},
-  {x:0.50,y:0.50,scale:1.40,at:0.14}
-];
-const bannerArt={};
-function paintMeBanner(h){
-  const apply=art=>{
-    const svg=$('meAv').querySelector('.me-banner');
-    svg.setAttribute('viewBox',art.viewBox);
-    $('meBannerPath').setAttribute('d',art.d);
-    const cloth=$('meBannerCloth');
-    cloth.setAttribute('d',art.d);
-    cloth.setAttribute('fill',art.fill);
-    const vb=art.viewBox.split(/[\s,]+/).map(Number);
-    const W=vb[2],H=vb[3];
-    const img=$('meKing');
-    const src=encodeURI(KINGDOM_RULER[h]);
-    img.setAttribute('href',src);
-    img.setAttribute('preserveAspectRatio','xMidYMax meet');
-    img.setAttribute('width',W);
-    img.setAttribute('height',H);
-    img.setAttribute('x',0);
-    img.setAttribute('y',0);
-    const shade=$('meKingShade');
-    shade.setAttribute('href',src);
-    shade.setAttribute('preserveAspectRatio','xMidYMax meet');
-    shade.setAttribute('width',W);
-    shade.setAttribute('height',H);
-    shade.setAttribute('x',2.4);
-    shade.setAttribute('y',3.2);
-    const box=KINGDOM_ICON_BOX[h],face=KINGDOM_ICON_FACE[h],mark=$('meMark');
-    const markW=W*face.scale,markH=markW*(box[1]/box[0]);
-    mark.setAttribute('href',encodeURI(KINGDOM_ICON[h]));
-    mark.setAttribute('width',markW);
-    mark.setAttribute('height',markH);
-    mark.setAttribute('x',W/2-face.x*markW);
-    mark.setAttribute('y',H*face.at-face.y*markH);
-  };
-  if(bannerArt[h]){apply(bannerArt[h]);return;}
-  fetch(`assets/banners/${KINGDOM_BANNER[h]}.svg`).then(r=>r.text()).then(text=>{
-    const doc=new DOMParser().parseFromString(text,'image/svg+xml');
-    const root=doc.querySelector('svg'),path=doc.querySelector('path');
-    if(!path)return;
-    bannerArt[h]={d:path.getAttribute('d'),fill:path.getAttribute('fill'),viewBox:root.getAttribute('viewBox')};
-    const me=meP();
-    if(me&&me.h===h)apply(bannerArt[h]);
-  }).catch(()=>{});
-}
 function kingdomArtStyle(el,h){
   el.style.setProperty('--bn',`url("assets/banners/${KINGDOM_BANNER[h]}.svg")`);
 }
@@ -6342,7 +6458,7 @@ function paintClock(){
     dieClock.hidden=false;
   }
   if(!show){dieClock.hidden=true;dieClock.style.removeProperty('--p');dieClock.classList.remove('low');dieClock.removeAttribute('aria-label');}
-  document.querySelectorAll('#tally .away').forEach(el=>{
+  document.querySelectorAll('#tally .away:not([hidden])').forEach(el=>{
     const left=Math.max(0,Math.ceil((60000-(netNow()-Number(el.dataset.awaySince)))/1000));
     el.textContent='away '+left+'s';
   });
@@ -7050,11 +7166,11 @@ function limitTilt(){
   for(let i=0;i<8;i++){const mid=(lo+hi)/2;if(hits(mid))lo=mid;else hi=mid;}
   controls.maxPolarAngle=lo;
 }
-/* On a phone the turn card and the buttons take the top and bottom, so the board is framed in the band between them. */
+/* On a phone the turn track and the dice take the top and bottom, so the board is framed in the band between them. */
 function fitPhoneFrame(w,h,zoom){
-  const me=$('meCard'),list=$('tally');
-  const openTop=(me.hidden?0:me.getBoundingClientRect().bottom)+8;
-  const openBot=Math.min($('bottomBar').getBoundingClientRect().top,list.childElementCount?list.getBoundingClientRect().top:1e9)-8;
+  const list=$('tally');
+  const openTop=(list.hidden?0:list.getBoundingClientRect().bottom)+8;
+  const openBot=$('bottomBar').getBoundingClientRect().top-8;
   const openH=Math.max(100,openBot-openTop),mid=(openTop+openBot)/2,half=8.2;
   const project=()=>{const v=new THREE.Vector3();let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
     [[-half,.7,-half],[half,.7,-half],[-half,0,-half],[half,0,-half],[-half,0,half],[half,0,half]].forEach(p=>{v.set(p[0],p[1],p[2]).project(camera);const x=(v.x*.5+.5)*w,y=(-v.y*.5+.5)*h;minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);});
@@ -7101,10 +7217,10 @@ function resize(force){if(renderer.xr.isPresenting)return;const box=viewportBox(
   if(controls){limitTilt();controls.update();}
   if(narrow)fitPhoneFrame(w,h,!userFramed);
 }
-/* Called whenever the HUD is redrawn. Only re-frames when the HUD's shape changes (the turn card or roster appearing or clearing), never because a button toggled. */
+/* Called whenever the HUD is redrawn. Only re-frames when the track appears or clears, never because a button toggled. */
 function reflowPhone(){
   if((canvas.clientWidth||innerWidth)>640)return;
-  const sig=[$('meCard').hidden,$('tally').childElementCount>0].join();
+  const sig=String($('tally').hidden);
   if(sig===reflowPhone.sig)return;reflowPhone.sig=sig;resize(true);
 }
 window.addEventListener('resize',()=>resize());
@@ -7949,4 +8065,23 @@ if(markerLab)startMarkerLab();
 </script>
 
 
+<script>
+(function(){
+  var q=window.matchMedia('(max-width:640px), (max-height:640px) and (max-width:1024px)');
+  var seal=document.getElementById('phoneSeal');
+  function apply(){
+    var on=q.matches;
+    document.body.classList.toggle('phone-sealed',on);
+    if(seal)seal.setAttribute('aria-hidden',on?'false':'true');
+    var kids=document.body.children;
+    for(var i=0;i<kids.length;i++){
+      if(kids[i]===seal)continue;
+      if(on)kids[i].setAttribute('inert','');
+      else kids[i].removeAttribute('inert');
+    }
+  }
+  apply();
+  if(q.addEventListener)q.addEventListener('change',apply);
+})();
+</script>
 </body></html>

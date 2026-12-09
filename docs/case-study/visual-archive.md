@@ -849,6 +849,56 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-09 — Token bases
+
+**Trigger:** The four kingdom tokens are sized from the circular base, so a wider sculpt no longer reads as a larger troop.
+
+**Environment:** Local static server. Four-player Crucible, troops still in the keeps.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 21 | [2026-12-09-21-token-bases-desktop.png](./screenshots/2026-12-09-21-token-bases-desktop.png) | Keeps | **V1.17.13.** Bear, stag, phoenix, and kraken share one base size |
+
+---
+
+## Session: 2026-12-09 — Kings below the name
+
+**Trigger:** Kingdom portraits sit below the name and fade upward from the bottom. Two- and three-player rows keep the four-card width.
+
+**Environment:** Local static server. Local Play, Crucible.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 22 | [2026-12-09-22-kings-lower-desktop.png](./screenshots/2026-12-09-22-kings-lower-desktop.png) | Local kingdom cards | **V1.17.14.** The kings start under the name. The cape fades from the bottom |
+| 23 | [2026-12-09-23-kingdom-width-desktop.png](./screenshots/2026-12-09-23-kingdom-width-desktop.png) | Two-player setup | The two cards stay the width of a four-card row and sit in the middle |
+
+---
+
+## Session: 2026-12-09 — Turn track
+
+**Trigger:** The hanging banner and the bottom roster become one turn track. On a phone the dice stay centered.
+
+**Environment:** Local static server. Classic, four kingdoms. Phone shot is the 390-wide layout.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 24 | [2026-12-09-24-turn-track-desktop.png](./screenshots/2026-12-09-24-turn-track-desktop.png) | Turn track | **V1.17.15.** Emberhold is playing. You sits under the king. Next marks Thornwald. The dice are centered |
+| 25 | [2026-12-09-25-turn-track-mobile.png](./screenshots/2026-12-09-25-turn-track-mobile.png) | Turn track, phone | Four diamonds sit between Settings and the menu. The active name stays clear of the You tag |
+
+---
+
+## Session: 2026-12-09 — Sealed Gates on a phone
+
+**Trigger:** Phones are turned away. A tablet, a desktop, or a VR headset still enters.
+
+**Environment:** Local static server, 390×844.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 26 | [2026-12-09-26-sealed-gates-phone.png](./screenshots/2026-12-09-26-sealed-gates-phone.png) | Sealed Gates | **V1.17.16.** The phone fills with the card: the lock, the name, and where the game is meant to be played |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:

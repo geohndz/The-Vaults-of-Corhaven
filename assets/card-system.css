@@ -442,7 +442,7 @@ button.kingdom-card:disabled {
   z-index: 4;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, #0a0c10 0%, rgba(10, 12, 16, 0.5) 18%, transparent 40%);
+  background: linear-gradient(to top, #0a0c10 0%, rgba(10, 12, 16, 0.55) 18%, transparent 48%);
 }
 
 .kingdom-card-stage::after {
@@ -482,8 +482,8 @@ button.kingdom-card:disabled {
   position: absolute;
   left: 50%;
   right: auto;
-  top: auto;
-  bottom: -34%;
+  top: calc(min(32cqw, 18cqh, 6rem) * 103 / 63 + 7.75rem);
+  bottom: auto;
   z-index: 3;
   width: 168%;
   height: auto;
@@ -491,11 +491,19 @@ button.kingdom-card:disabled {
   max-height: none;
   margin: 0;
   transform: translateX(-50%);
-  transform-origin: center bottom;
+  transform-origin: center top;
   object-fit: cover;
-  object-position: center bottom;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 26%, #000 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 26%, #000 100%);
+  object-position: center top;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 28%, transparent 72%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 28%, transparent 72%);
+}
+
+/* A short card has no room under the name for a full-width portrait. */
+@container (max-height: 340px) {
+  .kingdom-card .k-ruler {
+    top: calc(min(32cqw, 18cqh, 6rem) * 103 / 63 + 5.15rem);
+    width: 108%;
+  }
 }
 
 .kingdom-card .mode-card-rod {
