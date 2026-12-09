@@ -1009,6 +1009,30 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-09 — Kings stand idle on the kingdom cards
+
+**Trigger:** Animate the kings inside the kingdom cards with a standing idle, using Rive.
+
+**Environment:** Local static server. Classic, local setup. The loop is a slow breath and a weight shift; a still frame shows the pose between those.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 38 | [2026-12-09-38-king-idle-desktop.png](./screenshots/2026-12-09-38-king-idle-desktop.png) | Local kingdom cards | **V1.17.26.** Emberhold and Thornwald stand under the name, fading into the card |
+
+---
+
+## Session: 2026-12-09 — Kings blink and breathe on the cards
+
+**Trigger:** Bring the bone idle from the Rive test onto the four kingdom cards.
+
+**Environment:** Local static server. Classic, local setup. A still shows the pose; the loop blinks, breathes, and lets the head and arms move on their own.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 39 | [2026-12-09-39-king-rig-idle-desktop.png](./screenshots/2026-12-09-39-king-rig-idle-desktop.png) | Local kingdom cards | **V1.17.27.** Emberhold and Thornwald keep the standing idle, now with a blink and a separate breath |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:

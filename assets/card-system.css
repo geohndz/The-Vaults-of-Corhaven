@@ -479,6 +479,7 @@ button.kingdom-card:disabled {
   transform-origin: center top;
   object-fit: cover;
   object-position: center top;
+  pointer-events: none;
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 28%, transparent 72%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 28%, transparent 72%);
 }

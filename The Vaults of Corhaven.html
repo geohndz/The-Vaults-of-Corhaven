@@ -41,7 +41,7 @@
 <link href="assets/type.css?v=1.20" rel="stylesheet">
 <link href="assets/notification-system.css?v=3" rel="stylesheet">
 <link href="assets/button-system.css?v=6" rel="stylesheet">
-<link href="assets/card-system.css?v=38" rel="stylesheet">
+<link href="assets/card-system.css?v=39" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -1561,6 +1561,7 @@ body.at-lesson #hintDock{z-index:21}
   </div>
 </div>
 
+<script src="./The Vaults of Corhaven_files/rive.js"></script>
 <script src="./The Vaults of Corhaven_files/three.min.js"></script>
 <script src="./The Vaults of Corhaven_files/OrbitControls.js"></script>
 <script src="./The Vaults of Corhaven_files/cannon.min.js"></script>
@@ -1575,7 +1576,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.25';
+const GAME_VERSION='1.17.27';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -4659,6 +4660,96 @@ const KINGDOM_RULER=[
   'assets/Kingdoms/Solmere/Group 11.svg',
   'assets/Kingdoms/Tidereach/Group 10.svg'
 ];
+const KING_ART=[
+  {name:'Emberhold',w:418,h:689},
+  {name:'Thornwald',w:418,h:700},
+  {name:'Solmere',w:418,h:691},
+  {name:'Tidereach',w:418,h:693}
+];
+const KING_RIV='assets/rive/kings.riv?v=2';
+let kingRivBuf=null,kingRivLoad=null,kingWatch=null;
+function kingMotionOff(){return matchMedia('(prefers-reduced-motion: reduce)').matches;}
+function releaseKingRives(root){
+  if(!root)return;
+  root.querySelectorAll('.kingdom-card').forEach(card=>{
+    if(card._kingWatch&&kingWatch)kingWatch.unobserve(card);
+    const canvas=card.querySelector('canvas.k-ruler');
+    if(!canvas)return;
+    if(canvas._kingResize){canvas._kingResize.disconnect();canvas._kingResize=null;}
+    if(canvas._kingRive){try{canvas._kingRive.cleanup();}catch(e){}canvas._kingRive=null;}
+  });
+}
+function kingRivBuffer(){
+  if(kingRivBuf)return Promise.resolve(kingRivBuf);
+  if(!kingRivLoad){
+    kingRivLoad=fetch(KING_RIV).then(res=>{
+      if(!res.ok)throw new Error('missing');
+      return res.arrayBuffer();
+    }).then(buf=>{kingRivBuf=buf;return buf;}).catch(err=>{kingRivLoad=null;throw err;});
+  }
+  return kingRivLoad;
+}
+function watchKing(card){
+  if(!kingWatch){
+    kingWatch=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        const inst=entry.target._kingRive;
+        if(!inst||kingMotionOff())return;
+        if(entry.isIntersecting)inst.play();
+        else inst.pause();
+      });
+    },{threshold:0.2});
+  }
+  kingWatch.observe(card);
+  card._kingWatch=true;
+}
+function mountKingRive(card,h){
+  const img=card.querySelector('img.k-ruler');
+  if(!img)return;
+  img.src=encodeURI(KINGDOM_RULER[h]);
+  if(!window.rive||kingMotionOff())return;
+  const spec=KING_ART[h];
+  const canvas=document.createElement('canvas');
+  canvas.className='k-ruler';
+  canvas.width=spec.w;
+  canvas.height=spec.h;
+  canvas.style.aspectRatio=spec.w+' / '+spec.h;
+  canvas.setAttribute('aria-hidden','true');
+  img.before(canvas);
+  kingRivBuffer().then(buffer=>{
+    if(!canvas.isConnected)return;
+    const inst=new rive.Rive({
+      buffer:buffer.slice(0),
+      canvas,
+      artboard:spec.name,
+      stateMachines:'Idle',
+      autoplay:!kingMotionOff(),
+      shouldDisableRiveListeners:true,
+      layout:new rive.Layout({fit:rive.Fit.Contain,alignment:rive.Alignment.Center}),
+      onLoad:()=>{
+        inst.resizeDrawingSurfaceToCanvas();
+        if(img.isConnected)img.remove();
+        card._kingRive=inst;
+        if(kingMotionOff())inst.pause();
+        watchKing(card);
+      },
+      onLoadError:()=>{if(canvas.isConnected)canvas.remove();}
+    });
+    canvas._kingRive=inst;
+    const ro=new ResizeObserver(()=>{if(canvas._kingRive)canvas._kingRive.resizeDrawingSurfaceToCanvas();});
+    ro.observe(canvas);
+    canvas._kingResize=ro;
+  }).catch(()=>{if(canvas.isConnected)canvas.remove();});
+}
+if(window.rive&&rive.RuntimeLoader)rive.RuntimeLoader.setWasmUrl('./The Vaults of Corhaven_files/rive.wasm');
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{
+  document.querySelectorAll('canvas.k-ruler').forEach(canvas=>{
+    const inst=canvas._kingRive;
+    if(!inst)return;
+    if(e.matches)inst.pause();
+    else if(canvas.getClientRects().length)inst.play();
+  });
+});
 const KINGDOM_ICON=[
   'assets/Kingdoms/icons/emberhold.svg?v=11248',
   'assets/Kingdoms/icons/thornwald.svg',
@@ -4674,7 +4765,7 @@ function fillKingdomCard(card,h){
   kingdomArtStyle(card,h);
   card.querySelector('.kingdom-card-banner').src='assets/banners/'+KINGDOM_BANNER[h]+'.svg';
   card.querySelector('.k-icon').src=KINGDOM_ICON[h];
-  card.querySelector('.k-ruler').src=encodeURI(KINGDOM_RULER[h]);
+  mountKingRive(card,h);
   card.querySelector('.kingdom-card-title').textContent=HOUSES[h].name;
 }
 function renderSetup(){
@@ -4682,6 +4773,7 @@ function renderSetup(){
   document.querySelectorAll('#countSeg button').forEach(b=>b.setAttribute('aria-checked',String(+b.dataset.n===setupCount)));
   const wrap=$('seats');
   if(window.CorhavenCloth)CorhavenCloth.destroyAll(wrap);
+  releaseKingRives(wrap);
   wrap.dataset.n=String(setupCount);
   wrap.innerHTML='';
   SEATS[setupCount].forEach(h=>{
@@ -5849,6 +5941,7 @@ function renderLobby(room){
     HOUSES.forEach((H,h)=>bindLobbyBanner(list.children[h],H,h,room,me));
   }else{
     if(window.CorhavenCloth)CorhavenCloth.destroyAll(list);
+    releaseKingRives(list);
     list.innerHTML='';
     HOUSES.forEach((H,h)=>{
       const b=makeLobbyBanner(H,h);
