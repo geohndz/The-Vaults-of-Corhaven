@@ -473,7 +473,7 @@ body {
   font-size: clamp(calc(35px * 0.85), calc(35 * 100vw / 1920), calc(35px * 1.25));
   line-height: clamp(calc(35px * 0.85), calc(35 * 100vw / 1920), calc(35px * 1.25));
   letter-spacing: 0.02em;
-  text-transform: none;
+  text-transform: uppercase;
 }
 
 .secondary,
@@ -484,7 +484,7 @@ body {
   font-size: clamp(calc(28px * 0.85), calc(28 * 100vw / 1920), calc(28px * 1.25));
   line-height: clamp(calc(28px * 0.85), calc(28 * 100vw / 1920), calc(28px * 1.25));
   letter-spacing: 0;
-  text-transform: none;
+  text-transform: uppercase;
 }
 
 .chip,

@@ -819,4 +819,9 @@
 
             .btn-loader span { animation: none !important; opacity: 1; }
         }
+
+        button,
+        [role="button"] {
+            text-transform: uppercase;
+        }
     

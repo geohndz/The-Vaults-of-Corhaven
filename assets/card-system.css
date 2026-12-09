@@ -341,14 +341,6 @@
   box-shadow: 0 0 14px rgba(230, 237, 244, 0.7);
 }
 
-.mode-card-flag:not(.mode-card-flag--cloth) {
-  animation: card-flag-sway 2.4s ease-in-out infinite;
-}
-
-.mode-card:not(.is-locked):is(:hover, :focus-within, .is-open, [aria-checked="true"]) .mode-card-flag:not(.mode-card-flag--cloth) {
-  animation-duration: 2.2s;
-}
-
 .mode-card:not(.is-locked):is(:hover, :focus-within, .is-open, [aria-checked="true"]) .mode-card-divider::after {
   background: var(--gold-bright);
   border-color: var(--gold-bright);
@@ -381,13 +373,6 @@
 .mode-card:focus-visible {
   outline: 3px solid var(--gold-bright);
   outline-offset: 3px;
-}
-
-@keyframes card-flag-sway {
-  0%, 100% { transform: rotate(0deg) scaleY(1.08) skewX(0deg); }
-  22% { transform: rotate(7deg) scaleY(1.2) skewX(2.4deg); }
-  48% { transform: rotate(-2deg) scaleY(0.96) skewX(-0.6deg); }
-  74% { transform: rotate(-7deg) scaleY(1.16) skewX(-2.4deg); }
 }
 
 /* Local setup kingdom cards. Same rod, cloth flag, and type as a mode card. */

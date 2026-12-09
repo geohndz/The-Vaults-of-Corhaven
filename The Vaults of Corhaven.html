@@ -38,10 +38,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif+Display&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
-<link href="assets/type.css?v=1.19" rel="stylesheet">
+<link href="assets/type.css?v=1.20" rel="stylesheet">
 <link href="assets/notification-system.css?v=3" rel="stylesheet">
-<link href="assets/button-system.css?v=5" rel="stylesheet">
-<link href="assets/card-system.css?v=37" rel="stylesheet">
+<link href="assets/button-system.css?v=6" rel="stylesheet">
+<link href="assets/card-system.css?v=38" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -118,10 +118,11 @@ button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 .track-next{position:absolute;top:calc(50% - 3.2rem);left:50%;display:none;color:var(--gold);white-space:nowrap;transform:translateX(-50%)}
 .track-burst{position:absolute;top:50%;left:50%;width:6.6rem;height:6.6rem;margin:-3.3rem 0 0 -3.3rem;border:2px solid var(--gold-bright);opacity:0;transform:rotate(45deg) scale(.7)}
 .track-burst--late{border-color:var(--cloth)}
+.track-shards{position:absolute;inset:0;pointer-events:none}
 .track-shard{position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border:1.5px solid var(--gold-bright);opacity:0;transform:rotate(45deg)}
 .portrait{--size:3.6rem;position:relative;display:block;width:var(--size);height:var(--size);transition:width 440ms var(--ease-out),height 440ms var(--ease-out)}
 .portrait-frame{position:absolute;inset:14%;overflow:hidden;border:2px solid var(--gold);background:var(--iron);box-shadow:0 0 0 3px #050608;transform:rotate(45deg);transition:border-color 200ms ease,box-shadow 400ms ease}
-.portrait-img{position:absolute;left:50%;top:50%;width:168%;height:168%;max-width:none;object-fit:cover;object-position:center 10%;filter:grayscale(1) brightness(.92);transform:translate(-50%,-50%) rotate(-45deg);transition:filter 400ms ease,transform 500ms var(--ease-out)}
+.portrait-img{--face-drop:22%;position:absolute;left:50%;top:50%;width:168%;height:168%;max-width:none;object-fit:cover;object-position:center top;filter:grayscale(1) brightness(.92);transform:translate(-50%,calc(-50% + var(--face-drop))) rotate(-45deg);transition:filter 400ms ease,transform 500ms var(--ease-out)}
 .you-tag{display:none;align-items:center;gap:.35rem;padding:.22rem .75rem .24rem;background:var(--gold-bright);color:var(--iron);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%)}
 /* A waiting You sits under its own diamond, above the active name, so the name cannot run through the tag. */
 .track-item:not(.is-active) .you-tag{position:absolute;left:50%;top:calc(50% + 1.45rem);z-index:2;transform:translateX(-50%)}
@@ -149,7 +150,7 @@ button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 .track-item.is-next .track-next{display:block}
 .track-item.is-finished{opacity:.4}
 .portrait.is-lit .portrait-frame{border-color:var(--gold-bright);box-shadow:0 0 0 3px #050608,0 0 16px rgba(230,237,244,.45)}
-.portrait.is-lit .portrait-img{filter:none;transform:translate(-50%,-50%) rotate(-45deg) scale(1.06)}
+.portrait.is-lit .portrait-img{filter:none;transform:translate(-50%,calc(-50% + var(--face-drop))) rotate(-45deg) scale(1.06)}
 .track-item.is-arriving .portrait-frame{animation:track-frame-spin 780ms var(--ease-pop) both}
 .track-item.is-arriving .portrait-img{animation:track-face-steady 780ms var(--ease-pop) both}
 .track-item.is-arriving .track-glow{animation:track-glow-flash 1000ms ease-out both}
@@ -162,9 +163,9 @@ button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 @keyframes track-rise{from{opacity:0;transform:translateY(10px)}}
 @keyframes you-tag-in{0%{opacity:0;transform:translateY(-6px) scale(.8)}70%{opacity:1;transform:translateY(0) scale(1.08)}100%{transform:none}}
 @keyframes track-frame-spin{0%{transform:rotate(45deg) scale(.8)}100%{transform:rotate(405deg) scale(1)}}
-@keyframes track-face-steady{0%{transform:translate(-50%,-50%) rotate(-45deg)}100%{transform:translate(-50%,-50%) rotate(-405deg) scale(1.06)}}
+@keyframes track-face-steady{0%{transform:translate(-50%,calc(-50% + var(--face-drop))) rotate(-45deg)}100%{transform:translate(-50%,calc(-50% + var(--face-drop))) rotate(-405deg) scale(1.06)}}
 @keyframes track-frame-settle{from{transform:rotate(135deg)}}
-@keyframes track-face-settle{from{transform:translate(-50%,-50%) rotate(-135deg)}}
+@keyframes track-face-settle{from{transform:translate(-50%,calc(-50% + var(--face-drop))) rotate(-135deg)}}
 @keyframes track-glow-flash{0%{opacity:0;transform:scale(.6)}35%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
 @keyframes track-burst{0%{opacity:.95;transform:rotate(45deg) scale(.7)}100%{opacity:0;transform:rotate(45deg) scale(1.75)}}
 @keyframes track-shard{0%{opacity:1;transform:translate(0,0) rotate(45deg) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(225deg) scale(.3)}}
@@ -370,7 +371,7 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 .modepick[aria-checked="true"]{border-color:var(--gold-bright);background:rgba(62,72,84,.5);box-shadow:inset 0 0 0 1px rgba(242,245,248,.12)}
 .modepick:disabled,.modepick[aria-disabled="true"]{opacity:.55;cursor:default}
 .modepick .mode-name{font-family:var(--font-cinder);font-size:clamp(22px,2.6vw,28px);letter-spacing:.06em;color:var(--gold-bright)}
-.modepick .mode-desc{font-size:15px;line-height:1.45;color:var(--parch-dim);max-width:42ch}
+.modepick .mode-desc{font-size:15px;line-height:1.45;color:var(--parch-dim);max-width:42ch;text-transform:none}
 .modepick .mode-soon{font-size:13px;color:#ffb8a8;letter-spacing:.04em;text-transform:uppercase}
 .roommeta{margin:0;color:var(--parch-dim);font-size:15px;line-height:1.5}
 .roommeta strong{color:var(--parch);font-weight:600}
@@ -392,8 +393,8 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 #localLobby[hidden],#localCountHead[hidden]{display:none !important}
 #play.local.local-setup #localLobby:not([hidden]){display:grid}
 #play.local.local-setup #localCountHead:not([hidden]){display:flex}
-#play.local.local-setup #localCountHead{margin-bottom:clamp(48px,7vh,88px)}
-#play .playmain,#about .playmain{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;min-height:0;padding:clamp(16px,2.4vh,28px) 0 8px}
+#play.local.local-setup #localCountHead{margin-bottom:clamp(16px,2vh,28px)}
+#play .playmain,#about .playmain{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;min-height:0;padding:clamp(16px,2.4vh,28px) 0 24px}
 #play.join .openrooms{align-self:center;width:min(720px,100%)}
 #play.join .openlist{max-height:none}
 .playmodes{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,2.6vh,32px);width:100%;min-width:0}
@@ -470,7 +471,7 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 .openlist .openempty{margin:4px 10px 0;font-size:15px}
 #play.local.local-setup .playmain{flex:1;min-height:0;align-items:stretch;align-content:stretch;justify-content:center;padding-top:clamp(4px,1vh,12px)}
 #play.local.local-setup .localseats{height:100%;min-height:0;align-self:stretch;max-width:none;width:100%;gap:0}
-#play.local.local-setup #seats{--seat-gap:clamp(28px,2.6vw,44px);flex:1;min-height:0;width:min(1180px,100%);max-width:none;height:100%;margin:0 auto;display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 3 * var(--seat-gap)) / 4);grid-template-rows:minmax(0,1fr);justify-content:center;gap:var(--seat-gap);padding-top:10px}
+#play.local.local-setup #seats{--seat-gap:clamp(28px,3.2vw,56px);flex:1;min-height:0;width:100%;max-width:none;height:100%;margin:0 auto;display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 3 * var(--seat-gap)) / 4);grid-template-rows:minmax(0,1fr);justify-content:center;gap:var(--seat-gap);padding-top:10px}
 #play.local.local-setup #seats[data-n="3"],
 #play.local.local-setup #seats[data-n="2"]{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--seat-gap)) / 4)}
 #play.local.local-setup #seats .kingdom-card{aspect-ratio:auto;min-height:0;height:100%}
@@ -507,7 +508,7 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 }
 @media (prefers-reduced-motion:reduce){.mc-inner,.k-ruler,.k-icon{transition:none}.kseat:is(:hover,:focus-within) .k-ruler,.banner:not(.claimed):is(:hover,:focus-visible) .kb-face>.k-ruler{transform:translateX(-50%)}.kseat:is(:hover,:focus-within) .k-icon,.banner:not(.claimed):is(:hover,:focus-visible) .k-icon{transform:none}}
 #play .sheet::before{width:100%;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.15) 38%,rgba(0,0,0,.42) 100%)}
-#play #playFoot{display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:16px;grid-column:auto;grid-row:auto;padding:4px 0 0}
+#play #playFoot{display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:16px;grid-column:auto;grid-row:auto;padding:12px 0 0}
 #play .playfoot-go{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:0}
 #btnPlayConfirm{display:none !important}
 #play .playfoot-go .playstatus,#play .playfoot-go .err{margin:0;text-align:right}
@@ -560,10 +561,10 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 #localLobby .roomcode.localmark b{font-family:var(--font-cinder);font-weight:400;font-size:clamp(42px,5.2vw,72px);line-height:.9;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
 .modeid{display:flex;flex-direction:column;align-items:flex-end;justify-self:end;min-width:0;gap:2px;margin:clamp(34px,4.2vh,50px) 0 0}
 .sheet .lobbymode{margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(42px,5.2vw,72px);line-height:.9;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85);text-align:right}
-.lobbyhead{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:clamp(164px,17.5vh,188px);text-align:center}
-.sheet .lobbyprompt{margin:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-cinder);font-weight:400;font-size:clamp(34px,3.4vw,58px);line-height:1;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
-.lobbymain{flex:1;display:flex;align-items:stretch;justify-content:center;width:100%;min-width:0;min-height:0;padding:clamp(4px,1vh,12px) 0}
-.lobbymain .kingdoms{--seat-gap:clamp(28px,2.6vw,44px);width:min(1180px,100%);height:100%;margin:0;align-items:stretch;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 3 * var(--seat-gap)) / 4);grid-template-rows:minmax(0,1fr);justify-content:center;gap:var(--seat-gap);padding-top:10px}
+.lobbyhead{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:clamp(152px,16vh,170px);text-align:center}
+.sheet .lobbyprompt{margin:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-cinder);font-weight:400;font-size:clamp(24px,2.15vw,36px);line-height:1;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.lobbymain{flex:1;display:flex;align-items:stretch;justify-content:center;width:100%;min-width:0;min-height:0;padding:clamp(4px,1vh,12px) 0 clamp(12px,3vh,36px)}
+.lobbymain .kingdoms{--seat-gap:clamp(28px,3.2vw,56px);width:100%;height:100%;margin:0;align-items:stretch;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 3 * var(--seat-gap)) / 4);grid-template-rows:minmax(0,1fr);justify-content:center;gap:var(--seat-gap);padding-top:10px}
 .lobby .banner{height:100%;aspect-ratio:auto;min-height:0}
 .lobby .banner .mc-name{font-size:clamp(22px,12cqw,48px)}
 .lobby .banner .pname{font-size:clamp(13px,4.4cqw,18px);letter-spacing:.14em;color:#F2F5F8}
@@ -575,7 +576,7 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .roomopts input,.setupopts input{width:22px;height:22px;flex:none;accent-color:#9AABBC}
 .setupopts{display:flex;flex-direction:column;gap:14px;margin-top:18px}
 .localactions{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:38px;padding:8px 32px calc(env(safe-area-inset-bottom,0px) + 28px) calc(env(safe-area-inset-left,0px) + 32px)}
-.lobbyactions{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;width:100%;padding:4px 0 0}
+.lobbyactions{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;width:100%;padding:12px 0 0}
 #lobbyErrHold:not(:has(.err:not(:empty))){display:none}
 #lobbyErrHold{flex-basis:100%;text-align:center}
 #lobbyRoomOpts{display:none}
@@ -792,7 +793,7 @@ body.at-lesson #hintDock{z-index:21}
   #play .playlayout{padding:calc(env(safe-area-inset-top,0px) + 16px) 14px calc(env(safe-area-inset-bottom,0px) + 14px)}
   .playtabs{width:100%}
   .playtabs .tab{flex:1;padding:0 .45rem;font-size:1rem}
-  #play .playmain{padding:12px 0 8px}
+  #play .playmain{padding:12px 0 24px}
   #play .playmodes{flex:none;height:auto}
   #modeCards.playlist{flex:none;height:auto;grid-template-columns:1fr;grid-template-rows:none;align-content:start}
   #play .playmodes>h2{height:auto;font-size:24px}
@@ -803,7 +804,7 @@ body.at-lesson #hintDock{z-index:21}
   #play.local.local-setup #seats,
   #play.local.local-setup #seats[data-n="3"],
   #play.local.local-setup #seats[data-n="2"]{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:unset;grid-template-rows:none;grid-auto-rows:calc((100% - 28px) / 2);justify-content:center;align-content:center;gap:28px;max-width:none;padding-top:10px}
-  #play #playFoot{flex-wrap:wrap;gap:12px 16px;padding:8px 0 0}
+  #play #playFoot{flex-wrap:wrap;gap:12px 16px;padding:24px 0 0}
   #play.local-setup #playFoot{gap:10px 14px}
   #play .roomsearch :is(.primary,.secondary){padding:10px 16px;font-size:18px}
   .modecard{container-type:inline-size}
@@ -821,7 +822,7 @@ body.at-lesson #hintDock{z-index:21}
   #play.local.local-setup #seats .kseat .mc-name{font-size:clamp(16px,12cqw,28px)}
   .kseat .k-banner{height:26%}
   .kseat .toggle button{min-width:0;min-height:36px;padding:8px 10px;font-size:13px}
-  #play.local.local-setup #localCountHead{margin-bottom:32px}
+  #play.local.local-setup #localCountHead{margin-bottom:16px}
   #play.local.local-setup #localCountHead .localcount{width:max-content;max-width:100%}
   #play.local.local-setup #localCountHead .localcount button{min-height:40px;padding:10px 0;font-size:16px}
   #profile .join{width:min(440px,calc(100% - 32px))}
@@ -834,9 +835,9 @@ body.at-lesson #hintDock{z-index:21}
   .modeid,.lobby .roomcode{margin-top:18px}
   .sheet .lobbymode,.lobby .roomcode b{font-size:clamp(16px,4.4vw,26px)}
   .codetag{font-size:10px}
-  .lobbyhead{margin-top:104px;gap:4px}
-  .sheet .lobbyprompt{font-size:24px}
-  .lobbymain{flex:1;min-height:0;padding:4px 0}
+  .lobbyhead{margin-top:100px;gap:4px}
+  .sheet .lobbyprompt{font-size:30px}
+  .lobbymain{flex:1;min-height:0;padding:4px 0 12px}
   .lobbymain .kingdoms{height:100%;min-height:0;align-self:stretch;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:unset;grid-template-rows:none;grid-auto-rows:calc((100% - 28px) / 2);justify-content:center;align-content:center;gap:28px;padding-top:10px}
   .lobby .banner{min-height:0}
   .lobby .banner .mc-name{font-size:clamp(16px,11cqw,28px)}
@@ -1559,7 +1560,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.16';
+const GAME_VERSION='1.17.17';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -4596,7 +4597,6 @@ function renderPlaces(){
 const MODES=CorhavenGameModes;
 const PROFILE=CorhavenProfile;
 let setupCount=4,setupWorlds=true,setupRanked=false,setupFate=true;const seatCpu=[false,false,false,false];
-const seatLit=[false,false,false,false];
 let selectedModeId=MODES.DEFAULT_ID,flowContext=null,pendingRoomOpts=null,profileContinue=null;
 let onlineStep=null,pendingPick=null,playMode='online',localStep='mode',lobbyWaitNoted=false;
 try{const sv=JSON.parse(localStorage.getItem('ludo-keeps-setup')||'null');if(sv){setupCount=sv.n||4;(sv.cpu||[]).forEach((c,i)=>seatCpu[i]=!!c);if(sv.mode&&MODES.byId(sv.mode).available)selectedModeId=sv.mode;else{setupWorlds=sv.worlds!==false;setupRanked=!!sv.ranked;selectedModeId=setupRanked?'gauntlet':'normal';}}}catch(e){}
@@ -4670,10 +4670,9 @@ function renderSetup(){
   wrap.innerHTML='';
   SEATS[setupCount].forEach(h=>{
     const card=document.createElement('article');
-    card.className='kingdom-card'+(seatLit[h]?' is-on':'');
+    card.className='kingdom-card'+(!seatCpu[h]?' is-on':'');
     card.innerHTML=KINGDOM_CARD_FACE+'<div class="kingdom-card-body"><h3 class="kingdom-card-title"></h3><span class="mode-card-divider" aria-hidden="true"></span><div class="segmented kingdom-card-control" role="group"></div></div></span><span class="mode-card-rod" aria-hidden="true"><span class="notch"></span></span>';
     fillKingdomCard(card,h);
-    card.addEventListener('click',e=>{if(e.target.closest('.kingdom-card-control'))return;seatLit[h]=!seatLit[h];renderSetup();});
     const tg=card.querySelector('.kingdom-card-control');
     tg.setAttribute('aria-label',HOUSES[h].name+' player type');
     [['Human',false],['Computer',true]].forEach(([lab,val])=>{
@@ -4686,7 +4685,7 @@ function renderSetup(){
       notch.className='notch';
       notch.setAttribute('aria-hidden','true');
       b.appendChild(notch);
-      b.onclick=()=>{seatCpu[h]=val;seatLit[h]=true;renderSetup();};
+      b.onclick=()=>{seatCpu[h]=val;renderSetup();};
       tg.appendChild(b);
     });
     wrap.appendChild(card);

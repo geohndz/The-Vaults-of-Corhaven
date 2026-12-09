@@ -899,6 +899,20 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-09 — Track, kingdoms, buttons
+
+**Trigger:** Center the turn track, make every button uppercase, and give the kingdom screens the same spacing as the mode screen.
+
+**Environment:** Local static server. Local Play is Classic. Choose a kingdom is the room layout with a sample code.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 27 | [2026-12-09-27-local-kingdoms-desktop.png](./screenshots/2026-12-09-27-local-kingdoms-desktop.png) | Local kingdoms | **V1.17.17.** Human is the selected card. Computer stays plain. The row lines up with Back and Start |
+| 28 | [2026-12-09-28-turn-track-centered-desktop.png](./screenshots/2026-12-09-28-turn-track-centered-desktop.png) | Turn track | The steel line runs through the diamonds, and the crown sits inside the frame |
+| 29 | [2026-12-09-29-choose-kingdom-desktop.png](./screenshots/2026-12-09-29-choose-kingdom-desktop.png) | Choose a kingdom | The title matches Choose a game mode and sits higher. The cards share the button row’s width |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:
