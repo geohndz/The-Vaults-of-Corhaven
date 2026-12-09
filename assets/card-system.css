@@ -413,12 +413,16 @@ button.kingdom-card:disabled {
   position: absolute;
   inset: 0;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
+  grid-template-areas: "flag" "gap" "info";
+  grid-template-rows: auto 0fr auto;
+  justify-items: center;
+  align-content: start;
+  width: 100%;
   overflow: hidden;
   padding: 0 7% 4%;
   border-radius: 0;
+  transition: grid-template-rows 0.55s var(--ease-out);
 }
 
 .kingdom-card-stage::before {
@@ -432,9 +436,9 @@ button.kingdom-card:disabled {
 
 .kingdom-card-stage::after {
   content: "";
-  order: 3;
-  flex: 1 0 12px;
-  min-height: 12px;
+  grid-area: gap;
+  width: 100%;
+  min-height: 0;
 }
 
 .kingdom-card-art {
@@ -464,11 +468,12 @@ button.kingdom-card:disabled {
 }
 
 .kingdom-card .k-ruler {
+  --king-hero-lift: 0rem;
   --king-top: calc(min(32cqw, 18cqh, 6rem) * 103 / 63 + 7.75rem);
   position: absolute;
   left: 50%;
   right: auto;
-  top: var(--king-top);
+  top: calc(var(--king-top) - var(--king-hero-lift));
   bottom: auto;
   z-index: 3;
   width: auto;
@@ -476,11 +481,12 @@ button.kingdom-card:disabled {
   max-width: none;
   max-height: none;
   margin: 0;
-  transform: translateX(-50%);
+  transform: translateX(-50%) scale(1);
   transform-origin: center top;
   object-fit: cover;
   object-position: center top;
   pointer-events: none;
+  transition: transform 0.55s var(--ease-out), top 0.55s var(--ease-out);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 100%);
 }
@@ -506,8 +512,7 @@ button.kingdom-card:disabled {
 }
 
 .kingdom-card .mode-card-flag {
-  order: 1;
-  flex: none;
+  grid-area: flag;
   width: min(32cqw, 18cqh, 6rem);
   max-width: none;
   height: calc(min(32cqw, 18cqh, 6rem) * 103 / 63);
@@ -515,6 +520,9 @@ button.kingdom-card:disabled {
   margin-top: 8px;
   padding: 0;
   z-index: 5;
+  transform: scale(1);
+  transform-origin: center top;
+  transition: transform 0.55s var(--ease-out);
 }
 
 .kingdom-card-banner {
@@ -542,17 +550,17 @@ button.kingdom-card:disabled {
 }
 
 .kingdom-card-body {
-  order: 2;
+  grid-area: info;
   position: relative;
-  z-index: 5;
+  z-index: 7;
   display: flex;
-  flex: none;
   flex-direction: column;
   align-items: center;
   gap: 0.55rem;
   width: 100%;
   margin-top: 1rem;
   padding-inline: 0.15rem;
+  transition: margin-top 0.55s var(--ease-out), padding-bottom 0.55s var(--ease-out);
 }
 
 .kingdom-card-title {
@@ -626,8 +634,38 @@ button.kingdom-card:disabled {
   filter: brightness(1.14);
 }
 
-.kingdom-card:is(:hover, :focus-within) .k-ruler {
-  transform: translateX(-50%) scale(1.06);
+/* Explore on hover; online lobby locks the hero when you claim a kingdom. */
+.kingdom-card:where(:hover:not(.is-taken), :focus-within:not(.is-taken)) .kingdom-card-stage,
+#online .kingdom-card.is-on .kingdom-card-stage {
+  grid-template-rows: auto 1fr auto;
+}
+
+.kingdom-card:where(:hover:not(.is-taken), :focus-within:not(.is-taken)) .mode-card-flag,
+#online .kingdom-card.is-on .mode-card-flag {
+  z-index: 2;
+  transform: scale(1.12);
+}
+
+.kingdom-card:where(:hover:not(.is-taken), :focus-within:not(.is-taken)) .k-ruler,
+#online .kingdom-card.is-on .k-ruler {
+  z-index: 6;
+  --king-hero-lift: clamp(0.35rem, 2.5cqh, 0.85rem);
+  transform: translateX(-50%) scale(1.1);
+}
+
+#online .kingdom-card.is-on .mode-card-flag {
+  transform: scale(1.16);
+}
+
+#online .kingdom-card.is-on .k-ruler {
+  --king-hero-lift: clamp(0.5rem, 3cqh, 1rem);
+  transform: translateX(-50%) scale(1.14);
+}
+
+.kingdom-card:where(:hover:not(.is-taken), :focus-within:not(.is-taken)) .kingdom-card-body,
+#online .kingdom-card.is-on .kingdom-card-body {
+  margin-top: 0;
+  padding-bottom: clamp(0.15rem, 2.5cqh, 0.65rem);
 }
 
 .kingdom-card:is(:hover, :focus-within, .is-on) .mode-card-rod .notch {
@@ -738,7 +776,29 @@ button.kingdom-card:disabled {
     transition-delay: 0ms !important;
   }
 
-  .kingdom-card:is(:hover, :focus-within) .k-ruler {
+  .kingdom-card:where(:hover:not(.is-taken), :focus-within:not(.is-taken)) .kingdom-card-stage,
+  #online .kingdom-card.is-on .kingdom-card-stage {
+    grid-template-rows: auto 0fr auto;
+  }
+
+  .kingdom-card:where(:hover:not(.is-taken), :focus-within:not(.is-taken)) .mode-card-flag,
+  .kingdom-card:where(:hover:not(.is-taken), :focus-within:not(.is-taken)) .k-ruler,
+  .kingdom-card:where(:hover:not(.is-taken), :focus-within:not(.is-taken)) .kingdom-card-body,
+  #online .kingdom-card.is-on .mode-card-flag,
+  #online .kingdom-card.is-on .k-ruler,
+  #online .kingdom-card.is-on .kingdom-card-body,
+  .kingdom-card-stage {
+    transition: none;
+  }
+
+  .kingdom-card:where(:hover:not(.is-taken), :focus-within:not(.is-taken)) .mode-card-flag,
+  #online .kingdom-card.is-on .mode-card-flag {
+    transform: none;
+  }
+
+  .kingdom-card:where(:hover:not(.is-taken), :focus-within:not(.is-taken)) .k-ruler,
+  #online .kingdom-card.is-on .k-ruler {
     transform: translateX(-50%);
+    --king-hero-lift: 0rem;
   }
 }
