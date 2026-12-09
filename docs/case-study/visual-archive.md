@@ -1033,6 +1033,18 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-09 — Each king idles in his own weight
+
+**Trigger:** Less sideways breath, a smaller neck, and blinks that do not land together.
+
+**Environment:** Local static server. Classic, local setup. Emberhold is mid-blink while the other three are open.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 40 | [2026-12-09-40-king-idle-personalities-desktop.png](./screenshots/2026-12-09-40-king-idle-personalities-desktop.png) | Local kingdom cards | **V1.17.28.** The rise is vertical, the head stays on the shoulders, and the blinks are out of step |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:
