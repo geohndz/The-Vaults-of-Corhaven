@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notification system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,700;1,400&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
+
+    <!-- From button-system.html: tokens, notch, buttons -->
+    <style>
+        /* ---------- Tokens ---------- */
+        :root {
+            --iron: #14181e;
+            --leather: #2c333c;
+            --leather-2: #3e4854;
+            --gold: #9aabbc;
+            --gold-bright: #e6edf4;
+            --parch: #e8eef4;
+            --parch-dim: #a9b6c4;
+            --bone: #e4e7ec;
+            --bg: #8ea0b0;
+            --screen: #050608;
+            --pip: #7a1a14;
+
+            --crucible: #dc742a;
+            --gauntlet: #3bac98;
+            --classic: #7d5e9e;
+
+            --fill: linear-gradient(90deg, var(--leather), var(--leather-2));
+            --edge: rgba(154, 171, 188, .3);
+            --divider: rgba(154, 171, 188, .18);
+            --glow: rgba(230, 237, 244, .45);
+            --text-disabled: color-mix(in srgb, var(--parch-dim) 40%, var(--screen));
+
+            --font-ui: "Libertinus Sans", system-ui, sans-serif;
+            --font-serif: "Libertinus Serif", Georgia, serif;
+            --font-display: "cinder", sans-serif;
+
+            --motion-fast: 120ms;
+            --motion: 200ms;
+            --motion-slow: 380ms;
+            --ease-out: cubic-bezier(.3, .8, .4, 1);
+            --ease-pop: cubic-bezier(.3, 1.6, .5, 1);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root { --bg: #12171e; }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        /* ---------- Shared: diamond notch ---------- */
+        .notch {
+            --notch-size: 16px;
+            position: absolute;
+            z-index: 2;
+            width: var(--notch-size);
+            height: var(--notch-size);
+            background: var(--iron);
+            border: 2px solid var(--gold-bright);
+            box-shadow: 0 0 8px rgba(230, 237, 244, .5);
+            pointer-events: none;
+            transform: rotate(45deg) scale(0);
+            transition: transform 280ms var(--ease-pop) 100ms;
+        }
+
+        .notch::after {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            background: var(--gold-bright);
+        }
+
+        /* ---------- Button ---------- */
+        .btn {
+            --btn-height: 2.9rem;
+            --btn-padding: 1.6rem;
+            --btn-font-size: .95rem;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .55em;
+            min-height: var(--btn-height);
+            padding: 0 var(--btn-padding);
+            border: 1px solid transparent;
+            border-radius: 2px;
+            background: none;
+            color: var(--parch);
+            font: 700 var(--btn-font-size)/1 var(--font-ui);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            cursor: pointer;
+            transition:
+                background-color var(--motion) ease,
+                border-color var(--motion) ease,
+                color var(--motion) ease,
+                box-shadow var(--motion) ease,
+                filter var(--motion) ease,
+                transform var(--motion-fast) ease;
+        }
+
+        .btn--sm { --btn-height: 2.25rem; --btn-padding: 1.1rem; --btn-font-size: .8rem; }
+        .btn--lg { --btn-height: 3.5rem; --btn-padding: 2.2rem; --btn-font-size: 1.1rem; }
+
+        .btn-label {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: .55em;
+        }
+
+        .btn svg { width: 1.25em; height: 1.25em; flex: none; }
+
+        .btn-loader {
+            position: absolute;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: .4em;
+        }
+
+        .btn-loader span {
+            width: .45em;
+            height: .45em;
+            background: var(--gold-bright);
+            animation: loader-pulse 900ms ease-in-out infinite;
+        }
+
+        .btn-loader span:nth-child(2) { animation-delay: 150ms; }
+        .btn-loader span:nth-child(3) { animation-delay: 300ms; }
+
+        .btn.is-loading { cursor: progress; }
+        .btn.is-loading .btn-loader { display: flex; }
+        .btn.is-loading .btn-label { visibility: hidden; }
+
+        .btn:is(:focus-visible, .is-focus) {
+            outline: 2px solid var(--gold-bright);
+            outline-offset: 4px;
+        }
+
+        .btn:disabled {
+            color: var(--text-disabled);
+            cursor: not-allowed;
+        }
+
+        .btn-badge { top: -.55rem; right: -.55rem; }
+
+        /* Primary: slate fill, steel border, diamonds on the edges when active */
+        .btn--primary {
+            border-color: var(--gold);
+            background: var(--fill);
+            color: var(--gold-bright);
+        }
+
+        .btn--primary::before,
+        .btn--primary::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 8px;
+            height: 8px;
+            margin-top: -4px;
+            background: var(--screen);
+            border: 1.5px solid var(--gold-bright);
+            transform: rotate(45deg) scale(0);
+            transition: transform 260ms var(--ease-pop);
+        }
+
+        .btn--primary::before { left: -5px; }
+        .btn--primary::after { right: -5px; }
+
+        .btn--primary:not(:disabled):not(.is-loading):is(:hover, .is-hover, :focus-visible, .is-focus) {
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 22px -6px var(--glow);
+        }
+
+        .btn--primary:not(:disabled):not(.is-loading):is(:hover, .is-hover, :focus-visible, .is-focus)::before,
+        .btn--primary:not(:disabled):not(.is-loading):is(:hover, .is-hover, :focus-visible, .is-focus)::after {
+            transform: rotate(45deg) scale(1);
+        }
+
+        .btn--primary:not(:disabled):not(.is-loading):is(:active, .is-active) {
+            filter: brightness(.9);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, .5);
+            transform: translateY(1px);
+        }
+
+        .btn--primary:disabled {
+            border-color: var(--leather-2);
+            background: var(--iron);
+        }
+
+        /* Secondary: steel outline */
+        .btn--secondary { border-color: var(--gold); }
+
+        .btn--secondary:not(:disabled):not(.is-loading):is(:hover, .is-hover) {
+            border-color: var(--gold-bright);
+            background-color: rgba(62, 72, 84, .4);
+            color: var(--gold-bright);
+        }
+
+        .btn--secondary:not(:disabled):not(.is-loading):is(:active, .is-active) {
+            background-color: var(--leather);
+            transform: translateY(1px);
+        }
+
+        .btn--secondary:disabled { border-color: var(--leather-2); }
+
+        /* Secondary toggled on (aria-pressed) looks like primary */
+        .btn--secondary[aria-pressed="true"] {
+            border-color: var(--gold-bright);
+            background: var(--fill);
+            color: var(--gold-bright);
+        }
+
+        /* Ghost: text only, underline grows on hover */
+        .btn--ghost {
+            --btn-padding: .4rem;
+            color: var(--parch-dim);
+        }
+
+        .btn--ghost .btn-label::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -.35em;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform var(--motion-slow) var(--ease-out);
+        }
+
+        .btn--ghost:not(:disabled):not(.is-loading):is(:hover, .is-hover) { color: var(--gold-bright); }
+        .btn--ghost:not(:disabled):not(.is-loading):is(:hover, .is-hover) .btn-label::after { transform: none; }
+        .btn--ghost:not(:disabled):is(:active, .is-active) { transform: translateY(1px); }
+
+        /* Icon-only: square, uses the secondary style */
+        .btn--icon {
+            width: var(--btn-height);
+            padding: 0;
+        }
+
+        .btn--icon svg { width: 1.3rem; height: 1.3rem; }
+        .btn--sm.btn--icon svg { width: 1.05rem; height: 1.05rem; }
+
+        @keyframes loader-pulse {
+            0%, 100% { opacity: .25; transform: scale(.7); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+    </style>
+
+    <!-- =====================================================================
+         NOTIFICATIONS: herald band (main) and tab toast (secondary)
+         ===================================================================== -->
+    <style>
+        :root {
+            --emberhold-cloth: #d43f3c;
+            --thornwald-cloth: #7b9953;
+            --solmere-cloth: #dd9e40;
+            --tidereach-cloth: #508fc7;
+        }
+
+        [data-kingdom="emberhold"] { --kingdom-cloth: var(--emberhold-cloth); }
+        [data-kingdom="thornwald"] { --kingdom-cloth: var(--thornwald-cloth); }
+        [data-kingdom="solmere"] { --kingdom-cloth: var(--solmere-cloth); }
+        [data-kingdom="tidereach"] { --kingdom-cloth: var(--tidereach-cloth); }
+
+        /* ---------- Shared ---------- */
+        .nb {
+            --accent: var(--gold);
+            --accent-fill: var(--leather-2);
+            --hold: 4000ms;
+            position: relative;
+            color: var(--parch);
+            pointer-events: auto;
+        }
+
+        .nb[data-kingdom] {
+            --accent: var(--kingdom-cloth);
+            --accent-fill: var(--kingdom-cloth);
+        }
+
+        .nb-eyebrow {
+            margin: 0;
+            font: 700 .72rem/1.2 var(--font-ui);
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .nb-title { margin: 0; color: var(--gold-bright); }
+
+        .nb-message {
+            margin: 0;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            font-size: .98rem;
+            line-height: 1.4;
+            color: var(--parch);
+        }
+
+        .nb-glyph--mist,
+        .nb-glyph--capture {
+            display: block;
+            background: var(--bone);
+        }
+
+        .nb-glyph--mist {
+            width: 4.6rem;
+            aspect-ratio: 763 / 564;
+            -webkit-mask: url("mist.svg") center / contain no-repeat;
+            mask: url("mist.svg") center / contain no-repeat;
+        }
+
+        .nb-glyph--capture {
+            width: 2rem;
+            aspect-ratio: 589 / 526;
+            -webkit-mask: url("capture.svg") center / contain no-repeat;
+            mask: url("capture.svg") center / contain no-repeat;
+        }
+
+        .nb-glyph { display: block; color: var(--gold-bright); }
+        .nb[data-kingdom] .nb-glyph { color: var(--bone); }
+        .nb-glyph svg { display: block; width: 100%; height: 100%; }
+
+        .emblem-bear {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: currentColor;
+            -webkit-mask: url("data:image/png;base64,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") center / contain no-repeat;
+            mask: url("data:image/png;base64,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") center / contain no-repeat;
+        }
+
+        .nb-timer {
+            transform-origin: left center;
+            animation: nb-timer var(--hold) linear forwards;
+        }
+
+        .nb:is(:hover, :focus-within) .nb-timer,
+        .nb.is-leaving .nb-timer { animation-play-state: paused; }
+
+        .nb.is-static .nb-timer { animation: none; }
+
+        .nb-region {
+            position: absolute;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        @keyframes nb-timer {
+            from { transform: scaleX(1); }
+            to { transform: scaleX(0); }
+        }
+
+        @keyframes nb-pop {
+            0% { transform: rotate(45deg) scale(0); }
+            70% { transform: rotate(45deg) scale(1.3); }
+            100% { transform: rotate(45deg) scale(1); }
+        }
+
+        @keyframes nb-shrink {
+            to { transform: rotate(45deg) scale(0); }
+        }
+
+        @keyframes nb-rise {
+            from { opacity: 0; transform: translateY(8px); }
+        }
+
+        @keyframes nb-fade-out {
+            to { opacity: 0; transform: translateY(-6px); }
+        }
+
+        /* ===================== Option 2: Tab toast ===================== */
+        .nb-region--stack {
+            top: 1.2rem;
+            right: 1.2rem;
+            width: min(92%, 23rem);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nb-toast-wrap {
+            margin-bottom: .75rem;
+            transition: height 240ms ease, margin-bottom 240ms ease;
+        }
+
+        .nb-toast-wrap.is-collapsing {
+            height: 0 !important;
+            margin-bottom: 0;
+        }
+
+        .nb-toast {
+            isolation: isolate;
+            display: grid;
+            grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+            align-items: start;
+            column-gap: .9rem;
+            padding: .85rem 1.7rem .95rem .9rem;
+        }
+
+        .nb-toast-fill {
+            position: absolute;
+            inset: 0 .9rem 0 0;
+            z-index: -1;
+            background: var(--fill);
+            border-top: 1px solid;
+            border-bottom: 1px solid;
+            border-image: linear-gradient(90deg, rgba(154, 171, 188, 0), var(--gold) 45%, var(--gold-bright)) 1;
+            box-shadow: inset -2px 0 0 var(--gold-bright), 8px 0 16px -8px var(--glow), 0 12px 26px rgba(0, 0, 0, .55);
+            transform-origin: left center;
+        }
+
+        .nb-toast > .notch {
+            top: 50%;
+            right: calc(.9rem - 9px);
+            margin-top: -8px;
+            transform: rotate(45deg) scale(1);
+        }
+
+        .nb-toast-icon {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 2.6rem;
+            height: 2.6rem;
+        }
+
+        .nb-toast-diamond {
+            position: absolute;
+            inset: .3rem;
+            border: 1.5px solid var(--gold);
+            background: var(--iron);
+            transform: rotate(45deg);
+        }
+
+        .nb-toast[data-kingdom] .nb-toast-diamond {
+            border-color: var(--gold-bright);
+            background: var(--accent-fill);
+        }
+
+        .nb-toast-icon .nb-glyph {
+            position: relative;
+            width: 1.2rem;
+            height: 1.2rem;
+        }
+
+        .nb-toast-icon .nb-glyph--capture {
+            width: 2rem;
+            height: auto;
+            aspect-ratio: 589 / 526;
+        }
+
+        .nb-toast-text {
+            display: grid;
+            gap: .15rem;
+        }
+
+        .nb-toast .nb-title { font: 400 1.15rem/1.15 var(--font-display); letter-spacing: .04em; text-transform: uppercase; }
+        .nb-toast .nb-message { font-size: .92rem; }
+
+        .nb-close {
+            display: grid;
+            place-items: center;
+            width: 1.8rem;
+            height: 1.8rem;
+            margin: -.2rem -.4rem 0 0;
+            padding: 0;
+            border: 0;
+            border-radius: 2px;
+            background: none;
+            color: var(--parch-dim);
+            cursor: pointer;
+            transition: color var(--motion) ease, background-color var(--motion) ease;
+        }
+
+        .nb-close svg { width: .9rem; height: .9rem; }
+        .nb-close:hover { color: var(--gold-bright); background: rgba(62, 72, 84, .5); }
+
+        .nb-close:focus-visible {
+            outline: 2px solid var(--gold-bright);
+            outline-offset: 1px;
+        }
+
+        .nb-toast .nb-timer {
+            position: absolute;
+            left: 0;
+            right: .9rem;
+            bottom: 0;
+            height: 2px;
+            background: var(--gold-bright);
+            opacity: .65;
+        }
+
+        /* In */
+        .nb-toast.is-entering { animation: nb-toast-in 420ms var(--ease-out) both; }
+        .nb-toast.is-entering .nb-toast-fill { animation: nb-sweep 420ms var(--ease-out) 80ms both; }
+        .nb-toast.is-entering > .notch { animation: nb-pop 400ms var(--ease-pop) 360ms both; }
+        .nb-toast.is-entering .nb-toast-diamond { animation: nb-diamond-in 520ms var(--ease-pop) 160ms both; }
+        .nb-toast.is-entering .nb-glyph { animation: nb-rise 320ms var(--ease-out) 300ms both; }
+        .nb-toast.is-entering .nb-eyebrow { animation: nb-rise 320ms var(--ease-out) 220ms both; }
+        .nb-toast.is-entering .nb-title { animation: nb-rise 320ms var(--ease-out) 280ms both; }
+        .nb-toast.is-entering .nb-message { animation: nb-rise 320ms var(--ease-out) 340ms both; }
+
+        /* Out */
+        .nb-toast.is-leaving { animation: nb-toast-out 280ms ease-in both; }
+        .nb-toast.is-leaving .nb-toast-fill { animation: nb-unsweep 240ms ease-in both; }
+
+        @keyframes nb-toast-in {
+            from { opacity: 0; transform: translateX(48px); }
+        }
+
+        @keyframes nb-toast-out {
+            to { opacity: 0; transform: translateX(48px); }
+        }
+
+        @keyframes nb-sweep {
+            from { transform: scaleX(0); }
+        }
+
+        @keyframes nb-unsweep {
+            to { transform: scaleX(.2); }
+        }
+
+        @keyframes nb-diamond-in {
+            from { opacity: 0; transform: rotate(-135deg) scale(.3); }
+        }
+
+        /* ===================== Option 3: Herald band ===================== */
+        .nb-region--center {
+            inset: 0;
+            display: grid;
+            place-items: center;
+        }
+
+        .nb-herald {
+            display: grid;
+            justify-items: center;
+            gap: .35rem;
+            width: 100%;
+            padding: 1.7rem 1rem 1.6rem;
+            text-align: center;
+            isolation: isolate;
+        }
+
+        .nb-herald-band {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 45%),
+                linear-gradient(90deg, transparent 0%, rgba(5, 6, 8, .9) 22%, rgba(5, 6, 8, .9) 78%, transparent 100%);
+        }
+
+        .nb-herald-line {
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+        }
+
+        .nb-herald-line--top { top: 0; }
+        .nb-herald-line--bottom { bottom: 0; }
+
+        .nb-herald > .notch {
+            top: -8px;
+            left: 50%;
+            margin-left: -8px;
+            transform: rotate(45deg) scale(1);
+        }
+
+        .nb-herald .nb-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+        }
+
+        .nb-herald .nb-eyebrow::before,
+        .nb-herald .nb-eyebrow::after {
+            content: "";
+            width: 7px;
+            height: 7px;
+            background: var(--accent);
+            transform: rotate(45deg);
+        }
+
+        .nb-herald-head {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .nb-herald .nb-title {
+            font: 400 clamp(2.4rem, 5vw, 3.6rem)/1 var(--font-display);
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            text-shadow: 0 0 24px rgba(230, 237, 244, .25);
+        }
+
+        .nb-letter { display: inline-block; white-space: pre; }
+
+        .nb-herald .nb-timer {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+
+        /* In */
+        .nb-herald.is-entering .nb-herald-line { animation: nb-draw 450ms var(--ease-out) both; }
+        .nb-herald.is-entering .nb-herald-band { animation: nb-band-open 420ms var(--ease-out) 120ms both; }
+        .nb-herald.is-entering > .notch { animation: nb-pop 400ms var(--ease-pop) 300ms both; }
+        .nb-herald.is-entering .nb-eyebrow { animation: nb-rise 380ms var(--ease-out) 380ms both; }
+        .nb-herald.is-entering .nb-letter { animation: nb-letter 520ms var(--ease-out) calc(430ms + var(--i) * 45ms) both; }
+        .nb-herald.is-entering .nb-message { animation: nb-rise 380ms var(--ease-out) 700ms both; }
+
+        /* Out */
+        .nb-herald.is-leaving .nb-eyebrow,
+        .nb-herald.is-leaving .nb-title,
+        .nb-herald.is-leaving .nb-message { animation: nb-fade-out 220ms ease-in both; }
+        .nb-herald.is-leaving > .notch { animation: nb-shrink 180ms ease-in 120ms both; }
+        .nb-herald.is-leaving .nb-herald-band { animation: nb-band-close 260ms ease-in 140ms both; }
+        .nb-herald.is-leaving .nb-herald-line { animation: nb-undraw 260ms ease-in 280ms both; }
+
+        @keyframes nb-draw {
+            from { transform: scaleX(0); }
+        }
+
+        @keyframes nb-undraw {
+            to { transform: scaleX(0); opacity: 0; }
+        }
+
+        @keyframes nb-band-open {
+            from { opacity: 0; transform: scaleY(0); }
+        }
+
+        @keyframes nb-band-close {
+            to { opacity: 0; transform: scaleY(0); }
+        }
+
+        @keyframes nb-letter {
+            0% { opacity: 0; transform: translateY(40%); filter: blur(5px); }
+            60% { opacity: 1; filter: blur(0); text-shadow: 0 0 26px rgba(230, 237, 244, .9); }
+            100% { transform: none; }
+        }
+
+        /* Reduced motion: no movement, but the timer still runs */
+        @media (prefers-reduced-motion: reduce) {
+            .nb,
+            .nb *:not(.nb-timer),
+            .nb *::before,
+            .nb *::after {
+                animation: none !important;
+            }
+
+            .nb-toast-wrap { transition: none; }
+        }
+
+        /* ---------- Working together ---------- */
+        .nb-region--center { z-index: 5; }
+        .nb-region--stack { z-index: 6; }
+
+        /* The board dims slightly while a herald is up, so the main event reads first */
+        .nb-dim {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            background: var(--screen);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 400ms ease;
+        }
+
+        .has-herald > .nb-dim { opacity: .45; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .nb-dim { transition: none; }
+        }
+    </style>
+
+    <!-- Docs page styles (not part of the notifications) -->
+    <style>
+        :root {
+            --doc-ink: var(--iron);
+            --doc-muted: var(--leather);
+            --doc-rule: rgba(20, 24, 30, .25);
+            color-scheme: light;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --doc-ink: var(--parch);
+                --doc-muted: var(--parch-dim);
+                --doc-rule: var(--edge);
+                color-scheme: dark;
+            }
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--doc-ink);
+            font: 500 1.0625rem/1.6 var(--font-ui);
+        }
+
+        .doc {
+            max-width: 80rem;
+            margin: 0 auto;
+            padding: clamp(1.5rem, 4vw, 3.5rem) 1.25rem 5rem;
+        }
+
+        .doc h1 {
+            margin: 0;
+            font: 400 clamp(2.6rem, 6vw, 4rem)/1 var(--font-display);
+            letter-spacing: .04em;
+        }
+
+        .lede { max-width: 66ch; margin: .6rem 0 0; color: var(--doc-muted); }
+
+        .toc {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .4rem 1.4rem;
+            margin: 1.4rem 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .toc a { color: var(--doc-ink); font-weight: 600; text-underline-offset: 3px; }
+
+        .doc-section {
+            margin-top: 4rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--doc-rule);
+        }
+
+        .doc-section > h2 {
+            margin: 0;
+            font: 400 2.2rem/1.1 var(--font-display);
+            letter-spacing: .04em;
+        }
+
+        .doc-section > p { max-width: 68ch; margin: .4rem 0 0; color: var(--doc-muted); }
+
+        .example { margin-top: 1.6rem; }
+        .example h3 { margin: 0 0 .7rem; font: 700 1.2rem/1.3 var(--font-ui); }
+
+        .stage {
+            border-radius: 6px;
+            background: var(--screen);
+            color: var(--parch);
+        }
+
+        .triggers {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .6rem;
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .triggers-label { margin-right: .4rem; color: var(--parch-dim); font-weight: 600; }
+
+        .game-view {
+            position: relative;
+            overflow: hidden;
+            min-height: 26rem;
+            border-radius: 0 0 6px 6px;
+            background:
+                radial-gradient(circle at 50% 58%, transparent 0 7.9rem, rgba(154, 171, 188, .08) 8rem 8.1rem, transparent 8.2rem),
+                radial-gradient(circle at 50% 58%, transparent 0 13.9rem, rgba(154, 171, 188, .06) 14rem 14.1rem, transparent 14.2rem),
+                radial-gradient(ellipse at 50% 58%, #19202a 0%, var(--screen) 72%);
+        }
+
+        .variants {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+            gap: 2rem;
+            padding: 2.2rem 1.6rem 1.8rem;
+        }
+
+        .variant {
+            display: grid;
+            justify-items: center;
+            align-content: start;
+            gap: 1rem;
+            margin: 0;
+        }
+
+        .variant figcaption { font-size: .85rem; color: var(--parch-dim); }
+        .variant .nb-plaque,
+        .variant .nb-toast-wrap { width: min(100%, 23rem); }
+        .variant .nb-herald { width: 100%; }
+
+        .table-scroll { overflow-x: auto; }
+
+        .doc-table {
+            width: 100%;
+            margin-top: 1rem;
+            border-collapse: collapse;
+            font-size: 1rem;
+        }
+
+        .doc-table th,
+        .doc-table td {
+            padding: .6rem .9rem .6rem 0;
+            border-bottom: 1px solid var(--doc-rule);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .doc-table th { font-weight: 700; }
+        .doc-table td:first-child { white-space: nowrap; }
+    </style>
+    <style>
+        .triggers { row-gap: .8rem; }
+        .trigger-group { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+        .trigger-group + .trigger-group { padding-left: 1rem; border-left: 1px solid var(--divider); }
+        .triggers .btn--primary { margin-left: auto; }
+        .game-view { min-height: 30rem; }
+
+        .rules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+            gap: 1rem 2rem;
+            margin-top: 1.2rem;
+        }
+
+        .rules p { margin: 0; }
+        .rules strong { display: block; }
+    </style>
+</head>
+<body>
+<!-- ===================== Icons ===================== -->
+<template id="icon-turn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>
+</template>
+<template id="icon-mist">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 8c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0"/><path d="M3 13c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0"/><path d="M6 18c2-1.6 4-1.6 6 0s4 1.6 6 0"/></svg>
+</template>
+<template id="icon-card">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><path d="M12 7l3.2 5-3.2 5-3.2-5z" fill="currentColor"/></svg>
+</template>
+<template id="emblem-emberhold">
+    <span class="emblem-bear" aria-hidden="true"></span>
+</template>
+<template id="emblem-tidereach">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9c2.4-2.6 4.8-2.6 7.1 0s4.8 2.6 7.2 0 3.6-1.8 4.7-.6"/><path d="M2.5 15c2.4-2.6 4.8-2.6 7.1 0s4.8 2.6 7.2 0 3.6-1.8 4.7-.6"/></svg>
+</template>
+
+<!-- ===================== Notification templates ===================== -->
+
+<template id="tpl-toast">
+    <div class="nb-toast-wrap js-notification-wrap">
+        <div class="nb nb-toast js-notification">
+            <span class="nb-toast-fill" aria-hidden="true"></span>
+            <span class="notch" aria-hidden="true"></span>
+            <span class="nb-toast-icon" aria-hidden="true"><span class="nb-toast-diamond"></span><span class="nb-glyph js-slot-icon"></span></span>
+            <div class="nb-toast-text">
+                <p class="nb-eyebrow js-slot-eyebrow"></p>
+                <p class="nb-title js-slot-title"></p>
+                <p class="nb-message js-slot-message"></p>
+            </div>
+            <button type="button" class="nb-close js-close" aria-label="Dismiss">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <span class="nb-timer js-timer" aria-hidden="true"></span>
+        </div>
+    </div>
+</template>
+
+<template id="tpl-herald">
+    <div class="nb nb-herald js-notification">
+        <span class="nb-herald-band" aria-hidden="true"></span>
+        <span class="nb-herald-line nb-herald-line--top" aria-hidden="true"></span>
+        <span class="nb-herald-line nb-herald-line--bottom" aria-hidden="true"></span>
+        <span class="notch" aria-hidden="true"></span>
+        <p class="nb-eyebrow js-slot-eyebrow"></p>
+        <div class="nb-herald-head">
+            <span class="nb-glyph js-slot-icon" hidden></span>
+            <p class="nb-title"><span class="sr-only js-slot-title"></span><span class="js-slot-letters" aria-hidden="true"></span></p>
+        </div>
+        <p class="nb-message js-slot-message"></p>
+        <span class="nb-timer js-timer" aria-hidden="true"></span>
+    </div>
+</template>
+
+<main class="doc">
+    <header>
+        <h1>Notification system</h1>
+        <p class="lede">The herald band and the tab toast working together. Main events that change the round, like your turn and Mist, get the herald across the middle of the screen. Secondary events, like Fate Cards and captures, get a toast in the corner. Fire them one at a time, or play a sample round to see how they share the screen.</p>
+    </header>
+
+    <section class="doc-section" aria-labelledby="board-title">
+        <h2 id="board-title">On the board</h2>
+        <div class="example">
+            <div class="stage">
+                <div class="triggers">
+                    <div class="trigger-group" role="group" aria-labelledby="main-label">
+                        <span class="triggers-label" id="main-label">Main</span>
+                        <button type="button" class="btn btn--secondary btn--sm js-trigger" data-event="turn"><span class="btn-label">Your turn</span></button>
+                        <button type="button" class="btn btn--secondary btn--sm js-trigger" data-event="mist"><span class="btn-label">Mist rolls in</span></button>
+                    </div>
+                    <div class="trigger-group" role="group" aria-labelledby="secondary-label">
+                        <span class="triggers-label" id="secondary-label">Secondary</span>
+                        <button type="button" class="btn btn--secondary btn--sm js-trigger" data-event="shrine"><span class="btn-label">Fate Card drawn</span></button>
+                        <button type="button" class="btn btn--secondary btn--sm js-trigger" data-event="capture"><span class="btn-label">Troop captured</span></button>
+                    </div>
+                    <button type="button" class="btn btn--primary btn--sm js-sample-round">
+                        <span class="btn-label">Play a sample round</span>
+                        <span class="btn-loader" aria-hidden="true"><span></span><span></span><span></span></span>
+                    </button>
+                </div>
+                <div class="game-view js-board">
+                    <span class="nb-dim" aria-hidden="true"></span>
+                    <div class="nb-region nb-region--center js-herald-region" role="status" aria-live="polite"></div>
+                    <div class="nb-region nb-region--stack js-toast-region" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="doc-section" aria-labelledby="routing-title">
+        <h2 id="routing-title">Which event goes where</h2>
+        <p>Every event names its channel, so the game only ever calls <code>notify("mist")</code> and the system decides how to show it.</p>
+        <div class="table-scroll">
+            <table class="doc-table">
+                <thead>
+                    <tr><th>Channel</th><th>Events</th><th>Where</th><th>At once</th><th>Hold</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Main: herald band</td><td>Your turn, Mist rolls in, and later things like a troop reaching the vault or the final round</td><td>Center, board dims behind it</td><td>One; the rest wait in order</td><td>2.4s, pauses on hover</td></tr>
+                    <tr><td>Secondary: tab toast</td><td>Fate Card drawn, troop captured, and later things like a shrine claimed or a player leaving</td><td>Top right, stacked newest first</td><td>Up to three; the oldest leaves early</td><td>5s, pauses on hover, × closes</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="rules">
+            <p><strong>Main events go first.</strong> A toast that arrives while a herald is still coming in waits until the herald’s title has landed, then slides in. Two things never animate in at the same moment.</p>
+            <p><strong>Toasts don’t wait for the whole herald.</strong> Once the title is up, toasts can arrive beside it, so a fast turn never builds a backlog.</p>
+            <p><strong>Main events queue, toasts stack.</strong> If Mist arrives while “Your turn” is up, it plays right after. Toasts pile up in the corner instead.</p>
+            <p><strong>Kingdom color marks who.</strong> Neutral events stay Steel. An event caused by a kingdom takes its color and emblem, in either channel.</p>
+        </div>
+    </section>
+
+    <section class="doc-section" aria-labelledby="variants-title">
+        <h2 id="variants-title">Variants</h2>
+        <div class="example">
+            <h3>Main</h3>
+            <div class="stage variants">
+                <figure class="variant"><div class="js-preview" data-channel="herald" data-event="turn"></div><figcaption>Your turn</figcaption></figure>
+                <figure class="variant"><div class="js-preview" data-channel="herald" data-event="mist"></div><figcaption>Mist rolls in</figcaption></figure>
+            </div>
+        </div>
+        <div class="example">
+            <h3>Secondary</h3>
+            <div class="stage variants">
+                <figure class="variant"><div class="js-preview" data-channel="toast" data-event="shrine"></div><figcaption>Fate Card drawn, by Emberhold</figcaption></figure>
+                <figure class="variant"><div class="js-preview" data-channel="toast" data-event="capture"></div><figcaption>Troop captured, by Tidereach</figcaption></figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="doc-section" aria-labelledby="timing-title">
+        <h2 id="timing-title">Timing</h2>
+        <div class="table-scroll">
+            <table class="doc-table">
+                <thead><tr><th>When</th><th>Herald in</th><th>Toast in</th></tr></thead>
+                <tbody>
+                    <tr><td>0ms</td><td>Lines draw out from the center; board starts to dim</td><td>Slides in 48px from the right</td></tr>
+                    <tr><td>80–160ms</td><td>Band opens between the lines</td><td>Slate fill sweeps across; icon diamond spins in</td></tr>
+                    <tr><td>300ms</td><td>Notch pops on the top line</td><td>Text rises in (220–340ms)</td></tr>
+                    <tr><td>430ms</td><td>Title letters rise, 45ms apart</td><td>Notch pops on the edge (360ms)</td></tr>
+                    <tr><td>~800ms</td><td>Title landed: waiting toasts may now come in</td><td></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="table-scroll">
+            <table class="doc-table">
+                <thead><tr><th>When</th><th>Herald out</th><th>Toast out</th></tr></thead>
+                <tbody>
+                    <tr><td>0ms</td><td>Text fades up; board brightens again</td><td>Fill pulls back; toast slides right and fades (280ms)</td></tr>
+                    <tr><td>120–140ms</td><td>Notch shrinks; band closes to a line</td><td></td></tr>
+                    <tr><td>280ms</td><td>Lines retract to the center; next queued herald follows</td><td>Stack closes the gap (240ms)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script>
+    /**
+     * Notification system: herald band for main events, tab toast for
+     * secondary events. The game calls notify(eventKey); the event's channel
+     * decides how it's shown. Heralds queue one at a time; toasts stack up to
+     * three. A toast that arrives while a herald is still entering waits until
+     * the herald's title has landed. Every notification dismisses itself when
+     * its timer bar finishes; hovering pauses the bar.
+     * To test: fire mixed events quickly; play the sample round; hover to
+     * pause; close a toast with ×; check reduced motion shows no movement.
+     */
+
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const maxVisibleToasts = 3;
+    const toastCollapseMs = 260;
+
+    const channelSettings = {
+        herald: { templateId: "tpl-herald", holdMs: 2400, leaveMs: 560, titleLandsMs: 800 },
+        toast: { templateId: "tpl-toast", holdMs: 5000, leaveMs: 300 }
+    };
+
+    const events = {
+        turn: {
+            channel: "herald",
+            eyebrow: "Round 9",
+            title: "Your turn",
+            message: "Roll the dice and move a troop.",
+            icon: "icon-turn"
+        },
+        mist: {
+            channel: "herald",
+            eyebrow: "Round 9",
+            title: "Mist rolls in",
+            message: "Enemy troops are hidden until the next round.",
+            icon: "mist"
+        },
+        shrine: {
+            channel: "toast",
+            eyebrow: "Shrine claimed",
+            title: "Fate Card drawn",
+            message: "Emberhold takes a Fate Card from the shrine.",
+            kingdom: "emberhold",
+            icon: "emblem-emberhold"
+        },
+        capture: {
+            channel: "toast",
+            eyebrow: "Troop captured",
+            title: "Tidereach strikes",
+            message: "Your troop is sent back to the keep.",
+            kingdom: "tidereach",
+            icon: "capture"
+        }
+    };
+
+    // Sample round: [delay from start in ms, event key]
+    const sampleRound = [
+        [0, "turn"],
+        [400, "shrine"],
+        [2600, "capture"],
+        [3400, "mist"],
+        [4200, "shrine"]
+    ];
+
+    const sampleRoundLengthMs = 9000;
+
+    const heraldState = {
+        queue: [],
+        current: null,
+        enteredAt: 0
+    };
+
+    const pendingToastTimers = new Set();
+
+    /* ---------- Building ---------- */
+
+    /**
+     * Splits a title into letters that can rise one by one.
+     * @param {HTMLElement} container
+     * @param {string} text
+     */
+    function fillLetters(container, text)
+    {
+        Array.from(text).forEach(function addLetter(character, index)
+        {
+            const letter = document.createElement("span");
+
+            letter.className = "nb-letter";
+            letter.style.setProperty("--i", String(index));
+            letter.textContent = character;
+            container.append(letter);
+        });
+    }
+
+    /**
+     * Returns the notification element inside a built root (the root itself
+     * for a herald, the inner element for a toast's wrapper).
+     * @param {HTMLElement} root
+     * @returns {HTMLElement}
+     */
+    function getNotification(root)
+    {
+        return root.matches(".js-notification") ? root : root.querySelector(".js-notification");
+    }
+
+    /**
+     * Returns a new notification for an event, built from its channel's template.
+     * @param {string} channel - "herald" or "toast".
+     * @param {object} event - An entry from the events list.
+     * @returns {HTMLElement}
+     */
+    function buildNotification(channel, event)
+    {
+        const settings = channelSettings[channel];
+        const root = document.getElementById(settings.templateId).content.firstElementChild.cloneNode(true);
+        const notification = getNotification(root);
+        const letters = notification.querySelector(".js-slot-letters");
+        const iconSlot = notification.querySelector(".js-slot-icon");
+
+        notification.style.setProperty("--hold", settings.holdMs + "ms");
+        notification.querySelector(".js-slot-eyebrow").textContent = event.eyebrow;
+        notification.querySelector(".js-slot-title").textContent = event.title;
+        notification.querySelector(".js-slot-message").textContent = event.message;
+
+        if (iconSlot && (event.icon === "mist" || event.icon === "capture"))
+        {
+            iconSlot.hidden = false;
+            iconSlot.classList.add("nb-glyph--" + event.icon);
+        }
+        else if (channel === "toast" && iconSlot && event.icon && document.getElementById(event.icon))
+        {
+            iconSlot.hidden = false;
+            iconSlot.append(document.getElementById(event.icon).content.firstElementChild.cloneNode(true));
+        }
+
+        if (event.kingdom)
+        {
+            notification.dataset.kingdom = event.kingdom;
+        }
+
+        if (letters)
+        {
+            fillLetters(letters, event.title);
+        }
+
+        return root;
+    }
+
+    /**
+     * Fills the static previews with notifications in their final state.
+     */
+    function renderPreviews()
+    {
+        document.querySelectorAll(".js-preview").forEach(function renderPreview(preview)
+        {
+            const root = buildNotification(preview.dataset.channel, events[preview.dataset.event]);
+            const notification = getNotification(root);
+
+            notification.classList.add("is-static");
+            notification.querySelectorAll("button").forEach(function removeFromTabOrder(button)
+            {
+                button.tabIndex = -1;
+            });
+            preview.replaceWith(root);
+        });
+    }
+
+    /* ---------- Shared enter and leave ---------- */
+
+    /**
+     * Returns how long a channel takes to leave, or 0 with reduced motion.
+     * @param {string} channel
+     * @returns {number}
+     */
+    function getLeaveMs(channel)
+    {
+        return reducedMotionQuery.matches ? 0 : channelSettings[channel].leaveMs;
+    }
+
+    /**
+     * Plays a notification out, then calls onGone once it's removed.
+     * @param {string} channel
+     * @param {HTMLElement} root
+     * @param {Function} onGone
+     */
+    function leave(channel, root, onGone)
+    {
+        const notification = getNotification(root);
+
+        if (notification.classList.contains("is-leaving"))
+        {
+            return;
+        }
+
+        notification.classList.remove("is-entering");
+        notification.classList.add("is-leaving");
+        window.setTimeout(onGone, getLeaveMs(channel));
+    }
+
+    /**
+     * Adds a notification to a region and plays it in. When its timer bar
+     * finishes (or its × is pressed), onTimeUp is called.
+     * @param {string} channel
+     * @param {string} eventKey
+     * @param {HTMLElement} region
+     * @param {Function} onTimeUp
+     * @returns {HTMLElement}
+     */
+    function enter(channel, eventKey, region, onTimeUp)
+    {
+        const root = buildNotification(channel, events[eventKey]);
+        const notification = getNotification(root);
+
+        notification.classList.add("is-entering");
+        notification.querySelector(".js-timer").addEventListener("animationend", onTimeUp);
+
+        const closeButton = notification.querySelector(".js-close");
+
+        if (closeButton)
+        {
+            closeButton.addEventListener("click", onTimeUp);
+        }
+
+        region.prepend(root);
+        return root;
+    }
+
+    /* ---------- Main channel: herald ---------- */
+
+    /**
+     * Shows the next queued herald, or clears the board dim if none are left.
+     */
+    function showNextHerald()
+    {
+        const board = document.querySelector(".js-board");
+        const nextEventKey = heraldState.queue.shift();
+
+        if (!nextEventKey)
+        {
+            board.classList.remove("has-herald");
+            return;
+        }
+
+        board.classList.add("has-herald");
+        heraldState.enteredAt = performance.now();
+        heraldState.current = enter("herald", nextEventKey, document.querySelector(".js-herald-region"), function dismissHerald()
+        {
+            const root = heraldState.current;
+
+            leave("herald", root, function removeHerald()
+            {
+                root.remove();
+                heraldState.current = null;
+                showNextHerald();
+            });
+        });
+    }
+
+    /**
+     * Queues a main event; it plays now if nothing else is showing.
+     * @param {string} eventKey
+     */
+    function showHerald(eventKey)
+    {
+        heraldState.queue.push(eventKey);
+
+        if (!heraldState.current)
+        {
+            showNextHerald();
+        }
+    }
+
+    /**
+     * Returns how long a new toast should wait so it doesn't enter while a
+     * herald's title is still landing. 0 means it can come in now.
+     * @returns {number}
+     */
+    function getToastWaitMs()
+    {
+        if (!heraldState.current || reducedMotionQuery.matches)
+        {
+            return 0;
+        }
+
+        const elapsed = performance.now() - heraldState.enteredAt;
+
+        return Math.max(0, channelSettings.herald.titleLandsMs - elapsed);
+    }
+
+    /* ---------- Secondary channel: toast ---------- */
+
+    /**
+     * Closes the gap a toast leaves, then removes it.
+     * @param {HTMLElement} wrap
+     */
+    function collapseAndRemove(wrap)
+    {
+        wrap.style.height = wrap.offsetHeight + "px";
+        void wrap.offsetHeight; // Forces a reflow so the height change animates.
+        wrap.classList.add("is-collapsing");
+
+        window.setTimeout(function removeWrap()
+        {
+            wrap.remove();
+        }, reducedMotionQuery.matches ? 0 : toastCollapseMs);
+    }
+
+    /**
+     * Plays a toast out and closes its gap.
+     * @param {HTMLElement} wrap
+     */
+    function dismissToast(wrap)
+    {
+        leave("toast", wrap, function removeToast()
+        {
+            collapseAndRemove(wrap);
+        });
+    }
+
+    /**
+     * Adds a toast now, and lets the oldest go if there are more than three.
+     * @param {string} eventKey
+     */
+    function enterToast(eventKey)
+    {
+        const region = document.querySelector(".js-toast-region");
+        const wrap = enter("toast", eventKey, region, function handleToastTimeUp()
+        {
+            dismissToast(wrap);
+        });
+
+        const visible = Array.from(region.querySelectorAll(".js-notification-wrap")).filter(function isNotLeaving(candidate)
+        {
+            return !candidate.querySelector(".is-leaving");
+        });
+
+        visible.slice(maxVisibleToasts).forEach(dismissToast);
+    }
+
+    /**
+     * Shows a secondary event, waiting for a landing herald if needed.
+     * @param {string} eventKey
+     */
+    function showToast(eventKey)
+    {
+        const waitMs = getToastWaitMs();
+
+        if (waitMs === 0)
+        {
+            enterToast(eventKey);
+            return;
+        }
+
+        const timerId = window.setTimeout(function enterAfterHerald()
+        {
+            pendingToastTimers.delete(timerId);
+            enterToast(eventKey);
+        }, waitMs);
+
+        pendingToastTimers.add(timerId);
+    }
+
+    /* ---------- Entry point ---------- */
+
+    /**
+     * Shows a game event in the channel it belongs to.
+     * Call this from your game whenever something happens.
+     * @param {string} eventKey - A key of the events list.
+     */
+    function notify(eventKey)
+    {
+        switch (events[eventKey].channel)
+        {
+            case "herald":
+                showHerald(eventKey);
+                break;
+            case "toast":
+                showToast(eventKey);
+                break;
+            default:
+                break;
+        }
+    }
+
+    /* ---------- Demo controls ---------- */
+
+    /**
+     * Fires the clicked trigger's event.
+     * @param {MouseEvent} event
+     */
+    function handleTriggerClick(event)
+    {
+        notify(event.currentTarget.dataset.event);
+    }
+
+    /**
+     * Plays the sample round, keeping the button busy until it's over.
+     * @param {MouseEvent} event
+     */
+    function handleSampleRoundClick(event)
+    {
+        const button = event.currentTarget;
+
+        if (button.classList.contains("is-loading"))
+        {
+            return;
+        }
+
+        button.classList.add("is-loading");
+        button.setAttribute("aria-busy", "true");
+
+        sampleRound.forEach(function scheduleStep(step)
+        {
+            const [delayMs, eventKey] = step;
+
+            window.setTimeout(function fireStep()
+            {
+                notify(eventKey);
+            }, delayMs);
+        });
+
+        window.setTimeout(function finishRound()
+        {
+            button.classList.remove("is-loading");
+            button.removeAttribute("aria-busy");
+        }, sampleRoundLengthMs);
+    }
+
+    /**
+     * Attaches the demo controls.
+     */
+    function setUpControls()
+    {
+        document.querySelectorAll(".js-trigger").forEach(function setUpTrigger(button)
+        {
+            button.addEventListener("click", handleTriggerClick);
+        });
+
+        document.querySelector(".js-sample-round").addEventListener("click", handleSampleRoundClick);
+    }
+
+    renderPreviews();
+    setUpControls();
+</script>
+</body>
+</html>

@@ -810,6 +810,32 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-09 — Player count gap and larger kings
+
+**Trigger:** The player-count toggle was sitting on the kingdom rods. The kings needed to read larger.
+
+**Environment:** Local static server.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 15 | [2026-12-09-15-kingdom-king-zoom-desktop.png](./screenshots/2026-12-09-15-kingdom-king-zoom-desktop.png) | Kingdom card | **V1.17.10.** The king fills the card under the name and toggle |
+| 16 | [2026-12-09-16-player-count-gap-desktop.png](./screenshots/2026-12-09-16-player-count-gap-desktop.png) | Local setup | The 2 / 3 / 4 toggle sits in the band between the header and the rods |
+
+---
+
+## Session: 2026-12-09 — Herald and toast
+
+**Trigger:** Notification banners restyled to the herald band and the corner toast, set in Cinder and Libertinus.
+
+**Environment:** Local static server. Banners were opened over the board.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 17 | [2026-12-09-17-mist-herald-desktop.png](./screenshots/2026-12-09-17-mist-herald-desktop.png) | Mist herald | **V1.17.11.** Center band, Cinder title, the mist mark beside it, italic Libertinus for the line under |
+| 18 | [2026-12-09-18-capture-toast-desktop.png](./screenshots/2026-12-09-18-capture-toast-desktop.png) | Capture toast | Tidereach cloth on the diamond, the capture mark in bone, stacked in the corner |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:

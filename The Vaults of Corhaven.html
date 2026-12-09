@@ -38,9 +38,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif+Display&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
-<link href="assets/type.css?v=1.17" rel="stylesheet">
+<link href="assets/type.css?v=1.18" rel="stylesheet">
+<link href="assets/notification-system.css?v=2" rel="stylesheet">
 <link href="assets/button-system.css?v=5" rel="stylesheet">
-<link href="assets/card-system.css?v=28" rel="stylesheet">
+<link href="assets/card-system.css?v=30" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -119,18 +120,6 @@ button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 #meCoins{margin-top:6px;gap:5px}
 #meCoins .coin{width:9px;height:9px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-#toast,#linkBanner{position:fixed;z-index:6;left:50%;top:calc(env(safe-area-inset-top,0px) + 176px);transform:translate(-50%,-10px);width:min(560px,calc(100vw - 24px));padding:24px 36px 22px;text-align:center;color:var(--parch);pointer-events:none;opacity:0;visibility:hidden;
-  background:linear-gradient(90deg,rgba(8,12,16,0) 0%,rgba(8,12,16,.78) 16%,rgba(8,12,16,.78) 84%,rgba(8,12,16,0) 100%);
-  transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}
-#linkBanner{z-index:8}
-body.link-bad #toast.show{opacity:0;visibility:hidden}
-#toast.show,#linkBanner.show{opacity:1;transform:translate(-50%,0);visibility:visible;transition-delay:0s}
-#toast.show{pointer-events:auto;cursor:pointer}
-#toast .rule,#linkBanner .rule{position:absolute;left:6%;right:6%;height:2px;background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold) 82%,transparent);filter:url(#ink-edge)}
-#toast .rule.t,#linkBanner .rule.t{top:9px}
-#toast .rule.b,#linkBanner .rule.b{bottom:9px}
-#toast .st,#linkBanner .st{margin-top:6px;color:var(--parch);text-shadow:0 1px 2px rgba(0,0,0,.9)}
-#toast .st:empty,#linkBanner .st:empty{display:none}
 .roster{left:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);margin:0;padding:0;list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .roster li{--seat-h:56px;position:relative;overflow:hidden;display:flex;align-items:stretch;gap:14px;height:var(--seat-h);min-width:174px;padding:0 28px 0 calc(env(safe-area-inset-left,0px) + 18px);background:linear-gradient(90deg,#161616 0%,rgba(22,22,22,.72) 58%,rgba(22,22,22,0) 100%);color:#E6E1D6;text-shadow:0 1px 2px rgba(0,0,0,.75);transition:height .48s cubic-bezier(.22,1,.36,1),min-width .48s cubic-bezier(.22,1,.36,1),background .48s ease}
 .roster li.cur{--seat-h:66px;min-width:202px;background:linear-gradient(90deg,var(--c) 0%,color-mix(in srgb,var(--c) 62%,transparent) 58%,transparent 100%)}
@@ -376,6 +365,7 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 #localLobby[hidden],#localCountHead[hidden]{display:none !important}
 #play.local.local-setup #localLobby:not([hidden]){display:grid}
 #play.local.local-setup #localCountHead:not([hidden]){display:flex}
+#play.local.local-setup #localCountHead{margin-bottom:clamp(48px,7vh,88px)}
 #play .playmain,#about .playmain{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;min-height:0;padding:clamp(16px,2.4vh,28px) 0 8px}
 #play.join .openrooms{align-self:center;width:min(720px,100%)}
 #play.join .openlist{max-height:none}
@@ -512,7 +502,6 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 .menu-page .joinside,.menu-page .localside,.menu-page .lobbyside,.menu-page .localactions,.menu-page .lobbyactions,.menu-page .playlayout{position:relative;z-index:1}
 .menu-page .joinside p,.menu-page .localside p,.menu-page .lobbyside p{color:var(--parch-dim);text-shadow:0 1px 2px rgba(0,0,0,.85)}
 body.at-lobby canvas#scene,body.at-lobby .hud{visibility:hidden}
-body.in-room #toast.show{z-index:30}
 body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .titlecorners{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 14px);right:calc(env(safe-area-inset-right,0px) + 16px);display:flex;gap:10px}
 .titleicon{position:relative;z-index:0;margin:0}
@@ -620,7 +609,6 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 @media (max-width:640px){
   #meCard{top:0}
   #meCard .av{width:46px;height:auto;margin-bottom:5px}
-  #toast,#linkBanner{top:calc(env(safe-area-inset-top,0px) + 140px);padding:18px 22px 16px}
   .roster{left:0;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);gap:4px}
   .roster li{--seat-h:48px;gap:10px;min-width:142px;padding-right:18px;padding-left:calc(env(safe-area-inset-left,0px) + 14px)}
   .roster li.cur{--seat-h:56px;min-width:162px}
@@ -659,7 +647,7 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
   #setup .sheet::before,#online .sheet::before{width:100%}
 }
 body.at-lesson .hud{visibility:hidden}
-body.at-lesson #toast,body.at-lesson #hintDock,body.at-lesson #bottomBar{visibility:visible}
+body.at-lesson #hintDock,body.at-lesson #bottomBar{visibility:visible}
 body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
 .titlepage{position:fixed;inset:0;z-index:15;display:none;overflow:hidden;background:#050608;color:var(--parch)}
 .titlepage.open{display:block}
@@ -789,6 +777,7 @@ body.at-lesson #hintDock{z-index:21}
   #play.local.local-setup #seats .kseat .mc-name{font-size:clamp(16px,12cqw,28px)}
   .kseat .k-banner{height:26%}
   .kseat .toggle button{min-width:0;min-height:36px;padding:8px 10px;font-size:13px}
+  #play.local.local-setup #localCountHead{margin-bottom:32px}
   #play.local.local-setup #localCountHead .localcount{width:max-content;max-width:100%}
   #play.local.local-setup #localCountHead .localcount button{min-height:40px;padding:10px 0;font-size:16px}
   #profile .join{width:min(440px,calc(100% - 32px))}
@@ -812,7 +801,7 @@ body.at-lesson #hintDock{z-index:21}
   .lobbyactions{flex:none;justify-content:space-between;gap:12px 16px}
   .lobbyactions .roomopts,#lobbyErrHold{flex-basis:100%}
 }
-@media (prefers-reduced-motion: reduce){.roll,.dchip,.kb-face,.av,.turnpie,.roster li,.roster b,.roster .seat-tag,.roster .seat-mark,.roster .seat-king,#hintSheet,.lessonside{transition:none}.menu:not([hidden]),.taparrow{animation:none}#toast,#linkBanner{transform:translate(-50%,0);transition:opacity .2s ease,visibility 0s linear .2s}#hintSheet{transform:none;opacity:1;transition:none}#hintDock:not(.open) #hintSheet{opacity:0;visibility:hidden}#lesson.demo .lessonside{opacity:1}}
+@media (prefers-reduced-motion: reduce){.roll,.dchip,.kb-face,.av,.turnpie,.roster li,.roster b,.roster .seat-tag,.roster .seat-mark,.roster .seat-king,#hintSheet,.lessonside{transition:none}.menu:not([hidden]),.taparrow{animation:none}#hintSheet{transform:none;opacity:1;transition:none}#hintDock:not(.open) #hintSheet{opacity:0;visibility:hidden}#lesson.demo .lessonside{opacity:1}}
 </style>
 </head>
 <body class="at-title at-lobby">
@@ -909,12 +898,9 @@ body.at-lesson #hintDock{z-index:21}
 </div>
 <div class="sr" id="turnMsg" aria-live="polite"></div>
 
-<div class="hud" id="toast" aria-hidden="true">
-  <span class="rule t"></span>
-  <div class="tt"></div>
-  <div class="st"></div>
-  <span class="rule b"></span>
-</div>
+<div class="nb-dim hud" id="nbDim" aria-hidden="true"></div>
+<div class="nb-region nb-region--center hud" id="heraldRegion" role="status" aria-live="polite"></div>
+<div class="nb-region nb-region--stack hud" id="toastRegion" role="status" aria-live="polite"></div>
 <div class="hud" id="hintDock" hidden>
   <button type="button" id="hintChip" aria-expanded="false" aria-controls="hintSheet"><span id="hintChipLabel"></span></button>
   <div id="hintSheet" role="dialog" aria-labelledby="hintSheetTitle">
@@ -923,12 +909,40 @@ body.at-lesson #hintDock{z-index:21}
     <button type="button" class="btn btn--ghost hintclose" id="hintSheetClose">Close</button>
   </div>
 </div>
-<div class="hud" id="linkBanner" role="status" aria-live="polite" aria-hidden="true">
-  <span class="rule t"></span>
-  <div class="tt">Connection lost</div>
-  <div class="st">Trying to reconnect…</div>
-  <span class="rule b"></span>
-</div>
+<div class="nb-region nb-region--center nb-region--link hud" id="linkBanner" role="status" aria-live="polite" aria-hidden="true" hidden></div>
+<template id="tpl-herald">
+  <div class="nb nb-herald js-notification">
+    <span class="nb-herald-band" aria-hidden="true"></span>
+    <span class="nb-herald-line nb-herald-line--top" aria-hidden="true"></span>
+    <span class="nb-herald-line nb-herald-line--bottom" aria-hidden="true"></span>
+    <span class="notch" aria-hidden="true"></span>
+    <p class="nb-eyebrow js-slot-eyebrow"></p>
+    <div class="nb-herald-head">
+      <span class="nb-glyph js-slot-icon" hidden></span>
+      <p class="nb-title"><span class="js-slot-title"></span><span class="js-slot-letters" aria-hidden="true"></span></p>
+    </div>
+    <p class="nb-message js-slot-message"></p>
+    <span class="nb-timer js-timer" aria-hidden="true"></span>
+  </div>
+</template>
+<template id="tpl-toast">
+  <div class="nb-toast-wrap js-notification-wrap">
+    <div class="nb nb-toast js-notification">
+      <span class="nb-toast-fill" aria-hidden="true"></span>
+      <span class="notch" aria-hidden="true"></span>
+      <span class="nb-toast-icon" aria-hidden="true"><span class="nb-toast-diamond"></span><span class="nb-glyph js-slot-icon" hidden></span></span>
+      <div class="nb-toast-text">
+        <p class="nb-eyebrow js-slot-eyebrow"></p>
+        <p class="nb-title js-slot-title"></p>
+        <p class="nb-message js-slot-message"></p>
+      </div>
+      <button type="button" class="nb-close js-close" aria-label="Dismiss">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <span class="nb-timer js-timer" aria-hidden="true"></span>
+    </div>
+  </div>
+</template>
 
 <ol class="hud roster" id="tally" aria-label="Other players"></ol>
 
@@ -1493,7 +1507,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.9';
+const GAME_VERSION='1.17.11';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -2741,7 +2755,7 @@ async function announceFall(h,by,n){
   const pl=playerOfH(h);if(pl)pl.fallen=true;
   if(!S.fallen.includes(h))S.fallen.push(h);
   sfx.bad();
-  toast(...COPY.fall(HOUSES[h].short,HOUSES[by].short,n),h,3400);
+  herald(...COPY.fall(HOUSES[h].short,HOUSES[by].short,n),h,3400);
   noteHint(...COPY.fallHint,by,'fall');
   renderTally();
   await settleAll(520);
@@ -2883,8 +2897,8 @@ async function finishReroll(pl,a,b,gid,plan){
     S.phase='moving';renderTurn();
     const out=pl.pieces.filter(p=>p.p>=0&&p.p<GOAL).sort((x,y)=>y.p-x.p)[0];
     sfx.bad();
-    if(out){toast(...COPY.thirdDouble(isMine(pl)?'You':HOUSES[pl.h].short),pl.h);noteHint(...COPY.thirdDoubleHint,pl.h,'greed');out.p=-1;delete out.at;await hop(out.mesh,cellPos(out.h,-1,out.idx),800,3);await settleAll();renderTally();}
-    else {toast(...COPY.thirdDoubleNoTroop(isMine(pl)?'You':HOUSES[pl.h].short),pl.h);noteHint(...COPY.thirdDoubleHint,pl.h,'greed');}
+    if(out){herald(...COPY.thirdDouble(isMine(pl)?'You':HOUSES[pl.h].short),pl.h);noteHint(...COPY.thirdDoubleHint,pl.h,'greed');out.p=-1;delete out.at;await hop(out.mesh,cellPos(out.h,-1,out.idx),800,3);await settleAll();renderTally();}
+    else {herald(...COPY.thirdDoubleNoTroop(isMine(pl)?'You':HOUSES[pl.h].short),pl.h);noteHint(...COPY.thirdDoubleHint,pl.h,'greed');}
     await wait(1300);if(gid===S.gid)nextTurn();return;
   }
   S.pending=[{v:a},{v:b}];S.sel=0;
@@ -3007,7 +3021,7 @@ function stopMatchHour(){
   S.gid++;dropMotion();
   S.phase='over';S.pending=[];showMarkers([]);setHighlights();
   metricsEnd('abandoned');
-  toast(...COPY.timeLimit);
+  herald(...COPY.timeLimit);
   const online=NET.on;
   setTimeout(()=>{
     if(S.phase!=='over')return;
@@ -3032,34 +3046,156 @@ function settleAll(dur){return Promise.all(restLayout().map(({pc,pos,scale})=>{c
 /* ================= UI ================= */
 const $=id=>document.getElementById(id);
 $('titleVer').textContent='V'+GAME_VERSION;
-const ui={roll:$('btnRoll'),name:$('turnName'),msg:$('turnMsg'),tally:$('tally'),hint:$('hint'),chips:$('diceChips'),toast:$('toast')};
+const ui={roll:$('btnRoll'),name:$('turnName'),msg:$('turnMsg'),tally:$('tally'),hint:$('hint'),chips:$('diceChips')};
 /* say() is the quiet log: screen readers and the XR panel read it, nothing is drawn on screen. */
 const say=t=>{ui.msg.textContent=t;};
-/* toast() is for the few moments that matter: a banner over the board for a couple of seconds. */
-/* Banners queue up: one that arrives while another is showing waits, and the one on screen gets cut to a shorter hold. */
-const TOAST_HOLD=5200,TOAST_MIN=2800;
-let toastTimer=0,toastShownAt=0,toastBusy=false;const toastQ=[];
-function toast(title,sub,h,hold,num,quiet){
+/* A herald is the center band for a round or a match. A toast is the corner note for a troop or a seat. */
+const KINGDOM_KEYS=['emberhold','thornwald','solmere','tidereach'];
+const HERALD_HOLD=4000,HERALD_MIN=2400,TOAST_HOLD=5000,HERALD_LEAVE=560,TOAST_LEAVE=300,TOAST_COLLAPSE=260,TITLE_LANDS=800,MAX_TOASTS=3;
+const heraldQ=[];
+let heraldCurrent=null,heraldShownAt=0,heraldTimer=0;
+const toastWaiters=new Set();
+const motionReduced=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function bannerIcon(title){
+  const t=String(title||'');
+  if(t==='Mist'||t==='The Mist clears')return 'mist';
+  if(/captured/i.test(t))return 'capture';
+  return '';
+}
+function bannerEyebrow(title,h,num){
+  if(h==null||!HOUSES[h])return '';
+  const name=HOUSES[h].short;
+  if(num)return name;
+  if(String(title||'').toLowerCase().startsWith(name.toLowerCase()))return '';
+  return name;
+}
+function noticeNode(root){return root.matches('.js-notification')?root:root.querySelector('.js-notification');}
+function fillLetters(container,text){
+  Array.from(text).forEach((character,index)=>{
+    const letter=document.createElement('span');
+    letter.className='nb-letter';
+    letter.style.setProperty('--i',String(index));
+    letter.textContent=character;
+    container.append(letter);
+  });
+}
+function buildBanner(channel,item){
+  const root=$('tpl-'+channel).content.firstElementChild.cloneNode(true);
+  const el=noticeNode(root);
+  const hold=item.hold||(channel==='herald'?HERALD_HOLD:TOAST_HOLD);
+  el.style.setProperty('--hold',hold+'ms');
+  el.querySelector('.js-slot-eyebrow').textContent=item.eyebrow||'';
+  el.querySelector('.js-slot-title').textContent=item.title||'';
+  el.querySelector('.js-slot-message').textContent=item.sub||'';
+  const key=item.h==null?null:KINGDOM_KEYS[item.h];
+  if(key)el.dataset.kingdom=key;
+  if(item.num)el.classList.add('is-num');
+  const glyph=el.querySelector('.js-slot-icon');
+  if(glyph&&item.icon){glyph.hidden=false;glyph.classList.add('nb-glyph--'+item.icon);}
+  const letters=el.querySelector('.js-slot-letters');
+  const title=String(item.title||'').trim();
+  if(letters&&!item.num&&title&&title.length<=16){
+    el.classList.add('is-stagger');
+    el.querySelector('.js-slot-title').classList.add('sr');
+    fillLetters(letters,title);
+  }else if(letters)letters.remove();
+  return root;
+}
+function leaveNotice(channel,root,onGone){
+  const el=noticeNode(root);
+  if(!el||el.classList.contains('is-leaving'))return;
+  el.classList.remove('is-entering');
+  el.classList.add('is-leaving');
+  const wait=motionReduced()?0:(channel==='herald'?HERALD_LEAVE:TOAST_LEAVE);
+  setTimeout(onGone,wait);
+}
+function showNextHerald(){
+  const item=heraldQ.shift();
+  const region=$('heraldRegion');
+  if(!item){heraldCurrent=null;document.body.classList.remove('has-herald');return;}
+  document.body.classList.add('has-herald');
+  const root=buildBanner('herald',item);
+  const el=noticeNode(root);
+  heraldCurrent=root;
+  heraldShownAt=Date.now();
+  el.classList.add('is-entering');
+  region.replaceChildren(root);
+  if(!item.quiet)sfx.banner();
+  const dismiss=()=>dismissHerald();
+  el.addEventListener('click',dismiss);
+  const timer=el.querySelector('.js-timer');
+  if(timer)timer.addEventListener('animationend',dismiss);
+  if(heraldQ.length)heraldTimer=setTimeout(dismiss,motionReduced()?0:HERALD_MIN);
+}
+function dismissHerald(){
+  const root=heraldCurrent;
+  if(!root)return;
+  clearTimeout(heraldTimer);
+  leaveNotice('herald',root,()=>{
+    if(heraldCurrent===root){root.remove();heraldCurrent=null;showNextHerald();}
+  });
+}
+function queueHerald(item){
+  heraldQ.push(item);
+  if(!heraldCurrent)showNextHerald();
+  else{
+    const left=Math.max(0,HERALD_MIN-(Date.now()-heraldShownAt));
+    clearTimeout(heraldTimer);
+    heraldTimer=setTimeout(dismissHerald,left);
+  }
+}
+function toastWait(){
+  if(!heraldCurrent||motionReduced())return 0;
+  return Math.max(0,TITLE_LANDS-(Date.now()-heraldShownAt));
+}
+function collapseToast(wrap){
+  wrap.style.height=wrap.offsetHeight+'px';
+  void wrap.offsetHeight;
+  wrap.classList.add('is-collapsing');
+  setTimeout(()=>wrap.remove(),motionReduced()?0:TOAST_COLLAPSE);
+}
+function dismissToast(wrap){
+  leaveNotice('toast',wrap,()=>collapseToast(wrap));
+}
+function enterToast(item){
+  const region=$('toastRegion');
+  const wrap=buildBanner('toast',item);
+  const el=noticeNode(wrap);
+  el.classList.add('is-entering');
+  if(!item.quiet)sfx.banner();
+  el.addEventListener('click',ev=>{if(!ev.target.closest('.js-close'))dismissToast(wrap);});
+  const close=el.querySelector('.js-close');
+  if(close)close.addEventListener('click',ev=>{ev.stopPropagation();dismissToast(wrap);});
+  const timer=el.querySelector('.js-timer');
+  if(timer)timer.addEventListener('animationend',()=>dismissToast(wrap));
+  region.prepend(wrap);
+  [...region.querySelectorAll('.js-notification-wrap')].filter(w=>!w.querySelector('.is-leaving')).slice(MAX_TOASTS).forEach(dismissToast);
+}
+function queueToast(item){
+  const wait=toastWait();
+  if(!wait){enterToast(item);return;}
+  const id=setTimeout(()=>{toastWaiters.delete(id);enterToast(item);},wait);
+  toastWaiters.add(id);
+}
+/* herald() is the center band. toast() is the corner stack. A herald waiting behind another is cut to a shorter hold. */
+function toast(title,sub,h,hold,num,quiet,channel){
   say(sub?title+'. '+sub:title);
-  toastQ.push({title,sub,h,hold,num,quiet});
-  if(!toastBusy)nextToast();
-  else{clearTimeout(toastTimer);toastTimer=setTimeout(endToast,Math.max(0,TOAST_MIN-(Date.now()-toastShownAt)));}
+  const item={title,sub,h,hold,num,quiet,icon:bannerIcon(title),eyebrow:bannerEyebrow(title,h,num)};
+  if(channel==='herald')queueHerald(item);
+  else queueToast(item);
 }
-function nextToast(){
-  const t=toastQ.shift();if(!t){toastBusy=false;ui.toast.setAttribute('aria-hidden','true');return;}
-  const el=ui.toast;toastBusy=true;toastShownAt=Date.now();
-  el.querySelector('.tt').textContent=t.title;el.querySelector('.st').textContent=t.sub||'';
-  el.classList.toggle('num',!!t.num);
-  el.classList.toggle('turn-overlay',!!t.title&&/^your turn$/i.test(String(t.title).trim()));
-  if(t.h==null)el.style.removeProperty('--c');else el.style.setProperty('--c',HOUSES[t.h].css);
-  el.classList.remove('show');void el.offsetWidth;el.classList.add('show');el.setAttribute('aria-hidden','false');
-  if(!t.quiet)sfx.banner();
-  const hold=t.hold||(toastQ.length?TOAST_MIN:TOAST_HOLD);
-  toastTimer=setTimeout(endToast,toastQ.length?Math.min(hold,TOAST_MIN):hold);
+function herald(title,sub,h,hold,num,quiet){toast(title,sub,h,hold,num,quiet,'herald');}
+function hideToast(){
+  clearTimeout(heraldTimer);
+  toastWaiters.forEach(id=>clearTimeout(id));
+  toastWaiters.clear();
+  heraldQ.length=0;
+  heraldCurrent=null;
+  const heraldRegion=$('heraldRegion'),toastRegion=$('toastRegion');
+  if(heraldRegion)heraldRegion.replaceChildren();
+  if(toastRegion)toastRegion.replaceChildren();
+  document.body.classList.remove('has-herald');
 }
-function endToast(){ui.toast.classList.remove('show');ui.toast.setAttribute('aria-hidden','true');toastTimer=setTimeout(nextToast,toastQ.length?260:0);}
-function hideToast(){clearTimeout(toastTimer);toastQ.length=0;toastBusy=false;ui.toast.classList.remove('show');ui.toast.setAttribute('aria-hidden','true');}
-ui.toast.addEventListener('click',()=>{if(toastBusy)endToast();});
 let hintPeekT=0,hintPeekClose=0,hintOverflowT=0;
 const TIPS_ON=false;
 function noteHint(title,body,h,key){
@@ -3167,7 +3303,7 @@ function announceTurn(pl,kind){
     if(isMine(pl))sfx.turn();
     if(!S.orderAnnounced){
       S.orderAnnounced=true;
-      toast(...COPY.orderStart,pl.h);
+      herald(...COPY.orderStart,pl.h);
       noteHint(...COPY.orderHint,pl.h,'order');
     }
     return;
@@ -3186,7 +3322,7 @@ function orderToast(list){
   const title=mine>=0?`You go ${PLACE[mine]||'next'}${showTotals?' with '+list[mine].orderRoll:''}`:`${shortName(list[0])} goes first${showTotals?' with '+list[0].orderRoll:''}`;
   const name=pl=>label(pl)+(showTotals?' ('+pl.orderRoll+')':'');
   const sub=list.length<2?'':`Turn order: ${list.map(name).join(', ')}.`;
-  toast(title,sub);
+  herald(title,sub);
 }
 function pipSVG(n){return `<svg viewBox="0 0 100 100" aria-hidden="true">${PIPS[n].map(([x,y])=>`<circle cx="${x*100}" cy="${y*100}" r="9.5" fill="#7A1A14"/>`).join('')}</svg>`;}
 function rerollSVG(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path fill="currentColor" d="M18.2 4.6v4.4h-4.4M5.8 19.4v-4.4h4.4"/></svg>';}
@@ -3352,7 +3488,7 @@ function clearShownRolls(){S.players.forEach(p=>{p.shownRoll=null;});}
 function announceRoll(pl,a,b,kind,auto){
   if(kind==='order'){
     const who=isMine(pl)?'You':shortName(pl);
-    toast(String(a+b),(auto?'Time ran out. ':'')+`${who} rolled ${a} and ${b}`,pl.h,undefined,true);
+    herald(String(a+b),(auto?'Time ran out. ':'')+`${who} rolled ${a} and ${b}`,pl.h,undefined,true);
     return;
   }
   if(kind==='march'&&!isMine(pl))pl.shownRoll=[a,b];
@@ -3781,7 +3917,7 @@ async function rankGroup(ids,gid){
   for(const grp of R.orderGroups(entries)){
     const ix=grp.map(e=>e.id);
     if(ix.length>1){
-      toast(...COPY.tie(grp[0].total,ix.map(i=>HOUSES[S.players[i].h].short)));
+      herald(...COPY.tie(grp[0].total,ix.map(i=>HOUSES[S.players[i].h].short)));
       noteHint(...COPY.tieHint,S.players[ix[0]].h,'tie');
       renderTurn();await wait(2800);if(gid!==S.gid)return ids;
       out.push(...await rankGroup(ix,gid));
@@ -3867,8 +4003,8 @@ async function finishRoll(pl,a,b,gid,plan,auto){
     S.phase='moving';renderTurn();
     const out=pl.pieces.filter(p=>p.p>=0&&p.p<GOAL).sort((x,y)=>y.p-x.p)[0];
     sfx.bad();
-    if(out){toast(...COPY.thirdDouble(isMine(pl)?'You':HOUSES[pl.h].short),pl.h);noteHint(...COPY.thirdDoubleHint,pl.h,'greed');out.p=-1;delete out.at;await hop(out.mesh,cellPos(out.h,-1,out.idx),800,3);await settleAll();renderTally();}
-    else {toast(...COPY.thirdDoubleNoTroop(isMine(pl)?'You':HOUSES[pl.h].short),pl.h);noteHint(...COPY.thirdDoubleHint,pl.h,'greed');}
+    if(out){herald(...COPY.thirdDouble(isMine(pl)?'You':HOUSES[pl.h].short),pl.h);noteHint(...COPY.thirdDoubleHint,pl.h,'greed');out.p=-1;delete out.at;await hop(out.mesh,cellPos(out.h,-1,out.idx),800,3);await settleAll();renderTally();}
+    else {herald(...COPY.thirdDoubleNoTroop(isMine(pl)?'You':HOUSES[pl.h].short),pl.h);noteHint(...COPY.thirdDoubleHint,pl.h,'greed');}
     await wait(1300);if(gid===S.gid)nextTurn();return;
   }
   S.pending=[{v:a},{v:b}];S.sel=0;
@@ -4011,7 +4147,7 @@ async function placeKingdom(pl){
 function announcePlace(pl){
   const place=PLACE[pl.rank-1]||'next';
   sfx.home();
-  toast(isMine(pl)?`You finished in ${place} place`:`${shortName(pl)} finished in ${place} place`,`All four of ${isMine(pl)?'your':'their'} troops reached the vault. Everyone else keeps playing for the remaining places.`,pl.h,3400);
+  herald(isMine(pl)?`You finished in ${place} place`:`${shortName(pl)} finished in ${place} place`,`All four of ${isMine(pl)?'your':'their'} troops reached the vault. Everyone else keeps playing for the remaining places.`,pl.h,3400);
   renderTally();
 }
 /* Walk a troop along a resolved move. A shifting stone is a march to that square, then a hop to its pair.
@@ -4158,7 +4294,7 @@ async function victory(pl){
   const conquestWin=!forfeitWin&&conquest();
   metricsEnd(forfeitWin?'forfeit':'vault',pl.h);
   if(!NET.on&&S.diceStats)R.lastReport=R.diceReport(S.diceStats);
-  toast(COPY.wins(pl.name||HOUSES[pl.h].name),forfeitWin?'Every other player left the match.':conquestWin?'Every other kingdom has fallen.':'All four of their troops reached the vault.',pl.h);lidTarget=-1.9;sfx.win();
+  herald(COPY.wins(pl.name||HOUSES[pl.h].name),forfeitWin?'Every other player left the match.':conquestWin?'Every other kingdom has fallen.':'All four of their troops reached the vault.',pl.h);lidTarget=-1.9;sfx.win();
   const cm=new THREE.MeshStandardMaterial({color:0xF0C04A,metalness:0.8,roughness:0.3,emissive:0x442a00});
   for(let i=0;i<(lookOf(S.mode)==='normal'?50:0);i++){const c=new THREE.Mesh(coinGeo,cm);c.scale.setScalar(1.3);c.position.set((Math.random()-.5)*0.6,1.0,(Math.random()-.5)*0.4);c.castShadow=true;board.add(c);
     const a=Math.random()*Math.PI*2,sp=1.5+Math.random()*3;coinsFx.push({m:c,v:new THREE.Vector3(Math.cos(a)*sp,4+Math.random()*4,Math.sin(a)*sp),spin:new THREE.Vector3(Math.random()*10,Math.random()*10,0),rest:false});}
@@ -4827,7 +4963,7 @@ const LESSONS=[
       if(!lessonAlive())return;
       await lessonWaitRoll(3,[5,3],'order');
       if(!lessonAlive())return;
-      toast(...COPY.tie(8,['Emberhold','Tidereach']));
+      herald(...COPY.tie(8,['Emberhold','Tidereach']));
       noteHint(...COPY.tieHint,0,'tie');
       renderTurn();
       await wait(2800);
@@ -4881,7 +5017,7 @@ const LESSONS=[
       await lessonWaitRoll(0,[5,5],'again');
       if(!lessonAlive())return;
       sfx.bad();
-      toast(...COPY.thirdDouble('You'),0);
+      herald(...COPY.thirdDouble('You'),0);
       noteHint(...COPY.thirdDoubleHint,0,'greed');
       if(pc){pc.p=-1;await hop(pc.mesh,posOf(pc),800,3);await settleAll();}
       if(!lessonAlive()||!lessonRun)return;
@@ -4895,7 +5031,7 @@ const LESSONS=[
       if(skip)return;
       await clearLessonBoard();
       const pc=troopOf(0,0);if(pc)pc.p=18;await settleAll();if(!pc)return;
-      toast(...COPY.thirdDouble('You'),0);
+      herald(...COPY.thirdDouble('You'),0);
       noteHint(...COPY.thirdDoubleHint,0,'greed');
       sfx.bad();pc.p=-1;await hop(pc.mesh,posOf(pc),800,3);await settleAll();
     }},
@@ -4917,7 +5053,7 @@ const LESSONS=[
       await presentWorld('mist');
     }},
   {title:'Winning',body:'The first player to get all four troops into their vault wins the match. In ranked matches, the others keep playing for second and third place.',
-    enter:async()=>{await clearLessonBoard();S.players[0].pieces.forEach(pc=>{pc.p=GOAL;});await settleAll();lidTarget=-1.9;sfx.win();toast(COPY.wins('Emberhold'),'All four of their troops reached the vault.',0);}}
+    enter:async()=>{await clearLessonBoard();S.players[0].pieces.forEach(pc=>{pc.p=GOAL;});await settleAll();lidTarget=-1.9;sfx.win();herald(COPY.wins('Emberhold'),'All four of their troops reached the vault.',0);}}
 ];
 function paintLesson(i){
   const step=LESSONS[i],last=i===LESSONS.length-1;
@@ -5003,16 +5139,20 @@ function netSend(msg){if(NET.ws&&NET.ws.readyState===1){NET.ws.send(JSON.stringi
 function setLink(mode,title,sub){
   const el=$('linkBanner');
   if(mode==='ok'){
-    if(linkMode!=='ok'){linkMode='ok';el.classList.remove('show');el.setAttribute('aria-hidden','true');document.body.classList.remove('link-bad');}
+    if(linkMode!=='ok'){linkMode='ok';el.hidden=true;el.replaceChildren();el.setAttribute('aria-hidden','true');document.body.classList.remove('link-bad');}
     return;
   }
   if(linkMode===mode)return;
   linkMode=mode;
-  el.querySelector('.tt').textContent=title;
-  el.querySelector('.st').textContent=sub||'';
+  const root=buildBanner('herald',{title,sub});
+  const band=noticeNode(root);
+  band.classList.add('is-static');
+  const timer=band.querySelector('.js-timer');
+  if(timer)timer.remove();
+  el.replaceChildren(root);
+  el.hidden=false;
   el.setAttribute('aria-hidden','false');
   document.body.classList.add('link-bad');
-  el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
   if(mode==='lost'&&NET.code)sfx.banner();
 }
 /* The room socket is closed at five minutes. Open the next one early, and keep the
@@ -5486,7 +5626,7 @@ function renderLobby(room){
   const waitingOnPlayers=me.h!==null&&room.seats.length<2;
   if(waitingOnPlayers){
     $('lobbyStatus').textContent='';
-    if(!lobbyWaitNoted){lobbyWaitNoted=true;toast('Waiting for another player','Share the room code to invite friends.');}
+    if(!lobbyWaitNoted){lobbyWaitNoted=true;herald('Waiting for another player','Share the room code to invite friends.');}
   }else{
     lobbyWaitNoted=false;
     $('lobbyStatus').textContent=me.h===null?'':
@@ -5767,7 +5907,7 @@ async function playEvent(e,epoch){
       pl.orderRoll=e.total;pl.orderVals=e.vals;announceRoll(pl,e.vals[0],e.vals[1],'order',e.auto);S.phase='moving';renderTurn();
       await wait(1600);return;
     case'orderTie':
-      toast(...COPY.tie(e.total,e.hs.map(h=>shortName(playerOfH(h)))));
+      herald(...COPY.tie(e.total,e.hs.map(h=>shortName(playerOfH(h)))));
       noteHint(...COPY.tieHint,e.hs[0],'tie');
       renderTurn();
       await wait(1500);return;
@@ -5827,8 +5967,8 @@ async function playEvent(e,epoch){
       if(!isMine(pl)&&e.vals)pl.shownRoll=[e.vals[0],e.vals[1]];
       S.phase='moving';renderTurn();sfx.bad();
       const lost=e.idx===null?null:pl.pieces.find(p=>p.idx===e.idx);
-      if(lost){toast(...COPY.thirdDouble(isMine(pl)?'You':nm),e.h);noteHint(...COPY.thirdDoubleHint,e.h,'greed');lost.p=-1;delete lost.at;await hop(lost.mesh,cellPos(lost.h,-1,lost.idx),800,3);if(gone())return;await settleAll();if(gone())return;renderTally();}
-      else {toast(...COPY.thirdDoubleNoTroop(isMine(pl)?'You':nm),e.h);noteHint(...COPY.thirdDoubleHint,e.h,'greed');}
+      if(lost){herald(...COPY.thirdDouble(isMine(pl)?'You':nm),e.h);noteHint(...COPY.thirdDoubleHint,e.h,'greed');lost.p=-1;delete lost.at;await hop(lost.mesh,cellPos(lost.h,-1,lost.idx),800,3);if(gone())return;await settleAll();if(gone())return;renderTally();}
+      else {herald(...COPY.thirdDoubleNoTroop(isMine(pl)?'You':nm),e.h);noteHint(...COPY.thirdDoubleHint,e.h,'greed');}
       await wait(1300);return;}
     case'noMove':{
       S.phase='moving';renderTurn();
@@ -5890,7 +6030,7 @@ async function playEvent(e,epoch){
     case'timeout':
       S.phase='over';S.pending=[];showMarkers([]);setHighlights();
       metricsEnd('abandoned');
-      toast(...COPY.timeLimit);
+      herald(...COPY.timeLimit);
       await wait(2800);if(gone())return;
       leaveOnline(false,COPY.timeLimitLeave);
       return;
@@ -6765,7 +6905,7 @@ function presentWorld(id){
     setWorld(null);
     if(S.mistClearTold)return wait(reduced?400:800);
     S.mistClearTold=true;
-    toast('The Mist clears','You can see every troop on the board again.',null,reduced?900:MIST_LIFT_MS,null,true);
+    herald('The Mist clears','You can see every troop on the board again.',null,reduced?900:MIST_LIFT_MS,null,true);
     return wait(reduced?900:MIST_LIFT_MS);
   }
   primeWorldBed(id);
@@ -6777,7 +6917,7 @@ function presentWorld(id){
   if(id==='mist')S.mistTold=true;
   const hold=reduced?900:(first?(WORLD_INTRO[id]||2000):1600);
   if(!first)return wait(hold);
-  toast(w.name,w.rule,null,hold,null,true);
+  herald(w.name,w.rule,null,hold,null,true);
   noteHint(w.name,w.lore+' '+w.rule+' It clears after one round.',null,'world');
   return wait(hold);
 }

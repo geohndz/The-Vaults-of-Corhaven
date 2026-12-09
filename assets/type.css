@@ -377,42 +377,6 @@ body {
   text-transform: uppercase;
 }
 
-#toast .tt,
-#linkBanner .tt {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: clamp(calc(66px * 0.85), calc(66 * 100vw / 1920), calc(66px * 1.25));
-  line-height: 1.05;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--gold-bright);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
-}
-
-#toast .st,
-#linkBanner .st {
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: clamp(16px, calc(18 * 100vw / 1920), 20px);
-  line-height: 1.35;
-  letter-spacing: 0;
-}
-
-#toast.num .tt {
-  font-size: clamp(calc(69px * 0.85), calc(69 * 100vw / 1920), calc(69px * 1.25));
-  line-height: clamp(calc(69px * 0.85), calc(69 * 100vw / 1920), calc(69px * 1.25));
-  letter-spacing: 0;
-  text-transform: none;
-  font-variant-numeric: tabular-nums;
-}
-
-#toast.your-turn .tt,
-#toast.turn-overlay .tt {
-  font-size: clamp(calc(86px * 0.85), calc(86 * 100vw / 1920), calc(86px * 1.25));
-  line-height: clamp(calc(86px * 0.85), calc(86 * 100vw / 1920), calc(86px * 1.25));
-  letter-spacing: 0.1em;
-}
-
 .sheet h1,
 .gatecard h1,
 #about .playhead h1,
