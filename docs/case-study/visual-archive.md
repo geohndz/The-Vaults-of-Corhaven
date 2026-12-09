@@ -997,6 +997,18 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-09 — Title backdrop stays dark
+
+**Trigger:** The title went white after the board was left drawing behind it.
+
+**Environment:** Local static server. Title, then a Classic match, then back to the title.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 37 | [2026-12-09-37-title-backdrop-desktop.png](./screenshots/2026-12-09-37-title-backdrop-desktop.png) | Title | **V1.17.25.** The dark backdrop and embers are back after leaving a match |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:

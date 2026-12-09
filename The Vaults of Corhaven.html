@@ -529,7 +529,8 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 #profile .err{min-height:1.3em;margin:0}
 .menu-page .joinside,.menu-page .localside,.menu-page .lobbyside,.menu-page .localactions,.menu-page .lobbyactions,.menu-page .playlayout{position:relative;z-index:1}
 .menu-page .joinside p,.menu-page .localside p,.menu-page .lobbyside p{color:var(--parch-dim);text-shadow:0 1px 2px rgba(0,0,0,.85)}
-body.at-lobby .hud{visibility:hidden}
+/* The board canvas stays hidden here. A second visible WebGL surface makes the title smoke canvas composite as solid white and covers the backdrop. */
+body.at-lobby canvas#scene,body.at-lobby .hud{visibility:hidden}
 body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .titlecorners{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 14px);right:calc(env(safe-area-inset-right,0px) + 16px);display:flex;gap:10px}
 .titleicon{position:relative;z-index:0;margin:0}
@@ -1574,7 +1575,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.24';
+const GAME_VERSION='1.17.25';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -4725,17 +4726,6 @@ function resizeTitleFx(){
   TITLE_FX.camera.updateProjectionMatrix();
 }
 function stopTitleFx(){if(TITLE_FX.run){cancelAnimationFrame(TITLE_FX.run);TITLE_FX.run=0;}}
-function releaseTitleFx(){
-  stopTitleFx();
-  if(!TITLE_FX.renderer)return;
-  TITLE_FX.renderer.dispose();
-  TITLE_FX.renderer.forceContextLoss();
-  TITLE_FX.renderer=null;
-  TITLE_FX.scene=null;
-  TITLE_FX.camera=null;
-  TITLE_FX.api=null;
-  TITLE_FX.ready=false;
-}
 function ensureTitleFx(){
   if(TITLE_FX.ready||!window.CorhavenSmokeEmbers)return;
   const canvas=$('titleFx');if(!canvas)return;
@@ -4753,15 +4743,22 @@ function ensureTitleFx(){
 function titleFxReduced(){
   return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
+function titleFxContextLost(){
+  const gl=TITLE_FX.renderer&&TITLE_FX.renderer.getContext();
+  return !gl||gl.isContextLost();
+}
 function startTitleFx(){
   if(titleFxReduced()||!$('title').classList.contains('open')||!document.body.classList.contains('at-title'))return;
   ensureTitleFx();
   if(!TITLE_FX.ready)return;
+  const fxCanvas=$('titleFx');
+  if(fxCanvas)fxCanvas.style.visibility=titleFxContextLost()?'hidden':'';
   stopTitleFx();
   resizeTitleFx();
   TITLE_FX.last=performance.now();
   const tick=(now)=>{
     if(!document.body.classList.contains('at-title')||!$('title').classList.contains('open')){TITLE_FX.run=0;return;}
+    if(titleFxContextLost()){if(fxCanvas)fxCanvas.style.visibility='hidden';TITLE_FX.run=0;return;}
     const dt=Math.min(0.1,(now-TITLE_FX.last)/1000);
     TITLE_FX.last=now;
     TITLE_FX.time+=dt;
@@ -4774,7 +4771,7 @@ function startTitleFx(){
 }
 function setMatchView(inMatch){document.body.classList.toggle('at-lobby',!inMatch);}
 function openModal(id){$(id).classList.add('open');if(id==='title'){document.body.classList.add('at-title');startTitleFx();}const root=$(id);const intro=$('nameIntro');const prefer=id==='title'&&(!intro||intro.hidden)?$('btnPlay'):null;const f=prefer&&!prefer.disabled&&!prefer.hidden?prefer:[...root.querySelectorAll('button')].find(b=>!b.disabled&&!b.hidden&&!b.closest('[hidden]'));if(f)setTimeout(()=>f.focus(),30);}
-function closeModal(id){$(id).classList.remove('open');if(id==='title'){document.body.classList.remove('at-title');releaseTitleFx();}if(id==='online')document.body.classList.remove('in-room');if(id==='play'&&window.CorhavenCloth)CorhavenCloth.destroyAll($('modeCards'));}
+function closeModal(id){$(id).classList.remove('open');if(id==='title'){document.body.classList.remove('at-title');stopTitleFx();}if(id==='online')document.body.classList.remove('in-room');if(id==='play'&&window.CorhavenCloth)CorhavenCloth.destroyAll($('modeCards'));}
 function openProfile(backToTitle){
   $('profileErr').textContent='';
   $('profileName').value=PROFILE.getUsername();
