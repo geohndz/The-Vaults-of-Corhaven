@@ -529,7 +529,7 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 #profile .err{min-height:1.3em;margin:0}
 .menu-page .joinside,.menu-page .localside,.menu-page .lobbyside,.menu-page .localactions,.menu-page .lobbyactions,.menu-page .playlayout{position:relative;z-index:1}
 .menu-page .joinside p,.menu-page .localside p,.menu-page .lobbyside p{color:var(--parch-dim);text-shadow:0 1px 2px rgba(0,0,0,.85)}
-body.at-lobby canvas#scene,body.at-lobby .hud{visibility:hidden}
+body.at-lobby .hud{visibility:hidden}
 body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .titlecorners{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 14px);right:calc(env(safe-area-inset-right,0px) + 16px);display:flex;gap:10px}
 .titleicon{position:relative;z-index:0;margin:0}
@@ -1574,7 +1574,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.23';
+const GAME_VERSION='1.17.24';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -1640,10 +1640,10 @@ const canvas=document.getElementById('scene');
 const phonePower=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
 const displayPixelRatio=()=>Math.min(window.devicePixelRatio||1,phonePower?1.25:2);
 const displayShadow=()=>phonePower?1024:2048;
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+/* low-power keeps the board on the GPU that is already awake. The default preference can power up a discrete GPU and leave this canvas blank for many seconds while the page around it is already drawn. */
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});
 renderer.setClearColor(0x000000,0);
 renderer.setPixelRatio(displayPixelRatio());
-renderer.xr.enabled=true;
 renderer.xr.setReferenceSpaceType('local-floor');
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.localClippingEnabled=true;
@@ -4725,10 +4725,21 @@ function resizeTitleFx(){
   TITLE_FX.camera.updateProjectionMatrix();
 }
 function stopTitleFx(){if(TITLE_FX.run){cancelAnimationFrame(TITLE_FX.run);TITLE_FX.run=0;}}
+function releaseTitleFx(){
+  stopTitleFx();
+  if(!TITLE_FX.renderer)return;
+  TITLE_FX.renderer.dispose();
+  TITLE_FX.renderer.forceContextLoss();
+  TITLE_FX.renderer=null;
+  TITLE_FX.scene=null;
+  TITLE_FX.camera=null;
+  TITLE_FX.api=null;
+  TITLE_FX.ready=false;
+}
 function ensureTitleFx(){
   if(TITLE_FX.ready||!window.CorhavenSmokeEmbers)return;
   const canvas=$('titleFx');if(!canvas)return;
-  TITLE_FX.renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,premultipliedAlpha:true});
+  TITLE_FX.renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'low-power'});
   TITLE_FX.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
   TITLE_FX.renderer.setClearColor(0x000000,0);
   TITLE_FX.scene=new THREE.Scene();
@@ -4737,7 +4748,7 @@ function ensureTitleFx(){
   TITLE_FX.api=CorhavenSmokeEmbers.createSmokeEmbers(TITLE_FX.scene,TITLE_FX.camera);
   TITLE_FX.api.initParticles();
   TITLE_FX.ready=true;
-  window.addEventListener('resize',resizeTitleFx,{passive:true});
+  if(!TITLE_FX.listening){TITLE_FX.listening=true;window.addEventListener('resize',resizeTitleFx,{passive:true});}
 }
 function titleFxReduced(){
   return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -4763,7 +4774,7 @@ function startTitleFx(){
 }
 function setMatchView(inMatch){document.body.classList.toggle('at-lobby',!inMatch);}
 function openModal(id){$(id).classList.add('open');if(id==='title'){document.body.classList.add('at-title');startTitleFx();}const root=$(id);const intro=$('nameIntro');const prefer=id==='title'&&(!intro||intro.hidden)?$('btnPlay'):null;const f=prefer&&!prefer.disabled&&!prefer.hidden?prefer:[...root.querySelectorAll('button')].find(b=>!b.disabled&&!b.hidden&&!b.closest('[hidden]'));if(f)setTimeout(()=>f.focus(),30);}
-function closeModal(id){$(id).classList.remove('open');if(id==='title'){document.body.classList.remove('at-title');stopTitleFx();}if(id==='online')document.body.classList.remove('in-room');if(id==='play'&&window.CorhavenCloth)CorhavenCloth.destroyAll($('modeCards'));}
+function closeModal(id){$(id).classList.remove('open');if(id==='title'){document.body.classList.remove('at-title');releaseTitleFx();}if(id==='online')document.body.classList.remove('in-room');if(id==='play'&&window.CorhavenCloth)CorhavenCloth.destroyAll($('modeCards'));}
 function openProfile(backToTitle){
   $('profileErr').textContent='';
   $('profileName').value=PROFILE.getUsername();
@@ -7972,6 +7983,7 @@ async function enterRoom(){
   }
   if(!session){roomDidNotStart();return;}
   if(starting)beginLocal();
+  renderer.xr.enabled=true;
   renderer.xr.setReferenceSpaceType('local-floor');
   try{await renderer.xr.setSession(session);}
   catch(err){roomDidNotStart();try{session.end();}catch(e){}return;}
@@ -7983,20 +7995,16 @@ function showRoomButton(){
   roomOffered=true;
   ['btnXR','btnXRSetup','btnXRTitle','btnXRHud'].forEach(id=>{const el=$(id);if(el)el.hidden=false;});
 }
-async function offerRoom(){
-  let mode=null;
-  if(navigator.xr&&navigator.xr.isSessionSupported){
-    try{
-      if(await navigator.xr.isSessionSupported('immersive-ar'))mode='immersive-ar';
-      else if(await navigator.xr.isSessionSupported('immersive-vr'))mode='immersive-vr';
-    }catch(e){}
-  }
-  if(!mode)return;
-  showRoomButton();
+/* One probe, after the board has already painted. Checking immersive-ar and then immersive-vr at startup, and again every time the tab is shown, can stall the GPU for about fifteen seconds. The page keeps drawing; the canvas stays blank. */
+let roomChecked=false;
+function offerRoom(){
+  if(roomChecked||roomOffered)return;
+  if(!navigator.xr||!navigator.xr.isSessionSupported){roomChecked=true;return;}
+  roomChecked=true;
+  const mode=/Quest|OculusBrowser/i.test(navigator.userAgent)?'immersive-ar':'immersive-vr';
+  navigator.xr.isSessionSupported(mode).then(ok=>{if(ok)showRoomButton();}).catch(()=>{});
 }
-offerRoom();
-window.addEventListener('pageshow',()=>offerRoom());
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')offerRoom();});
+requestAnimationFrame(()=>requestAnimationFrame(offerRoom));
 ['btnXR','btnXRSetup','btnXRTitle','btnXRHud'].forEach(id=>{const el=$(id);if(el)el.onclick=()=>enterRoom();});
 
 /* A separate board for comparing movement marks under each event. Open marker-lab.html. */

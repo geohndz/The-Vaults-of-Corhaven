@@ -985,6 +985,18 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-09 — Board present at the first roll
+
+**Trigger:** The match HUD could be up while the board stayed blank for about fifteen seconds.
+
+**Environment:** Local static server. Classic, order roll.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 36 | [2026-12-09-36-board-at-order-roll-desktop.png](./screenshots/2026-12-09-36-board-at-order-roll-desktop.png) | Match, order roll | **V1.17.24.** The board is on screen with the turn track at the opening roll |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:
