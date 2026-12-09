@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
 <link href="assets/type.css?v=1.17" rel="stylesheet">
 <link href="assets/button-system.css?v=5" rel="stylesheet">
-<link href="assets/card-system.css?v=16" rel="stylesheet">
+<link href="assets/card-system.css?v=18" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -439,7 +439,7 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 #play.local.local-setup .playmain{flex:1;min-height:0;align-items:stretch;align-content:stretch}
 #play.local.local-setup .localseats{height:100%;min-height:0;align-self:stretch;max-width:none;width:100%;gap:clamp(18px,2.6vh,32px)}
 #play.local.local-setup #seats{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}
-#play.local.local-setup #seats[data-n="3"] .kseat:first-child{grid-column:1 / -1}
+#play.local.local-setup #seats[data-n="3"] .kingdom-card:first-child{grid-column:1 / -1}
 #play.local.local-setup .roommode{text-align:center}
 .localcount{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;flex:none;align-self:center;width:max-content;max-width:100%;margin:0;overflow:visible}
 .kseat .toggle button{font-family:var(--font-display);font-weight:400;letter-spacing:.08em;text-transform:uppercase}
@@ -475,11 +475,9 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
   #play.local.local-setup .localseats::after{display:none}
   #play.local.local-setup #seats{flex:1 1 auto;align-self:stretch;width:100%;max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
   #play.local.local-setup #seats[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #play.local.local-setup #seats[data-n="3"] .kseat:first-child{grid-column:auto}
+  #play.local.local-setup #seats[data-n="3"] .kingdom-card:first-child{grid-column:auto}
   #play.local.local-setup #seats[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #play.local.local-setup #seats .kseat{aspect-ratio:auto;min-height:0;height:auto;container-type:inline-size}
-  #play.local.local-setup #seats .kseat .mc-name{font-size:clamp(22px,12cqw,48px)}
-  #play.local.local-setup #seats .kseat .toggle button{min-width:0;padding:3px 7px;font-size:clamp(9px,3.1cqw,11px)}
+  #play.local.local-setup #seats .kingdom-card{aspect-ratio:auto;min-height:0;height:100%}
 }
 @media (max-width:1180px){
   #play .playmain{align-content:start}
@@ -984,7 +982,6 @@ body.at-lesson #hintDock{z-index:21}
     <p class="err" id="titleErr" role="alert"></p>
     <nav class="titlemenu" aria-label="Main menu">
       <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnPlay"><span class="btn-label">Play</span></button>
-      <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnLesson"><span class="btn-label">Tutorial</span></button>
       <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnStory2"><span class="btn-label">About Corhäven</span></button>
       <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnXRTitle" hidden><span class="btn-label">Play in Mixed Reality</span></button>
     </nav>
@@ -1472,11 +1469,11 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./lib/game-modes.js?v=copy1"></script>
 <script src="./lib/player-profile.js?v=ia1"></script>
 <script src="./lib/cloth.js?v=3"></script>
-<script src="./lib/cloth-mount.js?v=1"></script>
+<script src="./lib/cloth-mount.js?v=2"></script>
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.1';
+const GAME_VERSION='1.17.3';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -4304,23 +4301,38 @@ function renderSetup(){
   applySelectedModeToLocal();
   document.querySelectorAll('#countSeg button').forEach(b=>b.setAttribute('aria-checked',String(+b.dataset.n===setupCount)));
   const wrap=$('seats');
+  if(window.CorhavenCloth)CorhavenCloth.destroyAll(wrap);
   wrap.dataset.n=String(setupCount);
   wrap.innerHTML='';
   SEATS[setupCount].forEach(h=>{
-    const card=document.createElement('div');
-    card.className='modecard kseat'+(seatLit[h]?' is-on':'');
+    const card=document.createElement('article');
+    card.className='kingdom-card'+(seatLit[h]?' is-on':'');
     card.style.setProperty('--mc',KINGDOM_CLOTH[h]);
     kingdomArtStyle(card,h);
-    card.innerHTML='<div class="mc-face"><span class="k-castle" aria-hidden="true"></span><span class="mc-banner k-banner" aria-hidden="true"><img class="k-icon" alt="" decoding="async"></span><img class="k-ruler" alt="" decoding="async"><span class="mc-head"><span class="mc-name"></span></span></div><span class="mc-ink" aria-hidden="true"></span>';
+    card.innerHTML='<span class="k-castle kingdom-card-art" aria-hidden="true"></span><img class="k-ruler" alt="" decoding="async"><span class="mode-card-rod" aria-hidden="true"><span class="notch"></span></span><span class="mode-card-flag" aria-hidden="true"><img class="kingdom-card-banner" alt="" decoding="async"><img class="k-icon" alt="" decoding="async"></span><div class="kingdom-card-body"><h3 class="kingdom-card-title"></h3><span class="mode-card-divider" aria-hidden="true"></span><div class="segmented kingdom-card-control" role="group"></div></div>';
+    card.querySelector('.kingdom-card-banner').src='assets/banners/'+KINGDOM_BANNER[h]+'.svg';
     card.querySelector('.k-icon').src=KINGDOM_ICON[h];
     card.querySelector('.k-ruler').src=encodeURI(KINGDOM_RULER[h]);
-    card.querySelector('.mc-name').textContent=HOUSES[h].name;
-    card.addEventListener('click',e=>{if(e.target.closest('.toggle'))return;seatLit[h]=!seatLit[h];renderSetup();});
-    const tg=document.createElement('div');tg.className='toggle';tg.setAttribute('role','group');tg.setAttribute('aria-label',HOUSES[h].name+' player type');
-    [['Human',false],['Computer',true]].forEach(([lab,val])=>{const b=document.createElement('button');b.type='button';b.textContent=lab;b.setAttribute('aria-pressed',String(seatCpu[h]===val));b.onclick=()=>{seatCpu[h]=val;seatLit[h]=true;renderSetup();};tg.appendChild(b);});
-    card.querySelector('.mc-face').appendChild(tg);
+    card.querySelector('.kingdom-card-title').textContent=HOUSES[h].name;
+    card.addEventListener('click',e=>{if(e.target.closest('.kingdom-card-control'))return;seatLit[h]=!seatLit[h];renderSetup();});
+    const tg=card.querySelector('.kingdom-card-control');
+    tg.setAttribute('aria-label',HOUSES[h].name+' player type');
+    [['Human',false],['Computer',true]].forEach(([lab,val])=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.className='segment';
+      b.setAttribute('aria-pressed',String(seatCpu[h]===val));
+      b.append(document.createTextNode(lab));
+      const notch=document.createElement('span');
+      notch.className='notch';
+      notch.setAttribute('aria-hidden','true');
+      b.appendChild(notch);
+      b.onclick=()=>{seatCpu[h]=val;seatLit[h]=true;renderSetup();};
+      tg.appendChild(b);
+    });
     wrap.appendChild(card);
   });
+  if(window.CorhavenCloth)CorhavenCloth.mountModeCards(wrap);
 }
 function beginLocal(){
   applySelectedModeToLocal();
@@ -4471,7 +4483,6 @@ $('btnPlayLocal').onclick=()=>{if(playMode!=='local')openPlayLocal();};
 $('btnPlayJoin').onclick=()=>{if(playMode!=='join')openPlay({mode:'join'});};
 syncPlayFoot();
 $('btnNew').onclick=()=>showTitle();
-$('btnLesson').onclick=()=>startLesson();
 $('btnRules').onclick=()=>openModal('rules');
 $('btnStory').onclick=()=>openAbout();
 $('btnStory2').onclick=()=>openAbout();
@@ -5213,8 +5224,9 @@ function clearModeCardSelection(){
   if(firstFocus)firstFocus.setAttribute('tabindex','0');
 }
 function renderModeCards(){
-  if(window.CorhavenCloth)CorhavenCloth.destroyAll();
-  const box=$('modeCards');box.innerHTML='';
+  const box=$('modeCards');
+  if(window.CorhavenCloth)CorhavenCloth.destroyAll(box);
+  box.innerHTML='';
   const modes=MODES.MODES.filter(m=>!m.hidden);
   modes.forEach(m=>box.appendChild(buildModeCard(m)));
   syncModeCardCtas();

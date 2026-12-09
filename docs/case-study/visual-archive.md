@@ -714,6 +714,26 @@ What made play harder: the pieces look alike, world events and banners move too 
 | 04 | [2026-12-08-04-move-beams-mobile.png](./screenshots/2026-12-08-04-move-beams-mobile.png) | Choosing a move | A gold beam runs from the troop to the square you tap |
 | 07 | [2026-12-08-07-new-logo-mobile.png](./screenshots/2026-12-08-07-new-logo-mobile.png) | Title | **V1.17.1.** The arch crest sits above the wordmark |
 
+## Session: 2026-12-08 — Tutorial off the title
+
+**Trigger:** Take the tutorial off the title menu for now.
+
+**Environment:** Local static server, narrow viewport.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 08 | [2026-12-08-08-title-no-tutorial-mobile.png](./screenshots/2026-12-08-08-title-no-tutorial-mobile.png) | Title | **V1.17.2.** Play and About Corhäven. Tutorial is not on the menu |
+
+## Session: 2026-12-09 — Kingdom setup cards
+
+**Trigger:** Restyle the local kingdom cards from the kingdom-card reference.
+
+**Environment:** Local static server, narrow viewport.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 01 | [2026-12-09-01-kingdom-setup-mobile.png](./screenshots/2026-12-09-01-kingdom-setup-mobile.png) | Local kingdom setup | **V1.17.3.** Rod, kingdom banner, Cinder name, equal Human / Computer. No kingdom tag |
+
 ---
 
 ## How new entries get added
