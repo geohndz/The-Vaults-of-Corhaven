@@ -684,8 +684,8 @@ body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
 .titlefx{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;display:block}
 .titleveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,10,.42) 0%,rgba(4,6,10,.12) 32%,rgba(4,6,10,.38) 58%,rgba(2,3,6,.82) 100%),radial-gradient(ellipse 95% 75% at 50% 38%,transparent 10%,rgba(3,4,8,.55) 100%)}
 .titlemain{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:100%;min-height:100dvh;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 20px calc(env(safe-area-inset-bottom,0px) + 22px)}
-.titlelockup{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,0);pointer-events:none;user-select:none;filter:drop-shadow(0 10px 40px rgba(0,0,0,.72));transition:opacity .55s ease,transform .55s ease}
-.titlelogo{display:block;position:relative;z-index:2;width:auto;height:min(42vh,500px);max-width:92vw}
+.titlelockup{position:absolute;top:max(48px,calc(env(safe-area-inset-top,0px) + 5vh));left:50%;transform:translate(-50%,0);pointer-events:none;user-select:none;filter:drop-shadow(0 10px 40px rgba(0,0,0,.72));transition:opacity .55s ease,transform .55s ease}
+.titlelogo{display:block;position:relative;z-index:2;width:auto;height:min(50vh,620px);max-width:94vw}
 .titlebanners{position:absolute;left:50%;top:96%;z-index:1;display:flex;align-items:flex-start;justify-content:center;gap:9.1%;width:78%;transform:translateX(-50%)}
 .titlebanner{width:calc((100% - 3 * 9.1%) / 4);max-width:none;aspect-ratio:115 / 222;margin:0;padding:0;background:none;flex:0 0 auto}
 .titlebanner-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center top}
@@ -695,8 +695,8 @@ body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
 .titleitem{max-width:min(100%,540px)}
 .titlemain .titlever{margin:18px 0 0;color:rgba(232,238,244,.55);opacity:.9}
 @media (max-width:640px){
-  .titlelockup{top:max(8px,env(safe-area-inset-top,0px))}
-  .titlelogo{height:min(38vh,420px);max-width:94vw}
+  .titlelockup{top:max(28px,calc(env(safe-area-inset-top,0px) + 3vh))}
+  .titlelogo{height:min(44vh,480px);max-width:94vw}
   .titlemenu{padding-top:min(36vh,300px);gap:.7rem}
 }
 #about:not(.open){display:none}
@@ -1574,7 +1574,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.19';
+const GAME_VERSION='1.17.20';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';

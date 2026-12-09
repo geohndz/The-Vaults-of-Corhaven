@@ -937,6 +937,18 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-09 — Larger title
+
+**Trigger:** Make the title logo bigger and bring it down.
+
+**Environment:** Local static server. Title screen.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 32 | [2026-12-09-32-title-logo-larger-desktop.png](./screenshots/2026-12-09-32-title-logo-larger-desktop.png) | Title | **V1.17.20.** The lockup is larger and sits lower, and the banners still clear Play |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:
