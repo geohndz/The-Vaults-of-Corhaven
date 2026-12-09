@@ -1,4 +1,4 @@
-/* Mode cards — Play overlay playlist (from card-system.html, wired to assets/modes/*.jpg) */
+/* Mode cards — Play overlay playlist. Each mode is a color wash, not a photograph. */
 
 #modeCards.playlist {
   flex: 1;
@@ -62,8 +62,10 @@
 .mode-card-art {
   position: absolute;
   inset: 0;
-  background: var(--art, none) center / cover no-repeat;
-  filter: grayscale(1) brightness(0.55) contrast(1.05);
+  background:
+    radial-gradient(ellipse 100% 58% at 50% 0%, color-mix(in srgb, var(--mode-color) 72%, #e8eef4) 0%, transparent 62%),
+    linear-gradient(180deg, color-mix(in srgb, var(--mode-color) 48%, #1a1e26) 0%, #12161c 64%, #0a0c10 100%);
+  filter: none;
   opacity: 1;
   transform: scale(1.02);
   transition: filter 400ms ease, transform 700ms var(--ease-out);
@@ -316,7 +318,7 @@
 }
 
 .mode-card:not(.is-locked):is(:hover, :focus-within, .is-open, [aria-checked="true"]) .mode-card-art {
-  filter: grayscale(1) brightness(0.72) contrast(1.05);
+  filter: brightness(1.12);
   transform: scale(1.06);
 }
 
@@ -359,7 +361,7 @@
 
 .mode-card.is-locked .mode-card-flag { filter: grayscale(1) brightness(0.55); }
 .mode-card.is-locked .mode-card-desc { opacity: 0.45; }
-.mode-card.is-locked .mode-card-art { filter: grayscale(1) brightness(0.32) contrast(1.05); }
+.mode-card.is-locked .mode-card-art { filter: brightness(0.45); }
 
 .mode-card.is-locked .mode-card-cta {
   opacity: 1;
@@ -379,7 +381,7 @@
 }
 
 /* Local setup kingdom cards. Same rod, cloth flag, and type as a mode card. */
-#seats .kingdom-card {
+.kingdom-card {
   --card-tint-opacity: 0.55;
   container-type: size;
   position: relative;
@@ -392,8 +394,8 @@
   min-width: 0;
   min-height: 0;
   margin: 0;
-  padding: 0 7% 4%;
-  overflow: hidden;
+  padding: 0;
+  overflow: visible;
   border: 1px solid var(--edge);
   background: #0a0c10;
   color: var(--parch);
@@ -402,12 +404,33 @@
   transition: border-color var(--motion) ease, box-shadow var(--motion) ease, transform 260ms var(--ease-out);
 }
 
-#seats .kingdom-card-art {
+button.kingdom-card {
+  font: inherit;
+  appearance: none;
+}
+
+button.kingdom-card:disabled {
+  opacity: 1;
+}
+
+.kingdom-card-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 7% 4%;
+  border-radius: inherit;
+}
+
+.kingdom-card-art {
   overflow: hidden;
   border-radius: inherit;
 }
 
-#seats .kingdom-card-art::before {
+.kingdom-card-art::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -416,7 +439,7 @@
   pointer-events: none;
 }
 
-#seats .kingdom-card-art::after {
+.kingdom-card-art::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -428,26 +451,23 @@
   transition: opacity 450ms ease;
 }
 
-#seats .kingdom-card .k-ruler {
+.kingdom-card .k-ruler {
   z-index: 3;
 }
 
-#seats .kingdom-card .mode-card-rod {
-  top: 7px;
-  left: 8px;
-  right: 8px;
+.kingdom-card .mode-card-rod {
   z-index: 6;
 }
 
-#seats .kingdom-card .mode-card-flag {
+.kingdom-card .mode-card-flag {
   width: min(40cqw, 24cqh);
   max-width: 7.5rem;
   margin-top: 8px;
   padding: 0;
-  z-index: 2;
+  z-index: 5;
 }
 
-#seats .kingdom-card-banner {
+.kingdom-card-banner {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -457,7 +477,7 @@
   pointer-events: none;
 }
 
-#seats .kingdom-card .k-icon {
+.kingdom-card .k-icon {
   position: absolute;
   z-index: 1;
   top: 28%;
@@ -471,7 +491,7 @@
   pointer-events: none;
 }
 
-#seats .kingdom-card-body {
+.kingdom-card-body {
   position: relative;
   z-index: 5;
   display: flex;
@@ -483,7 +503,7 @@
   padding-inline: 0.15rem;
 }
 
-#seats .kingdom-card-title {
+.kingdom-card-title {
   margin: 0;
   font-family: var(--font-cinder);
   font-weight: 400;
@@ -495,17 +515,17 @@
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
 }
 
-#seats .kingdom-card .mode-card-divider {
+.kingdom-card .mode-card-divider {
   width: 72%;
   margin: 0.1rem 0 0.2rem;
 }
 
-#seats .kingdom-card-control {
+.kingdom-card-control {
   width: 100%;
   background: rgba(5, 6, 8, 0.72);
 }
 
-#seats .kingdom-card .segmented {
+.kingdom-card .segmented {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
@@ -513,7 +533,7 @@
   width: 100%;
 }
 
-#seats .kingdom-card .segment {
+.kingdom-card .segment {
   box-sizing: border-box;
   min-width: 0;
   min-height: clamp(28px, 9cqh, 2.1rem);
@@ -526,50 +546,106 @@
   white-space: nowrap;
 }
 
-#seats .kingdom-card:is(:hover, :focus-within, .is-on) {
+.kingdom-card:is(:hover, :focus-within, .is-on) {
   border-color: var(--gold-bright);
   box-shadow: 0 0 30px -8px var(--glow);
   transform: translateY(-4px);
 }
 
-#seats .kingdom-card:is(:hover, :focus-within) .kingdom-card-art::after {
+.kingdom-card:is(:hover, :focus-within) .kingdom-card-art::after {
   opacity: 0.4;
 }
 
-#seats .kingdom-card.is-on .kingdom-card-art::after {
+.kingdom-card.is-on .kingdom-card-art::after {
   opacity: var(--card-tint-opacity);
 }
 
-#seats .kingdom-card:is(:hover, :focus-within) .k-castle {
-  filter: grayscale(1) contrast(1.12) brightness(0.88);
+.kingdom-card:is(:hover, :focus-within) .k-castle {
+  filter: brightness(1.08);
 }
 
-#seats .kingdom-card.is-on .k-castle {
-  filter: grayscale(1) contrast(1.16) brightness(0.96);
+.kingdom-card.is-on .k-castle {
+  filter: brightness(1.14);
 }
 
-#seats .kingdom-card:is(:hover, :focus-within) .k-ruler {
+.kingdom-card:is(:hover, :focus-within) .k-ruler {
   transform: translateX(-50%) scale(1.06);
 }
 
-#seats .kingdom-card:is(:hover, :focus-within, .is-on) .mode-card-rod .notch {
+.kingdom-card:is(:hover, :focus-within, .is-on) .mode-card-rod .notch {
   transform: rotate(45deg) scale(1.15);
   box-shadow: 0 0 14px rgba(230, 237, 244, 0.7);
 }
 
-#seats .kingdom-card:is(:hover, :focus-within, .is-on) .mode-card-divider::after {
+.kingdom-card:is(:hover, :focus-within, .is-on) .mode-card-divider::after {
   background: var(--gold-bright);
   border-color: var(--gold-bright);
 }
 
-#seats .kingdom-card:active {
+.kingdom-card:active {
   transform: translateY(-1px);
 }
 
-.mode-card.mode-crucible { --mode-color: var(--crucible); --mode-banner: url("banners/general-1.svg"); --art: url("modes/normal.jpg"); }
-.mode-card.mode-gauntlet { --mode-color: var(--gauntlet); --mode-banner: url("banners/general-2.svg"); --art: url("modes/gauntlet.jpg"); }
-.mode-card.mode-classic { --mode-color: var(--classic); --mode-banner: url("banners/general-3.svg"); --art: url("modes/classic.jpg"); }
-.mode-card.mode-upcoming { --mode-color: var(--leather-2); --mode-banner: url("banners/general-1.svg"); --art: url("modes/conquest.jpg"); }
+.kingdom-card-who {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(11px, 3.4cqw, 15px);
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f2f5f8;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+.kingdom-card-who:empty { display: none; }
+
+.kingdom-card .ktags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kingdom-card .ktags:empty { display: none; }
+
+.kingdom-card .ktags .tag {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #f2f5f8;
+}
+
+.kingdom-card.is-taken:not(.is-on) {
+  cursor: default;
+}
+
+.kingdom-card.is-taken:not(.is-on):is(:hover, :focus-within, :active) {
+  border-color: var(--edge);
+  box-shadow: none;
+  transform: none;
+}
+
+.kingdom-card.is-taken:not(.is-on) .k-castle {
+  filter: brightness(0.5);
+}
+
+.kingdom-card.is-taken:not(.is-on) .mode-card-flag {
+  filter: grayscale(1) brightness(0.55);
+}
+
+.kingdom-card.is-taken:not(.is-on) .kingdom-card-title {
+  color: var(--parch-dim);
+}
+
+.mode-card.mode-crucible { --mode-color: var(--crucible); --mode-banner: url("banners/general-1.svg"); }
+.mode-card.mode-gauntlet { --mode-color: var(--gauntlet); --mode-banner: url("banners/general-2.svg"); }
+.mode-card.mode-classic { --mode-color: var(--classic); --mode-banner: url("banners/general-3.svg"); }
+.mode-card.mode-upcoming { --mode-color: var(--leather-2); --mode-banner: url("banners/general-1.svg"); }
 
 @media (max-width: 640px) {
   #modeCards.playlist {
@@ -604,7 +680,7 @@
     transition-delay: 0ms !important;
   }
 
-  #seats .kingdom-card:is(:hover, :focus-within) .k-ruler {
+  .kingdom-card:is(:hover, :focus-within) .k-ruler {
     transform: translateX(-50%);
   }
 }

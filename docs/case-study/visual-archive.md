@@ -734,6 +734,40 @@ What made play harder: the pieces look alike, world events and banners move too 
 |---|------|-------------------|--------|
 | 01 | [2026-12-09-01-kingdom-setup-mobile.png](./screenshots/2026-12-09-01-kingdom-setup-mobile.png) | Local kingdom setup | **V1.17.3.** Rod, kingdom banner, Cinder name, equal Human / Computer. No kingdom tag |
 
+## Session: 2026-12-09 — Rod outside, same card in the room
+
+**Trigger:** The steel rod sat inside the kingdom card. It should hang past the edge, as on the mode cards. The online kingdom pick should use this card.
+
+**Environment:** Local static server. The room lobby has no socket here, so the lobby shot is the same card laid into Choose a kingdom with a claimant, Host, and You.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 02 | [2026-12-09-02-kingdom-rod-mobile.png](./screenshots/2026-12-09-02-kingdom-rod-mobile.png) | Local kingdom setup | **V1.17.4.** The rod and its diamonds sit outside the card. The portrait stays inside |
+| 03 | [2026-12-09-03-lobby-kingdoms-mobile.png](./screenshots/2026-12-09-03-lobby-kingdoms-mobile.png) | Choose a kingdom | Same card in the room. Name under the kingdom. Host and You on yours. A taken kingdom stays gray |
+
+## Session: 2026-12-09 — Local kingdom pick, mode banner
+
+**Trigger:** On local kingdom setup the Online / Local / Join tabs stayed up. That spot should be the mode banner, as in a room.
+
+**Environment:** Local static server, narrow viewport.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 04 | [2026-12-09-04-local-mode-banner-mobile.png](./screenshots/2026-12-09-04-local-mode-banner-mobile.png) | Local kingdom setup | **V1.17.5.** The mode banner hangs in the top middle. The tabs return on Back to modes |
+
+---
+
+## Session: 2026-12-09 — Color washes and the kings
+
+**Trigger:** Photographic backgrounds came out. Each kingdom's drawn king replaced the placeholder portrait.
+
+**Environment:** Local static server. Desktop card and the in-match banner.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 05 | [2026-12-09-05-kingdom-king-thornwald-desktop.png](./screenshots/2026-12-09-05-kingdom-king-thornwald-desktop.png) | Kingdom card | **V1.17.6.** Gray wash behind the banner. King Edrin stands under it, face clear of the cloth |
+| 06 | [2026-12-09-06-player-banner-king-desktop.png](./screenshots/2026-12-09-06-player-banner-king-desktop.png) | Your banner | The same king, full figure, inside the kingdom banner |
+
 ---
 
 ## How new entries get added

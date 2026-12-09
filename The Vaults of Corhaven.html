@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
 <link href="assets/type.css?v=1.17" rel="stylesheet">
 <link href="assets/button-system.css?v=5" rel="stylesheet">
-<link href="assets/card-system.css?v=18" rel="stylesheet">
+<link href="assets/card-system.css?v=21" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -57,7 +57,7 @@ html[data-contrast="high"],html[data-contrast="high"][data-theme]{--parch:#FFFFF
 html[data-contrast="high"] body{background:#000}
 html[data-contrast="high"] :is(.btn,.tab,.segment,.field,.toggle){border-width:2px}
 html[data-contrast="high"] :focus-visible{outline:3px solid #fff;outline-offset:3px}
-html[data-contrast="high"] #play .menubg,html[data-contrast="high"] #online .menubg{filter:none;transform:none;opacity:0}
+html[data-contrast="high"] .titlebackdrop,html[data-contrast="high"] #gate .gatebackdrop,html[data-contrast="high"] .menu-page .menubackdrop{background:#000}
 html[data-contrast="high"] #play .menuveil,html[data-contrast="high"] #online .menuveil{background:#000}
 *,*::before,*::after{box-sizing:inherit}
 html{height:100%;height:100dvh;scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -138,7 +138,7 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 .roster .av{display:block;position:relative;width:50px;height:100%;overflow:hidden;clip-path:none;background:none;transition:width .48s cubic-bezier(.22,1,.36,1)}
 .roster .av::before{content:none}
 .roster li.cur .av{width:58px}
-.roster .seat-king{position:absolute;left:50%;top:14px;height:128px;width:auto;max-width:none;transform:translateX(-50%);filter:grayscale(1);pointer-events:none;transition:filter .48s ease,top .48s cubic-bezier(.22,1,.36,1),height .48s cubic-bezier(.22,1,.36,1)}
+.roster .seat-king{position:absolute;left:50%;top:8px;height:118px;width:auto;max-width:none;transform:translateX(-50%);object-fit:contain;object-position:center top;filter:grayscale(1);pointer-events:none;transition:filter .48s ease,top .48s cubic-bezier(.22,1,.36,1),height .48s cubic-bezier(.22,1,.36,1)}
 .roster li.cur .seat-king{top:4px;height:150px;filter:none}
 .roster .who{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;min-width:0;align-self:center}
 .roster .seat-mark{position:absolute;z-index:0;left:-37px;top:42%;height:calc(var(--seat-h) * 1.35);width:auto;max-width:none;transform:translateY(-50%);opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 8%,rgba(0,0,0,.55) 46%,transparent 100%);mask-image:linear-gradient(90deg,#000 8%,rgba(0,0,0,.55) 46%,transparent 100%);transition:opacity .48s ease}
@@ -360,6 +360,10 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 #play .playsub{margin:0 0 clamp(22px,3.2vh,40px);font-family:var(--font-cinder);font-weight:400;font-size:clamp(24px,2.15vw,36px);line-height:1;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
 #play .playsub[hidden]{display:none !important}
 .playtabs{justify-content:center;margin-top:6px;padding-bottom:14px}
+#play.local.local-setup .playtabs{display:none}
+#play.local.local-setup #localModeHang:not([hidden]){display:block;position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;z-index:4;width:96px;margin:0;transform:translateX(-50%);pointer-events:none}
+#play.local.local-setup #localModeHang .mc-banner{margin-top:0}
+#play.local.local-setup #playLead.is-mode{margin-top:clamp(128px,15vh,156px)}
 #play .playmain,#about .playmain{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;min-height:0;padding:clamp(16px,2.4vh,28px) 0 8px}
 #play.join .openrooms{align-self:center;width:min(720px,100%)}
 #play.join .openlist{max-height:none}
@@ -370,14 +374,14 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 #play.local.local-setup .localseats>h2{display:none}
 #play .openrooms h2{font-size:clamp(22px,1.6vw,30px)}
 .modecards{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:clamp(22px,1.8vw,32px);width:100%;max-width:720px;perspective:1800px}
-#play.local.local-setup #seats{max-width:960px;gap:clamp(26px,2vw,40px)}
+#play.local.local-setup #seats{max-width:960px;gap:clamp(26px,2vw,40px);padding-top:10px}
 #modeCards.playlist{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-content:stretch;gap:clamp(28px,3.2vw,56px);width:100%;height:100%;min-height:0;margin:0;perspective:none}
 .modecard{--mc:#DC742A;--mc-shadow:0 4px 18px rgba(0,0,0,.24),0 16px 42px rgba(0,0,0,.26),0 32px 80px rgba(0,0,0,.18);--mc-shadow-hover:0 4px 18px rgba(0,0,0,.24),0 16px 42px rgba(0,0,0,.26),0 32px 80px rgba(0,0,0,.18),0 0 52px 14px color-mix(in srgb,var(--mc) 26%,transparent);position:relative;min-width:0;min-height:0}
 .mc-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,.8,.24,1);will-change:transform}
 .modecard.flipped .mc-inner{transform:rotateY(180deg)}
 .modecard.flipped .mc-front{pointer-events:none}
 .modecard:not(.flipped) .mc-back{pointer-events:none}
-.mc-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;margin:0;padding:0 clamp(12px,1vw,20px) clamp(16px,2.4vh,26px);border:0;border-radius:3px;background:linear-gradient(180deg,rgba(8,10,14,.15) 0%,rgba(8,10,14,.38) 30%,rgba(5,6,9,.74) 56%,rgba(5,6,9,.9) 100%),var(--art,none) center/cover no-repeat,#0a0c10;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),var(--mc-shadow);transition:box-shadow .22s ease;color:var(--parch);text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.9);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d}
+.mc-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;margin:0;padding:0 clamp(12px,1vw,20px) clamp(16px,2.4vh,26px);border:0;border-radius:3px;background:linear-gradient(180deg,#2a313a 0%,#161b22 42%,#0a0c10 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),var(--mc-shadow);transition:box-shadow .22s ease;color:var(--parch);text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.9);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d}
 .inkdefs{position:absolute;width:0;height:0;overflow:hidden}
 .mc-ink{position:absolute;inset:-1.75px;z-index:2;box-sizing:border-box;pointer-events:none;border:1.75px solid rgba(236,240,246,.42);border-radius:4px;filter:url(#ink-card);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .mc-ink-front{transform:rotateY(0deg)}
@@ -410,8 +414,8 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 .mc-desc{margin:0;font-family:var(--font-serif,var(--font-sans));font-style:italic;font-size:clamp(12px,.78vw,14px);line-height:1.42;color:var(--parch-dim);max-width:32ch}
 .mc-soon,.mc-begin-label{margin-top:auto;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--parch-dim)}
 .mc-begin-label{font-family:var(--font-cinder);font-size:clamp(18px,1.3vw,24px);letter-spacing:.08em;color:#F2F5F8}
-.mc-back{background:linear-gradient(180deg,rgba(5,6,9,.72) 0%,rgba(5,6,9,.88) 38%,rgba(5,6,9,.94) 100%),var(--art,none) center/cover no-repeat,#0a0c10}
-.modecard.soon .mc-face{background:linear-gradient(180deg,rgba(8,10,14,.62) 0%,rgba(5,6,9,.9) 58%,rgba(5,6,9,.96) 100%),var(--art,none) center/cover no-repeat,#0a0c10}
+.mc-back{background:linear-gradient(180deg,#12161c 0%,#0c0e12 100%)}
+.modecard.soon .mc-face{background:linear-gradient(180deg,#1a1e24 0%,#0a0c10 100%)}
 /* Cover paints a pixel short of the bottom edge. Stretch the fill past it; overflow clips the extra. */
 .mc-face{background-size:100% calc(100% + 2px),cover,auto;background-position:center top,center,center;background-repeat:no-repeat}
 .modecard.soon .mc-banner,.modecard.soon .mc-num{filter:grayscale(1) brightness(.6)}
@@ -446,10 +450,10 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 #play:not(.local-setup) .localcount,#play:not(.local-setup) #btnPlayStart,#play:not(.local-setup) #btnXRSetup{display:none}
 .kseat .mc-face{background:none;transform-style:flat}
 .kseat .mc-face::before{content:"";position:absolute;inset:0;z-index:4;height:auto;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,transparent 68%,rgba(5,6,9,.5) 82%,rgba(5,6,9,.9) 94%,#050609 100%);filter:none}
-.k-castle{position:absolute;inset:0;z-index:0;border-radius:inherit;background:var(--castle) center 42%/cover no-repeat;filter:grayscale(1) contrast(1.08) brightness(.72);transition:filter .28s ease;pointer-events:none}
-.k-ruler{position:absolute;left:50%;top:20%;z-index:3;width:132%;height:118%;transform:translateX(-50%);transform-origin:center top;object-fit:cover;object-position:center top;pointer-events:none;transition:transform .32s cubic-bezier(.4,0,.2,1)}
+.k-castle{position:absolute;inset:0;z-index:0;border-radius:inherit;background:radial-gradient(ellipse 78% 46% at 50% 16%,#5c6774 0%,transparent 68%),linear-gradient(180deg,#323a44 0%,#1a1f26 54%,#0c0e12 100%);filter:none;transition:filter .28s ease;pointer-events:none}
+.k-ruler{position:absolute;left:50%;top:auto;bottom:0;z-index:3;width:auto;height:52%;max-width:78%;transform:translateX(-50%);transform-origin:center bottom;object-fit:contain;object-position:center bottom;pointer-events:none;transition:transform .32s cubic-bezier(.4,0,.2,1)}
 .kseat:is(:hover,:focus-within) .k-ruler{transform:translateX(-50%) scale(1.08);transition:transform .48s cubic-bezier(.22,1,.36,1)}
-.kseat .k-banner,.banner .k-banner{position:absolute;top:0;left:50%;z-index:2;display:flex;align-items:flex-start;justify-content:center;width:auto;height:clamp(112px,34%,300px);max-width:54%;aspect-ratio:63 / 103;margin:0;padding:7% 0 0;transform:translateX(-50%);pointer-events:none;text-align:center}
+.kseat .k-banner,.banner .k-banner{position:absolute;top:0;left:50%;z-index:5;display:flex;align-items:flex-start;justify-content:center;width:auto;height:clamp(112px,34%,300px);max-width:54%;aspect-ratio:63 / 103;margin:0;padding:7% 0 0;transform:translateX(-50%);pointer-events:none;text-align:center}
 .k-icon{position:relative;z-index:2;display:block;flex:none;width:auto;height:54%;max-width:88%;margin:5px 0 0;object-fit:contain;object-position:center center;transform-origin:center center;transition:transform .32s cubic-bezier(.4,0,.2,1)}
 .kseat:is(:hover,:focus-within) .k-icon,.banner:not(.claimed):is(:hover,:focus-visible) .k-icon{transform:scale(1.08);transition:transform .48s cubic-bezier(.22,1,.36,1)}
 .kseat .mc-face::after{content:"";position:absolute;inset:0 0 -2px;z-index:1;border-radius:inherit;pointer-events:none;opacity:0;mix-blend-mode:color;transition:opacity .22s ease;background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 48%,#fff) 0%,var(--mc) 42%,color-mix(in srgb,var(--mc) 82%,#120604) 100%)}
@@ -458,7 +462,7 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 .kseat:is(:hover,:focus-within) .mc-face{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),var(--mc-shadow-hover)}
 .kseat:is(:hover,:focus-within) .mc-face::after{opacity:.62}
 .kseat.is-on .mc-face::after{opacity:1}
-.kseat.is-on .k-castle{filter:grayscale(1) contrast(1.16) brightness(.96)}
+.kseat.is-on .k-castle{filter:brightness(1.14)}
 .kseat:is(:hover,:focus-within) .mc-ink,.kseat.is-on .mc-ink{border-color:color-mix(in srgb,var(--mc) 72%,#F2F5F8)}
 .kseat>.mc-ink{z-index:6}
 .kseat .toggle{position:relative;z-index:5;align-self:center;margin-top:10px;border:1.5px solid rgba(236,240,246,.42);border-radius:4px;background:rgba(5,6,9,.45)}
@@ -491,9 +495,7 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 #play .playfoot-go{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:0}
 #btnPlayConfirm{display:none !important}
 #play .playfoot-go .playstatus,#play .playfoot-go .err{margin:0;text-align:right}
-.menu-page .menubackdrop{position:absolute;inset:0;z-index:0;overflow:hidden}
-.menu-page .menubg{width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(1.04) contrast(1.03)}
-#play .menubg,#online .menubg{filter:blur(36px) saturate(1.2) contrast(1.05);transform:scale(1.14)}
+.menu-page .menubackdrop{position:absolute;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse 90% 55% at 50% 0%,#3e4854 0%,transparent 68%),linear-gradient(180deg,#2c333c 0%,#10141a 100%)}
 .menu-page .menuveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,10,.5) 0%,rgba(4,6,10,.18) 36%,rgba(4,6,10,.42) 62%,rgba(2,3,6,.78) 100%),radial-gradient(ellipse 92% 70% at 50% 40%,transparent 8%,rgba(3,4,8,.5) 100%)}
 #play .menuveil,#online .menuveil{background:linear-gradient(180deg,rgba(44,51,60,.78) 0%,rgba(62,72,84,.46) 38%,rgba(20,24,30,.82) 100%)}
 .menu-page .sheet{position:relative;z-index:1;width:100%;height:100%;max-height:none;padding:0;overflow:hidden;border:0;border-radius:0;box-shadow:none;background:transparent}
@@ -536,7 +538,7 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .lobbyhead{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:clamp(164px,17.5vh,188px);text-align:center}
 .sheet .lobbyprompt{margin:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-cinder);font-weight:400;font-size:clamp(34px,3.4vw,58px);line-height:1;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
 .lobbymain{flex:1;display:flex;align-items:stretch;justify-content:center;width:100%;min-width:0;min-height:0;padding:clamp(4px,1vh,12px) 0}
-.lobbymain .kingdoms{width:min(1180px,100%);height:100%;margin:0;align-items:stretch;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:clamp(14px,1.6vw,28px)}
+.lobbymain .kingdoms{width:min(1180px,100%);height:100%;margin:0;align-items:stretch;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:clamp(28px,2.6vw,44px);padding-top:10px}
 .lobby .banner{height:100%;aspect-ratio:auto;min-height:0}
 .lobby .banner .mc-name{font-size:clamp(22px,12cqw,48px)}
 .lobby .banner .pname{font-size:clamp(13px,4.4cqw,18px);letter-spacing:.14em;color:#F2F5F8}
@@ -566,7 +568,7 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .lobbystatus{margin:0;color:var(--parch-dim);font-size:15px;line-height:1.4}
 .lobbystatus:empty{display:none}
 .banner{position:relative;isolation:isolate;container-type:inline-size;display:block;width:100%;aspect-ratio:3 / 4.15;padding:0;border:0;border-radius:3px;background:none;color:inherit}
-.kb-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;margin:0;padding:0 clamp(8px,1vw,16px) clamp(12px,2vh,22px);border-radius:inherit;overflow:hidden;color:var(--parch);text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.9);background:linear-gradient(180deg,rgba(8,10,14,.15) 0%,rgba(8,10,14,.38) 30%,rgba(5,6,9,.74) 56%,rgba(5,6,9,.9) 100%),url("assets/title-background.jpg") var(--art-pos,center)/cover no-repeat,#0a0c10;background-size:100% calc(100% + 2px),cover,auto;background-position:center top,var(--art-pos,center),center;background-repeat:no-repeat;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 18px rgba(0,0,0,.24),0 16px 42px rgba(0,0,0,.26),0 32px 80px rgba(0,0,0,.18);transition:box-shadow .22s ease}
+.kb-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;margin:0;padding:0 clamp(8px,1vw,16px) clamp(12px,2vh,22px);border-radius:inherit;overflow:hidden;color:var(--parch);text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.9);background:linear-gradient(180deg,#2a313a 0%,#161b22 48%,#0a0c10 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 18px rgba(0,0,0,.24),0 16px 42px rgba(0,0,0,.26),0 32px 80px rgba(0,0,0,.18);transition:box-shadow .22s ease}
 .kb-face::after{content:"";position:absolute;inset:0 0 -2px;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;mix-blend-mode:color;transition:opacity .22s ease;background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 48%,#fff) 0%,var(--mc) 42%,color-mix(in srgb,var(--mc) 82%,#120604) 100%)}
 .kb-face>*{position:relative;z-index:1}
 .banner .mc-banner{width:auto;max-width:54%;height:clamp(112px,34%,300px)}
@@ -581,16 +583,16 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .banner .kb-face{background:none}
 .banner .kb-face::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,transparent 68%,rgba(5,6,9,.5) 82%,rgba(5,6,9,.9) 94%,#050609 100%)}
 .banner .kb-face>.k-castle{position:absolute;inset:0;z-index:0}
-.banner .kb-face>.k-banner{position:absolute;z-index:2}
-.banner .kb-face>.k-ruler{position:absolute;left:50%;top:20%;z-index:3;width:132%;height:118%;transform:translateX(-50%);transform-origin:center top;object-fit:cover;object-position:center top}
+.banner .kb-face>.k-banner{position:absolute;z-index:5}
+.banner .kb-face>.k-ruler{position:absolute;left:50%;top:auto;bottom:0;z-index:3;width:auto;height:52%;max-width:78%;transform:translateX(-50%);transform-origin:center bottom;object-fit:contain;object-position:center bottom}
 .banner:not(.claimed):is(:hover,:focus-visible) .kb-face>.k-ruler{transform:translateX(-50%) scale(1.08);transition:transform .48s cubic-bezier(.22,1,.36,1)}
 .banner .kb-face>.mc-head{z-index:5;flex:none;margin-top:auto}
 .banner .kb-face::after{z-index:1}
 .banner>.mc-ink{z-index:6}
 .banner:not(.claimed):is(:hover,:focus-visible) .kb-face::after{opacity:.62}
 .banner.is-on .kb-face::after{opacity:1}
-.banner.is-on .k-castle{filter:grayscale(1) contrast(1.16) brightness(.96)}
-.banner.claimed .k-castle{filter:grayscale(1) contrast(1.02) brightness(.42)}
+.banner.is-on .k-castle{filter:brightness(1.14)}
+.banner.claimed .k-castle{filter:brightness(.5)}
 .banner.claimed:is(:hover,:focus-within) .k-ruler{transform:translateX(-50%)}
 .banner.claimed:is(:hover,:focus-within) .k-icon{transform:none}
 .banner:is(:hover,:focus-visible,.claimed) .mc-ink{border-color:color-mix(in srgb,var(--mc) 72%,#F2F5F8)}
@@ -651,9 +653,8 @@ body.at-lesson #toast,body.at-lesson #hintDock,body.at-lesson #bottomBar{visibil
 body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
 .titlepage{position:fixed;inset:0;z-index:15;display:none;overflow:hidden;background:#050608;color:var(--parch)}
 .titlepage.open{display:block}
-.titlebackdrop{position:absolute;inset:0;z-index:0;overflow:hidden}
+.titlebackdrop{position:absolute;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse 72% 46% at 50% 22%,#4a5666 0%,transparent 64%),radial-gradient(ellipse 120% 70% at 50% 108%,#1c1610 0%,transparent 52%),linear-gradient(180deg,#24303c 0%,#141a22 48%,#07080b 100%)}
 .titlefx{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;display:block}
-.titlebg{width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(1.05) contrast(1.04)}
 .titleveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,10,.42) 0%,rgba(4,6,10,.12) 32%,rgba(4,6,10,.38) 58%,rgba(2,3,6,.82) 100%),radial-gradient(ellipse 95% 75% at 50% 38%,transparent 10%,rgba(3,4,8,.55) 100%)}
 .titlemain{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:100%;min-height:100dvh;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 20px calc(env(safe-area-inset-bottom,0px) + 22px)}
 .titlelogo{position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,0);width:auto;height:min(42vh,500px);max-width:92vw;pointer-events:none;user-select:none;filter:drop-shadow(0 10px 40px rgba(0,0,0,.72));transition:opacity .55s ease,transform .55s ease}
@@ -688,7 +689,8 @@ body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
 .aboutart{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;padding:clamp(8px,1.2vh,20px) 0}
 .aboutart-frame{position:relative;width:100%;max-height:100%;aspect-ratio:3/4;max-width:min(100%,420px);padding:clamp(10px,1.4vw,18px);background:linear-gradient(165deg,rgba(243,234,214,.14),rgba(120,108,88,.08) 42%,rgba(8,10,14,.55)),linear-gradient(180deg,rgba(52,46,38,.85),rgba(18,16,14,.92));border:1px solid rgba(212,175,95,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 42px rgba(0,0,0,.45)}
 .aboutart-frame::before{content:"";position:absolute;inset:8px;border:1px solid rgba(212,175,95,.22);pointer-events:none}
-.aboutart img{width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:saturate(.92) contrast(1.02)}
+.aboutart img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:none}
+.aboutart img[hidden]{display:none}
 #about #aboutFoot{display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:16px;padding:4px 0 0}
 @media (max-width:1080px){
   #about .aboutmain{grid-template-columns:minmax(136px,188px) minmax(0,1fr)}
@@ -705,8 +707,7 @@ body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
 }
 #gate{position:fixed;inset:0;z-index:18;display:none;flex-direction:column;overflow:hidden;background:#050608;padding:0}
 #gate.open{display:flex}
-#gate .gatebackdrop{position:absolute;inset:0;z-index:0;overflow:hidden}
-#gate .gatebg{width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(1.05) contrast(1.04)}
+#gate .gatebackdrop{position:absolute;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse 72% 46% at 50% 22%,#4a5666 0%,transparent 64%),radial-gradient(ellipse 120% 70% at 50% 108%,#1c1610 0%,transparent 52%),linear-gradient(180deg,#24303c 0%,#141a22 48%,#07080b 100%)}
 #gate .gateveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,10,.42) 0%,rgba(4,6,10,.12) 32%,rgba(4,6,10,.38) 58%,rgba(2,3,6,.82) 100%),radial-gradient(ellipse 95% 75% at 50% 38%,transparent 10%,rgba(3,4,8,.55) 100%)}
 #gate .gatemain{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 28px)}
 #gate .gatelogo{width:auto;height:min(42vh,440px);max-width:86vw;pointer-events:none;user-select:none;filter:drop-shadow(0 10px 40px rgba(0,0,0,.72))}
@@ -755,9 +756,11 @@ body.at-lesson #hintDock{z-index:21}
   #play .playmodes>h2{height:auto;font-size:24px}
   #play #playLead{height:auto;margin:22px 0 18px;font-size:30px}
   #play #playLead.is-mode{margin-bottom:6px;font-size:60px}
+  #play.local.local-setup #localModeHang:not([hidden]){width:64px}
+  #play.local.local-setup #playLead.is-mode{margin-top:108px;font-size:48px}
   #play .playsub{margin-bottom:18px;font-size:30px}
   #play .playmodes,#play.local.local-setup .localseats{gap:12px}
-  #play.local.local-setup #seats{gap:12px;max-width:none}
+  #play.local.local-setup #seats{gap:28px;max-width:none;padding-top:10px}
   #play #playFoot{flex-wrap:wrap;gap:12px 16px;padding:8px 0 0}
   #play.local-setup #playFoot{gap:10px 14px}
   #play .roomsearch :is(.primary,.secondary){padding:10px 16px;font-size:18px}
@@ -772,7 +775,7 @@ body.at-lesson #hintDock{z-index:21}
   #play .mc-back .roommeta,#play .mc-back .err{font-size:13px}
   .mc-back .mc-actions{gap:10px}
   #play.local.local-setup .localseats{gap:10px}
-  #play.local.local-setup #seats{gap:12px}
+  #play.local.local-setup #seats{gap:28px;padding-top:10px}
   #play.local.local-setup #seats .kseat{container-type:inline-size}
   #play.local.local-setup #seats .kseat .mc-name{font-size:clamp(16px,12cqw,28px)}
   .kseat .k-banner{height:26%}
@@ -797,7 +800,7 @@ body.at-lesson #hintDock{z-index:21}
   .lobbyhead{margin-top:104px;gap:4px}
   .sheet .lobbyprompt{font-size:24px}
   .lobbymain{flex:1;min-height:0;padding:4px 0}
-  .lobbymain .kingdoms{height:100%;min-height:0;align-self:stretch;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px}
+  .lobbymain .kingdoms{height:100%;min-height:0;align-self:stretch;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:28px;padding-top:10px}
   .lobby .banner{min-height:0}
   .lobby .banner .mc-name{font-size:clamp(16px,11cqw,28px)}
   .lobby .banner .pname{font-size:11px}
@@ -886,7 +889,6 @@ body.at-lesson #hintDock{z-index:21}
 
 <div id="gate" aria-hidden="true">
   <div class="gatebackdrop" aria-hidden="true">
-    <img class="gatebg" src="assets/title-background.png" alt="" width="5460" height="3072" decoding="async">
     <div class="gateveil"></div>
   </div>
   <div class="gatemain">
@@ -897,7 +899,7 @@ body.at-lesson #hintDock{z-index:21}
 </div>
 
 <div class="hud" id="meCard" hidden>
-  <span class="avslot" id="meSlot"><span class="av" id="meAv"><svg class="me-banner" viewBox="0 0 94 153" aria-hidden="true"><defs><clipPath id="meBannerClip" clipPathUnits="userSpaceOnUse"><path id="meBannerPath"/></clipPath></defs><g clip-path="url(#meBannerClip)"><path id="meBannerCloth"/><image id="meMark" class="me-mark" opacity="0.8" preserveAspectRatio="xMidYMid meet"/><image id="meKingShade" class="me-king-shade" preserveAspectRatio="none"/><image id="meKing" class="me-king" preserveAspectRatio="none"/></g></svg></span></span>
+  <span class="avslot" id="meSlot"><span class="av" id="meAv"><svg class="me-banner" viewBox="0 0 94 153" aria-hidden="true"><defs><clipPath id="meBannerClip" clipPathUnits="userSpaceOnUse"><path id="meBannerPath"/></clipPath></defs><g clip-path="url(#meBannerClip)"><path id="meBannerCloth"/><image id="meKingShade" class="me-king-shade" preserveAspectRatio="xMidYMax meet"/><image id="meKing" class="me-king" preserveAspectRatio="xMidYMax meet"/><image id="meMark" class="me-mark" opacity="0.8" preserveAspectRatio="xMidYMid meet"/></g></svg></span></span>
   <span id="turnName"></span>
   <span id="meKingdom"></span>
   <span class="coins" id="meCoins"></span>
@@ -955,7 +957,6 @@ body.at-lesson #hintDock{z-index:21}
 
 <div class="titlepage open" id="title">
   <div class="titlebackdrop" aria-hidden="true">
-    <img class="titlebg" src="assets/title-background.png" alt="" width="5460" height="3072" decoding="async" fetchpriority="high">
     <div class="titleveil"></div>
   </div>
   <canvas id="titleFx" class="titlefx" aria-hidden="true"></canvas>
@@ -991,7 +992,6 @@ body.at-lesson #hintDock{z-index:21}
 
 <div class="modal menu-page" id="play" role="dialog" aria-modal="true" aria-labelledby="playLead">
   <div class="menubackdrop" aria-hidden="true">
-    <img class="menubg" src="assets/enhance_upscale_image_03.png" alt="" decoding="async" fetchpriority="high">
     <div class="menuveil"></div>
   </div>
   <div class="sheet">
@@ -1002,6 +1002,7 @@ body.at-lesson #hintDock{z-index:21}
           <button class="tab" type="button" id="btnPlayLocal" role="tab" aria-selected="false" aria-pressed="false" aria-controls="modeCards"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Local game</span><span class="notch" aria-hidden="true"></span></button>
           <button class="tab" type="button" id="btnPlayJoin" role="tab" aria-selected="false" aria-pressed="false" aria-controls="openRooms"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Join room</span><span class="notch" aria-hidden="true"></span></button>
         </div>
+        <div class="modehang" id="localModeHang" hidden></div>
         <p class="playlead" id="playLead">Choose a game mode</p>
         <p class="playsub" id="playSub" hidden>Set each kingdom</p>
       </header>
@@ -1048,7 +1049,6 @@ body.at-lesson #hintDock{z-index:21}
 
 <div class="modal menu-page" id="profile" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
   <div class="menubackdrop" aria-hidden="true">
-    <img class="menubg" src="assets/enhance_upscale_image_03.png" alt="" decoding="async">
     <div class="menuveil"></div>
   </div>
   <div class="sheet">
@@ -1073,7 +1073,6 @@ body.at-lesson #hintDock{z-index:21}
 
 <div class="modal menu-page room" id="online" role="dialog" aria-modal="true" aria-label="Your room">
   <div class="menubackdrop" aria-hidden="true">
-    <img class="menubg" src="assets/enhance_upscale_image_03.png" alt="" decoding="async">
     <div class="menuveil"></div>
   </div>
   <div class="sheet">
@@ -1159,7 +1158,6 @@ body.at-lesson #hintDock{z-index:21}
 
 <div class="modal menu-page" id="about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
   <div class="menubackdrop" aria-hidden="true">
-    <img class="menubg" src="assets/enhance_upscale_image_03.png" alt="" decoding="async">
     <div class="menuveil"></div>
   </div>
   <div class="sheet">
@@ -1421,7 +1419,7 @@ body.at-lesson #hintDock{z-index:21}
         </div>
         <figure class="aboutart">
           <div class="aboutart-frame">
-            <img id="aboutArt" src="assets/title-background.jpg" alt="" width="640" height="853" decoding="async">
+            <img id="aboutArt" alt="" hidden decoding="async">
           </div>
         </figure>
       </div>
@@ -1473,7 +1471,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.3';
+const GAME_VERSION='1.17.6';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -4222,18 +4220,11 @@ function renderModeList(boxId,onPick){
 function modeLabelOfRoom(room){if(!room)return MODES.labelOf(selectedModeId);return room.modeLabel||MODES.labelOf(MODES.inferMode(room));}
 const KINGDOM_CLOTH=['#D43F3C','#7B9953','#DD9E40','#508FC7'];
 const KINGDOM_BANNER=['emberhold','thornwald','solmere','tidereach'];
-const KINGDOM_ART=['center 16%','center 40%','center 64%','center 84%'];
-const KINGDOM_CASTLE=[
-  'assets/Kingdoms/Emberhold/Red-Bannered Castle at Sunset.png',
-  'assets/Kingdoms/Thornwald/Sunset Castle Above Misty Waterfalls.png',
-  'assets/Kingdoms/Solmere/Solmere Palace Above the Falls.png',
-  'assets/Kingdoms/Tidereach/Tidereach Castle Above the Waves.png'
-];
 const KINGDOM_RULER=[
-  'assets/Kingdoms/Emberhold/Crowned Knight with Crimson Cloak 1.png',
-  'assets/Kingdoms/Thornwald/Regal Emerald King with Longsword 1.png',
-  'assets/Kingdoms/Solmere/Golden-Crowned Knight in Ornate Armor 1.png',
-  'assets/Kingdoms/Tidereach/Blue-Crowned King with Ornate Sword 1.png'
+  'assets/Kingdoms/Emberhold/Group 12.svg',
+  'assets/Kingdoms/Thornwald/Group 13.svg',
+  'assets/Kingdoms/Solmere/Group 11.svg',
+  'assets/Kingdoms/Tidereach/Group 10.svg'
 ];
 const KINGDOM_ICON=[
   'assets/Kingdoms/icons/emberhold.svg?v=11248',
@@ -4249,8 +4240,6 @@ const KINGDOM_ICON_FACE=[
   {x:0.50,y:0.50,scale:1.35,at:0.14},
   {x:0.50,y:0.50,scale:1.40,at:0.14}
 ];
-/* Head and shoulders, zoomed out so the head sits toward the middle of the banner. Fractions of the source image; a negative y leaves cloth above the crown. */
-const ME_KING_CROP={x:0.319,y:-0.072,w:0.354,h:0.384};
 const bannerArt={};
 function paintMeBanner(h){
   const apply=art=>{
@@ -4261,20 +4250,22 @@ function paintMeBanner(h){
     cloth.setAttribute('d',art.d);
     cloth.setAttribute('fill',art.fill);
     const vb=art.viewBox.split(/[\s,]+/).map(Number);
-    const W=vb[2],H=vb[3],crop=ME_KING_CROP;
+    const W=vb[2],H=vb[3];
     const img=$('meKing');
     const src=encodeURI(KINGDOM_RULER[h]);
     img.setAttribute('href',src);
-    img.setAttribute('width',W/crop.w);
-    img.setAttribute('height',H/crop.h);
-    img.setAttribute('x',-crop.x*(W/crop.w));
-    img.setAttribute('y',-crop.y*(H/crop.h));
+    img.setAttribute('preserveAspectRatio','xMidYMax meet');
+    img.setAttribute('width',W);
+    img.setAttribute('height',H);
+    img.setAttribute('x',0);
+    img.setAttribute('y',0);
     const shade=$('meKingShade');
     shade.setAttribute('href',src);
-    shade.setAttribute('width',img.getAttribute('width'));
-    shade.setAttribute('height',img.getAttribute('height'));
-    shade.setAttribute('x',parseFloat(img.getAttribute('x'))+4.2);
-    shade.setAttribute('y',parseFloat(img.getAttribute('y'))+5.5);
+    shade.setAttribute('preserveAspectRatio','xMidYMax meet');
+    shade.setAttribute('width',W);
+    shade.setAttribute('height',H);
+    shade.setAttribute('x',2.4);
+    shade.setAttribute('y',3.2);
     const box=KINGDOM_ICON_BOX[h],face=KINGDOM_ICON_FACE[h],mark=$('meMark');
     const markW=W*face.scale,markH=markW*(box[1]/box[0]);
     mark.setAttribute('href',encodeURI(KINGDOM_ICON[h]));
@@ -4294,8 +4285,16 @@ function paintMeBanner(h){
   }).catch(()=>{});
 }
 function kingdomArtStyle(el,h){
-  el.style.setProperty('--castle',`url("${encodeURI(KINGDOM_CASTLE[h])}")`);
   el.style.setProperty('--bn',`url("assets/banners/${KINGDOM_BANNER[h]}.svg")`);
+}
+const KINGDOM_CARD_FACE='<span class="kingdom-card-stage"><span class="k-castle kingdom-card-art" aria-hidden="true"></span><img class="k-ruler" alt="" decoding="async"><span class="mode-card-flag" aria-hidden="true"><img class="kingdom-card-banner" alt="" decoding="async"><img class="k-icon" alt="" decoding="async"></span>';
+function fillKingdomCard(card,h){
+  card.style.setProperty('--mc',KINGDOM_CLOTH[h]);
+  kingdomArtStyle(card,h);
+  card.querySelector('.kingdom-card-banner').src='assets/banners/'+KINGDOM_BANNER[h]+'.svg';
+  card.querySelector('.k-icon').src=KINGDOM_ICON[h];
+  card.querySelector('.k-ruler').src=encodeURI(KINGDOM_RULER[h]);
+  card.querySelector('.kingdom-card-title').textContent=HOUSES[h].name;
 }
 function renderSetup(){
   applySelectedModeToLocal();
@@ -4307,13 +4306,8 @@ function renderSetup(){
   SEATS[setupCount].forEach(h=>{
     const card=document.createElement('article');
     card.className='kingdom-card'+(seatLit[h]?' is-on':'');
-    card.style.setProperty('--mc',KINGDOM_CLOTH[h]);
-    kingdomArtStyle(card,h);
-    card.innerHTML='<span class="k-castle kingdom-card-art" aria-hidden="true"></span><img class="k-ruler" alt="" decoding="async"><span class="mode-card-rod" aria-hidden="true"><span class="notch"></span></span><span class="mode-card-flag" aria-hidden="true"><img class="kingdom-card-banner" alt="" decoding="async"><img class="k-icon" alt="" decoding="async"></span><div class="kingdom-card-body"><h3 class="kingdom-card-title"></h3><span class="mode-card-divider" aria-hidden="true"></span><div class="segmented kingdom-card-control" role="group"></div></div>';
-    card.querySelector('.kingdom-card-banner').src='assets/banners/'+KINGDOM_BANNER[h]+'.svg';
-    card.querySelector('.k-icon').src=KINGDOM_ICON[h];
-    card.querySelector('.k-ruler').src=encodeURI(KINGDOM_RULER[h]);
-    card.querySelector('.kingdom-card-title').textContent=HOUSES[h].name;
+    card.innerHTML=KINGDOM_CARD_FACE+'<div class="kingdom-card-body"><h3 class="kingdom-card-title"></h3><span class="mode-card-divider" aria-hidden="true"></span><div class="segmented kingdom-card-control" role="group"></div></div></span><span class="mode-card-rod" aria-hidden="true"><span class="notch"></span></span>';
+    fillKingdomCard(card,h);
     card.addEventListener('click',e=>{if(e.target.closest('.kingdom-card-control'))return;seatLit[h]=!seatLit[h];renderSetup();});
     const tg=card.querySelector('.kingdom-card-control');
     tg.setAttribute('aria-label',HOUSES[h].name+' player type');
@@ -4458,6 +4452,11 @@ function syncPlayFoot(){
   }
   const sub=$('playSub');
   if(sub)sub.hidden=!setup;
+  const hang=$('localModeHang');
+  if(hang){
+    if(setup)paintModeHang(hang,selectedModeId,MODES.byId(selectedModeId).label);
+    else hang.hidden=true;
+  }
   $('btnPlayOnline').setAttribute('aria-selected',String(playMode==='online'));
   $('btnPlayLocal').setAttribute('aria-selected',String(playMode==='local'));
   $('btnPlayJoin').setAttribute('aria-selected',String(playMode==='join'));
@@ -4506,17 +4505,16 @@ document.querySelectorAll('#about [data-lore]').forEach(b=>{
   if(b.classList.contains('subtab')||(b.classList.contains('tab')&&b.dataset.lore))b.onclick=()=>showAboutItem(b.dataset.lore);
 });
 $('btnAboutBack').onclick=()=>$('about').classList.remove('open');
+const ABOUT_KING={emberhold:0,roderic:0,thornwald:1,edrin:1,solmere:2,cassian:2,tidereach:3,seiran:3};
+const ABOUT_WASH={
+  emberhold:'#D43F3C',roderic:'#D43F3C',thornwald:'#7B9953',edrin:'#7B9953',
+  solmere:'#DD9E40',cassian:'#DD9E40',tidereach:'#508FC7',seiran:'#508FC7',
+  realm:'#9AABBC',march:'#8A7A62',banished:'#6E6256',ruins:'#5C6570',events:'#7B9953',
+  shrines:'#9AABBC',blessings:'#C4A15A',tactical:'#7A1A14',curses:'#3E4854'
+};
 function aboutArtSrc(id){
-  const kingdoms=['emberhold','thornwald','solmere','tidereach'];
-  const ki=kingdoms.indexOf(id);
-  if(ki>=0)return KINGDOM_CASTLE[ki];
-  const rulers=['roderic','edrin','cassian','seiran'];
-  const ri=rulers.indexOf(id);
-  if(ri>=0)return KINGDOM_RULER[ri];
-  if(ABOUT_CARD_ART[id])return ABOUT_CARD_ART[id];
-  if(id==='march'||id==='banished'||id==='ruins')return 'assets/modes/normal.jpg';
-  if(id==='events')return 'assets/Kingdoms/Thornwald/Sunset Castle Above Misty Waterfalls.png';
-  return 'assets/title-background.jpg';
+  if(ABOUT_KING[id]!=null)return KINGDOM_RULER[ABOUT_KING[id]];
+  return ABOUT_CARD_ART[id]||'';
 }
 function showAboutSection(section){
   const item=ABOUT_SECTION_ITEMS[section]||'chronicle';
@@ -4542,10 +4540,19 @@ function showAboutItem(id){
   if(art){
     const src=aboutArtSrc(id);
     const card=!!ABOUT_CARD_ART[id];
-    art.src=encodeURI(src);
+    const wash=ABOUT_WASH[id]||'#9AABBC';
+    const frame=art.parentElement;
+    if(frame)frame.style.background=`linear-gradient(165deg, color-mix(in srgb, ${wash} 46%, #241c16) 0%, color-mix(in srgb, ${wash} 14%, #100e0c) 58%, #0c0a08 100%)`;
     art.alt='';
-    art.style.objectFit=card?'contain':'cover';
-    art.style.objectPosition=card?'center center':'center 22%';
+    if(src){
+      art.hidden=false;
+      art.src=encodeURI(src);
+      art.style.objectFit='contain';
+      art.style.objectPosition=card?'center center':'center bottom';
+    }else{
+      art.hidden=true;
+      art.removeAttribute('src');
+    }
   }
   const copy=document.querySelector('#about .aboutcopy');
   if(copy)copy.scrollTop=0;
@@ -5336,7 +5343,7 @@ function lobbyBannerSig(room){
 function bindLobbyBanner(b,H,h,room,me){
   const holder=room.seats.find(s=>s.h===h);
   const claimed=!!holder;
-  b.className='banner kseat'+(claimed?' claimed':'')+(holder&&holder.pid===NET.pid?' is-on':'');
+  b.className='kingdom-card'+(claimed?' is-taken':'')+(holder&&holder.pid===NET.pid?' is-on':'');
   b.disabled=claimed;
   b.setAttribute('aria-pressed',String(!!holder&&holder.pid===NET.pid));
   b.setAttribute('aria-label',H.name+(holder?' taken by '+holder.name:''));
@@ -5357,26 +5364,27 @@ function bindLobbyBanner(b,H,h,room,me){
 function makeLobbyBanner(H,h){
   const b=document.createElement('button');b.type='button';
   b.style.setProperty('--c',H.css);
-  b.style.setProperty('--mc',KINGDOM_CLOTH[h]);
-  kingdomArtStyle(b,h);
-  b.innerHTML=`<span class="mc-face"><span class="k-castle" aria-hidden="true"></span><span class="mc-banner k-banner" aria-hidden="true"><img class="k-icon" alt="" decoding="async"></span><img class="k-ruler" alt="" decoding="async"><span class="mc-head"><span class="mc-name"></span><span class="mc-tag pname"></span><span class="ktags"></span></span></span><span class="mc-ink" aria-hidden="true"></span>`;
-  b.querySelector('.k-icon').src=KINGDOM_ICON[h];
-  b.querySelector('.k-ruler').src=encodeURI(KINGDOM_RULER[h]);
-  b.querySelector('.mc-name').textContent=H.name;
+  b.innerHTML=KINGDOM_CARD_FACE+'<div class="kingdom-card-body"><h3 class="kingdom-card-title"></h3><span class="mode-card-divider" aria-hidden="true"></span><p class="kingdom-card-who pname"></p><span class="ktags"></span></div></span><span class="mode-card-rod" aria-hidden="true"><span class="notch"></span></span>';
+  fillKingdomCard(b,h);
   return b;
 }
-function paintLobbyMode(room){
-  const hang=$('lobbyModeHang');if(!hang||!room)return;
-  const id=MODES.inferMode(room);
+function paintModeHang(hang,id,label){
+  if(!hang||!id)return;
   const sig=id+'|'+(MODE_BANNER[id]||'');
-  const label=modeLabelOfRoom(room);
-  const name=$('lobbyModeName');if(name)name.textContent=label;
-  hang.setAttribute('aria-label',label);
+  hang.hidden=false;
+  if(label)hang.setAttribute('aria-label',label);
   if(hang.dataset.mode===sig)return;
   hang.dataset.mode=sig;
   hang.style.setProperty('--mc',MODE_TINT[id]||MODE_TINT.normal);
   hang.style.setProperty('--bn',MODE_BANNER[id]||'');
   hang.innerHTML=`<span class="mc-banner" aria-hidden="true">${modeSigilMarkup(id)}</span>`;
+}
+function paintLobbyMode(room){
+  const hang=$('lobbyModeHang');if(!hang||!room)return;
+  const id=MODES.inferMode(room);
+  const label=modeLabelOfRoom(room);
+  const name=$('lobbyModeName');if(name)name.textContent=label;
+  paintModeHang(hang,id,label);
 }
 function renderLobby(room){
   const me=room.seats.find(s=>s.pid===NET.pid);
@@ -5391,6 +5399,7 @@ function renderLobby(room){
   if(list.children.length===HOUSES.length&&renderLobby._bSig===bSig){
     HOUSES.forEach((H,h)=>bindLobbyBanner(list.children[h],H,h,room,me));
   }else{
+    if(window.CorhavenCloth)CorhavenCloth.destroyAll(list);
     list.innerHTML='';
     HOUSES.forEach((H,h)=>{
       const b=makeLobbyBanner(H,h);
@@ -5398,6 +5407,7 @@ function renderLobby(room){
       list.appendChild(b);
     });
     renderLobby._bSig=bSig;
+    if(window.CorhavenCloth)CorhavenCloth.mountModeCards(list);
   }
   if(pendingPick!=null&&me.name){
     const h=pendingPick,holder=room.seats.find(s=>s.h===h);
