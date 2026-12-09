@@ -949,6 +949,30 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-09 — Kings centered
+
+**Trigger:** The king illustration sat left of center in the turn-track diamond.
+
+**Environment:** Local static server. Classic, order roll.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 33 | [2026-12-09-33-kings-centered-desktop.png](./screenshots/2026-12-09-33-kings-centered-desktop.png) | Turn track | **V1.17.21.** The king sits in the middle of the diamond |
+
+---
+
+## Session: 2026-12-09 — Face crop and kingdom diamonds
+
+**Trigger:** Zoom the turn-track kings onto their faces, and color each diamond with its kingdom.
+
+**Environment:** Local static server. Classic, order roll.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 34 | [2026-12-09-34-king-face-gradient-desktop.png](./screenshots/2026-12-09-34-king-face-gradient-desktop.png) | Turn track | **V1.17.22.** The face fills the diamond, and the frame is that kingdom’s color |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:

@@ -121,8 +121,8 @@ button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 .track-shards{position:absolute;inset:0;pointer-events:none}
 .track-shard{position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border:1.5px solid var(--gold-bright);opacity:0;transform:rotate(45deg)}
 .portrait{--size:3.6rem;position:relative;display:block;width:var(--size);height:var(--size);transition:width 440ms var(--ease-out),height 440ms var(--ease-out)}
-.portrait-frame{position:absolute;inset:14%;overflow:hidden;border:2px solid var(--gold);background:var(--iron);box-shadow:0 0 0 3px #050608;transform:rotate(45deg);transition:border-color 200ms ease,box-shadow 400ms ease}
-.portrait-img{--face-drop:22%;--face-slide:16%;position:absolute;left:50%;top:50%;width:168%;height:168%;max-width:none;object-fit:cover;object-position:center top;filter:grayscale(1) brightness(.92);transform:translate(calc(-50% + var(--face-slide)),calc(-50% + var(--face-drop))) rotate(-45deg);transition:filter 400ms ease,transform 500ms var(--ease-out)}
+.portrait-frame{position:absolute;inset:14%;overflow:hidden;border:2px solid var(--gold);background:radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--cloth) 34%,#fff) 0%,var(--cloth) 46%,color-mix(in srgb,var(--cloth) 58%,#120c08) 100%);box-shadow:0 0 0 3px #050608;transform:rotate(45deg);transition:border-color 200ms ease,box-shadow 400ms ease}
+.portrait-img{--face-drop:22%;--face-slide:22%;position:absolute;left:50%;top:50%;width:248%;height:248%;max-width:none;object-fit:cover;object-position:center top;filter:grayscale(1) brightness(.92);transform:translate(calc(-50% + var(--face-slide)),calc(-50% + var(--face-drop))) rotate(-45deg);transition:filter 400ms ease,transform 500ms var(--ease-out)}
 .you-tag{display:none;align-items:center;gap:.35rem;padding:.22rem .75rem .24rem;background:var(--gold-bright);color:var(--iron);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%)}
 /* A waiting You sits under its own diamond, above the active name, so the name cannot run through the tag. */
 .track-item:not(.is-active) .you-tag{position:absolute;left:50%;top:calc(50% + 1.45rem);z-index:2;transform:translateX(-50%)}
@@ -1574,7 +1574,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.20';
+const GAME_VERSION='1.17.22';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
