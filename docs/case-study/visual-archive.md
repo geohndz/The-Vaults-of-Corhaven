@@ -836,6 +836,19 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-09 — Order toast and king feather
+
+**Trigger:** Order totals move to the corner toast. Kings are sized by width, clipped at the card bottom, and feathered at the crown.
+
+**Environment:** Local static server.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 19 | [2026-12-09-19-order-toast-desktop.png](./screenshots/2026-12-09-19-order-toast-desktop.png) | Order toast | **V1.17.12.** Corner toast. Solmere’s phoenix sits in the diamond |
+| 20 | [2026-12-09-20-king-feather-desktop.png](./screenshots/2026-12-09-20-king-feather-desktop.png) | Kingdom card | The king fills the card by width. The sword clips at the bottom and the crown feathers into the card |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:

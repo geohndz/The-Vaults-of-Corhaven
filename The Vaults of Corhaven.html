@@ -39,9 +39,9 @@
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
 <link href="assets/type.css?v=1.18" rel="stylesheet">
-<link href="assets/notification-system.css?v=2" rel="stylesheet">
+<link href="assets/notification-system.css?v=3" rel="stylesheet">
 <link href="assets/button-system.css?v=5" rel="stylesheet">
-<link href="assets/card-system.css?v=30" rel="stylesheet">
+<link href="assets/card-system.css?v=34" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -453,7 +453,7 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 .kseat .mc-face{background:none;transform-style:flat}
 .kseat .mc-face::before{content:"";position:absolute;inset:0;z-index:4;height:auto;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,transparent 68%,rgba(5,6,9,.5) 82%,rgba(5,6,9,.9) 94%,#050609 100%);filter:none}
 .k-castle{position:absolute;inset:0;z-index:0;border-radius:inherit;background:radial-gradient(ellipse 78% 46% at 50% 16%,#5c6774 0%,transparent 68%),linear-gradient(180deg,#323a44 0%,#1a1f26 54%,#0c0e12 100%);filter:none;transition:filter .28s ease;pointer-events:none}
-.k-ruler{position:absolute;left:50%;top:auto;bottom:0;z-index:3;width:auto;height:52%;max-width:78%;transform:translateX(-50%);transform-origin:center bottom;object-fit:contain;object-position:center bottom;pointer-events:none;transition:transform .32s cubic-bezier(.4,0,.2,1)}
+.k-ruler{position:absolute;left:50%;top:auto;bottom:-16%;z-index:3;width:124%;height:auto;max-width:none;max-height:none;transform:translateX(-50%);transform-origin:center bottom;object-fit:cover;object-position:center bottom;pointer-events:none;transition:transform .32s cubic-bezier(.4,0,.2,1);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 100%)}
 .kseat:is(:hover,:focus-within) .k-ruler{transform:translateX(-50%) scale(1.08);transition:transform .48s cubic-bezier(.22,1,.36,1)}
 .kseat .k-banner,.banner .k-banner{position:absolute;top:0;left:50%;z-index:5;display:flex;align-items:flex-start;justify-content:center;width:auto;height:clamp(112px,34%,300px);max-width:54%;aspect-ratio:63 / 103;margin:0;padding:7% 0 0;transform:translateX(-50%);pointer-events:none;text-align:center}
 .k-icon{position:relative;z-index:2;display:block;flex:none;width:auto;height:54%;max-width:88%;margin:5px 0 0;object-fit:contain;object-position:center center;transform-origin:center center;transition:transform .32s cubic-bezier(.4,0,.2,1)}
@@ -584,7 +584,7 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .banner .kb-face::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,transparent 68%,rgba(5,6,9,.5) 82%,rgba(5,6,9,.9) 94%,#050609 100%)}
 .banner .kb-face>.k-castle{position:absolute;inset:0;z-index:0}
 .banner .kb-face>.k-banner{position:absolute;z-index:5}
-.banner .kb-face>.k-ruler{position:absolute;left:50%;top:auto;bottom:0;z-index:3;width:auto;height:52%;max-width:78%;transform:translateX(-50%);transform-origin:center bottom;object-fit:contain;object-position:center bottom}
+.banner .kb-face>.k-ruler{position:absolute;left:50%;top:auto;bottom:-16%;z-index:3;width:124%;height:auto;max-width:none;max-height:none;transform:translateX(-50%);transform-origin:center bottom;object-fit:cover;object-position:center bottom;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 100%)}
 .banner:not(.claimed):is(:hover,:focus-visible) .kb-face>.k-ruler{transform:translateX(-50%) scale(1.08);transition:transform .48s cubic-bezier(.22,1,.36,1)}
 .banner .kb-face>.mc-head{z-index:5;flex:none;margin-top:auto}
 .banner .kb-face::after{z-index:1}
@@ -1503,11 +1503,11 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./lib/game-modes.js?v=copy1"></script>
 <script src="./lib/player-profile.js?v=ia1"></script>
 <script src="./lib/cloth.js?v=3"></script>
-<script src="./lib/cloth-mount.js?v=5"></script>
+<script src="./lib/cloth-mount.js?v=6"></script>
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.11';
+const GAME_VERSION='1.17.12';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -2278,19 +2278,102 @@ const coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
 const labClip=new THREE.Plane(new THREE.Vector3(0,1,0),-TILE_TOP);
 const labClipUp=new THREE.Vector3();const labClipAt=new THREE.Vector3();
 const markerRingGeo=coarse?new THREE.RingGeometry(0.28,0.52,32):new THREE.RingGeometry(0.22,0.42,32);
-const markerBeamGeo=new THREE.BoxGeometry(1,0.08,0.26);
 const markerRingMat=new THREE.MeshBasicMaterial({color:0xFFE08A,transparent:true,opacity:0.92,side:THREE.DoubleSide,depthTest:false,depthWrite:false,fog:false});
-const markerBeamMat=new THREE.MeshBasicMaterial({color:0xFFE08A,transparent:true,opacity:0.9,depthTest:false,depthWrite:false,fog:false});
+const markerPathMat=new THREE.MeshBasicMaterial({color:0xFFE08A,transparent:true,opacity:0.9,depthTest:true,depthWrite:false,fog:false,side:THREE.DoubleSide});
 const markers=[];
 let markSel=0;
 function makeMarker(){
   const g=new THREE.Group();
   const ring=new THREE.Mesh(markerRingGeo,markerRingMat);ring.rotation.x=-Math.PI/2;ring.position.y=0.06;ring.renderOrder=39;
-  const beam=new THREE.Mesh(markerBeamGeo,markerBeamMat.clone());beam.position.y=0.1;beam.renderOrder=38;
-  g.add(ring,beam);
-  g.userData.marker=true;g.userData.ring=ring;g.userData.beam=beam;board.add(g);return g;
+  g.add(ring);
+  g.userData.marker=true;g.userData.ring=ring;board.add(g);return g;
 }
-function showMarkers(list){markers.forEach(m=>{m.visible=false;m.userData.move=null;});list.forEach((item,i)=>{const move=item.move||null;if(move&&move.pc&&veilHides(move.pc))return;const p=item.pos||item;let m=markers[i];if(!m){m=makeMarker();markers.push(m);}m.userData.move=move;m.userData.phase=i*1.1;m.position.set(p.x,p.y,p.z);m.visible=true;});if(markSel>=visibleMarkers().length)markSel=0;}
+/* Squares a move walks, in order. A troop in the keep only gets the ring on its gate. */
+function marchPoints(pc,r){
+  if(!pc||!r||r.exit||pc.p<0)return [];
+  const steps=R.walkSpan(pc,r);
+  if(steps<=0)return [];
+  const pts=[];
+  if(pc.at!=null||conquest()){
+    let ti=pc.at!=null?pc.at:trackIndex(pc.h,pc.p);
+    for(let s=0;s<steps;s++){ti=(ti+1)%R.NTRACK;pts.push(trackPos(ti));}
+  }else{
+    for(let s=1;s<=steps;s++)pts.push(cellPos(pc.h,pc.p+s,pc.idx));
+  }
+  if(r.shift&&(r.np!==r.land||r.at!=null)){
+    const end=r.at!=null?trackPos(r.at):cellPos(pc.h,r.np,pc.idx);
+    const last=pts[pts.length-1];
+    if(!last||last.distanceToSquared(end)>0.05)pts.push(end);
+  }
+  return pts;
+}
+function ribbonGeo(points,half){
+  const pos=[],idx=[];
+  let v=0;
+  for(let i=0;i<points.length-1;i++){
+    const a=points[i],b=points[i+1];
+    const dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
+    if(len<0.02)continue;
+    const sx=-dz/len*half,sz=dx/len*half;
+    pos.push(a.x+sx,a.y,a.z+sz,a.x-sx,a.y,a.z-sz,b.x+sx,b.y,b.z+sz,b.x-sx,b.y,b.z-sz);
+    idx.push(v,v+1,v+2,v+1,v+3,v+2);
+    v+=4;
+  }
+  if(!idx.length)return null;
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  geo.setIndex(idx);
+  return geo;
+}
+function clearMarkerPath(m){
+  const path=m.userData.path;
+  if(!path)return;
+  m.remove(path);
+  path.geometry.dispose();
+  path.material.dispose();
+  m.userData.path=null;
+}
+function layMarkerPath(m,move){
+  clearMarkerPath(m);
+  const pc=move&&move.pc,r=move&&move.r;
+  const squares=marchPoints(pc,r);
+  if(!squares.length)return;
+  const origin=m.position;
+  const world=[posOf(pc)].concat(squares);
+  const pts=[];
+  world.forEach(p=>{
+    const local=new THREE.Vector3(p.x-origin.x,0.16,p.z-origin.z);
+    const last=pts[pts.length-1];
+    if(!last||last.distanceToSquared(local)>0.01)pts.push(local);
+  });
+  if(pts.length>=2){
+    const a=pts[0],b=pts[1],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
+    if(len>0.45){a.x+=dx/len*0.38;a.z+=dz/len*0.38;}
+  }
+  const geo=ribbonGeo(pts,0.07);
+  if(!geo)return;
+  const mesh=new THREE.Mesh(geo,markerPathMat.clone());
+  mesh.renderOrder=38;
+  m.add(mesh);
+  m.userData.path=mesh;
+}
+function showMarkers(list){
+  markers.forEach(m=>{m.visible=false;m.userData.move=null;clearMarkerPath(m);});
+  (list||[]).forEach((item,i)=>{
+    const move=item.move||null;
+    const pc=move&&move.pc;
+    if(!pc||veilHides(pc)||!isMine(playerOfH(pc.h)))return;
+    const p=item.pos||item;
+    let m=markers[i];
+    if(!m){m=makeMarker();markers.push(m);}
+    m.userData.move=move;
+    m.userData.phase=i*1.1;
+    m.position.set(p.x,p.y,p.z);
+    layMarkerPath(m,move);
+    m.visible=true;
+  });
+  if(markSel>=visibleMarkers().length)markSel=0;
+}
 function visibleMarkers(){return markers.filter(m=>m.visible&&m.userData.move);}
 function shiftMark(dir){const list=visibleMarkers();if(!list.length)return;markSel=(markSel+dir+list.length)%list.length;}
 function confirmMark(){const list=visibleMarkers();const m=list[Math.max(0,Math.min(markSel,list.length-1))];if(m&&m.userData.move)requestMove(m.userData.move);}
@@ -3091,7 +3174,9 @@ function buildBanner(channel,item){
   if(key)el.dataset.kingdom=key;
   if(item.num)el.classList.add('is-num');
   const glyph=el.querySelector('.js-slot-icon');
-  if(glyph&&item.icon){glyph.hidden=false;glyph.classList.add('nb-glyph--'+item.icon);}
+  let icon=item.icon||'';
+  if(!icon&&channel==='toast'&&key)icon='k-'+key;
+  if(glyph&&icon){glyph.hidden=false;glyph.classList.add('nb-glyph--'+icon);}
   const letters=el.querySelector('.js-slot-letters');
   const title=String(item.title||'').trim();
   if(letters&&!item.num&&title&&title.length<=16){
@@ -3484,11 +3569,11 @@ function seatRoll(pl){
   return'';
 }
 function clearShownRolls(){S.players.forEach(p=>{p.shownRoll=null;});}
-/* An order total is a banner for the whole table. A march still only banners the player who threw it. */
+/* An order total sits in the corner. A march still only names the player who threw it. */
 function announceRoll(pl,a,b,kind,auto){
   if(kind==='order'){
     const who=isMine(pl)?'You':shortName(pl);
-    herald(String(a+b),(auto?'Time ran out. ':'')+`${who} rolled ${a} and ${b}`,pl.h,undefined,true);
+    toast(String(a+b),(auto?'Time ran out. ':'')+`${who} rolled ${a} and ${b}`,pl.h,undefined,true);
     return;
   }
   if(kind==='march'&&!isMine(pl))pl.shownRoll=[a,b];
@@ -3606,7 +3691,13 @@ function refreshChoice(){
   const mine=opts.filter(o=>o.di===S.sel);
   setHighlights(mine.filter(o=>!veilHides(o.pc)).map(o=>o.pc));
   const seen=new Set();
-  const lands=mine.filter(o=>!veilHides(o.pc)).filter(o=>{const k=(o.r.at!=null?'a'+o.r.at:o.r.np)+':'+o.pc.h+':'+o.pc.idx;if(seen.has(k))return false;seen.add(k);return true;});
+  const lands=mine.filter(o=>!veilHides(o.pc)).filter(o=>{
+    const pc=o.pc,r=o.r;
+    const start=pc.at!=null?'at'+pc.at:(pc.p<0?'keep':String(pc.p));
+    const dest=r.exit?'exit':(r.at!=null?'a'+r.at:String(r.np));
+    const k=start+'>'+dest+':'+pc.h;
+    if(seen.has(k))return false;seen.add(k);return true;
+  });
   const sig=S.sel+'|'+lands.map(o=>o.pc.h+':'+o.pc.idx+':'+(o.r.at!=null?'a'+o.r.at:o.r.np)).join(',');
   if(refreshChoice.sig!==sig){refreshChoice.sig=sig;markSel=0;}
   showMarkers(lands.map(o=>({pos:resultPos(o.pc,o.r),move:o})));
@@ -4070,7 +4161,7 @@ async function continueTurn(){
     S.phase='moving';renderTurn();await wait(650);if(gid!==S.gid)return;
     const best=R.bestOption(allPieces(),opts,undefined,rulesWorld());
     if(!best){endTurn();return;}
-    S.sel=best.di;if(!veilHides(best.pc)){setHighlights([best.pc]);showMarkers([{pos:resultPos(best.pc,best.r),move:best}]);}renderChips();await wait(380);if(gid!==S.gid)return;
+    S.sel=best.di;if(!veilHides(best.pc))setHighlights([best.pc]);showMarkers([]);renderChips();await wait(380);if(gid!==S.gid)return;
     return doMove(best);}
   const uniq=new Set(opts.map(o=>o.v+':'+o.pc.p+':'+(o.pc.at!=null?o.pc.at:'')));
   if(uniq.size===1){S.phase='moving';renderTurn();await wait(420);if(gid!==S.gid)return;return doMove(opts[0]);}
@@ -4445,7 +4536,7 @@ function paintMeBanner(h){
 function kingdomArtStyle(el,h){
   el.style.setProperty('--bn',`url("assets/banners/${KINGDOM_BANNER[h]}.svg")`);
 }
-const KINGDOM_CARD_FACE='<span class="kingdom-card-stage"><span class="k-castle kingdom-card-art" aria-hidden="true"></span><img class="k-ruler" alt="" decoding="async"><span class="mode-card-flag" aria-hidden="true"><img class="kingdom-card-banner" alt="" decoding="async"><img class="k-icon" alt="" decoding="async"></span>';
+const KINGDOM_CARD_FACE='<span class="kingdom-card-stage"><span class="k-castle kingdom-card-art" aria-hidden="true"></span><img class="k-ruler" alt="" decoding="async"><span class="mode-card-flag" data-pin="top" aria-hidden="true"><img class="kingdom-card-banner" alt="" decoding="async"><img class="k-icon" alt="" decoding="async"></span>';
 function fillKingdomCard(card,h){
   card.style.setProperty('--mc',KINGDOM_CLOTH[h]);
   kingdomArtStyle(card,h);
@@ -5541,7 +5632,8 @@ function bindLobbyBanner(b,H,h,room,me){
   const holder=room.seats.find(s=>s.h===h);
   const claimed=!!holder;
   b.className='kingdom-card'+(claimed?' is-taken':'')+(holder&&holder.pid===NET.pid?' is-on':'');
-  b.disabled=claimed;
+  b.setAttribute('aria-disabled',String(claimed));
+  b.tabIndex=claimed?-1:0;
   b.setAttribute('aria-pressed',String(!!holder&&holder.pid===NET.pid));
   b.setAttribute('aria-label',H.name+(holder?' taken by '+holder.name:''));
   const pname=b.querySelector('.pname');if(pname)pname.textContent=holder?holder.name:'';
@@ -5559,8 +5651,17 @@ function bindLobbyBanner(b,H,h,room,me){
   };
 }
 function makeLobbyBanner(H,h){
-  const b=document.createElement('button');b.type='button';
+  /* A div, not a button: a canvas cloth banner is dropped inside a button. */
+  const b=document.createElement('div');
+  b.setAttribute('role','button');
+  b.tabIndex=0;
   b.style.setProperty('--c',H.css);
+  b.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    if(b.getAttribute('aria-disabled')==='true')return;
+    e.preventDefault();
+    b.click();
+  });
   b.innerHTML=KINGDOM_CARD_FACE+'<div class="kingdom-card-body"><h3 class="kingdom-card-title"></h3><span class="mode-card-divider" aria-hidden="true"></span><p class="kingdom-card-who pname"></p><span class="ktags"></span></div></span><span class="mode-card-rod" aria-hidden="true"><span class="notch"></span></span>';
   fillKingdomCard(b,h);
   return b;
@@ -5579,7 +5680,7 @@ function paintModeHang(hang,id,label){
   if(hang.dataset.mode===sig&&hang.querySelector('.mode-card-flag'))return;
   hang.dataset.mode=sig;
   if(window.CorhavenCloth)CorhavenCloth.destroyAll(hang);
-  hang.innerHTML=`<span class="mode-card-flag" aria-hidden="true"><span class="mode-card-banner" aria-hidden="true"></span><span class="mode-card-sigil">${modeSigilMarkup(id)}</span></span>`;
+  hang.innerHTML=`<span class="mode-card-flag" data-pin="top" aria-hidden="true"><span class="mode-card-banner" aria-hidden="true"></span><span class="mode-card-sigil">${modeSigilMarkup(id)}</span></span>`;
   hang.querySelectorAll('img.mc-sigil-art').forEach(img=>img.removeAttribute('height'));
   void hang.offsetWidth;
   if(window.CorhavenCloth)CorhavenCloth.mountModeCards(hang);
@@ -7055,18 +7156,11 @@ function loop(now,frame){
   if(warFlags.visible)warPoles.forEach(w=>{const pl=S.players.find(p=>p.h===w.h);w.group.visible=!!pl;if(pl)w.cloth.position.y+=((pl.fallen?w.low:w.top)-w.cloth.position.y)*Math.min(1,dt*2.5);});
   let markShown=0;
   markers.forEach(mk=>{
-    if(!mk.visible||!mk.userData.beam)return;
-    const move=mk.userData.move,from=move&&move.pc&&move.pc.mesh;
-    const beam=mk.userData.beam;
+    if(!mk.visible||!mk.userData.move)return;
     const shown=markShown++;
-    if(!from){beam.visible=false;return;}
-    const dx=from.position.x-mk.position.x,dz=from.position.z-mk.position.z,len=Math.hypot(dx,dz);
-    beam.visible=len>0.05;
-    beam.position.set(dx*0.5,0.1,dz*0.5);
-    beam.scale.set(Math.max(0.04,len),1,1);
-    beam.rotation.y=Math.atan2(-dz,dx);
     const hot=padKind!=='key'&&shown===markSel;
-    beam.material.opacity=hot?1:0.88;
+    const path=mk.userData.path;
+    if(path)path.material.opacity=hot?1:0.88;
     if(mk.userData.ring)mk.userData.ring.scale.setScalar(hot?1.28:1);
   });
   lidPivot.rotation.x+=(lidTarget-lidPivot.rotation.x)*Math.min(1,dt*3);

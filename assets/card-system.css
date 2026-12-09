@@ -194,6 +194,7 @@
   background: none;
   padding-bottom: 0;
   overflow: visible;
+  animation: none;
 }
 
 .mode-card-flag--cloth .cloth-source,
@@ -435,6 +436,15 @@ button.kingdom-card:disabled {
   border-radius: 0;
 }
 
+.kingdom-card-stage::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0a0c10 0%, rgba(10, 12, 16, 0.5) 18%, transparent 40%);
+}
+
 .kingdom-card-stage::after {
   content: "";
   order: 3;
@@ -469,21 +479,23 @@ button.kingdom-card:disabled {
 }
 
 .kingdom-card .k-ruler {
-  position: relative;
-  left: auto;
+  position: absolute;
+  left: 50%;
+  right: auto;
   top: auto;
-  bottom: auto;
-  order: 4;
-  flex: 0 1 auto;
-  align-self: center;
+  bottom: -34%;
   z-index: 3;
-  width: auto;
+  width: 168%;
   height: auto;
-  max-width: 78%;
-  max-height: 52%;
-  min-height: 0;
+  max-width: none;
+  max-height: none;
   margin: 0;
-  transform: none;
+  transform: translateX(-50%);
+  transform-origin: center bottom;
+  object-fit: cover;
+  object-position: center bottom;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 26%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 26%, #000 100%);
 }
 
 .kingdom-card .mode-card-rod {
@@ -493,9 +505,9 @@ button.kingdom-card:disabled {
 .kingdom-card .mode-card-flag {
   order: 1;
   flex: none;
-  width: min(40cqw, 24cqh, 7.5rem);
+  width: min(32cqw, 18cqh, 6rem);
   max-width: none;
-  height: calc(min(40cqw, 24cqh, 7.5rem) * 103 / 63);
+  height: calc(min(32cqw, 18cqh, 6rem) * 103 / 63);
   aspect-ratio: auto;
   margin-top: 8px;
   padding: 0;
@@ -606,7 +618,7 @@ button.kingdom-card:disabled {
 }
 
 .kingdom-card:is(:hover, :focus-within) .k-ruler {
-  transform: scale(1.06);
+  transform: translateX(-50%) scale(1.06);
 }
 
 .kingdom-card:is(:hover, :focus-within, .is-on) .mode-card-rod .notch {
@@ -718,6 +730,6 @@ button.kingdom-card:disabled {
   }
 
   .kingdom-card:is(:hover, :focus-within) .k-ruler {
-    transform: none;
+    transform: translateX(-50%);
   }
 }

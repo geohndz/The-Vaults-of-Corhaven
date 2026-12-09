@@ -140,6 +140,36 @@ body.at-lesson #linkBanner { visibility: visible; }
   mask: url("capture.svg") center / contain no-repeat;
 }
 
+.nb-toast .nb-glyph[class*="nb-glyph--k-"] {
+  position: relative;
+  z-index: 1;
+  width: 1.05rem;
+}
+
+.nb-glyph--k-emberhold {
+  aspect-ratio: 721 / 912;
+  -webkit-mask: url("Kingdoms/icons/emberhold.svg") center / contain no-repeat;
+  mask: url("Kingdoms/icons/emberhold.svg") center / contain no-repeat;
+}
+
+.nb-glyph--k-thornwald {
+  aspect-ratio: 973 / 1183;
+  -webkit-mask: url("Kingdoms/icons/thornwald.svg") center / contain no-repeat;
+  mask: url("Kingdoms/icons/thornwald.svg") center / contain no-repeat;
+}
+
+.nb-glyph--k-solmere {
+  aspect-ratio: 973 / 1033;
+  -webkit-mask: url("Kingdoms/icons/solmere.svg") center / contain no-repeat;
+  mask: url("Kingdoms/icons/solmere.svg") center / contain no-repeat;
+}
+
+.nb-glyph--k-tidereach {
+  aspect-ratio: 178 / 180;
+  -webkit-mask: url("Kingdoms/icons/tidereach.svg") center / contain no-repeat;
+  mask: url("Kingdoms/icons/tidereach.svg") center / contain no-repeat;
+}
+
 .nb > .notch { transition: none; }
 
 .nb-timer {
