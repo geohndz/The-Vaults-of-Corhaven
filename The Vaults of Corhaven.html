@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
 <link href="assets/type.css?v=1.17" rel="stylesheet">
 <link href="assets/button-system.css?v=5" rel="stylesheet">
-<link href="assets/card-system.css?v=22" rel="stylesheet">
+<link href="assets/card-system.css?v=28" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -161,11 +161,19 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 #settings{z-index:40;padding:0;background:rgba(5,6,8,.82);backdrop-filter:blur(8px)}
 #settings .sheet{width:min(440px,calc(100% - 48px));max-height:none;margin:0;padding:0;overflow:visible;border:0;border-radius:0;box-shadow:none;background:transparent;display:flex;flex-direction:column;align-items:center;text-align:center}
 #settingsBody{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(440px,100%)}
-#settingsBody p{max-width:36ch;color:var(--parch-dim);text-shadow:0 1px 2px rgba(0,0,0,.85)}
-#settingsBody label.check{width:min(320px,100%);margin-top:22px}
-#settingsBody .vol{width:min(320px,100%)}
-#settingsBody #btnSettingsClose{margin-top:28px}
+#settingsBody > h1{margin-bottom:18px}
+#settingsBody p{max-width:36ch;margin:0;color:var(--parch-dim);text-shadow:0 1px 2px rgba(0,0,0,.85)}
+#settingsBody label.check{width:min(320px,100%);margin-top:36px}
+#settingsBody .vol{width:min(320px,100%);margin:16px 0 0}
+#settingsBody #btnSettingsClose{margin-top:44px}
+#play .playsettings{flex-direction:column;justify-content:safe center;gap:52px;overflow:auto;padding:clamp(28px,5vh,56px) 24px}
+#play .playsettings #settingsTitle{display:none}
 #play .playsettings #btnSettingsClose{display:none}
+#youPane{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(440px,100%);gap:18px}
+#youPane p{max-width:36ch;margin:0;color:var(--parch-dim);text-shadow:0 1px 2px rgba(0,0,0,.85)}
+#youForm{display:flex;flex-direction:column;align-items:stretch;width:min(320px,100%);margin-top:8px}
+#youForm label{margin:0 0 12px;text-align:left}
+#youForm .err{min-height:1.3em;margin:12px 0 0}
 #win{z-index:40;padding:0;background:rgba(5,6,8,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #win .sheet{width:min(720px,calc(100% - 40px));max-height:none;margin:0;padding:8px 12px 4px;overflow:visible;border:0;border-radius:0;box-shadow:none;background:transparent;display:flex;flex-direction:column;align-items:center;text-align:center}
 #win .winmark{display:block;height:84px;width:auto;margin:0 0 12px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
@@ -492,6 +500,15 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 .menu-page .sheet{position:relative;z-index:1;width:100%;height:100%;max-height:none;padding:0;overflow:hidden;border:0;border-radius:0;box-shadow:none;background:transparent}
 .menu-page .join,.menu-page .lobby,.menu-page .local{position:relative;z-index:1}
 .menu-page .sheet::before{content:"";position:absolute;z-index:0;inset:0 auto 0 0;width:40%;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,0) 100%);pointer-events:none}
+#profile .sheet{display:flex;align-items:center;justify-content:center}
+#profile .sheet::before{content:none}
+#profile .join{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;width:min(440px,calc(100% - 48px));height:auto;margin:0;text-align:center}
+#profile .joinside{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;min-height:0;overflow:visible;padding:0}
+#profile .joinside p{max-width:36ch;margin:0}
+#profile #profileForm{width:min(320px,100%);margin-top:12px}
+#profile .joinside label{margin:0 0 12px;text-align:left}
+#profile .localactions{display:flex;flex-direction:column;align-items:center;gap:22px;width:min(320px,100%);margin:0;padding:0}
+#profile .err{min-height:1.3em;margin:0}
 .menu-page .joinside,.menu-page .localside,.menu-page .lobbyside,.menu-page .localactions,.menu-page .lobbyactions,.menu-page .playlayout{position:relative;z-index:1}
 .menu-page .joinside p,.menu-page .localside p,.menu-page .lobbyside p{color:var(--parch-dim);text-shadow:0 1px 2px rgba(0,0,0,.85)}
 body.at-lobby canvas#scene,body.at-lobby .hud{visibility:hidden}
@@ -523,7 +540,8 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .modehang{position:relative;z-index:4;justify-self:center;width:96px;flex:none;pointer-events:none}
 .modehang .mode-card-flag{width:100%;max-width:none;margin-top:-12px;aspect-ratio:63 / 103;padding:0;--mode-sigil-h:48px}
 .modehang .mode-card-sigil .mc-sigil-art,.modehang .mc-sigil-art{height:var(--mode-sigil-h);max-width:72%;width:auto}
-.lobby .roomcode.localmark b{letter-spacing:.06em;text-transform:uppercase}
+#localLobby .roomcode.localmark{flex-direction:column;align-items:flex-start;justify-self:start;min-width:0;gap:2px;margin:clamp(34px,4.2vh,50px) 0 0;padding:0;border:0;border-radius:0;background:none;color:var(--gold-bright);text-align:left}
+#localLobby .roomcode.localmark b{font-family:var(--font-cinder);font-weight:400;font-size:clamp(42px,5.2vw,72px);line-height:.9;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
 .modeid{display:flex;flex-direction:column;align-items:flex-end;justify-self:end;min-width:0;gap:2px;margin:clamp(34px,4.2vh,50px) 0 0}
 .sheet .lobbymode{margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(42px,5.2vw,72px);line-height:.9;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85);text-align:right}
 .lobbyhead{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:clamp(164px,17.5vh,188px);text-align:center}
@@ -773,10 +791,7 @@ body.at-lesson #hintDock{z-index:21}
   .kseat .toggle button{min-width:0;min-height:36px;padding:8px 10px;font-size:13px}
   #play.local.local-setup #localCountHead .localcount{width:max-content;max-width:100%}
   #play.local.local-setup #localCountHead .localcount button{min-height:40px;padding:10px 0;font-size:16px}
-  #profile .join{grid-template-columns:minmax(0,1fr)}
-  #profile .sheet::before{width:100%}
-  #profile .joinside{padding:calc(env(safe-area-inset-top,0px) + 28px) 20px 8px}
-  #profile .localactions{gap:18px;padding:8px 20px calc(env(safe-area-inset-bottom,0px) + 20px)}
+  #profile .join{width:min(440px,calc(100% - 32px))}
   #online .sheet{overflow:hidden}
   #online .lobby{height:100%;min-height:0;padding:0 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
   #online .lobbystatus{font-size:14px}
@@ -1022,7 +1037,17 @@ body.at-lesson #hintDock{z-index:21}
           <div id="openErrHold"><p class="err" id="onlineErr" role="alert"></p></div>
           <div class="openlist" id="openList" aria-label="Open rooms"></div>
         </section>
-        <section class="playsettings" id="playSettings" aria-labelledby="settingsTitle"></section>
+        <section class="playsettings" id="playSettings" aria-label="You and settings">
+          <div class="youpane" id="youPane">
+            <h1 id="youTitle">You</h1>
+            <p>Other players see this name when you play online.</p>
+            <form id="youForm">
+              <label for="youName">Username</label>
+              <input class="field" id="youName" maxlength="16" autocomplete="nickname" spellcheck="false" enterkeyhint="done">
+              <p class="err" id="youErr" role="alert"></p>
+            </form>
+          </div>
+        </section>
         <section class="localseats" id="localSeats" aria-labelledby="localSeatsTitle">
           <h2 id="localSeatsTitle"></h2>
           <div class="modecards" id="seats" data-n="4"></div>
@@ -1049,7 +1074,7 @@ body.at-lesson #hintDock{z-index:21}
   <div class="sheet">
     <div class="join">
       <aside class="joinside">
-        <h1 id="profileTitle">Profile</h1>
+        <h1 id="profileTitle">You</h1>
         <p id="profileLead">Other players see this name when you play online.</p>
         <form id="profileForm">
           <label for="profileName">Username</label>
@@ -1464,11 +1489,11 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./lib/game-modes.js?v=copy1"></script>
 <script src="./lib/player-profile.js?v=ia1"></script>
 <script src="./lib/cloth.js?v=3"></script>
-<script src="./lib/cloth-mount.js?v=4"></script>
+<script src="./lib/cloth-mount.js?v=5"></script>
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.8';
+const GAME_VERSION='1.17.9';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -4381,7 +4406,7 @@ function startTitleFx(){
 }
 function setMatchView(inMatch){document.body.classList.toggle('at-lobby',!inMatch);}
 function openModal(id){$(id).classList.add('open');if(id==='title'){document.body.classList.add('at-title');startTitleFx();}const root=$(id);const intro=$('nameIntro');const prefer=id==='title'&&(!intro||intro.hidden)?$('btnPlay'):null;const f=prefer&&!prefer.disabled&&!prefer.hidden?prefer:[...root.querySelectorAll('button')].find(b=>!b.disabled&&!b.hidden&&!b.closest('[hidden]'));if(f)setTimeout(()=>f.focus(),30);}
-function closeModal(id){$(id).classList.remove('open');if(id==='title'){document.body.classList.remove('at-title');stopTitleFx();}if(id==='online')document.body.classList.remove('in-room');}
+function closeModal(id){$(id).classList.remove('open');if(id==='title'){document.body.classList.remove('at-title');stopTitleFx();}if(id==='online')document.body.classList.remove('in-room');if(id==='play'&&window.CorhavenCloth)CorhavenCloth.destroyAll($('modeCards'));}
 function openProfile(backToTitle){
   $('profileErr').textContent='';
   $('profileName').value=PROFILE.getUsername();
@@ -4429,7 +4454,23 @@ $('nameIntroForm').onsubmit=e=>{
   $('nameIntroErr').textContent='';
   finishNameIntro();
 };
-$('profileForm').onsubmit=e=>{e.preventDefault();const r=PROFILE.setUsername($('profileName').value);if(!r.ok){$('profileErr').textContent=roomError(r.code);return;}$('profileErr').textContent='';document.documentElement.classList.add('name-ready');closeModal('profile');const next=profileContinue;profileContinue=null;if(next)next();};
+function syncYouForm(){
+  const input=$('youName');
+  if(!input||document.activeElement===input)return;
+  input.value=PROFILE.getUsername();
+  if($('youErr'))$('youErr').textContent='';
+}
+function saveYouName(raw){
+  const r=PROFILE.setUsername(raw);
+  if(!r.ok){if($('youErr'))$('youErr').textContent=roomError(r.code);return false;}
+  if($('youErr'))$('youErr').textContent='';
+  document.documentElement.classList.add('name-ready');
+  if($('profileName')&&document.activeElement!==$('profileName'))$('profileName').value=PROFILE.getUsername();
+  return true;
+}
+$('profileForm').onsubmit=e=>{e.preventDefault();const r=PROFILE.setUsername($('profileName').value);if(!r.ok){$('profileErr').textContent=roomError(r.code);return;}$('profileErr').textContent='';document.documentElement.classList.add('name-ready');syncYouForm();closeModal('profile');const next=profileContinue;profileContinue=null;if(next)next();};
+$('youForm').onsubmit=e=>{e.preventDefault();saveYouName($('youName').value);};
+$('youName').addEventListener('change',()=>saveYouName($('youName').value));
 initNameIntro();
 $('btnProfileBack').onclick=()=>{profileContinue=null;closeModal('profile');};
 $('btnTitleProfile').onclick=()=>openProfile(true);
@@ -5100,9 +5141,14 @@ function setLocalStep(step){
   const play=$('play');
   play.classList.toggle('local-setup',step==='setup');
   if(step==='setup'){
+    if(window.CorhavenCloth)CorhavenCloth.destroyAll($('modeCards'));
     applySelectedModeToLocal();
     renderSetup();
     setTimeout(()=>document.querySelector('#countSeg [aria-checked="true"]')?.focus(),60);
+  }else if(window.CorhavenCloth){
+    CorhavenCloth.destroyAll($('seats'));
+    CorhavenCloth.destroyAll($('localModeHang'));
+    CorhavenCloth.mountModeCards($('modeCards'));
   }
   syncPlayFoot();
 }
@@ -5165,7 +5211,11 @@ function setPlayMode(mode){
   $('play').classList.toggle('join',mode==='join');
   $('play').classList.toggle('settings',mode==='settings');
   $('play').classList.toggle('local-setup',mode==='local'&&localStep==='setup');
-  if(mode==='settings'){placeSettings($('playSettings'));$('settings').classList.remove('open');}
+  if(mode==='settings'){placeSettings($('playSettings'));syncYouForm();$('settings').classList.remove('open');}
+  if(window.CorhavenCloth&&!(mode==='local'&&localStep==='setup')){
+    CorhavenCloth.destroyAll($('seats'));
+    CorhavenCloth.destroyAll($('localModeHang'));
+  }
   $('btnPlayOnline').setAttribute('aria-pressed',String(mode==='online'));
   $('btnPlayLocal').setAttribute('aria-pressed',String(mode==='local'));
   $('btnPlayJoin').setAttribute('aria-pressed',String(mode==='join'));
@@ -5241,7 +5291,9 @@ function renderModeCards(){
   const modes=MODES.MODES.filter(m=>!m.hidden);
   modes.forEach(m=>box.appendChild(buildModeCard(m)));
   clearModeCardSelection();
-  if(window.CorhavenCloth)CorhavenCloth.mountModeCards(box);
+  const play=$('play');
+  const modesHidden=play.classList.contains('settings')||play.classList.contains('join')||play.classList.contains('local-setup');
+  if(!modesHidden&&window.CorhavenCloth)CorhavenCloth.mountModeCards(box);
 }
 function createRoom(modeId,errEl){
   const opts=MODES.applyToRoomOpts(modeId);

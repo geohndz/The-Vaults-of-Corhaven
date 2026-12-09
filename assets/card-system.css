@@ -196,16 +196,25 @@
   overflow: visible;
 }
 
+.mode-card-flag--cloth .cloth-source,
+.mode-card-flag--cloth .cloth-output {
+  display: block;
+  background: transparent;
+}
+
 .mode-card-flag--cloth .cloth-source {
   position: absolute;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
+  pointer-events: none;
 }
 
 .mode-card-flag--cloth .cloth-output {
   position: absolute;
   inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -426,6 +435,13 @@ button.kingdom-card:disabled {
   border-radius: 0;
 }
 
+.kingdom-card-stage::after {
+  content: "";
+  order: 3;
+  flex: 1 0 12px;
+  min-height: 12px;
+}
+
 .kingdom-card-art {
   overflow: hidden;
   border-radius: inherit;
@@ -453,7 +469,21 @@ button.kingdom-card:disabled {
 }
 
 .kingdom-card .k-ruler {
+  position: relative;
+  left: auto;
+  top: auto;
+  bottom: auto;
+  order: 4;
+  flex: 0 1 auto;
+  align-self: center;
   z-index: 3;
+  width: auto;
+  height: auto;
+  max-width: 78%;
+  max-height: 52%;
+  min-height: 0;
+  margin: 0;
+  transform: none;
 }
 
 .kingdom-card .mode-card-rod {
@@ -461,8 +491,12 @@ button.kingdom-card:disabled {
 }
 
 .kingdom-card .mode-card-flag {
-  width: min(40cqw, 24cqh);
-  max-width: 7.5rem;
+  order: 1;
+  flex: none;
+  width: min(40cqw, 24cqh, 7.5rem);
+  max-width: none;
+  height: calc(min(40cqw, 24cqh, 7.5rem) * 103 / 63);
+  aspect-ratio: auto;
   margin-top: 8px;
   padding: 0;
   z-index: 5;
@@ -493,14 +527,16 @@ button.kingdom-card:disabled {
 }
 
 .kingdom-card-body {
+  order: 2;
   position: relative;
   z-index: 5;
   display: flex;
+  flex: none;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.55rem;
   width: 100%;
-  margin-top: auto;
+  margin-top: 1rem;
   padding-inline: 0.15rem;
 }
 
@@ -570,7 +606,7 @@ button.kingdom-card:disabled {
 }
 
 .kingdom-card:is(:hover, :focus-within) .k-ruler {
-  transform: translateX(-50%) scale(1.06);
+  transform: scale(1.06);
 }
 
 .kingdom-card:is(:hover, :focus-within, .is-on) .mode-card-rod .notch {
@@ -682,6 +718,6 @@ button.kingdom-card:disabled {
   }
 
   .kingdom-card:is(:hover, :focus-within) .k-ruler {
-    transform: translateX(-50%);
+    transform: none;
   }
 }

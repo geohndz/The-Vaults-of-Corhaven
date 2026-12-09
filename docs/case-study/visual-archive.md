@@ -796,6 +796,20 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-09 — Kingdom order, Local Play, You in settings
+
+**Trigger:** Kingdom name and the Human/Computer toggle sit between the banner and the king. Local Play matches the Crucible wordmark. The settings tab drops its title, gains You, and the controls have more air. The You screen uses that same centered column.
+
+**Environment:** Local static server. Cloth rounding and the white banner squares show up in Chrome, where the cloth shader runs; this browser falls back to the banner image.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 11 | [2026-12-09-11-kingdom-name-between-desktop.png](./screenshots/2026-12-09-11-kingdom-name-between-desktop.png) | Kingdom card | **V1.17.9.** Banner, then Emberhold and the toggle, then the king |
+| 13 | [2026-12-09-13-settings-you-tab-desktop.png](./screenshots/2026-12-09-13-settings-you-tab-desktop.png) | Settings tab | You leads the tab. The Settings title is gone, and the controls have more space |
+| 14 | [2026-12-09-14-you-screen-desktop.png](./screenshots/2026-12-09-14-you-screen-desktop.png) | You | Centered column, same type as Settings |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:
