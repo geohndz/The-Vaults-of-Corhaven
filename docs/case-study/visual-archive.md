@@ -973,6 +973,18 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-09 — Darker diamonds, rise from below
+
+**Trigger:** Darken the diamond toward the bottom, and bring the kings up from below instead of sliding them along the line.
+
+**Environment:** Local static server. Classic, order roll.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 35 | [2026-12-09-35-diamond-gradient-desktop.png](./screenshots/2026-12-09-35-diamond-gradient-desktop.png) | Turn track | **V1.17.23.** Each diamond is darker at the bottom point. A new order rises into place |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:
