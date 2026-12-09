@@ -397,7 +397,7 @@
 /* Local setup kingdom cards. Same rod, cloth flag, and type as a mode card. */
 .kingdom-card {
   --card-tint-opacity: 0.55;
-  --kingdom-grow: 2s;
+  --kingdom-grow: 0.72s;
   --kingdom-ease: cubic-bezier(0.45, 0, 0.55, 1);
   border-radius: 0;
   container-type: size;
@@ -509,10 +509,11 @@ button.kingdom-card:disabled {
   object-fit: cover;
   object-position: center top;
   pointer-events: none;
+  filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.42));
+  /* Scale and lift only. Animating height resizes the Rive canvas and clears the king mid-grow. */
   transition:
-    height var(--kingdom-grow) var(--kingdom-ease),
     transform var(--kingdom-grow) var(--kingdom-ease),
-    --king-zoom var(--kingdom-grow) var(--kingdom-ease),
+    filter var(--kingdom-grow) var(--kingdom-ease),
     --king-lift var(--kingdom-grow) var(--kingdom-ease),
     --king-scale var(--kingdom-grow) var(--kingdom-ease);
   transition-delay: 0ms;
@@ -551,7 +552,10 @@ button.kingdom-card:disabled {
   z-index: 5;
   transform: scale(1);
   transform-origin: center top;
-  transition: transform var(--kingdom-grow) var(--kingdom-ease);
+  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.4));
+  transition:
+    transform var(--kingdom-grow) var(--kingdom-ease),
+    filter var(--kingdom-grow) var(--kingdom-ease);
   transition-delay: 0ms;
   will-change: transform;
 }
@@ -676,14 +680,15 @@ button.kingdom-card:disabled {
 .kingdom-card.is-on .mode-card-flag {
   z-index: 2;
   transform: scale(2);
+  filter: drop-shadow(0 22px 18px rgba(0, 0, 0, 0.55));
 }
 
 .kingdom-card.is-on .k-ruler {
   z-index: 6;
-  --king-zoom: 0.58;
-  --king-lift: -1.4rem;
-  --king-scale: 1.2;
-  will-change: transform, height;
+  --king-lift: -2.85rem;
+  --king-scale: 1.34;
+  filter: drop-shadow(0 26px 20px rgba(0, 0, 0, 0.58));
+  will-change: transform;
 }
 
 .kingdom-card.is-on .kingdom-card-body {

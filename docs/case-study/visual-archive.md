@@ -1116,6 +1116,9 @@ What made play harder: the pieces look alike, world events and banners move too 
 | 46 | [2026-12-09-46-kingdom-card-hero-hover-desktop.png](./screenshots/2026-12-09-46-kingdom-card-hero-hover-desktop.png) | Local kingdom row | **V1.17.35.** Default stack; Human seats keep border glow without permanent hero |
 | 47 | [2026-12-09-47-kingdom-card-hero-local-desktop.png](./screenshots/2026-12-09-47-kingdom-card-hero-local-desktop.png) | Kingdom hero | King scales over banner; name pins to bottom on hover / online claim |
 | 48 | [2026-12-09-48-kingdom-hero-gradient-desktop.png](./screenshots/2026-12-09-48-kingdom-hero-gradient-desktop.png) | Selected kingdom | **V1.17.39.** Hero only on Human; cloak fades into the card before the name |
+| 49 | [2026-12-09-49-kingdom-hero-shadow-desktop.png](./screenshots/2026-12-09-49-kingdom-hero-shadow-desktop.png) | Selected kingdom | **V1.17.40.** King sits higher over a larger banner; both carry a drop shadow |
+| 50 | [2026-12-09-50-title-logo-intro-desktop.png](./screenshots/2026-12-09-50-title-logo-intro-desktop.png) | Title | **V1.17.42.** Mark settles in, then the four kingdom banners drop from the rod |
+| 51 | [2026-12-09-51-kingdom-pick-intro-desktop.png](./screenshots/2026-12-09-51-kingdom-pick-intro-desktop.png) | Kingdom pick | **V1.17.43.** Mode cards and kingdom cards settle in, then their banners drop |
 
 ---
 

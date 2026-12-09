@@ -41,7 +41,7 @@
 <link href="assets/type.css?v=1.20" rel="stylesheet">
 <link href="assets/notification-system.css?v=5" rel="stylesheet">
 <link href="assets/button-system.css?v=6" rel="stylesheet">
-<link href="assets/card-system.css?v=49" rel="stylesheet">
+<link href="assets/card-system.css?v=51" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -538,6 +538,31 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .titlepage.intro .titlemenu,.titlepage.intro .titlecorners,.titlepage.intro .titlever,.titlepage.intro #titleErr{opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
 .titlepage.title-revealed .titlelockup{opacity:1;pointer-events:none;transform:translate(-50%,0)}
 .titlepage.title-revealed .titlemenu,.titlepage.title-revealed .titlecorners,.titlepage.title-revealed .titlever{opacity:1;pointer-events:auto;transform:translateY(0)}
+/* Title open: the mark settles, then the four banners drop. Once a session, not on every click. */
+.titlepage.title-enter:not(.title-revealed) .titlelogo{opacity:0;transform:translateY(22px) scale(.94);filter:blur(4px);transition:none}
+.titlepage.title-enter.title-revealed .titlelogo{opacity:1;transform:none;filter:blur(0);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1),filter .7s cubic-bezier(.22,1,.36,1)}
+.titlepage.title-enter:not(.title-revealed) .titlebanner{opacity:0;transform:scaleY(.12);transform-origin:center top;transition:none}
+.titlepage.title-enter.title-revealed .titlebanner{opacity:1;transform:scaleY(1);transform-origin:center top;transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .62s cubic-bezier(.22,1,.36,1)}
+.titlepage.title-enter.title-revealed .titlebanner:nth-child(1){transition-delay:.2s}
+.titlepage.title-enter.title-revealed .titlebanner:nth-child(2){transition-delay:.28s}
+.titlepage.title-enter.title-revealed .titlebanner:nth-child(3){transition-delay:.36s}
+.titlepage.title-enter.title-revealed .titlebanner:nth-child(4){transition-delay:.44s}
+.titlepage.title-enter:not(.title-revealed) .titlemenu,.titlepage.title-enter:not(.title-revealed) .titlecorners,.titlepage.title-enter:not(.title-revealed) .titlever{opacity:0;pointer-events:none;transform:translateY(12px)}
+.titlepage.title-enter.title-revealed .titlemenu,.titlepage.title-enter.title-revealed .titlecorners,.titlepage.title-enter.title-revealed .titlever{opacity:1;pointer-events:auto;transform:translateY(0);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1);transition-delay:.32s}
+@keyframes screen-card-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes banner-drop{from{opacity:0;transform:scaleY(.12)}to{opacity:1;transform:scaleY(1)}}
+@keyframes banner-drop-hero{from{opacity:0;transform:scaleY(.12)}to{opacity:1;transform:scale(2)}}
+#play.screen-enter .playhead,#play.screen-enter #playFoot,#play.screen-enter #localCountHead,#online.screen-enter .lobbytop,#online.screen-enter .lobbyhead,#online.screen-enter .lobbyactions{animation:screen-card-in .55s cubic-bezier(.22,1,.36,1) backwards}
+#play.screen-enter .mode-card,#play.screen-enter .kingdom-card,#online.screen-enter .kingdom-card{animation:screen-card-in .7s cubic-bezier(.22,1,.36,1) backwards}
+#play.screen-enter .mode-card .mode-card-flag,#play.screen-enter .kingdom-card:not(.is-on) .mode-card-flag,#online.screen-enter .kingdom-card:not(.is-on) .mode-card-flag,#online.screen-enter .modehang .mode-card-flag{transform-origin:center top;animation:banner-drop .62s cubic-bezier(.22,1,.36,1) backwards}
+#play.screen-enter .kingdom-card.is-on .mode-card-flag,#online.screen-enter .kingdom-card.is-on .mode-card-flag{transform-origin:center top;animation:banner-drop-hero .62s cubic-bezier(.22,1,.36,1) backwards}
+#play.screen-enter #modeCards .mode-card:nth-child(2),#play.screen-enter #seats .kingdom-card:nth-child(2),#online.screen-enter #kingdomList .kingdom-card:nth-child(2){animation-delay:.06s}
+#play.screen-enter #modeCards .mode-card:nth-child(3),#play.screen-enter #seats .kingdom-card:nth-child(3),#online.screen-enter #kingdomList .kingdom-card:nth-child(3){animation-delay:.12s}
+#play.screen-enter #seats .kingdom-card:nth-child(4),#online.screen-enter #kingdomList .kingdom-card:nth-child(4){animation-delay:.18s}
+#play.screen-enter #modeCards .mode-card:nth-child(1) .mode-card-flag,#play.screen-enter #seats .kingdom-card:nth-child(1) .mode-card-flag,#online.screen-enter #kingdomList .kingdom-card:nth-child(1) .mode-card-flag{animation-delay:.16s}
+#play.screen-enter #modeCards .mode-card:nth-child(2) .mode-card-flag,#play.screen-enter #seats .kingdom-card:nth-child(2) .mode-card-flag,#online.screen-enter #kingdomList .kingdom-card:nth-child(2) .mode-card-flag{animation-delay:.24s}
+#play.screen-enter #modeCards .mode-card:nth-child(3) .mode-card-flag,#play.screen-enter #seats .kingdom-card:nth-child(3) .mode-card-flag,#online.screen-enter #kingdomList .kingdom-card:nth-child(3) .mode-card-flag{animation-delay:.32s}
+#play.screen-enter #seats .kingdom-card:nth-child(4) .mode-card-flag,#online.screen-enter #kingdomList .kingdom-card:nth-child(4) .mode-card-flag{animation-delay:.4s}
 .nameintro{position:absolute;z-index:2;left:50%;top:clamp(72px,14vh,160px);width:95vw;max-width:95vw;transform:translate(-50%,0);text-align:center;color:var(--parch);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
 .nameintro[hidden]{display:none !important}
 .titlepage.intro-leaving .nameintro{opacity:0;transform:translate(-50%,-18px);pointer-events:none;visibility:hidden}
@@ -551,7 +576,7 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 #nameIntroForm{display:flex;flex-direction:column;gap:10px;align-items:stretch;margin:0 auto;max-width:min(360px,88vw)}
 #nameIntroInput{width:100%;margin:0;text-align:left;font-size:17px}
 #nameIntroErr{margin:10px 0 0;min-height:1.3em}
-@media (prefers-reduced-motion:reduce){.titlepage.intro .titlelockup{transform:translate(-50%,0)}.titlepage.intro .titlemenu,.titlepage.intro .titlecorners,.titlepage.intro .titlever,.nameintro,.titlepage.intro-leaving .nameintro{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.titlepage.intro .titlelockup{transform:translate(-50%,0)}.titlepage.intro .titlemenu,.titlepage.intro .titlecorners,.titlepage.intro .titlever,.nameintro,.titlepage.intro-leaving .nameintro{transition:none;transform:none}.titlepage.title-enter:not(.intro) .titlelogo,.titlepage.title-enter:not(.intro) .titlebanner,.titlepage.title-enter:not(.intro) .titlemenu,.titlepage.title-enter:not(.intro) .titlecorners,.titlepage.title-enter:not(.intro) .titlever{transition:none;transform:none;filter:none;opacity:1}#play.screen-enter .mode-card,#play.screen-enter .kingdom-card,#online.screen-enter .kingdom-card,#play.screen-enter .mode-card-flag,#online.screen-enter .mode-card-flag,#play.screen-enter .playhead,#play.screen-enter #playFoot,#play.screen-enter #localCountHead,#online.screen-enter .lobbytop,#online.screen-enter .lobbyhead,#online.screen-enter .lobbyactions{animation:none !important}}
 #online .sheet::before{content:none}
 .lobby{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;min-height:0;padding:0 clamp(16px,3vw,40px) calc(env(safe-area-inset-bottom,0px) + 16px)}
 .lobbytop{position:absolute;top:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;column-gap:clamp(10px,2vw,28px);width:auto;max-width:none;transform:none;padding:0 clamp(10px,2vw,24px);pointer-events:none}
@@ -1032,7 +1057,7 @@ body.at-lesson #hintDock{z-index:21}
 <div id="troopKeys" class="troopkeys" hidden></div>
 <div id="menuKeys" class="menukeys" hidden></div>
 
-<div class="titlepage open" id="title">
+<div class="titlepage open title-enter" id="title">
   <div class="titlebackdrop" aria-hidden="true">
     <div class="titleveil"></div>
   </div>
@@ -1576,7 +1601,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.39';
+const GAME_VERSION='1.17.43';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -4787,13 +4812,19 @@ function renderSetup(){
       const b=document.createElement('button');
       b.type='button';
       b.className='segment';
+      b.dataset.cpu=val?'1':'0';
       b.setAttribute('aria-pressed',String(seatCpu[h]===val));
       b.append(document.createTextNode(lab));
       const notch=document.createElement('span');
       notch.className='notch';
       notch.setAttribute('aria-hidden','true');
       b.appendChild(notch);
-      b.onclick=()=>{seatCpu[h]=val;renderSetup();};
+      b.onclick=()=>{
+        if(seatCpu[h]===val)return;
+        seatCpu[h]=val;
+        card.classList.toggle('is-on',!val);
+        tg.querySelectorAll('.segment').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.cpu===b.dataset.cpu)));
+      };
       tg.appendChild(b);
     });
     wrap.appendChild(card);
@@ -4877,22 +4908,40 @@ function finishNameIntro(){
   const rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const done=()=>{
     t.classList.remove('intro','intro-leaving');
-    t.classList.add('title-revealed');
     $('nameIntro').hidden=true;
     document.documentElement.classList.add('name-ready');
+    playTitleIntro();
     setTimeout(()=>$('btnPlay').focus(),60);
   };
   if(rm){done();return;}
   t.classList.add('intro-leaving');
   setTimeout(done,420);
 }
+function playScreenIntro(root){
+  if(!root)return;
+  const rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.remove('screen-enter');
+  if(rm)return;
+  void root.offsetWidth;
+  root.classList.add('screen-enter');
+}
+function playTitleIntro(){
+  const t=$('title');
+  if(!t||t.classList.contains('intro'))return;
+  const rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  t.classList.add('title-enter');
+  if(rm){t.classList.add('title-revealed');return;}
+  t.classList.remove('title-revealed');
+  void t.offsetWidth;
+  requestAnimationFrame(()=>t.classList.add('title-revealed'));
+}
 function initNameIntro(){
   const ready=document.documentElement.classList.contains('name-ready')||PROFILE.hasUsername();
   const t=$('title'),ni=$('nameIntro');
   if(ready){
     t.classList.remove('intro');
-    t.classList.add('title-revealed');
     if(ni)ni.hidden=true;
+    playTitleIntro();
     return;
   }
   t.classList.add('intro');
@@ -5148,8 +5197,8 @@ function showTitle(msg){
   const t=$('title');
   t.classList.remove('intro','intro-leaving');
   if(PROFILE.hasUsername()||document.documentElement.classList.contains('name-ready')){
-    t.classList.add('title-revealed');
     $('nameIntro').hidden=true;
+    playTitleIntro();
   }
   openModal('title');
 }
@@ -5617,11 +5666,14 @@ function setLocalStep(step){
     CorhavenCloth.mountModeCards($('modeCards'));
   }
   syncPlayFoot();
+  playScreenIntro(play);
 }
 function showLobby(keepError){
+  const opening=onlineStep!=='stepLobby'||!$('online').classList.contains('open');
   onlineStep='stepLobby';flowContext=null;
   closeModal('title');closeModal('play');
   if(!$('online').classList.contains('open'))openModal('online');
+  if(opening)playScreenIntro($('online'));
   document.body.classList.add('in-room');
   $('roomCode').textContent=NET.code||'';
   $('lobbyErrHold').appendChild($('onlineErr'));
@@ -5655,6 +5707,7 @@ function openPlay(opts){
   setPlayMode(mode);
   renderRooms(null);
   if(!$('play').classList.contains('open'))openModal('play');
+  if(!($('play').classList.contains('local-setup')))playScreenIntro($('play'));
   if(mode==='join'){
     if(o.browse!==false)connect({t:'browse',id:myId});
     setTimeout(()=>$('codeInput').focus(),60);
@@ -5666,6 +5719,7 @@ function openPlayLocal(){
   localStep='mode';
   setPlayMode('local');
   if(!$('play').classList.contains('open'))openModal('play');
+  playScreenIntro($('play'));
 }
 function placeSettings(host){
   const body=$('settingsBody');
@@ -5692,6 +5746,8 @@ function setPlayMode(mode){
   $('playGoStatus').textContent='';
   renderModeCards();
   syncPlayFoot();
+  const play=$('play');
+  if(play.classList.contains('open')&&!play.classList.contains('settings')&&!play.classList.contains('join')&&!play.classList.contains('local-setup'))playScreenIntro(play);
 }
 function selectMode(id){
   selectedModeId=id;
@@ -5937,8 +5993,9 @@ function renderLobby(room){
   paintLobbyMode(room);
   const bSig=lobbyBannerSig(room);
   const list=$('kingdomList');
-  if(list.children.length===HOUSES.length&&renderLobby._bSig===bSig){
+  if(list.children.length===HOUSES.length){
     HOUSES.forEach((H,h)=>bindLobbyBanner(list.children[h],H,h,room,me));
+    renderLobby._bSig=bSig;
   }else{
     if(window.CorhavenCloth)CorhavenCloth.destroyAll(list);
     releaseKingRives(list);
