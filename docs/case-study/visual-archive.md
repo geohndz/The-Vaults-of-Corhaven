@@ -1045,6 +1045,30 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-09 — Crowns stay whole
+
+**Trigger:** The crown tips were cut off by the rise, and the breath was too large.
+
+**Environment:** Local static server. Classic, local setup. The crowns stay clear of the top through a full breath.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 41 | [2026-12-09-41-king-crowns-clear-desktop.png](./screenshots/2026-12-09-41-king-crowns-clear-desktop.png) | Local kingdom cards | **V1.17.29.** Each crown sits fully in the card, and the breath is only a short rise |
+
+---
+
+## Session: 2026-12-09 — Kings framed from the hips up
+
+**Trigger:** Zoom the kingdom portraits out so the card shows the torso, not just the head.
+
+**Environment:** Local static server. Classic, local setup. The crop ends at the hips, with the legs fading into the card.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 42 | [2026-12-09-42-king-hips-up-desktop.png](./screenshots/2026-12-09-42-king-hips-up-desktop.png) | Local kingdom cards | **V1.17.30.** Each king is shown from the hips up, with the hands and sword still in the frame |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:

@@ -41,7 +41,7 @@
 <link href="assets/type.css?v=1.20" rel="stylesheet">
 <link href="assets/notification-system.css?v=3" rel="stylesheet">
 <link href="assets/button-system.css?v=6" rel="stylesheet">
-<link href="assets/card-system.css?v=39" rel="stylesheet">
+<link href="assets/card-system.css?v=40" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -1576,7 +1576,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.28';
+const GAME_VERSION='1.17.30';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -4661,12 +4661,12 @@ const KINGDOM_RULER=[
   'assets/Kingdoms/Tidereach/Group 10.svg'
 ];
 const KING_ART=[
-  {name:'Emberhold',w:418,h:689},
-  {name:'Thornwald',w:418,h:700},
-  {name:'Solmere',w:418,h:691},
-  {name:'Tidereach',w:418,h:693}
+  {name:'Emberhold',w:418,h:703},
+  {name:'Thornwald',w:418,h:714},
+  {name:'Solmere',w:418,h:705},
+  {name:'Tidereach',w:418,h:707}
 ];
-const KING_RIV='assets/rive/kings.riv?v=3';
+const KING_RIV='assets/rive/kings.riv?v=4';
 let kingRivBuf=null,kingRivLoad=null,kingWatch=null;
 function kingMotionOff(){return matchMedia('(prefers-reduced-motion: reduce)').matches;}
 function releaseKingRives(root){

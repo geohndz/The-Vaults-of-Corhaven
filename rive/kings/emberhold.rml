@@ -1,7 +1,7 @@
 <Rive version="1" kind="fragment">
-    <Artboard defaultStateMachineId="1:10" x="0" y="0" width="418" height="689" name="Emberhold" id="0:1">
+    <Artboard defaultStateMachineId="1:10" x="0" y="0" width="418" height="703" name="Emberhold" id="0:1">
         <Node name="Root" x="0" y="0" id="1:99">
-            <RootBone name="Hips" x="209" y="518.6207" length="36" rotation="0" id="1:100">
+            <RootBone name="Hips" x="209" y="532.6207" length="36" rotation="0" id="1:100">
                 <RootBone name="Torso" x="0" y="-180" length="48" rotation="0" id="1:101">
                     <RootBone name="Head" x="0" y="-172" length="64" rotation="0" id="1:102">
                         <RootBone name="EyeL" x="-12.3858" y="-96.1997" length="10" rotation="0" id="1:103" />
@@ -14,7 +14,7 @@
                 <RootBone name="LegR" x="0" y="0" length="170" rotation="0" id="1:108" />
             </RootBone>
         </Node>
-        <Shape x="201.935" y="15.675" opacity="0.3" name="Head">
+        <Shape x="201.935" y="29.675" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-3.235" y="-15.675">
                     <Weight values="255" indices="1" />
@@ -34,15 +34,15 @@
                 <StraightVertex x="1.575" y="7.025">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="201.935" ty="15.675" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="201.935" ty="29.675" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF000000" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="177.755" y="28.5101" opacity="0.3" name="Head">
+        <Shape x="177.755" y="42.5101" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-6.925" y="-7.89">
                     <Weight values="255" indices="1" />
@@ -56,15 +56,15 @@
                 <StraightVertex x="0.394989" y="3.92">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="177.755" ty="28.5101" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="177.755" ty="42.5101" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF000000" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="194.01" y="22.7" opacity="0.3" name="Head">
+        <Shape x="194.01" y="36.7" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-4.69" y="-8.65">
                     <Weight values="255" indices="1" />
@@ -78,15 +78,15 @@
                 <StraightVertex x="-1.51001" y="3.08">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="194.01" ty="22.7" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="194.01" ty="36.7" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF000000" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="216.26" y="15.675" opacity="0.3" name="Head">
+        <Shape x="216.26" y="29.675" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="3.23999" y="-15.675">
                     <Weight values="255" indices="1" />
@@ -106,15 +106,15 @@
                 <StraightVertex x="-1.57001" y="7.025">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="216.26" ty="15.675" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="216.26" ty="29.675" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF000000" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="240.445" y="28.5101" opacity="0.3" name="Head">
+        <Shape x="240.445" y="42.5101" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="6.92499" y="-7.89">
                     <Weight values="255" indices="1" />
@@ -128,15 +128,15 @@
                 <StraightVertex x="-0.395004" y="3.92">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="240.445" ty="28.5101" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="240.445" ty="42.5101" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF000000" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="233.125" y="26.0349" opacity="0.3" name="Head">
+        <Shape x="233.125" y="40.0349" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="1.155" y="-10.365">
                     <Weight values="255" indices="1" />
@@ -150,15 +150,15 @@
                 <StraightVertex x="-0.464996" y="2.435">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="233.125" ty="26.0349" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="233.125" ty="40.0349" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF000000" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="224.19" y="22.7" opacity="0.3" name="Head">
+        <Shape x="224.19" y="36.7" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="4.69" y="-8.65">
                     <Weight values="255" indices="1" />
@@ -172,15 +172,15 @@
                 <StraightVertex x="1.50999" y="3.08">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="224.19" ty="22.7" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="224.19" ty="36.7" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF000000" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="209.1" y="94.0701" opacity="0.3" name="Head">
+        <Shape x="209.1" y="108.0701" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="8.45" y="1.22">
                     <Weight values="255" indices="1" />
@@ -197,15 +197,15 @@
                 <StraightVertex x="6.42" y="0.0699997">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="209.1" ty="94.0701" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="209.1" ty="108.0701" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF593B0D" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="209.1" y="99.8201" name="Head">
+        <Shape x="209.1" y="113.8201" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="11.55" y="2.98994">
                     <Weight values="255" indices="1" />
@@ -258,15 +258,15 @@
                 <StraightVertex x="10.93" y="-3.11995">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="209.1" ty="99.8201" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="209.1" ty="113.8201" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD89466" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="209.1" y="101.14" name="Head">
+        <Shape x="209.1" y="115.14" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="24.42" y="-4.79005">
                     <Weight values="255" indices="1" />
@@ -307,15 +307,15 @@
                 <StraightVertex x="13.85" y="0.780045">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="209.1" ty="101.14" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="209.1" ty="115.14" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2C1B12" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="209.1" y="25.025" name="Head">
+        <Shape x="209.1" y="39.025" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="34.73" y="13.895">
                     <Weight values="255" indices="1" />
@@ -434,15 +434,15 @@
                 <StraightVertex x="39.71" y="-1.155">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="209.1" ty="25.025" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="209.1" ty="39.025" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF969696" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="238" y="78.92" opacity="0.3" name="Head">
+        <Shape x="238" y="92.92" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="3.21001" y="-5.16">
                     <Weight values="255" indices="1" />
@@ -462,15 +462,15 @@
                 <StraightVertex x="2.35001" y="-1.16">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="238" ty="78.92" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="238" ty="92.92" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF593B0D" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="235.12" y="71.135" name="Head">
+        <Shape x="235.12" y="85.135" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-26.02" y="-24.765">
                     <Weight values="255" indices="1" />
@@ -619,15 +619,15 @@
                 <StraightVertex x="-25.01" y="-28.085">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="235.12" ty="71.135" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="235.12" ty="85.135" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2C1B12" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="221.31" y="56.1751" opacity="0.3" name="Head">
+        <Shape x="221.31" y="70.1751" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-12.21" y="-9.805">
                     <Weight values="255" indices="1" />
@@ -674,15 +674,15 @@
                 <StraightVertex x="-4.55" y="-8.975">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="221.31" ty="56.1751" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="221.31" ty="70.1751" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF593B0D" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="239.125" y="75.3251" opacity="0.3" name="Head">
+        <Shape x="239.125" y="89.3251" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="1.72501" y="-2.15501">
                     <Weight values="255" indices="1" />
@@ -702,15 +702,15 @@
                 <StraightVertex x="0.264999" y="-0.945007">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="239.125" ty="75.3251" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="239.125" ty="89.3251" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF593B0D" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="221.77" y="70.165" name="EyeR">
+        <Shape x="221.77" y="84.165" name="EyeR">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="7.94" y="0.0450058">
                     <Weight values="255" indices="1" />
@@ -748,15 +748,15 @@
                 <StraightVertex x="4.95999" y="-0.804993">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="221.77" ty="70.165" name="Skin">
-                    <Tendon boneId="1:104" tx="221.5826" ty="70.4211" name="EyeR" />
+            <Skin tx="221.77" ty="84.165" name="Skin">
+                    <Tendon boneId="1:104" tx="221.5826" ty="84.4211" name="EyeR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF000000" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="221.77" y="70.165" name="EyeR">
+        <Shape x="221.77" y="84.165" name="EyeR">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="7.94" y="0.0450058">
                     <Weight values="255" indices="1" />
@@ -779,15 +779,15 @@
                 <StraightVertex x="5.39" y="-2.425">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="221.77" ty="70.165" name="Skin">
-                    <Tendon boneId="1:104" tx="221.5826" ty="70.4211" name="EyeR" />
+            <Skin tx="221.77" ty="84.165" name="Skin">
+                    <Tendon boneId="1:104" tx="221.5826" ty="84.4211" name="EyeR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFFFFEFF" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="221.92" y="65.6749" name="Head">
+        <Shape x="221.92" y="79.6749" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="8.89999" y="0.784996">
                     <Weight values="255" indices="1" />
@@ -810,15 +810,15 @@
                 <StraightVertex x="4.54999" y="0.534996">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="221.92" ty="65.6749" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="221.92" ty="79.6749" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2C1B12" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="212.025" y="86.4401" opacity="0.3" name="Head">
+        <Shape x="212.025" y="100.4401" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-2.92499" y="-0.349998">
                     <Weight values="255" indices="1" />
@@ -838,15 +838,15 @@
                 <StraightVertex x="-2.92499" y="2.61">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="212.025" ty="86.4401" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="212.025" ty="100.4401" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF593B0D" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="225.61" y="80.26" name="Head">
+        <Shape x="225.61" y="94.26" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-16.51" y="-33.8899">
                     <Weight values="255" indices="1" />
@@ -887,15 +887,15 @@
                 <StraightVertex x="8.28" y="-33.8899">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="225.61" ty="80.26" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="225.61" ty="94.26" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD89466" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="180.195" y="78.92" opacity="0.3" name="Head">
+        <Shape x="180.195" y="92.92" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-3.21501" y="-5.16">
                     <Weight values="255" indices="1" />
@@ -915,15 +915,15 @@
                 <StraightVertex x="-2.35501" y="-1.16">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="180.195" ty="78.92" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="180.195" ty="92.92" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF593B0D" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="183.08" y="71.135" name="Head">
+        <Shape x="183.08" y="85.135" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="26.02" y="-24.765">
                     <Weight values="255" indices="1" />
@@ -1072,15 +1072,15 @@
                 <StraightVertex x="25.01" y="-28.085">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="183.08" ty="71.135" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="183.08" ty="85.135" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2C1B12" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="196.89" y="56.1751" opacity="0.3" name="Head">
+        <Shape x="196.89" y="70.1751" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="12.21" y="-9.805">
                     <Weight values="255" indices="1" />
@@ -1127,15 +1127,15 @@
                 <StraightVertex x="4.55" y="-8.975">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="196.89" ty="56.1751" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="196.89" ty="70.1751" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF593B0D" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="179.075" y="75.3251" opacity="0.3" name="Head">
+        <Shape x="179.075" y="89.3251" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-1.72501" y="-2.15501">
                     <Weight values="255" indices="1" />
@@ -1155,15 +1155,15 @@
                 <StraightVertex x="-0.265015" y="-0.945007">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="179.075" ty="75.3251" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="179.075" ty="89.3251" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF593B0D" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="209.1" y="35.2799" name="Head">
+        <Shape x="209.1" y="49.2799" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="34.73" y="3.64">
                     <Weight values="255" indices="1" />
@@ -1195,15 +1195,15 @@
                 <StraightVertex x="26.02" y="-3.83">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="209.1" ty="35.2799" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="209.1" ty="49.2799" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2C1B12" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="196.425" y="70.165" name="EyeL">
+        <Shape x="196.425" y="84.165" name="EyeL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-7.94499" y="0.0450058">
                     <Weight values="255" indices="1" />
@@ -1241,15 +1241,15 @@
                 <StraightVertex x="-4.96498" y="-0.804993">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="196.425" ty="70.165" name="Skin">
-                    <Tendon boneId="1:103" tx="196.6142" ty="70.4211" name="EyeL" />
+            <Skin tx="196.425" ty="84.165" name="Skin">
+                    <Tendon boneId="1:103" tx="196.6142" ty="84.4211" name="EyeL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF000000" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="196.425" y="70.165" name="EyeL">
+        <Shape x="196.425" y="84.165" name="EyeL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-7.94499" y="0.0450058">
                     <Weight values="255" indices="1" />
@@ -1272,15 +1272,15 @@
                 <StraightVertex x="-5.38499" y="-2.425">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="196.425" ty="70.165" name="Skin">
-                    <Tendon boneId="1:103" tx="196.6142" ty="70.4211" name="EyeL" />
+            <Skin tx="196.425" ty="84.165" name="Skin">
+                    <Tendon boneId="1:103" tx="196.6142" ty="84.4211" name="EyeL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFFFFEFF" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="196.275" y="65.6749" name="Head">
+        <Shape x="196.275" y="79.6749" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-8.89499" y="0.784996">
                     <Weight values="255" indices="1" />
@@ -1303,15 +1303,15 @@
                 <StraightVertex x="-4.55499" y="0.534996">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="196.275" ty="65.6749" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="196.275" ty="79.6749" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2C1B12" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="206.175" y="86.4401" opacity="0.3" name="Head">
+        <Shape x="206.175" y="100.4401" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="2.925" y="-0.349998">
                     <Weight values="255" indices="1" />
@@ -1331,15 +1331,15 @@
                 <StraightVertex x="2.925" y="2.61">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="206.175" ty="86.4401" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="206.175" ty="100.4401" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF593B0D" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="192.59" y="80.26" name="Head">
+        <Shape x="192.59" y="94.26" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="16.51" y="-33.8899">
                     <Weight values="255" indices="1" />
@@ -1380,15 +1380,15 @@
                 <StraightVertex x="-8.28" y="-33.8899">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="192.59" ty="80.26" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="192.59" ty="94.26" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD89466" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="209.44" y="120.96" opacity="0.3" name="Head">
+        <Shape x="209.44" y="134.96" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-22.52" y="-20.5701">
                     <Weight values="255" indices="1" />
@@ -1414,15 +1414,15 @@
                 <StraightVertex x="-16.92" y="-21.14">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="209.44" ty="120.96" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="209.44" ty="134.96" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF593B0D" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="225.155" y="320.9" opacity="0.3" name="Torso">
+        <Shape x="225.155" y="334.9" opacity="0.3" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="10.915" y="2.85001">
                     <Weight values="255" indices="1" />
@@ -1451,15 +1451,15 @@
                 <StraightVertex x="-10.915" y="12.85">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="225.155" ty="320.9" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="225.155" ty="334.9" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="192.45" y="320.9" opacity="0.3" name="Torso">
+        <Shape x="192.45" y="334.9" opacity="0.3" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-10.91" y="2.85001">
                     <Weight values="255" indices="1" />
@@ -1488,15 +1488,15 @@
                 <StraightVertex x="10.91" y="12.85">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="192.45" ty="320.9" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="192.45" ty="334.9" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="208.8" y="338.71" opacity="0.5" name="Torso">
+        <Shape x="208.8" y="352.71" opacity="0.5" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="5.44" y="-13.82">
                     <Weight values="255" indices="1" />
@@ -1510,15 +1510,15 @@
                 <StraightVertex x="5.44" y="13.82">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="208.8" ty="338.71" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="208.8" ty="352.71" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="235.77" y="220.845" name="Torso">
+        <Shape x="235.77" y="234.845" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-3.25" y="45.145">
                     <Weight values="255" indices="1" />
@@ -1529,15 +1529,15 @@
                 <StraightVertex x="-3.25" y="-45.145">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="235.77" ty="220.845" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="235.77" ty="234.845" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD43F3C" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="181.83" y="220.845" name="Torso">
+        <Shape x="181.83" y="234.845" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="3.25" y="45.145">
                     <Weight values="255" indices="1" />
@@ -1548,15 +1548,15 @@
                 <StraightVertex x="3.25" y="-45.145">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="181.83" ty="220.845" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="181.83" ty="234.845" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD43F3C" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="276.61" y="482.905" name="ArmR">
+        <Shape x="276.61" y="496.905" name="ArmR">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-30.47" y="27.415">
                     <Weight values="255" indices="1" />
@@ -1573,15 +1573,15 @@
                 <StraightVertex x="-32.67" y="-14.935">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="276.61" ty="482.905" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="276.61" ty="496.905" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD43F3C" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="140.99" y="482.905" name="ArmL">
+        <Shape x="140.99" y="496.905" name="ArmL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="30.47" y="27.415">
                     <Weight values="255" indices="1" />
@@ -1598,15 +1598,15 @@
                 <StraightVertex x="32.67" y="-14.935">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="140.99" ty="482.905" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="140.99" ty="496.905" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD43F3C" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="111.545" y="664.3" opacity="0.3" name="LegL">
+        <Shape x="111.545" y="678.3" opacity="0.3" name="LegL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-1.58511" y="4.29993">
                     <Weight values="255" indices="1" />
@@ -1620,15 +1620,15 @@
                 <StraightVertex x="-16.1349" y="14.16">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="111.545" ty="664.3" name="Skin">
-                    <Tendon boneId="1:107" tx="209" ty="518.6207" name="LegL" />
+            <Skin tx="111.545" ty="678.3" name="Skin">
+                    <Tendon boneId="1:107" tx="209" ty="532.6207" name="LegL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFFFFFFF" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="130.69" y="588.15" opacity="0.3" name="LegL">
+        <Shape x="130.69" y="602.15" opacity="0.3" name="LegL">
             <PointsPath name="Path">
                 <StraightVertex x="8.48999" y="-61.9901">
                     <Weight values="255" indices="1" />
@@ -1657,15 +1657,15 @@
                 <StraightVertex x="-3.01" y="-61.9901">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="130.69" ty="588.15" name="Skin">
-                    <Tendon boneId="1:107" tx="209" ty="518.6207" name="LegL" />
+            <Skin tx="130.69" ty="602.15" name="Skin">
+                    <Tendon boneId="1:107" tx="209" ty="532.6207" name="LegL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFFFFFFF" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="306.055" y="664.3" opacity="0.3" name="LegR">
+        <Shape x="306.055" y="678.3" opacity="0.3" name="LegR">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="1.58502" y="4.29993">
                     <Weight values="255" indices="1" />
@@ -1679,15 +1679,15 @@
                 <StraightVertex x="16.135" y="14.16">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="306.055" ty="664.3" name="Skin">
-                    <Tendon boneId="1:108" tx="209" ty="518.6207" name="LegR" />
+            <Skin tx="306.055" ty="678.3" name="Skin">
+                    <Tendon boneId="1:108" tx="209" ty="532.6207" name="LegR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFFFFFFF" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="286.915" y="588.15" opacity="0.3" name="LegR">
+        <Shape x="286.915" y="602.15" opacity="0.3" name="LegR">
             <PointsPath name="Path">
                 <StraightVertex x="-8.495" y="-61.9901">
                     <Weight values="255" indices="1" />
@@ -1716,15 +1716,15 @@
                 <StraightVertex x="3.005" y="-61.9901">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="286.915" ty="588.15" name="Skin">
-                    <Tendon boneId="1:108" tx="209" ty="518.6207" name="LegR" />
+            <Skin tx="286.915" ty="602.15" name="Skin">
+                    <Tendon boneId="1:108" tx="209" ty="532.6207" name="LegR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFFFFFFF" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="213.76" y="275.7" name="Torso">
+        <Shape x="213.76" y="289.7" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="5.09" y="-0.880005">
                     <Weight values="255" indices="1" />
@@ -1738,15 +1738,15 @@
                 <StraightVertex x="5.02998" y="1.12997">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="213.76" ty="275.7" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="213.76" ty="289.7" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD3D3D3" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="234.175" y="158.42" name="ArmR">
+        <Shape x="234.175" y="172.42" name="ArmR">
             <PointsPath isClosed="true" name="Path">
                 <CubicAsymmetricVertex x="12.565" y="5.61" rotation="1.5708" inDistance="0.720001" outDistance="0.0700073">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
@@ -1808,15 +1808,15 @@
                 <CubicDetachedVertex x="12.355" y="3.49001" inRotation="-1.74154" inDistance="0.294288" outRotation="1.36775" outDistance="0.694255">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
                 </CubicDetachedVertex>
-            <Skin tx="234.175" ty="158.42" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="234.175" ty="172.42" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFEAEAEA" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="234.075" y="169.625" name="ArmR">
+        <Shape x="234.075" y="183.625" name="ArmR">
             <PointsPath isClosed="true" name="Path">
                 <CubicAsymmetricVertex x="12.465" y="-3.72501" rotation="1.5708" inDistance="0.439987" outDistance="0.0700073">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
@@ -1863,15 +1863,15 @@
                 <CubicDetachedVertex x="12.385" y="-5.045" inRotation="1.78828" inDistance="5.46882" outRotation="1.45506" outDistance="0.432889">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
                 </CubicDetachedVertex>
-            <Skin tx="234.075" ty="169.625" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="234.075" ty="183.625" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFA5A5A5" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="147.21" y="231.35" opacity="0.5" name="ArmL">
+        <Shape x="147.21" y="245.35" opacity="0.5" name="ArmL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="37.86" y="-55.66">
                     <Weight values="255" indices="1" />
@@ -1903,15 +1903,15 @@
                 <StraightVertex x="9.59" y="-11.38">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="147.21" ty="231.35" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="147.21" ty="245.35" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="270.21" y="231.31" opacity="0.5" name="ArmR">
+        <Shape x="270.21" y="245.31" opacity="0.5" name="ArmR">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-37.72" y="-55.66">
                     <Weight values="255" indices="1" />
@@ -1943,15 +1943,15 @@
                 <StraightVertex x="-9.44998" y="-11.38">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="270.21" ty="231.31" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="270.21" ty="245.31" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="253.735" y="312.985" opacity="0.5" name="ArmR">
+        <Shape x="253.735" y="326.985" opacity="0.5" name="ArmR">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="9.785" y="-15.495">
                     <Weight values="255" indices="1" />
@@ -1968,15 +1968,15 @@
                 <StraightVertex x="18.125" y="15.495">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="253.735" ty="312.985" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="253.735" ty="326.985" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="163.865" y="312.985" opacity="0.5" name="ArmL">
+        <Shape x="163.865" y="326.985" opacity="0.5" name="ArmL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-9.785" y="-15.495">
                     <Weight values="255" indices="1" />
@@ -1993,15 +1993,15 @@
                 <StraightVertex x="-18.125" y="15.495">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="163.865" ty="312.985" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="163.865" ty="326.985" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="268.155" y="292.465" opacity="0.4" name="ArmR">
+        <Shape x="268.155" y="306.465" opacity="0.4" name="ArmR">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="30.345" y="-13.875">
                     <Weight values="255" indices="1" />
@@ -2021,15 +2021,15 @@
                 <StraightVertex x="30.125" y="-5.44501">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="268.155" ty="292.465" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="268.155" ty="306.465" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="149.455" y="292.465" opacity="0.4" name="ArmL">
+        <Shape x="149.455" y="306.465" opacity="0.4" name="ArmL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-30.345" y="-13.875">
                     <Weight values="255" indices="1" />
@@ -2049,15 +2049,15 @@
                 <StraightVertex x="-30.125" y="-5.44501">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="149.455" ty="292.465" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="149.455" ty="306.465" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="234.795" y="365.105" opacity="0.3" name="Torso">
+        <Shape x="234.795" y="379.105" opacity="0.3" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="25.995" y="-2.94501">
                     <Weight values="255" indices="1" />
@@ -2086,15 +2086,15 @@
                 <StraightVertex x="21.885" y="-10.875">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="234.795" ty="365.105" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="234.795" ty="379.105" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="208.8" y="365.105" name="Torso">
+        <Shape x="208.8" y="379.105" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="51.99" y="-2.94501">
                     <Weight values="255" indices="1" />
@@ -2144,15 +2144,15 @@
                 <StraightVertex x="47.88" y="-10.875">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="208.8" ty="365.105" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="208.8" ty="379.105" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD43F3C" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="226.275" y="315.24" opacity="0.15" name="Torso">
+        <Shape x="226.275" y="329.24" opacity="0.15" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-10.045" y="11.09">
                     <Weight values="255" indices="1" />
@@ -2169,15 +2169,15 @@
                 <StraightVertex x="-11.295" y="3.58002">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="226.275" ty="315.24" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="226.275" ty="329.24" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF593B0D" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="222.89" y="302.185" opacity="0.1" name="Torso">
+        <Shape x="222.89" y="316.185" opacity="0.1" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="5.12" y="-16.635">
                     <Weight values="255" indices="1" />
@@ -2194,15 +2194,15 @@
                 <StraightVertex x="16.72" y="-0.945007">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="222.89" ty="302.185" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="222.89" ty="316.185" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF593B0D" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="208.8" y="302.525" name="Torso">
+        <Shape x="208.8" y="316.525" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="30.81" y="-1.285">
                     <Weight values="255" indices="1" />
@@ -2282,15 +2282,15 @@
                 <StraightVertex x="29.94" y="-2.465">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="208.8" ty="302.525" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="208.8" ty="316.525" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD89466" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="195.395" y="317.19" opacity="0.2" name="Torso">
+        <Shape x="195.395" y="331.19" opacity="0.2" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="5.97499" y="9.13998">
                     <Weight values="255" indices="1" />
@@ -2319,15 +2319,15 @@
                 <StraightVertex x="-0.684998" y="6.23999">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="195.395" ty="317.19" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="195.395" ty="331.19" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF593B0D" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="209.095" y="302.61" name="Torso">
+        <Shape x="209.095" y="316.61" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="30.515" y="3.73001">
                     <Weight values="255" indices="1" />
@@ -2404,15 +2404,15 @@
                 <StraightVertex x="29.925" y="-0.529999">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="209.095" ty="302.61" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="209.095" ty="316.61" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD89466" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="262.875" y="277.295" name="ArmR">
+        <Shape x="262.875" y="291.295" name="ArmR">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-35.625" y="6.255">
                     <Weight values="255" indices="1" />
@@ -2450,15 +2450,15 @@
                 <StraightVertex x="-33.125" y="2.91501">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="262.875" ty="277.295" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="262.875" ty="291.295" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF9E1B18" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="271.86" y="397.43" name="Torso">
+        <Shape x="271.86" y="411.43" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="37.42" y="70.03">
                     <Weight values="255" indices="1" />
@@ -2478,15 +2478,15 @@
                 <StraightVertex x="-11.83" y="-112.89">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="271.86" ty="397.43" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="271.86" ty="411.43" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF4D110F" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="154.735" y="277.295" name="ArmL">
+        <Shape x="154.735" y="291.295" name="ArmL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="35.625" y="6.255">
                     <Weight values="255" indices="1" />
@@ -2524,15 +2524,15 @@
                 <StraightVertex x="33.125" y="2.91501">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="154.735" ty="277.295" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="154.735" ty="291.295" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF9E1B18" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="145.74" y="397.43" name="ArmL">
+        <Shape x="145.74" y="411.43" name="ArmL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-37.42" y="70.03">
                     <Weight values="255" indices="1" />
@@ -2552,15 +2552,15 @@
                 <StraightVertex x="11.83" y="-112.89">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="145.74" ty="397.43" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="145.74" ty="411.43" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF4D110F" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="245.7" y="416.27" opacity="0.3" name="Torso">
+        <Shape x="245.7" y="430.27" opacity="0.3" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-10.09" y="-108.22">
                     <Weight values="255" indices="1" />
@@ -2571,15 +2571,15 @@
                 <StraightVertex x="10.09" y="97.96">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="245.7" ty="416.27" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="245.7" ty="430.27" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="171.9" y="416.27" opacity="0.3" name="ArmL">
+        <Shape x="171.9" y="430.27" opacity="0.3" name="ArmL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="10.09" y="-108.22">
                     <Weight values="255" indices="1" />
@@ -2590,15 +2590,15 @@
                 <StraightVertex x="-10.09" y="97.96">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="171.9" ty="416.27" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="171.9" ty="430.27" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="208.79" y="316.475" opacity="0.5" name="Torso">
+        <Shape x="208.79" y="330.475" opacity="0.5" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-6.25002" y="7.27499">
                     <Weight values="255" indices="1" />
@@ -2630,15 +2630,15 @@
                 <StraightVertex x="-7.47" y="5.35498">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="208.79" ty="316.475" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="208.79" ty="330.475" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="150.36" y="506.885" opacity="0.5" name="ArmL">
+        <Shape x="150.36" y="520.885" opacity="0.5" name="ArmL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="19.43" y="26.275">
                     <Weight values="255" indices="1" />
@@ -2661,15 +2661,15 @@
                 <StraightVertex x="22.68" y="15.625">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="150.36" ty="506.885" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="150.36" ty="520.885" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="144.72" y="523.54" opacity="0.3" name="ArmL">
+        <Shape x="144.72" y="537.54" opacity="0.3" name="ArmL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-25.07" y="-9.62">
                     <Weight values="255" indices="1" />
@@ -2686,15 +2686,15 @@
                 <StraightVertex x="-17.04" y="2.62">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="144.72" ty="523.54" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="144.72" ty="537.54" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="267.24" y="506.885" opacity="0.5" name="ArmR">
+        <Shape x="267.24" y="520.885" opacity="0.5" name="ArmR">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-19.43" y="26.275">
                     <Weight values="255" indices="1" />
@@ -2717,15 +2717,15 @@
                 <StraightVertex x="-22.68" y="15.625">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="267.24" ty="506.885" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="267.24" ty="520.885" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="272.88" y="523.54" opacity="0.3" name="ArmR">
+        <Shape x="272.88" y="537.54" opacity="0.3" name="ArmR">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="25.07" y="-9.62">
                     <Weight values="255" indices="1" />
@@ -2742,15 +2742,15 @@
                 <StraightVertex x="17.04" y="2.62">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="272.88" ty="523.54" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="272.88" ty="537.54" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="177.215" y="125.95" opacity="0.4" name="Head">
+        <Shape x="177.215" y="139.95" opacity="0.4" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-11.055" y="-0.0499954">
                     <Weight values="255" indices="1" />
@@ -2764,15 +2764,15 @@
                 <StraightVertex x="-12.465" y="-17.2">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="177.215" ty="125.95" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="177.215" ty="139.95" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="240.385" y="125.95" opacity="0.4" name="Head">
+        <Shape x="240.385" y="139.95" opacity="0.4" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="11.055" y="-0.0499954">
                     <Weight values="255" indices="1" />
@@ -2786,15 +2786,15 @@
                 <StraightVertex x="12.465" y="-17.2">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="240.385" ty="125.95" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="240.385" ty="139.95" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="234.175" y="164.03" name="ArmR">
+        <Shape x="234.175" y="178.03" name="ArmR">
             <PointsPath isClosed="true" name="Path">
                 <CubicDetachedVertex x="12.075" y="-3.27" inRotation="1.27229" inDistance="1.08813" outRotation="-1.8675" outDistance="1.64173">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
@@ -2838,15 +2838,15 @@
                 <CubicMirroredVertex x="12.565" y="0" rotation="-1.5708" distance="1.13">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
                 </CubicMirroredVertex>
-            <Skin tx="234.175" ty="164.03" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="234.175" ty="178.03" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD3D3D3" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="297.36" y="207.855" opacity="0.4" name="ArmR">
+        <Shape x="297.36" y="221.855" opacity="0.4" name="ArmR">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="39.44" y="40.105">
                     <Weight values="255" indices="1" />
@@ -2866,15 +2866,15 @@
                 <StraightVertex x="57.75" y="-8.90501">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="297.36" ty="207.855" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="297.36" ty="221.855" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="278.435" y="153.065" opacity="0.4" name="ArmR">
+        <Shape x="278.435" y="167.065" opacity="0.4" name="ArmR">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="36.355" y="-10.965">
                     <Weight values="255" indices="1" />
@@ -2894,15 +2894,15 @@
                 <StraightVertex x="34.675" y="-0.0449982">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="278.435" ty="153.065" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="278.435" ty="167.065" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="321.725" y="340.65" name="Torso">
+        <Shape x="321.725" y="354.65" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="95.485" y="231.9">
                     <Weight values="255" indices="1" />
@@ -2976,15 +2976,15 @@
                 <StraightVertex x="15.075" y="-92.69">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="321.725" ty="340.65" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="321.725" ty="354.65" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD43F3C" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="183.425" y="158.42" name="ArmL">
+        <Shape x="183.425" y="172.42" name="ArmL">
             <PointsPath isClosed="true" name="Path">
                 <CubicAsymmetricVertex x="12.565" y="5.61" rotation="1.5708" inDistance="0.720001" outDistance="0.0700073">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
@@ -3046,15 +3046,15 @@
                 <CubicDetachedVertex x="12.355" y="3.49001" inRotation="-1.74154" inDistance="0.294288" outRotation="1.36775" outDistance="0.694255">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
                 </CubicDetachedVertex>
-            <Skin tx="183.425" ty="158.42" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="183.425" ty="172.42" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFEAEAEA" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="183.325" y="169.625" name="ArmL">
+        <Shape x="183.325" y="183.625" name="ArmL">
             <PointsPath isClosed="true" name="Path">
                 <CubicAsymmetricVertex x="12.465" y="-3.72501" rotation="1.5708" inDistance="0.439987" outDistance="0.0700073">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
@@ -3101,15 +3101,15 @@
                 <CubicDetachedVertex x="12.385" y="-5.045" inRotation="1.78828" inDistance="5.46882" outRotation="1.45506" outDistance="0.432889">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
                 </CubicDetachedVertex>
-            <Skin tx="183.325" ty="169.625" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="183.325" ty="183.625" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFA5A5A5" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="183.425" y="164.03" name="ArmL">
+        <Shape x="183.425" y="178.03" name="ArmL">
             <PointsPath isClosed="true" name="Path">
                 <CubicAsymmetricVertex x="12.565" y="0" rotation="1.5708" inDistance="0.720001" outDistance="0.710007">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
@@ -3156,15 +3156,15 @@
                 <CubicDetachedVertex x="12.355" y="-2.12" inRotation="-1.74154" inDistance="0.294288" outRotation="1.36775" outDistance="0.694255">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
                 </CubicDetachedVertex>
-            <Skin tx="183.425" ty="164.03" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="183.425" ty="178.03" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD3D3D3" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="119.85" y="207.855" opacity="0.4" name="ArmL">
+        <Shape x="119.85" y="221.855" opacity="0.4" name="ArmL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-39.4402" y="40.105">
                     <Weight values="255" indices="1" />
@@ -3184,15 +3184,15 @@
                 <StraightVertex x="-57.7502" y="-8.90501">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="119.85" ty="207.855" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="119.85" ty="221.855" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="138.775" y="153.065" opacity="0.4" name="ArmL">
+        <Shape x="138.775" y="167.065" opacity="0.4" name="ArmL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-36.355" y="-10.965">
                     <Weight values="255" indices="1" />
@@ -3212,15 +3212,15 @@
                 <StraightVertex x="-34.675" y="-0.0449982">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="138.775" ty="153.065" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="138.775" ty="167.065" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF2D0B0B" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="95.68" y="340.65" name="Torso">
+        <Shape x="95.68" y="354.65" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <CubicAsymmetricVertex x="87.75" y="-188.39" rotation="3.14159" inDistance="3.01001" outDistance="0.649994">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
@@ -3291,15 +3291,15 @@
                 <CubicDetachedVertex x="95.68" y="-185.74" outRotation="-2.48634" outDistance="2.72419">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
                 </CubicDetachedVertex>
-            <Skin tx="95.68" ty="340.65" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="95.68" ty="354.65" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD43F3C" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="192.52" y="135.08" opacity="0.3" name="Head">
+        <Shape x="192.52" y="149.08" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="16.28" y="17.18">
                     <Weight values="255" indices="1" />
@@ -3322,15 +3322,15 @@
                 <StraightVertex x="12.76" y="12.48">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="192.52" ty="135.08" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="192.52" ty="149.08" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF593B0D" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="225.08" y="135.08" opacity="0.3" name="Head">
+        <Shape x="225.08" y="149.08" opacity="0.3" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-16.28" y="17.18">
                     <Weight values="255" indices="1" />
@@ -3353,15 +3353,15 @@
                 <StraightVertex x="-12.76" y="12.48">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="225.08" ty="135.08" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="225.08" ty="149.08" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF593B0D" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="121.185" y="261.13" name="ArmL">
+        <Shape x="121.185" y="275.13" name="ArmL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="30.0748" y="-12.88">
                     <Weight values="255" indices="1" />
@@ -3390,15 +3390,15 @@
                 <StraightVertex x="15.4348" y="-25.89">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="121.185" ty="261.13" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="121.185" ty="275.13" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF4D110F" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="123.082" y="226.671" name="ArmL">
+        <Shape x="123.082" y="240.671" name="ArmL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="24.0883" y="-33.8914">
                     <Weight values="255" indices="1" />
@@ -3415,15 +3415,15 @@
                 <StraightVertex x="-4.84173" y="-47.1614">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="123.082" ty="226.671" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="123.082" ty="240.671" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF4D110F" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="208.8" y="311.775" name="Torso">
+        <Shape x="208.8" y="325.775" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <CubicAsymmetricVertex x="9.33" y="0.00497437" rotation="1.5708" inDistance="8.92001" outDistance="5.39999">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
@@ -3443,15 +3443,15 @@
                 <CubicMirroredVertex x="0" y="-16.145" rotation="0" distance="5.14999">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
                 </CubicMirroredVertex>
-            <Skin tx="208.8" ty="311.775" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="208.8" ty="325.775" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD43F3C" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="195.785" y="161.915" name="ArmL">
+        <Shape x="195.785" y="175.915" name="ArmL">
             <PointsPath name="Path">
                 <StraightVertex x="0.00498962" y="0.00498962">
                     <Weight values="255" indices="1" />
@@ -3459,15 +3459,15 @@
                 <StraightVertex x="-0.00500488" y="-0.00500488">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="195.785" ty="161.915" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="195.785" ty="175.915" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Stroke thickness="1" name="Stroke">
                 <SolidColor colorValue="FFA0A0A0" name="Color"/>
             </Stroke>
         </Shape>
-        <Shape x="208.8" y="338.325" name="Torso">
+        <Shape x="208.8" y="352.325" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <CubicDetachedVertex x="5.44" y="-14.205" inRotation="2.14023" inDistance="2.83779">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
@@ -3487,15 +3487,15 @@
                 <CubicMirroredVertex x="0" y="-10.405" rotation="0" distance="2.03">
                     <CubicWeight values="255" indices="1" inValues="255" inIndices="1" outValues="255" outIndices="1" />
                 </CubicMirroredVertex>
-            <Skin tx="208.8" ty="338.325" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="208.8" ty="352.325" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF4D110F" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="202.78" y="525.44" name="Torso">
+        <Shape x="202.78" y="539.44" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-6.02" y="-161.85">
                     <Weight values="255" indices="1" />
@@ -3509,15 +3509,15 @@
                 <StraightVertex x="6.02" y="-147.05">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="202.78" ty="525.44" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="202.78" ty="539.44" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFEAEAEA" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="130.88" y="607.24" name="LegL">
+        <Shape x="130.88" y="621.24" name="LegL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-38.9101" y="81.08">
                     <Weight values="255" indices="1" />
@@ -3567,15 +3567,15 @@
                 <StraightVertex x="-35.4702" y="71.22">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="130.88" ty="607.24" name="Skin">
-                    <Tendon boneId="1:107" tx="209" ty="518.6207" name="LegL" />
+            <Skin tx="130.88" ty="621.24" name="Skin">
+                    <Tendon boneId="1:107" tx="209" ty="532.6207" name="LegL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF000000" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="146.345" y="506.885" name="ArmL">
+        <Shape x="146.345" y="520.885" name="ArmL">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-26.695" y="7.035">
                     <Weight values="255" indices="1" />
@@ -3607,15 +3607,15 @@
                 <StraightVertex x="-18.665" y="-12.205">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="146.345" ty="506.885" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="146.345" ty="520.885" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF9E1B18" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="175.88" y="138.845" name="Head">
+        <Shape x="175.88" y="152.845" name="Head">
             <PointsPath name="Path">
                 <StraightVertex x="0.360001" y="0.214996">
                     <Weight values="255" indices="1" />
@@ -3623,15 +3623,15 @@
                 <StraightVertex x="-0.360001" y="-0.214996">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="175.88" ty="138.845" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="175.88" ty="152.845" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Stroke thickness="1" name="Stroke">
                 <SolidColor colorValue="FFFFFFFF" name="Color"/>
             </Stroke>
         </Shape>
-        <Shape x="159.35" y="202.815" name="Torso">
+        <Shape x="159.35" y="216.815" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-25.73" y="-30.595">
                     <Weight values="255" indices="1" />
@@ -3657,15 +3657,15 @@
                 <StraightVertex x="-3.57001" y="-38.785">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="159.35" ty="202.815" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="159.35" ty="216.815" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF4D110F" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="171.355" y="160.76" name="ArmL">
+        <Shape x="171.355" y="174.76" name="ArmL">
             <PointsPath name="Path">
                 <StraightVertex x="0.00498962" y="0">
                     <Weight values="255" indices="1" />
@@ -3673,15 +3673,15 @@
                 <StraightVertex x="-0.00500488" y="0">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="171.355" ty="160.76" name="Skin">
-                    <Tendon boneId="1:105" tx="183.4" ty="164.6207" name="ArmL" />
+            <Skin tx="171.355" ty="174.76" name="Skin">
+                    <Tendon boneId="1:105" tx="183.4" ty="178.6207" name="ArmL" />
                 </Skin>
             </PointsPath>
             <Stroke thickness="1" name="Stroke">
                 <SolidColor colorValue="FFFFFFFF" name="Color"/>
             </Stroke>
         </Shape>
-        <Shape x="221.815" y="161.915" name="ArmR">
+        <Shape x="221.815" y="175.915" name="ArmR">
             <PointsPath name="Path">
                 <StraightVertex x="0.00500488" y="-0.00500488">
                     <Weight values="255" indices="1" />
@@ -3689,15 +3689,15 @@
                 <StraightVertex x="-0.00500488" y="0.00498962">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="221.815" ty="161.915" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="221.815" ty="175.915" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Stroke thickness="1" name="Stroke">
                 <SolidColor colorValue="FFA0A0A0" name="Color"/>
             </Stroke>
         </Shape>
-        <Shape x="214.82" y="525.44" name="Torso">
+        <Shape x="214.82" y="539.44" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="6.01999" y="-161.85">
                     <Weight values="255" indices="1" />
@@ -3711,15 +3711,15 @@
                 <StraightVertex x="-6.02" y="-147.05">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="214.82" ty="525.44" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="214.82" ty="539.44" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD3D3D3" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="208.8" y="275.7" name="Torso">
+        <Shape x="208.8" y="289.7" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="10.17" y="-6.15002">
                     <Weight values="255" indices="1" />
@@ -3733,15 +3733,15 @@
                 <StraightVertex x="-10.17" y="-6.15002">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="208.8" ty="275.7" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="208.8" ty="289.7" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF000000" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="286.72" y="607.24" name="LegR">
+        <Shape x="286.72" y="621.24" name="LegR">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="38.91" y="81.08">
                     <Weight values="255" indices="1" />
@@ -3791,15 +3791,15 @@
                 <StraightVertex x="35.47" y="71.22">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="286.72" ty="607.24" name="Skin">
-                    <Tendon boneId="1:108" tx="209" ty="518.6207" name="LegR" />
+            <Skin tx="286.72" ty="621.24" name="Skin">
+                    <Tendon boneId="1:108" tx="209" ty="532.6207" name="LegR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF000000" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="271.255" y="506.885" name="ArmR">
+        <Shape x="271.255" y="520.885" name="ArmR">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="26.695" y="7.035">
                     <Weight values="255" indices="1" />
@@ -3831,15 +3831,15 @@
                 <StraightVertex x="18.665" y="-12.205">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="271.255" ty="506.885" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="271.255" ty="520.885" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF9E1B18" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="208.8" y="416.98" name="Torso">
+        <Shape x="208.8" y="430.98" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="46.99" y="97.25">
                     <Weight values="255" indices="1" />
@@ -3871,15 +3871,15 @@
                 <StraightVertex x="46.07" y="87.41">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="208.8" ty="416.98" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="208.8" ty="430.98" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFFFFFFF" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="241.72" y="138.845" name="Head">
+        <Shape x="241.72" y="152.845" name="Head">
             <PointsPath name="Path">
                 <StraightVertex x="0.360001" y="-0.214996">
                     <Weight values="255" indices="1" />
@@ -3887,15 +3887,15 @@
                 <StraightVertex x="-0.360001" y="0.214996">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="241.72" ty="138.845" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="241.72" ty="152.845" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Stroke thickness="1" name="Stroke">
                 <SolidColor colorValue="FFFFFFFF" name="Color"/>
             </Stroke>
         </Shape>
-        <Shape x="208.8" y="275.545" name="Torso">
+        <Shape x="208.8" y="289.545" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="14.99" y="9.72501">
                     <Weight values="255" indices="1" />
@@ -3915,15 +3915,15 @@
                 <StraightVertex x="14.6" y="-9.73499">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="208.8" ty="275.545" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="208.8" ty="289.545" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD3D3D3" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="258.25" y="202.815" name="Torso">
+        <Shape x="258.25" y="216.815" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="25.73" y="-30.595">
                     <Weight values="255" indices="1" />
@@ -3949,15 +3949,15 @@
                 <StraightVertex x="3.57001" y="-38.785">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="258.25" ty="202.815" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="258.25" ty="216.815" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF4D110F" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="208.8" y="191.945" name="ArmR">
+        <Shape x="208.8" y="205.945" name="ArmR">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="32.56" y="-52.885">
                     <Weight values="255" indices="1" />
@@ -4007,15 +4007,15 @@
                 <StraightVertex x="25.64" y="-61.325">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="208.8" ty="191.945" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="208.8" ty="205.945" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFFFFFFF" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="208.8" y="275.545" name="Torso">
+        <Shape x="208.8" y="289.545" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="53.21" y="-8.97498">
                     <Weight values="255" indices="1" />
@@ -4035,15 +4035,15 @@
                 <StraightVertex x="0" y="-10.025">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="208.8" ty="275.545" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="208.8" ty="289.545" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF000000" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="246.245" y="160.76" name="ArmR">
+        <Shape x="246.245" y="174.76" name="ArmR">
             <PointsPath name="Path">
                 <StraightVertex x="0.00500488" y="0">
                     <Weight values="255" indices="1" />
@@ -4051,15 +4051,15 @@
                 <StraightVertex x="-0.00498962" y="0">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="246.245" ty="160.76" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="246.245" ty="174.76" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Stroke thickness="1" name="Stroke">
                 <SolidColor colorValue="FFFFFFFF" name="Color"/>
             </Stroke>
         </Shape>
-        <Shape x="296.425" y="261.13" name="ArmR">
+        <Shape x="296.425" y="275.13" name="ArmR">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-30.075" y="-12.88">
                     <Weight values="255" indices="1" />
@@ -4088,15 +4088,15 @@
                 <StraightVertex x="-15.435" y="-25.89">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="296.425" ty="261.13" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="296.425" ty="275.13" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF4D110F" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="294.525" y="226.671" name="ArmR">
+        <Shape x="294.525" y="240.671" name="ArmR">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="-24.095" y="-33.8914">
                     <Weight values="255" indices="1" />
@@ -4113,15 +4113,15 @@
                 <StraightVertex x="4.83502" y="-47.1614">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="294.525" ty="226.671" name="Skin">
-                    <Tendon boneId="1:106" tx="234.2" ty="164.6207" name="ArmR" />
+            <Skin tx="294.525" ty="240.671" name="Skin">
+                    <Tendon boneId="1:106" tx="234.2" ty="178.6207" name="ArmR" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FF4D110F" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="209.1" y="126.615" name="Head">
+        <Shape x="209.1" y="140.615" name="Head">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="22.18" y="-26.6649">
                     <Weight values="255" indices="1" />
@@ -4153,15 +4153,15 @@
                 <StraightVertex x="12.96" y="-33.765">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="209.1" ty="126.615" name="Skin">
-                    <Tendon boneId="1:102" tx="209" ty="166.6207" name="Head" />
+            <Skin tx="209.1" ty="140.615" name="Skin">
+                    <Tendon boneId="1:102" tx="209" ty="180.6207" name="Head" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
                 <SolidColor colorValue="FFD89466" name="Color"/>
             </Fill>
         </Shape>
-        <Shape x="208.8" y="377.752" name="Torso">
+        <Shape x="208.8" y="391.752" name="Torso">
             <PointsPath isClosed="true" name="Path">
                 <StraightVertex x="168.12" y="233.708">
                     <Weight values="255" indices="1" />
@@ -4259,8 +4259,8 @@
                 <StraightVertex x="208.8" y="194.798">
                     <Weight values="255" indices="1" />
                 </StraightVertex>
-            <Skin tx="208.8" ty="377.752" name="Skin">
-                    <Tendon boneId="1:101" tx="209" ty="338.6207" name="Torso" />
+            <Skin tx="208.8" ty="391.752" name="Skin">
+                    <Tendon boneId="1:101" tx="209" ty="352.6207" name="Torso" />
                 </Skin>
             </PointsPath>
             <Fill name="Fill">
@@ -4284,7 +4284,7 @@
                     <KeyFrameDouble value="-180" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="-190" frame="102" interpolationType="cubic">
+                    <KeyFrameDouble value="-183.5" frame="102" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1" />
                     </KeyFrameDouble>
                     <KeyFrameDouble value="-180" frame="180" interpolationType="hold" />
@@ -4295,7 +4295,7 @@
                     <KeyFrameDouble value="-172" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1" />
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="-173" frame="108" interpolationType="cubic">
+                    <KeyFrameDouble value="-172" frame="108" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1" />
                     </KeyFrameDouble>
                     <KeyFrameDouble value="-172" frame="180" interpolationType="hold" />
