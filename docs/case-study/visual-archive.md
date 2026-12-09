@@ -770,6 +770,32 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-09 — Local play matches the room
+
+**Trigger:** A mode card should open on its own click. Local play should use the room layout: the mode banner in the middle, “Local Play” where the room code sits, and the player count where “Choose a kingdom” sits. Kingdom banner tops stay square. Leave room returns to the mode cards. Start match and Leave room share one row.
+
+**Environment:** Local static server, 1440×900. The cloth sim needs HTML-in-canvas, which this browser does not expose, so the hanging banner shows the same CSS cloth fallback as the mode cards.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 07 | [2026-12-09-07-local-play-header-desktop.png](./screenshots/2026-12-09-07-local-play-header-desktop.png) | Local kingdom setup | **V1.17.7.** Crucible, the mode banner, Local Play, and the 2 / 3 / 4 player toggle |
+| 08 | [2026-12-09-08-kingdom-banner-square-desktop.png](./screenshots/2026-12-09-08-kingdom-banner-square-desktop.png) | Kingdom card | Thornwald’s banner keeps a square top. King Edrin stands under it |
+
+---
+
+## Session: 2026-12-09 — Settings tab, You, and the room queue
+
+**Trigger:** Settings joins the mode tabs. The title You button uses the person mark. Open rooms drop the gold label and show the mode icon plus the kingdom banners, full color when taken and darker when open.
+
+**Environment:** Local static server, 1440×900. The queue row was drawn with the same markup the list uses, because this server has no game socket.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 09 | [2026-12-09-09-you-icon-desktop.png](./screenshots/2026-12-09-09-you-icon-desktop.png) | Title | **V1.17.8.** You is the person mark, beside Settings |
+| 10 | [2026-12-09-10-open-room-mode-icon-desktop.png](./screenshots/2026-12-09-10-open-room-mode-icon-desktop.png) | Open rooms | Crucible uses its crown. The Open rooms label is gone |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:

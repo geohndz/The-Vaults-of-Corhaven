@@ -40,7 +40,7 @@
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
 <link href="assets/type.css?v=1.17" rel="stylesheet">
 <link href="assets/button-system.css?v=5" rel="stylesheet">
-<link href="assets/card-system.css?v=21" rel="stylesheet">
+<link href="assets/card-system.css?v=22" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -160,10 +160,12 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 #menu:not([hidden]){animation:none}
 #settings{z-index:40;padding:0;background:rgba(5,6,8,.82);backdrop-filter:blur(8px)}
 #settings .sheet{width:min(440px,calc(100% - 48px));max-height:none;margin:0;padding:0;overflow:visible;border:0;border-radius:0;box-shadow:none;background:transparent;display:flex;flex-direction:column;align-items:center;text-align:center}
-#settings .sheet p{max-width:36ch;color:var(--parch-dim);text-shadow:0 1px 2px rgba(0,0,0,.85)}
-#settings .sheet label.check{width:min(320px,100%);margin-top:22px}
-#settings .vol{width:min(320px,100%)}
-#settings #btnSettingsClose{margin-top:28px}
+#settingsBody{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(440px,100%)}
+#settingsBody p{max-width:36ch;color:var(--parch-dim);text-shadow:0 1px 2px rgba(0,0,0,.85)}
+#settingsBody label.check{width:min(320px,100%);margin-top:22px}
+#settingsBody .vol{width:min(320px,100%)}
+#settingsBody #btnSettingsClose{margin-top:28px}
+#play .playsettings #btnSettingsClose{display:none}
 #win{z-index:40;padding:0;background:rgba(5,6,8,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #win .sheet{width:min(720px,calc(100% - 40px));max-height:none;margin:0;padding:8px 12px 4px;overflow:visible;border:0;border-radius:0;box-shadow:none;background:transparent;display:flex;flex-direction:column;align-items:center;text-align:center}
 #win .winmark{display:block;height:84px;width:auto;margin:0 0 12px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
@@ -201,8 +203,9 @@ body.link-bad #toast.show{opacity:0;visibility:hidden}
 .menuBtn{position:relative;z-index:0;margin:0}
 .menuBtn svg{display:block}
 .settings-icon{display:block;width:24px;height:24px;background:currentColor;-webkit-mask:url("assets/settings.svg") center/contain no-repeat;mask:url("assets/settings.svg") center/contain no-repeat}
+.you-icon{display:block;width:22px;height:24px;background:currentColor;-webkit-mask:url("assets/User.svg") center/contain no-repeat;mask:url("assets/User.svg") center/contain no-repeat}
 .menuBtn .settings-icon{width:24px;height:24px}
-.titleicon .settings-icon{width:24px;height:24px;margin:0}
+.titleicon .settings-icon,.titleicon .you-icon{width:24px;height:24px;margin:0}
 .menu{display:flex;flex-direction:column;min-width:220px;padding:6px;transform-origin:top right}
 .menu:not([hidden]){animation:menuIn .14s ease-out}
 .menu[hidden],.menu [hidden]{display:none}
@@ -316,21 +319,19 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 .openempty{margin:12px 0 0;color:var(--parch-dim)}
 .openroom{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:14px;width:100%;margin:0;padding:12px 10px;border:0;border-radius:4px;background:transparent;color:var(--parch);text-align:left;transition:background .15s ease}
 .openroom:hover,.openroom:focus-visible{background:rgba(230,237,244,.07)}
-.openroom .sigil{width:40px;height:40px;color:var(--parch)}
-.openroom .sigil svg{display:block;width:100%;height:100%}
+.openroom .sigil{display:grid;place-items:center;width:46px;height:52px;color:var(--parch)}
+.openroom .sigil svg,.openroom .sigil .mc-sigil-art{display:block;height:48px;width:auto;max-width:46px;object-fit:contain}
 .openroom .meta{display:flex;flex-direction:column;gap:2px;min-width:0}
 #play .openroom .mode{font-family:var(--font-cinder);font-size:clamp(22px,1.6vw,30px);line-height:1;letter-spacing:.04em;text-transform:uppercase;color:var(--parch)}
 #play .openroom .who{font-family:var(--font-serif,var(--font-sans));font-size:clamp(15px,1vw,18px);line-height:1.3;color:var(--parch);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .openroom .who i{font-style:italic}
-.openroom .pennants{display:flex;gap:6px}
-.openroom .pennant{width:clamp(18px,1.4vw,24px);aspect-ratio:3 / 4.4;background:var(--c);clip-path:var(--cut)}
-.openroom .pennant.taken{filter:brightness(.34) saturate(.7)}
-.openroom .pennant.k0{--cut:polygon(0 0,100% 0,100% 82%,78% 92%,50% 100%,22% 92%,0 82%)}
-.openroom .pennant.k1{--cut:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%)}
-.openroom .pennant.k2{--cut:polygon(0 0,100% 0,100% 96%,84% 90%,70% 100%,56% 91%,44% 100%,30% 91%,16% 100%,0 92%)}
-.openroom .pennant.k3{--cut:polygon(0 0,100% 0,100% 90%,66% 100%,50% 88%,34% 100%,0 90%)}
+.openroom .pennants{display:flex;align-items:flex-end;gap:8px}
+.openroom .pennant{display:block;width:clamp(26px,2vw,34px);height:auto;aspect-ratio:94 / 153;object-fit:contain;filter:brightness(.4) saturate(.7)}
+.openroom .pennant.taken{filter:none}
 #lobbyPane[hidden]{display:none !important}
-#play:not(.local) .localseats,#play:not(.join) .openrooms,#play.join .playmodes,#play.local:not(.local-setup) .localseats,#play.local.local-setup .playmodes{display:none}
+#play:not(.local) .localseats,#play:not(.join) .openrooms,#play.join .playmodes,#play.local:not(.local-setup) .localseats,#play.local.local-setup .playmodes,#play.settings .playmodes,#play:not(.settings) .playsettings{display:none}
+#play.settings #playLead{display:none !important}
+.playsettings{display:flex;flex:1;align-items:center;justify-content:center;width:100%;min-height:0}
 .localseats{display:flex;flex-direction:column;gap:14px;align-self:center;min-width:0}
 #play .localseats .seg button{padding:9px 0;font-size:clamp(15px,1vw,18px)}
 #play .localseats .seat{gap:14px;padding:12px 0}
@@ -360,14 +361,16 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 #play .playsub{margin:0 0 clamp(22px,3.2vh,40px);font-family:var(--font-cinder);font-weight:400;font-size:clamp(24px,2.15vw,36px);line-height:1;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
 #play .playsub[hidden]{display:none !important}
 .playtabs{justify-content:center;margin-top:6px;padding-bottom:14px}
-#play.local.local-setup .playtabs{display:none}
-#play.local.local-setup #localModeHang:not([hidden]){display:block;position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;z-index:4;width:96px;margin:0;transform:translateX(-50%);pointer-events:none}
-#play.local.local-setup #localModeHang .mc-banner{margin-top:0}
-#play.local.local-setup #playLead.is-mode{margin-top:clamp(128px,15vh,156px)}
+#play.local.local-setup .playtabs,
+#play.local.local-setup #playLead,
+#play.local.local-setup #playSub{display:none !important}
+#play.local.local-setup .playlayout{padding:0 clamp(16px,3vw,40px) calc(env(safe-area-inset-bottom,0px) + 16px)}
+#localLobby[hidden],#localCountHead[hidden]{display:none !important}
+#play.local.local-setup #localLobby:not([hidden]){display:grid}
+#play.local.local-setup #localCountHead:not([hidden]){display:flex}
 #play .playmain,#about .playmain{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;min-height:0;padding:clamp(16px,2.4vh,28px) 0 8px}
 #play.join .openrooms{align-self:center;width:min(720px,100%)}
 #play.join .openlist{max-height:none}
-#play .openhead{margin:22px 0 0;font-family:var(--font-sans);font-weight:600;font-size:clamp(13px,.85vw,15px);line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:#E3B663}
 .playmodes{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,2.6vh,32px);width:100%;min-width:0}
 #play .playmain h2{margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(26px,2.2vw,42px);line-height:1.05;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85)}
 #play .playmodes>h2{display:flex;align-items:center;justify-content:center;height:calc(1.3 * clamp(calc(64px * 0.85), calc(64 * 100vw / 1920), calc(64px * 1.25)));font-size:clamp(34px,3.4vw,58px);line-height:1;letter-spacing:.05em}
@@ -440,11 +443,12 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 #play #openErrHold .err{margin:0;font-size:15px;line-height:1.4}
 .openlist{display:flex;flex-direction:column;gap:4px;max-height:min(56vh,520px);overflow:auto;margin:0 -10px}
 .openlist .openempty{margin:4px 10px 0;font-size:15px}
-#play.local.local-setup .playmain{flex:1;min-height:0;align-items:stretch;align-content:stretch}
-#play.local.local-setup .localseats{height:100%;min-height:0;align-self:stretch;max-width:none;width:100%;gap:clamp(18px,2.6vh,32px)}
-#play.local.local-setup #seats{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}
-#play.local.local-setup #seats[data-n="3"] .kingdom-card:first-child{grid-column:1 / -1}
-#play.local.local-setup .roommode{text-align:center}
+#play.local.local-setup .playmain{flex:1;min-height:0;align-items:stretch;align-content:stretch;justify-content:center;padding-top:clamp(4px,1vh,12px)}
+#play.local.local-setup .localseats{height:100%;min-height:0;align-self:stretch;max-width:none;width:100%;gap:0}
+#play.local.local-setup #seats{flex:1;min-height:0;width:min(1180px,100%);max-width:none;height:100%;margin:0 auto;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:clamp(28px,2.6vw,44px);padding-top:10px}
+#play.local.local-setup #seats[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+#play.local.local-setup #seats[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#play.local.local-setup #seats .kingdom-card{aspect-ratio:auto;min-height:0;height:100%}
 .localcount{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;flex:none;align-self:center;width:max-content;max-width:100%;margin:0;overflow:visible}
 .kseat .toggle button{font-family:var(--font-display);font-weight:400;letter-spacing:.08em;text-transform:uppercase}
 #play:not(.local-setup) .localcount,#play:not(.local-setup) #btnPlayStart,#play:not(.local-setup) #btnXRSetup{display:none}
@@ -470,19 +474,6 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 .kseat .toggle button[aria-pressed="true"]{background:color-mix(in srgb,var(--mc) 82%,#fff);color:#0c0e12}
 #play:not(.join):not(.local-setup) .playmodes{flex:1;height:100%;min-height:0}
 #play.local.local-setup .playmodes{display:none}
-@media (min-width:1181px){
-  #play.local.local-setup #seats{flex:0.9 1 0;max-width:960px}
-  #play.local.local-setup .localseats::after{content:"";flex:0.1 1 0;min-height:0}
-}
-/* The widest screen has room for every kingdom in one row, and the row fills the space under the heading. */
-@media (min-width:1440px){
-  #play.local.local-setup .localseats::after{display:none}
-  #play.local.local-setup #seats{flex:1 1 auto;align-self:stretch;width:100%;max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
-  #play.local.local-setup #seats[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #play.local.local-setup #seats[data-n="3"] .kingdom-card:first-child{grid-column:auto}
-  #play.local.local-setup #seats[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #play.local.local-setup #seats .kingdom-card{aspect-ratio:auto;min-height:0;height:100%}
-}
 @media (max-width:1180px){
   #play .playmain{align-content:start}
   #play:not(.join):not(.local-setup) .playmain{align-content:stretch}
@@ -508,7 +499,6 @@ body.in-room #toast.show{z-index:30}
 body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .titlecorners{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 14px);right:calc(env(safe-area-inset-right,0px) + 16px);display:flex;gap:10px}
 .titleicon{position:relative;z-index:0;margin:0}
-#btnTitleProfile{width:auto}
 .titlepage.intro .titlelogo{opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .55s ease,transform .55s ease}
 .titlepage.intro .titlemenu,.titlepage.intro .titlecorners,.titlepage.intro .titlever,.titlepage.intro #titleErr{opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
 .titlepage.title-revealed .titlelogo{opacity:1;pointer-events:none;transform:translate(-50%,0)}
@@ -531,8 +521,9 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .lobby{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;min-height:0;padding:0 clamp(16px,3vw,40px) calc(env(safe-area-inset-bottom,0px) + 16px)}
 .lobbytop{position:absolute;top:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;column-gap:clamp(10px,2vw,28px);width:auto;max-width:none;transform:none;padding:0 clamp(10px,2vw,24px);pointer-events:none}
 .modehang{position:relative;z-index:4;justify-self:center;width:96px;flex:none;pointer-events:none}
-.modehang .mc-banner{width:100%;max-width:96px;margin-top:-12px;--mc-sigil-h:clamp(44px,11vw,58px)}
-.modehang .mc-sigil-art{height:var(--mc-sigil-h);max-width:72%;width:auto}
+.modehang .mode-card-flag{width:100%;max-width:none;margin-top:-12px;aspect-ratio:63 / 103;padding:0;--mode-sigil-h:48px}
+.modehang .mode-card-sigil .mc-sigil-art,.modehang .mc-sigil-art{height:var(--mode-sigil-h);max-width:72%;width:auto}
+.lobby .roomcode.localmark b{letter-spacing:.06em;text-transform:uppercase}
 .modeid{display:flex;flex-direction:column;align-items:flex-end;justify-self:end;min-width:0;gap:2px;margin:clamp(34px,4.2vh,50px) 0 0}
 .sheet .lobbymode{margin:0;font-family:var(--font-cinder);font-weight:400;font-size:clamp(42px,5.2vw,72px);line-height:.9;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85);text-align:right}
 .lobbyhead{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:clamp(164px,17.5vh,188px);text-align:center}
@@ -550,7 +541,9 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 .roomopts input,.setupopts input{width:22px;height:22px;flex:none;accent-color:#9AABBC}
 .setupopts{display:flex;flex-direction:column;gap:14px;margin-top:18px}
 .localactions{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:38px;padding:8px 32px calc(env(safe-area-inset-bottom,0px) + 28px) calc(env(safe-area-inset-left,0px) + 32px)}
-.lobbyactions{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%;padding:4px 0 0}
+.lobbyactions{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;width:100%;padding:4px 0 0}
+#lobbyErrHold:not(:has(.err:not(:empty))){display:none}
+#lobbyErrHold{flex-basis:100%;text-align:center}
 #lobbyRoomOpts{display:none}
 .lobbyactions .roomopts{align-items:center;margin:0}
 .lobbyactions .roomopts .check{justify-content:center;text-shadow:0 1px 2px rgba(0,0,0,.85)}
@@ -624,8 +617,7 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
   .menuBtn svg,.menuBtn .settings-icon{width:32px;height:32px}
   .titlecorners{gap:6px;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 8px)}
   .titleicon.btn--icon{width:52px;height:52px}
-  #btnTitleProfile{width:auto}
-  .titleicon .settings-icon{width:32px;height:32px}
+  .titleicon .settings-icon,.titleicon .you-icon{width:32px;height:32px}
   #meCard{max-width:calc(100vw - 176px)}
   /* On a phone the dice sit at the bottom right, opposite the roster, and only on your turn. The roster stays at the bottom. The camera does not reframe when the dice appear. */
   #bottomBar{left:auto;right:calc(env(safe-area-inset-right,0px) + 10px);transform:none;align-items:flex-end;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);gap:8px;max-width:46vw}
@@ -756,11 +748,11 @@ body.at-lesson #hintDock{z-index:21}
   #play .playmodes>h2{height:auto;font-size:24px}
   #play #playLead{height:auto;margin:22px 0 18px;font-size:30px}
   #play #playLead.is-mode{margin-bottom:6px;font-size:60px}
-  #play.local.local-setup #localModeHang:not([hidden]){width:64px}
-  #play.local.local-setup #playLead.is-mode{margin-top:108px;font-size:48px}
   #play .playsub{margin-bottom:18px;font-size:30px}
   #play .playmodes,#play.local.local-setup .localseats{gap:12px}
-  #play.local.local-setup #seats{gap:28px;max-width:none;padding-top:10px}
+  #play.local.local-setup #seats,
+  #play.local.local-setup #seats[data-n="3"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:28px;max-width:none;padding-top:10px}
+  #play.local.local-setup #seats[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
   #play #playFoot{flex-wrap:wrap;gap:12px 16px;padding:8px 0 0}
   #play.local-setup #playFoot{gap:10px 14px}
   #play .roomsearch :is(.primary,.secondary){padding:10px 16px;font-size:18px}
@@ -774,16 +766,13 @@ body.at-lesson #hintDock{z-index:21}
   .mc-back .mc-desc,#play:not(.join):not(.local-setup) .mc-back .mc-desc{font-size:14px;line-height:1.35}
   #play .mc-back .roommeta,#play .mc-back .err{font-size:13px}
   .mc-back .mc-actions{gap:10px}
-  #play.local.local-setup .localseats{gap:10px}
-  #play.local.local-setup #seats{gap:28px;padding-top:10px}
+  #play.local.local-setup .localseats{gap:0}
   #play.local.local-setup #seats .kseat{container-type:inline-size}
   #play.local.local-setup #seats .kseat .mc-name{font-size:clamp(16px,12cqw,28px)}
   .kseat .k-banner{height:26%}
   .kseat .toggle button{min-width:0;min-height:36px;padding:8px 10px;font-size:13px}
-  #play.local.local-setup .localseats #btnPlayStart{align-self:center;margin-top:0}
-  #play.local.local-setup .localseats::after{content:none}
-  #play.local.local-setup .localseats .localcount{width:max-content;max-width:100%}
-  #play.local.local-setup .localseats .localcount button{min-height:40px;padding:10px 0;font-size:16px}
+  #play.local.local-setup #localCountHead .localcount{width:max-content;max-width:100%}
+  #play.local.local-setup #localCountHead .localcount button{min-height:40px;padding:10px 0;font-size:16px}
   #profile .join{grid-template-columns:minmax(0,1fr)}
   #profile .sheet::before{width:100%}
   #profile .joinside{padding:calc(env(safe-area-inset-top,0px) + 28px) 20px 8px}
@@ -793,7 +782,7 @@ body.at-lesson #hintDock{z-index:21}
   #online .lobbystatus{font-size:14px}
   .lobbytop{column-gap:8px;max-width:none}
   .modehang{width:64px}
-  .modehang .mc-banner{max-width:64px;margin-top:-8px;padding-top:10px;--mc-sigil-h:32px}
+  .modehang .mode-card-flag{margin-top:-8px;--mode-sigil-h:28px}
   .modeid,.lobby .roomcode{margin-top:18px}
   .sheet .lobbymode,.lobby .roomcode b{font-size:clamp(16px,4.4vw,26px)}
   .codetag{font-size:10px}
@@ -805,7 +794,7 @@ body.at-lesson #hintDock{z-index:21}
   .lobby .banner .mc-name{font-size:clamp(16px,11cqw,28px)}
   .lobby .banner .pname{font-size:11px}
   .banner .k-banner{height:30%}
-  .lobbyactions{flex:none;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:12px 16px}
+  .lobbyactions{flex:none;justify-content:space-between;gap:12px 16px}
   .lobbyactions .roomopts,#lobbyErrHold{flex-basis:100%}
 }
 @media (prefers-reduced-motion: reduce){.roll,.dchip,.kb-face,.av,.turnpie,.roster li,.roster b,.roster .seat-tag,.roster .seat-mark,.roster .seat-king,#hintSheet,.lessonside{transition:none}.menu:not([hidden]),.taparrow{animation:none}#toast,#linkBanner{transform:translate(-50%,0);transition:opacity .2s ease,visibility 0s linear .2s}#hintSheet{transform:none;opacity:1;transition:none}#hintDock:not(.open) #hintSheet{opacity:0;visibility:hidden}#lesson.demo .lessonside{opacity:1}}
@@ -881,7 +870,6 @@ body.at-lesson #hintDock{z-index:21}
       <h3 class="mode-card-title js-slot-title"></h3>
       <span class="mode-card-divider" aria-hidden="true"></span>
       <p class="mode-card-desc js-slot-desc"></p>
-      <button type="button" class="btn btn--secondary btn--sm mode-card-cta js-cta"><span class="btn-label"><span class="js-cta-text">Create room</span><span class="sr-only js-cta-context"></span></span><span class="btn-loader" aria-hidden="true"><span></span><span></span><span></span></span></button>
     </div>
   </article>
 </template>
@@ -976,7 +964,7 @@ body.at-lesson #hintDock{z-index:21}
       </div>
     </div>
     <div class="titlecorners" aria-label="Account and settings">
-      <button class="btn btn--secondary titleicon" type="button" id="btnTitleProfile" title="Profile" aria-label="Profile">You</button>
+      <button class="btn btn--secondary btn--icon titleicon" type="button" id="btnTitleProfile" title="You" aria-label="You"><span class="you-icon" aria-hidden="true"></span></button>
       <button class="btn btn--secondary btn--icon titleicon" type="button" id="btnTitleSettings" title="Settings" aria-label="Settings"><span class="settings-icon" aria-hidden="true"></span></button>
     </div>
     <img class="titlelogo" src="assets/main-logo.svg?v=3" alt="The Vaults of Corhaven" width="1366" height="1229" decoding="async" fetchpriority="high">
@@ -1001,8 +989,20 @@ body.at-lesson #hintDock{z-index:21}
           <button class="tab" type="button" id="btnPlayOnline" role="tab" aria-selected="true" aria-pressed="true" aria-controls="modeCards"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Online</span><span class="notch" aria-hidden="true"></span></button>
           <button class="tab" type="button" id="btnPlayLocal" role="tab" aria-selected="false" aria-pressed="false" aria-controls="modeCards"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Local game</span><span class="notch" aria-hidden="true"></span></button>
           <button class="tab" type="button" id="btnPlayJoin" role="tab" aria-selected="false" aria-pressed="false" aria-controls="openRooms"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Join room</span><span class="notch" aria-hidden="true"></span></button>
+          <button class="tab" type="button" id="btnPlaySettings" role="tab" aria-selected="false" aria-pressed="false" aria-controls="playSettings"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Settings</span><span class="notch" aria-hidden="true"></span></button>
         </div>
-        <div class="modehang" id="localModeHang" hidden></div>
+        <div class="lobbytop" id="localLobby" hidden>
+          <div class="modeid"><p class="lobbymode" id="localModeName"></p><span class="codetag">Game mode</span></div>
+          <div class="modehang" id="localModeHang"></div>
+          <div class="roomcode localmark"><b>Local Play</b></div>
+        </div>
+        <div class="lobbyhead" id="localCountHead" hidden>
+          <div class="segmented localcount" id="countSeg" role="radiogroup" aria-label="How many players">
+            <button class="segment" role="radio" data-n="2" aria-checked="false">2 players<span class="notch" aria-hidden="true"></span></button>
+            <button class="segment" role="radio" data-n="3" aria-checked="false">3 players<span class="notch" aria-hidden="true"></span></button>
+            <button class="segment" role="radio" data-n="4" aria-checked="true">4 players<span class="notch" aria-hidden="true"></span></button>
+          </div>
+        </div>
         <p class="playlead" id="playLead">Choose a game mode</p>
         <p class="playsub" id="playSub" hidden>Set each kingdom</p>
       </header>
@@ -1020,17 +1020,12 @@ body.at-lesson #hintDock{z-index:21}
           </form>
           <p class="playstatus" id="onlineLead" aria-live="polite"></p>
           <div id="openErrHold"><p class="err" id="onlineErr" role="alert"></p></div>
-          <h3 class="openhead" id="openListTitle">Open rooms</h3>
-          <div class="openlist" id="openList" aria-labelledby="openListTitle"></div>
+          <div class="openlist" id="openList" aria-label="Open rooms"></div>
         </section>
+        <section class="playsettings" id="playSettings" aria-labelledby="settingsTitle"></section>
         <section class="localseats" id="localSeats" aria-labelledby="localSeatsTitle">
           <h2 id="localSeatsTitle"></h2>
           <div class="modecards" id="seats" data-n="4"></div>
-          <div class="segmented localcount" id="countSeg" role="radiogroup" aria-label="How many players">
-            <button class="segment" role="radio" data-n="2" aria-checked="false">2 players<span class="notch" aria-hidden="true"></span></button>
-            <button class="segment" role="radio" data-n="3" aria-checked="false">3 players<span class="notch" aria-hidden="true"></span></button>
-            <button class="segment" role="radio" data-n="4" aria-checked="true">4 players<span class="notch" aria-hidden="true"></span></button>
-          </div>
         </section>
       </div>
       <div class="playfoot" id="playFoot">
@@ -1094,8 +1089,8 @@ body.at-lesson #hintDock{z-index:21}
           <label class="check" for="lobbyPrivate">Private match<input type="checkbox" id="lobbyPrivate" aria-label="Private match, join by room code only"></label>
         </div>
         <div id="lobbyErrHold"></div>
-        <button class="btn btn--primary primary" id="btnStart">Start match</button>
         <button class="btn btn--secondary secondary" id="btnOnlineBack" type="button">Leave room</button>
+        <button class="btn btn--primary primary" id="btnStart">Start match</button>
       </div>
     </div>
   </div>
@@ -1431,7 +1426,8 @@ body.at-lesson #hintDock{z-index:21}
 </div>
 
 <div class="modal" id="settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-  <div class="sheet">
+  <div class="sheet" id="settingsSheet">
+    <div id="settingsBody">
     <h1 id="settingsTitle">Settings</h1>
     <p>Turn the music and sound effects down or off, or raise the contrast. Your settings are saved on this device.</p>
     <label class="check">High contrast <input type="checkbox" id="contrastOn"></label>
@@ -1440,6 +1436,7 @@ body.at-lesson #hintDock{z-index:21}
     <label class="check">Sound effects <input type="checkbox" id="fxOn" checked></label>
     <input class="vol" id="fxVol" type="range" min="0" max="100" value="100" aria-label="Sound effects volume">
     <button class="btn btn--primary primary" id="btnSettingsClose" type="button">Done</button>
+    </div>
   </div>
 </div>
 
@@ -1467,11 +1464,11 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./lib/game-modes.js?v=copy1"></script>
 <script src="./lib/player-profile.js?v=ia1"></script>
 <script src="./lib/cloth.js?v=3"></script>
-<script src="./lib/cloth-mount.js?v=2"></script>
+<script src="./lib/cloth-mount.js?v=4"></script>
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.6';
+const GAME_VERSION='1.17.8';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -4447,24 +4444,30 @@ function syncPlayFoot(){
   }
   const lead=$('playLead');
   if(lead){
-    lead.textContent=playMode==='join'?'Join a room':setup?MODES.byId(selectedModeId).label:'Choose a game mode';
-    lead.classList.toggle('is-mode',setup);
+    lead.textContent=playMode==='join'?'Join a room':'Choose a game mode';
+    lead.classList.remove('is-mode');
   }
   const sub=$('playSub');
-  if(sub)sub.hidden=!setup;
-  const hang=$('localModeHang');
-  if(hang){
-    if(setup)paintModeHang(hang,selectedModeId,MODES.byId(selectedModeId).label);
-    else hang.hidden=true;
+  if(sub)sub.hidden=true;
+  const lobby=$('localLobby'),countHead=$('localCountHead'),hang=$('localModeHang');
+  const name=$('localModeName');
+  if(setup){
+    if(name)name.textContent=MODES.byId(selectedModeId).label;
+    if(lobby)lobby.hidden=false;
+    if(countHead)countHead.hidden=false;
+    paintModeHang(hang,selectedModeId,MODES.byId(selectedModeId).label);
+  }else{
+    if(lobby)lobby.hidden=true;
+    if(countHead)countHead.hidden=true;
+    if(hang){
+      if(window.CorhavenCloth)CorhavenCloth.destroyAll(hang);
+      hang.dataset.mode='';
+    }
   }
   $('btnPlayOnline').setAttribute('aria-selected',String(playMode==='online'));
   $('btnPlayLocal').setAttribute('aria-selected',String(playMode==='local'));
   $('btnPlayJoin').setAttribute('aria-selected',String(playMode==='join'));
-  syncModeCardCtas();
-}
-function syncModeCardCtas(){
-  const label=playMode==='local'?'Continue':'Create room';
-  document.querySelectorAll('#modeCards .js-cta-text').forEach(el=>{el.textContent=label;});
+  $('btnPlaySettings').setAttribute('aria-selected',String(playMode==='settings'));
 }
 $('btnPlayStart').onclick=()=>beginLocal();
 $('btnPlayBack').onclick=()=>{
@@ -4480,6 +4483,7 @@ $('btnPlayConfirm').onclick=()=>{
 $('btnPlayOnline').onclick=()=>{if(playMode!=='online'){stopBrowse();openPlay();}};
 $('btnPlayLocal').onclick=()=>{if(playMode!=='local')openPlayLocal();};
 $('btnPlayJoin').onclick=()=>{if(playMode!=='join')openPlay({mode:'join'});};
+$('btnPlaySettings').onclick=()=>{if(playMode!=='settings'){stopBrowse();setPlayMode('settings');}};
 syncPlayFoot();
 $('btnNew').onclick=()=>showTitle();
 $('btnRules').onclick=()=>openModal('rules');
@@ -4591,7 +4595,7 @@ function syncSettingsForm(){
   $('themeVol').disabled=!themeOn;$('fxVol').disabled=!fxOn;
 }
 function setSound(on){themeOn=!!on;fxOn=!!on;applyAudio(!!on);}
-$('btnGear').onclick=()=>{syncSettingsForm();$('settings').classList.add('open');setTimeout(()=>$('themeOn').focus(),30);};
+$('btnGear').onclick=()=>{placeSettings($('settingsSheet'));syncSettingsForm();$('settings').classList.add('open');setTimeout(()=>$('themeOn').focus(),30);};
 $('btnSettingsClose').onclick=()=>$('settings').classList.remove('open');
 $('contrastOn').onchange=()=>{contrastOn=$('contrastOn').checked;applyContrast();};
 $('themeOn').onchange=()=>{themeOn=$('themeOn').checked;applyAudio(false);};
@@ -5074,7 +5078,7 @@ function startOnline(){
   NET.epoch++;
   paintLink();
 }
-function leaveOnline(sendLeave,msg){
+function leaveOnline(sendLeave,msg,next){
   if(sendLeave)netSend({t:'leave'});
   const ws=NET.ws;
   NET.ws=null;NET.ended=true;clearTimeout(NET.retryTimer);clearTimeout(NET.pendingTimer);clearSocketLife();clearLinkHold();NET.pending=null;
@@ -5086,6 +5090,7 @@ function leaveOnline(sendLeave,msg){
   closeGate();themeHold=false;setLink('ok');lobbyWaitNoted=false;
   $('btnLeave').hidden=true;$('btnNew').hidden=false;dieClock.hidden=true;dieClock.style.removeProperty('--p');dieClock.classList.remove('low');
   if(wasPlaying){metricsEnd('abandoned');resetBoard();ui.chips.hidden=true;say('');ui.roll.hidden=true;}
+  if(next==='modes'){closeModal('online');openPlay();return;}
   showTitle(msg);
 }
 
@@ -5150,14 +5155,21 @@ function openPlayLocal(){
   setPlayMode('local');
   if(!$('play').classList.contains('open'))openModal('play');
 }
+function placeSettings(host){
+  const body=$('settingsBody');
+  if(body&&host&&body.parentElement!==host)host.appendChild(body);
+}
 function setPlayMode(mode){
   playMode=mode;
   $('play').classList.toggle('local',mode==='local');
   $('play').classList.toggle('join',mode==='join');
+  $('play').classList.toggle('settings',mode==='settings');
   $('play').classList.toggle('local-setup',mode==='local'&&localStep==='setup');
+  if(mode==='settings'){placeSettings($('playSettings'));$('settings').classList.remove('open');}
   $('btnPlayOnline').setAttribute('aria-pressed',String(mode==='online'));
   $('btnPlayLocal').setAttribute('aria-pressed',String(mode==='local'));
   $('btnPlayJoin').setAttribute('aria-pressed',String(mode==='join'));
+  $('btnPlaySettings').setAttribute('aria-pressed',String(mode==='settings'));
   if(mode==='local'){if(localStep!=='setup')localStep='mode';$('play').classList.toggle('local-setup',localStep==='setup');}
   else{$('play').classList.remove('local-setup');localStep='mode';}
   $('playGoErr').textContent='';
@@ -5176,9 +5188,12 @@ function selectMode(id){
 }
 const MODE_CARD_KEY={normal:'crucible',gauntlet:'gauntlet',classic:'classic',conquest:'upcoming'};
 function lockModeCard(card){
-  const btn=card.querySelector('.js-cta');
   card.classList.add('is-locked');
-  if(btn){btn.disabled=true;card.querySelector('.js-cta-text').textContent='Coming soon';}
+}
+function activateModeCard(id){
+  selectMode(id);
+  if(playMode==='local')setLocalStep('setup');
+  else createRoom(id,$('playGoErr'));
 }
 function buildModeCard(m){
   const key=MODE_CARD_KEY[m.id]||'crucible';
@@ -5196,23 +5211,12 @@ function buildModeCard(m){
   const sigil=card.querySelector('.js-slot-sigil');
   sigil.innerHTML=modeSigilMarkup(m.id);
   sigil.querySelectorAll('img.mc-sigil-art').forEach(img=>{img.removeAttribute('height');});
-  card.querySelector('.js-cta-context').textContent=' for '+m.label;
   if(!m.available){
     lockModeCard(card);
     card.setAttribute('aria-label',m.label+', coming soon');
   }else{
     card.setAttribute('aria-label',m.label+'. '+m.tagline+'. '+m.desc);
-    card.addEventListener('click',e=>{
-      if(e.target.closest('.mode-card-cta'))return;
-      selectMode(m.id);
-    });
-    const cta=card.querySelector('.mode-card-cta');
-    cta.addEventListener('click',e=>{
-      e.stopPropagation();
-      selectMode(m.id);
-      if(playMode==='local')setLocalStep('setup');
-      else createRoom(m.id,$('playGoErr'));
-    });
+    card.addEventListener('click',()=>activateModeCard(m.id));
   }
   return card;
 }
@@ -5236,7 +5240,6 @@ function renderModeCards(){
   box.innerHTML='';
   const modes=MODES.MODES.filter(m=>!m.hidden);
   modes.forEach(m=>box.appendChild(buildModeCard(m)));
-  syncModeCardCtas();
   clearModeCardSelection();
   if(window.CorhavenCloth)CorhavenCloth.mountModeCards(box);
 }
@@ -5281,7 +5284,6 @@ function joinCode(code){
   else connect({t:'join',id:myId,code});
 }
 $('stepCode').onsubmit=e=>{e.preventDefault();joinCode($('codeInput').value);};
-const ROOM_SIGIL='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 21l-1-11 8 6 8-10 8 10 8-6-1 11z" fill="currentColor"/><path d="M12 24h24v6c0 5-3 9-6 10v4h-12v-4c-3-1-6-5-6-10z" fill="currentColor"/><circle cx="19" cy="31" r="3" fill="#050608"/><circle cx="29" cy="31" r="3" fill="#050608"/><path d="M22 37h4" stroke="#050608" stroke-width="2" stroke-linecap="round"/></svg>';
 const PENNANT_ORDER=[0,1,3,2];
 function renderRooms(rooms){
   const box=$('openList');
@@ -5298,11 +5300,13 @@ function renderRooms(rooms){
   list.forEach(r=>{
     const b=document.createElement('button');
     b.type='button';b.className='openroom';
-    const label=r.modeLabel||MODES.labelOf(MODES.inferMode(r));
+    const modeId=r.mode||MODES.inferMode(r);
+    const label=r.modeLabel||MODES.labelOf(modeId);
     const host=(r.names&&r.names[0])||'';
     const open=r.open===1?'1 seat open':r.open+' seats open';
     b.setAttribute('aria-label',`Join ${label} room${host?' hosted by '+host:''}, ${open}`);
-    b.innerHTML=`<span class="sigil">${ROOM_SIGIL}</span><span class="meta"><span class="mode"></span><span class="who"></span></span><span class="pennants" aria-hidden="true"></span>`;
+    b.innerHTML=`<span class="sigil">${modeSigilMarkup(modeId)}</span><span class="meta"><span class="mode"></span><span class="who"></span></span><span class="pennants" aria-hidden="true"></span>`;
+    b.querySelectorAll('img.mc-sigil-art').forEach(img=>img.removeAttribute('height'));
     b.querySelector('.mode').textContent=label;
     const who=b.querySelector('.who');
     if(host){who.append('Hosted by ');const i=document.createElement('i');i.textContent=host;who.appendChild(i);}
@@ -5310,9 +5314,10 @@ function renderRooms(rooms){
     const claimed=Array.isArray(r.kingdoms)?r.kingdoms:[];
     const pens=b.querySelector('.pennants');
     PENNANT_ORDER.forEach(h=>{
-      const p=document.createElement('span');
-      p.className='pennant k'+h+(claimed.includes(h)?' taken':'');
-      p.style.setProperty('--c',HOUSES[h].css);
+      const p=document.createElement('img');
+      p.className='pennant'+(claimed.includes(h)?' taken':'');
+      p.alt='';
+      p.src='assets/banners/'+KINGDOM_BANNER[h]+'.svg';
       pens.appendChild(p);
     });
     b.onclick=()=>joinCode(r.code);
@@ -5333,7 +5338,7 @@ function commitName(required){
 }
 $('btnStart').onclick=()=>{$('onlineErr').textContent='';netSend({t:'start'});};
 $('lobbyPrivate')?.addEventListener('change',e=>{if(!NET.code||!NET.room||NET.room.status!=='lobby')return;$('onlineErr').textContent='';netSend({t:'opts',private:!!e.target.checked});});
-$('btnOnlineBack').onclick=()=>{if(NET.code)leaveOnline(true);else openPlay();};
+$('btnOnlineBack').onclick=()=>{if(NET.code)leaveOnline(true,undefined,'modes');else openPlay();};
 
 function lobbyBannerSig(room){
   return HOUSES.map((_,h)=>{
@@ -5373,11 +5378,19 @@ function paintModeHang(hang,id,label){
   const sig=id+'|'+(MODE_BANNER[id]||'');
   hang.hidden=false;
   if(label)hang.setAttribute('aria-label',label);
-  if(hang.dataset.mode===sig)return;
+  const tint=MODE_TINT[id]||MODE_TINT.normal;
+  const file={normal:'general-1.svg',gauntlet:'general-2.svg',classic:'general-3.svg',conquest:'general-2.svg'}[id]||'general-1.svg';
+  hang.style.setProperty('--mc',tint);
+  hang.style.setProperty('--mode-color',tint);
+  /* card-system.css lives in assets/, so this url resolves next to the kingdom banners. */
+  hang.style.setProperty('--mode-banner','url("banners/'+file+'")');
+  if(hang.dataset.mode===sig&&hang.querySelector('.mode-card-flag'))return;
   hang.dataset.mode=sig;
-  hang.style.setProperty('--mc',MODE_TINT[id]||MODE_TINT.normal);
-  hang.style.setProperty('--bn',MODE_BANNER[id]||'');
-  hang.innerHTML=`<span class="mc-banner" aria-hidden="true">${modeSigilMarkup(id)}</span>`;
+  if(window.CorhavenCloth)CorhavenCloth.destroyAll(hang);
+  hang.innerHTML=`<span class="mode-card-flag" aria-hidden="true"><span class="mode-card-banner" aria-hidden="true"></span><span class="mode-card-sigil">${modeSigilMarkup(id)}</span></span>`;
+  hang.querySelectorAll('img.mc-sigil-art').forEach(img=>img.removeAttribute('height'));
+  void hang.offsetWidth;
+  if(window.CorhavenCloth)CorhavenCloth.mountModeCards(hang);
 }
 function paintLobbyMode(room){
   const hang=$('lobbyModeHang');if(!hang||!room)return;
@@ -6259,10 +6272,7 @@ function pressMenu(){
   const items=surfaceItems(root);
   const el=document.activeElement;
   const card=el&&el.closest?el.closest('.mode-card'):null;
-  if(card&&root.contains(card)&&!card.classList.contains('is-locked')){
-    const cta=card.querySelector('.mode-card-cta');
-    if(cta&&!cta.disabled){cta.click();return;}
-  }
+  if(card&&root.contains(card)&&!card.classList.contains('is-locked')){card.click();return;}
   if(!el||!root.contains(el)||(items.length&&!items.includes(el)&&!(card&&items.includes(card)))){
     if(items[0])focusMenu(preferredItem(items));
     return;

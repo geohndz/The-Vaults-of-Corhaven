@@ -383,6 +383,7 @@
 /* Local setup kingdom cards. Same rod, cloth flag, and type as a mode card. */
 .kingdom-card {
   --card-tint-opacity: 0.55;
+  border-radius: 0;
   container-type: size;
   position: relative;
   isolation: isolate;
@@ -422,7 +423,7 @@ button.kingdom-card:disabled {
   align-items: center;
   overflow: hidden;
   padding: 0 7% 4%;
-  border-radius: inherit;
+  border-radius: 0;
 }
 
 .kingdom-card-art {
