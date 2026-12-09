@@ -39,9 +39,9 @@
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
 <link href="assets/type.css?v=1.20" rel="stylesheet">
-<link href="assets/notification-system.css?v=3" rel="stylesheet">
+<link href="assets/notification-system.css?v=5" rel="stylesheet">
 <link href="assets/button-system.css?v=6" rel="stylesheet">
-<link href="assets/card-system.css?v=40" rel="stylesheet">
+<link href="assets/card-system.css?v=44" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -474,7 +474,7 @@ body.at-title .menukeys{bottom:max(52px,calc(env(safe-area-inset-bottom,0px) + 3
 #play.local.local-setup #seats{--seat-gap:clamp(28px,3.2vw,56px);flex:1;min-height:0;width:100%;max-width:none;height:100%;margin:0 auto;display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 3 * var(--seat-gap)) / 4);grid-template-rows:minmax(0,1fr);justify-content:center;gap:var(--seat-gap);padding-top:10px}
 #play.local.local-setup #seats[data-n="3"],
 #play.local.local-setup #seats[data-n="2"]{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--seat-gap)) / 4)}
-#play.local.local-setup #seats .kingdom-card{aspect-ratio:auto;min-height:0;height:100%}
+#play.local.local-setup #seats .kingdom-card{aspect-ratio:auto;min-height:0;height:calc(100% - 3.25rem);align-self:start}
 .localcount{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;flex:none;align-self:center;width:max-content;max-width:100%;margin:0;overflow:visible}
 .kseat .toggle button{font-family:var(--font-display);font-weight:400;letter-spacing:.08em;text-transform:uppercase}
 #play:not(.local-setup) .localcount,#play:not(.local-setup) #btnPlayStart,#play:not(.local-setup) #btnXRSetup{display:none}
@@ -1576,7 +1576,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.30';
+const GAME_VERSION='1.17.33';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -4779,7 +4779,7 @@ function renderSetup(){
   SEATS[setupCount].forEach(h=>{
     const card=document.createElement('article');
     card.className='kingdom-card'+(!seatCpu[h]?' is-on':'');
-    card.innerHTML=KINGDOM_CARD_FACE+'<div class="kingdom-card-body"><h3 class="kingdom-card-title"></h3><span class="mode-card-divider" aria-hidden="true"></span><div class="segmented kingdom-card-control" role="group"></div></div></span><span class="mode-card-rod" aria-hidden="true"><span class="notch"></span></span>';
+    card.innerHTML=KINGDOM_CARD_FACE+'<div class="kingdom-card-body"><h3 class="kingdom-card-title"></h3><span class="mode-card-divider" aria-hidden="true"></span></div></span><div class="segmented kingdom-card-control" role="group"></div><span class="mode-card-rod" aria-hidden="true"><span class="notch"></span></span>';
     fillKingdomCard(card,h);
     const tg=card.querySelector('.kingdom-card-control');
     tg.setAttribute('aria-label',HOUSES[h].name+' player type');
@@ -7253,8 +7253,10 @@ function presentWorld(id){
   const first=id!=='mist'||!S.mistTold;
   if(id==='mist')S.mistTold=true;
   const hold=reduced?900:(first?(WORLD_INTRO[id]||2000):1600);
+  /* The fog keeps rolling. The banner does not stay for the whole roll. */
+  const banner=id==='mist'&&first&&!reduced?3200:hold;
   if(!first)return wait(hold);
-  herald(w.name,w.rule,null,hold,null,true);
+  herald(w.name,w.rule,null,banner,null,true);
   noteHint(w.name,w.lore+' '+w.rule+' It clears after one round.',null,'world');
   return wait(hold);
 }

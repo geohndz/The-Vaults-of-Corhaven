@@ -224,25 +224,25 @@ body.at-lesson #linkBanner { visibility: visible; }
   grid-template-columns: 3rem minmax(0, 1fr) auto;
   align-items: center;
   column-gap: .85rem;
-  padding: .85rem 1.5rem .95rem .85rem;
+  padding: .85rem .85rem .95rem 1.5rem;
   cursor: pointer;
 }
 
 .nb-toast-fill {
   position: absolute;
-  inset: 0 .9rem 0 0;
+  inset: 0 0 0 .9rem;
   z-index: -1;
   background: var(--fill);
   border-top: 1px solid;
   border-bottom: 1px solid;
-  border-image: linear-gradient(90deg, rgba(154, 171, 188, 0), var(--gold) 45%, var(--gold-bright)) 1;
-  box-shadow: inset -2px 0 0 var(--gold-bright), 8px 0 16px -8px var(--glow), 0 12px 26px rgba(0, 0, 0, .55);
-  transform-origin: left center;
+  border-image: linear-gradient(270deg, rgba(154, 171, 188, 0), var(--gold) 45%, var(--gold-bright)) 1;
+  box-shadow: inset 2px 0 0 var(--gold-bright), -8px 0 16px -8px var(--glow), 0 12px 26px rgba(0, 0, 0, .55);
+  transform-origin: right center;
 }
 
 .nb-toast > .notch {
   top: 50%;
-  right: calc(.9rem - 9px);
+  left: calc(.9rem - 9px);
   margin-top: -8px;
   transform: rotate(45deg) scale(1);
 }
@@ -309,8 +309,8 @@ body.at-lesson #linkBanner { visibility: visible; }
 
 .nb-toast .nb-timer {
   position: absolute;
-  left: 0;
-  right: .9rem;
+  left: .9rem;
+  right: 0;
   bottom: 0;
   height: 2px;
   background: var(--gold-bright);
@@ -414,6 +414,15 @@ body.at-lesson #linkBanner { visibility: visible; }
   height: 7px;
   background: var(--accent);
   transform: rotate(45deg);
+}
+
+.nb-herald:has(.nb-glyph--mist) .nb-herald-head {
+  flex-direction: column;
+  gap: .7rem;
+}
+
+.nb-herald:has(.nb-glyph--mist) .nb-message {
+  max-width: 26rem;
 }
 
 .nb-herald .nb-title {

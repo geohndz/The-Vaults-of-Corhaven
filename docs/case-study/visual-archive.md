@@ -1069,6 +1069,42 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-09 — Toggle hangs under the card
+
+**Trigger:** Zoom the kings in a little, and move the local Human / Computer control to the bottom edge of the card.
+
+**Environment:** Local static server. Classic, local setup. The control sits outside the card, flush with its bottom edge.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 43 | [2026-12-09-43-local-toggle-below-desktop.png](./screenshots/2026-12-09-43-local-toggle-below-desktop.png) | Local kingdom cards | **V1.17.31.** The portraits sit a little closer, and each Human / Computer control hangs on the bottom of its card |
+
+---
+
+## Session: 2026-12-09 — Toast diamond on the left
+
+**Trigger:** Move the secondary notification’s diamond from the right edge to the left.
+
+**Environment:** Local static server. A troop-captured toast over the title, so the edge diamond is easy to see.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 44 | [2026-12-09-44-toast-diamond-left-desktop.png](./screenshots/2026-12-09-44-toast-diamond-left-desktop.png) | Secondary toast | **V1.17.32.** The diamond sits on the left edge of the toast, and the bar brightens toward it |
+
+---
+
+## Session: 2026-12-09 — Mist banner stacks and leaves sooner
+
+**Trigger:** Put the mist icon above the word, narrow the description, and dismiss the banner before the fog finishes rolling in.
+
+**Environment:** Local static server. The Mist herald over the title, so the stack is easy to read.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 45 | [2026-12-09-45-mist-banner-desktop.png](./screenshots/2026-12-09-45-mist-banner-desktop.png) | Mist herald | **V1.17.33.** The cloud sits above Mist, the rule is a narrower column, and the banner leaves while the fog is still moving |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:
