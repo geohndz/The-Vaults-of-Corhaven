@@ -1188,6 +1188,19 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-11 — Leave the keep by tapping the troop
+
+**Trigger:** The token is the click only when a troop comes out of the keep. Every later move is a tap on the highlighted square.
+
+**Environment:** Local static server. Classic, two players, Emberhold to move.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 63 | [2026-12-11-63-keep-exit-desktop.png](./screenshots/2026-12-11-63-keep-exit-desktop.png) | Choosing a 6 | **V1.18.1.** Gold path marks a square on the road. Two troops are still in the keep |
+| 64 | [2026-12-11-64-after-keep-click-desktop.png](./screenshots/2026-12-11-64-after-keep-click-desktop.png) | After the keep tap | One troop has left the keep. Doubles, so the dice are rolled again |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:
