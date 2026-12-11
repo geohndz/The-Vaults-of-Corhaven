@@ -1134,6 +1134,60 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-11 — Name lives in Settings
+
+**Trigger:** Remove the title You button. The name sits in Settings, and that section stays off the settings opened during a match.
+
+**Environment:** Local static server. Title settings, Play settings, and a Classic local match.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 53 | [2026-12-11-53-settings-you-desktop.png](./screenshots/2026-12-11-53-settings-you-desktop.png) | Title settings | **V1.17.46.** You is the name field under Settings. The corner is only the settings button |
+| 54 | [2026-12-11-54-match-settings-desktop.png](./screenshots/2026-12-11-54-match-settings-desktop.png) | Match settings | Same dialog during a match: music and contrast only |
+
+---
+
+## Session: 2026-12-11 — Name screen
+
+**Trigger:** Restyle the name screen to the interface inventory. Cinder and Libertinus. The four kingdom banners stay flat.
+
+**Environment:** Local static server, `name-screen.html`.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 55 | [2026-12-11-55-name-screen-desktop.png](./screenshots/2026-12-11-55-name-screen-desktop.png) | Name screen | Mark, flat kingdom banners, italic line, name field, Continue |
+| 56 | [2026-12-11-56-name-screen-greeting-desktop.png](./screenshots/2026-12-11-56-name-screen-greeting-desktop.png) | Name screen, greeted | The name is set in Libertinus Serif Display under the same lockup |
+
+---
+
+## Session: 2026-12-11 — Leave the match
+
+**Trigger:** Restyle the leave dialog to the interface inventory. Cinder and Libertinus. The kingdom banners on the board stay flat.
+
+**Environment:** Local static server, `leave-match.html`.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 57 | [2026-12-11-57-leave-match-desktop.png](./screenshots/2026-12-11-57-leave-match-desktop.png) | Leave the match | Full-window dim. Cinder title, italic line, Stay then Leave |
+| 58 | [2026-12-11-58-leave-board-desktop.png](./screenshots/2026-12-11-58-leave-board-desktop.png) | Board behind the dialog | The four kingdom banners hang flat. No cloth |
+| 59 | [2026-12-11-59-leave-ended-desktop.png](./screenshots/2026-12-11-59-leave-ended-desktop.png) | Match ended | Cinder headline, italic line, after Leave |
+
+---
+
+## Session: 2026-12-11 — Language in Settings
+
+**Trigger:** A language control in Settings, with the menus, rules, and chronicle written in Spanish, French, German, and Portuguese.
+
+**Environment:** Local static server. Title settings and the title screen.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 60 | [2026-12-11-60-settings-language-desktop.png](./screenshots/2026-12-11-60-settings-language-desktop.png) | Settings, language | **V1.18.0.** Five languages in a stacked list under the volume sliders |
+| 61 | [2026-12-11-61-settings-spanish-desktop.png](./screenshots/2026-12-11-61-settings-spanish-desktop.png) | Settings, Spanish | Idioma, Contraste alto, Listo. Español keeps the notch |
+| 62 | [2026-12-11-62-title-spanish-desktop.png](./screenshots/2026-12-11-62-title-spanish-desktop.png) | Title, Spanish | Jugar and Sobre Corhäven. The wordmark stays in English |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:

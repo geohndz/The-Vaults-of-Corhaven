@@ -9,6 +9,8 @@
     var p=JSON.parse(localStorage.getItem('corhaven-profile')||'null');
     var n=p&&p.username?String(p.username).replace(/\s+/g,' ').trim():'';
     if(n)document.documentElement.classList.add('name-ready');
+    var lang=localStorage.getItem('corhaven-lang');
+    if(lang==='es'||lang==='fr'||lang==='de'||lang==='pt')document.documentElement.lang=lang;
   }catch(e){}
 })();
 </script>
@@ -175,22 +177,32 @@ button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 #menu[hidden]{display:none}
 #menu button[hidden]{display:none}
 #menu:not([hidden]){animation:none}
-#settings{z-index:40;padding:0;background:rgba(5,6,8,.82);backdrop-filter:blur(8px)}
+#settings{z-index:40;padding:0;overflow:auto;align-items:safe center;background:rgba(5,6,8,.82);backdrop-filter:blur(8px)}
 #settings .sheet{width:min(440px,calc(100% - 48px));max-height:none;margin:0;padding:0;overflow:visible;border:0;border-radius:0;box-shadow:none;background:transparent;display:flex;flex-direction:column;align-items:center;text-align:center}
 #settingsBody{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(440px,100%)}
 #settingsBody > h1{margin-bottom:18px}
 #settingsBody p{max-width:36ch;margin:0;color:var(--parch-dim);text-shadow:0 1px 2px rgba(0,0,0,.85)}
 #settingsBody label.check{width:min(320px,100%);margin-top:36px}
 #settingsBody .vol{width:min(320px,100%);margin:16px 0 0}
-#settingsBody #btnSettingsClose{margin-top:44px}
+#settingsBody #btnSettingsClose{margin-top:28px}
+#settingsBody .langpick{display:flex;flex-direction:column;align-items:center;width:min(320px,100%);margin-top:28px;gap:12px}
+#settingsBody .langpick .langlabel{margin:0;color:var(--parch);font:700 18px/1.2 "Libertinus Sans",system-ui,sans-serif}
+#langSeg{display:flex;flex-direction:column;width:100%;border:1px solid var(--gold);border-radius:2px}
+#langSeg .segment{border-left:0;border-top:1px solid var(--edge);min-height:2.4rem;padding:0 .6rem;letter-spacing:.04em;text-transform:none;font-size:.95rem}
+#langSeg .segment:first-child{border-top:0}
 #play .playsettings{flex-direction:column;justify-content:safe center;gap:52px;overflow:auto;padding:clamp(28px,5vh,56px) 24px}
 #play .playsettings #settingsTitle{display:none}
 #play .playsettings #btnSettingsClose{display:none}
-#youPane{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(440px,100%);gap:18px}
+#youPane{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(440px,100%);gap:14px;margin-bottom:28px}
+#youPane[hidden]{display:none !important}
+#settings #youPane{margin-bottom:16px}
+#settings #settingsBody:has(#youPane:not([hidden])) label.check{margin-top:22px}
+#play .playsettings #youPane{gap:18px;margin-bottom:52px}
 #youPane p{max-width:36ch;margin:0;color:var(--parch-dim);text-shadow:0 1px 2px rgba(0,0,0,.85)}
 #youForm{display:flex;flex-direction:column;align-items:stretch;width:min(320px,100%);margin-top:8px}
 #youForm label{margin:0 0 12px;text-align:left}
 #youForm .err{min-height:1.3em;margin:12px 0 0}
+#youForm .err:empty{min-height:0;margin:0}
 #win{z-index:40;padding:0;background:rgba(5,6,8,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #win .sheet{width:min(720px,calc(100% - 40px));max-height:none;margin:0;padding:8px 12px 4px;overflow:visible;border:0;border-radius:0;box-shadow:none;background:transparent;display:flex;flex-direction:column;align-items:center;text-align:center}
 #win .winmark{display:block;height:84px;width:auto;margin:0 0 12px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
@@ -886,10 +898,10 @@ body.at-lesson #hintDock{z-index:21}
 <div id="phoneSeal" role="dialog" aria-modal="true" aria-labelledby="phoneSealTitle" aria-describedby="phoneSealCopy">
   <div class="phone-seal-art"><img src="Sealed%20Gates.svg" alt="" width="80" height="91" decoding="async"></div>
   <div class="phone-seal-band">
-    <h1 id="phoneSealTitle">Sealed Gates</h1>
-    <p>Phone</p>
+    <h1 id="phoneSealTitle" data-i18n="sealedGates">Sealed Gates</h1>
+    <p data-i18n="phoneKicker">Phone</p>
   </div>
-  <p class="phone-seal-copy" id="phoneSealCopy"><span>The Vaults of Corhaven is an experience for tablets, desktops, and VR.</span></p>
+  <p class="phone-seal-copy" id="phoneSealCopy"><span data-i18n="phoneSeal">The Vaults of Corhaven is an experience for tablets, desktops, and VR.</span></p>
 </div>
 <svg class="inkdefs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
   <defs>
@@ -963,7 +975,7 @@ body.at-lesson #hintDock{z-index:21}
     </div>
   </article>
 </template>
-<canvas id="scene" aria-label="3D ludo board" width="1589" height="1288"></canvas>
+<canvas id="scene" data-i18n-aria="ariaBoard" aria-label="3D ludo board" width="1589" height="1288"></canvas>
 
 <div id="gate" aria-hidden="true">
   <div class="gatebackdrop" aria-hidden="true">
@@ -971,13 +983,13 @@ body.at-lesson #hintDock{z-index:21}
   </div>
   <div class="gatemain">
     <img class="gatelogo" src="assets/main-logo.svg?v=3" alt="The Vaults of Corhaven" width="1366" height="1229" decoding="async">
-    <p class="gatecopy">Setting up the board…</p>
+    <p class="gatecopy" data-i18n="settingUp">Setting up the board…</p>
     <div class="gatebar" aria-hidden="true"><span id="gateBar"></span></div>
   </div>
 </div>
 
 <div class="sr" id="turnMsg" aria-live="polite"></div>
-<ol class="hud track" id="tally" aria-label="Turn order" hidden></ol>
+<ol class="hud track" id="tally" data-i18n-aria="ariaTurnOrder" aria-label="Turn order" hidden></ol>
 
 <div class="nb-dim hud" id="nbDim" aria-hidden="true"></div>
 <div class="nb-region nb-region--center hud" id="heraldRegion" role="status" aria-live="polite"></div>
@@ -1026,26 +1038,26 @@ body.at-lesson #hintDock{z-index:21}
 </template>
 
 <div class="hud" id="gearWrap">
-  <button class="btn btn--secondary btn--icon menuBtn" id="btnGear" aria-label="Settings" aria-haspopup="dialog" aria-controls="settings"><span class="settings-icon" aria-hidden="true"></span></button>
+  <button class="btn btn--secondary btn--icon menuBtn" id="btnGear" data-i18n-aria="ariaSettings" aria-label="Settings" aria-haspopup="dialog" aria-controls="settings"><span class="settings-icon" aria-hidden="true"></span></button>
 </div>
 
 <div class="hud" id="menuWrap">
-  <button class="btn btn--secondary btn--icon menuBtn" id="btnMenu" aria-label="Menu" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
-  <button class="chip" id="btnXRHud" hidden type="button">Play in mixed reality</button>
-  <div class="menu" id="menu" role="menu" aria-label="Game menu" hidden>
-    <button class="btn btn--ghost btn--lg" role="menuitem" id="btnStory">About</button>
-    <button class="btn btn--ghost btn--lg" role="menuitem" id="btnRules">Rules</button>
-    <button class="btn btn--ghost btn--lg" role="menuitem" id="btnNew">Back to title screen</button>
+  <button class="btn btn--secondary btn--icon menuBtn" id="btnMenu" data-i18n-aria="ariaMenu" aria-label="Menu" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
+  <button class="chip" id="btnXRHud" data-i18n="playXR" hidden type="button">Play in mixed reality</button>
+  <div class="menu" id="menu" role="menu" data-i18n-aria="ariaGameMenu" aria-label="Game menu" hidden>
+    <button class="btn btn--ghost btn--lg" role="menuitem" id="btnStory" data-i18n="about">About</button>
+    <button class="btn btn--ghost btn--lg" role="menuitem" id="btnRules" data-i18n="rules">Rules</button>
+    <button class="btn btn--ghost btn--lg" role="menuitem" id="btnNew" data-i18n="backToTitle">Back to title screen</button>
     <button class="btn btn--ghost btn--lg" role="menuitem" id="btnLeave" hidden>Leave room</button>
-    <button class="btn btn--ghost btn--lg" role="menuitem" id="btnXR" hidden type="button">Play in mixed reality</button>
+    <button class="btn btn--ghost btn--lg" role="menuitem" id="btnXR" data-i18n="playXR" hidden type="button">Play in mixed reality</button>
   </div>
 </div>
 
 <div class="hud" id="bottomBar">
   <div class="dice" id="diceChips" hidden=""><span class="turnpie" id="dieClock" hidden role="timer"></span></div>
-  <button class="btn btn--primary roll" id="btnRoll" hidden="">Roll the dice</button>
-  <button class="btn btn--secondary roll" id="btnReroll" hidden="" type="button">Reroll both</button>
-  <button class="btn btn--secondary roll" id="btnPass" hidden="" type="button">End turn</button>
+  <button class="btn btn--primary roll" id="btnRoll" data-i18n="rollDice" hidden="">Roll the dice</button>
+  <button class="btn btn--secondary roll" id="btnReroll" data-i18n="rerollBoth" hidden="" type="button">Reroll both</button>
+  <button class="btn btn--secondary roll" id="btnPass" data-i18n="endTurn" hidden="" type="button">End turn</button>
   <div class="hint" id="hint"></div>
 </div>
 <div id="troopKeys" class="troopkeys" hidden></div>
@@ -1061,19 +1073,18 @@ body.at-lesson #hintDock{z-index:21}
       <div class="nameintro-banner">
         <span class="rule t" aria-hidden="true"></span>
         <img class="nameintro-logo" src="assets/main-logo.svg?v=3" alt="" width="1366" height="1229" decoding="async">
-        <p class="nameintro-blurb" id="nameIntroBlurb">A race game for 2 to 4 players. Move all four of your troops into your vault before the other kingdoms do.</p>
+        <p class="nameintro-blurb" id="nameIntroBlurb" data-i18n="nameBlurb">A race game for 2 to 4 players. Move all four of your troops into your vault before the other kingdoms do.</p>
         <form id="nameIntroForm" autocomplete="on">
-          <label class="nameintro-label" for="nameIntroInput">Name</label>
-          <input class="field" id="nameIntroInput" maxlength="16" autocomplete="nickname" spellcheck="false" enterkeyhint="go" placeholder="How you appear online">
-          <button class="btn btn--primary nameintro-cta" type="submit" id="btnNameIntro">Continue</button>
+          <label class="nameintro-label" for="nameIntroInput" data-i18n="name">Name</label>
+          <input class="field" id="nameIntroInput" maxlength="16" autocomplete="nickname" spellcheck="false" enterkeyhint="go" data-i18n-placeholder="namePlaceholder" placeholder="How you appear online">
+          <button class="btn btn--primary nameintro-cta" type="submit" id="btnNameIntro" data-i18n="continueBtn">Continue</button>
         </form>
         <p class="err" id="nameIntroErr" role="alert"></p>
         <span class="rule b" aria-hidden="true"></span>
       </div>
     </div>
-    <div class="titlecorners" aria-label="Account and settings">
-      <button class="btn btn--secondary btn--icon titleicon" type="button" id="btnTitleProfile" title="You" aria-label="You"><span class="you-icon" aria-hidden="true"></span></button>
-      <button class="btn btn--secondary btn--icon titleicon" type="button" id="btnTitleSettings" title="Settings" aria-label="Settings"><span class="settings-icon" aria-hidden="true"></span></button>
+    <div class="titlecorners" aria-label="Settings">
+      <button class="btn btn--secondary btn--icon titleicon" type="button" id="btnTitleSettings" data-i18n-title="ariaSettings" data-i18n-aria="ariaSettings" title="Settings" aria-label="Settings"><span class="settings-icon" aria-hidden="true"></span></button>
     </div>
     <div class="titlelockup" id="titleLockup">
       <img class="titlelogo" src="assets/main-logo.svg?v=3" alt="The Vaults of Corhaven" width="1366" height="1229" decoding="async" fetchpriority="high">
@@ -1085,10 +1096,10 @@ body.at-lesson #hintDock{z-index:21}
       </div>
     </div>
     <p class="err" id="titleErr" role="alert"></p>
-    <nav class="titlemenu" aria-label="Main menu">
-      <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnPlay"><span class="btn-label">Play</span></button>
-      <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnStory2"><span class="btn-label">About Corhäven</span></button>
-      <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnXRTitle" hidden><span class="btn-label">Play in Mixed Reality</span></button>
+    <nav class="titlemenu" data-i18n-aria="ariaMainMenu" aria-label="Main menu">
+      <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnPlay"><span class="btn-label" data-i18n="play">Play</span></button>
+      <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnStory2"><span class="btn-label" data-i18n="aboutCorhaven">About Corhäven</span></button>
+      <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnXRTitle" hidden><span class="btn-label" data-i18n="playXR">Play in Mixed Reality</span></button>
     </nav>
     <p class="titlever type-ui-fine" id="titleVer">V1.2.1</p>
   </main>
@@ -1101,54 +1112,44 @@ body.at-lesson #hintDock{z-index:21}
   <div class="sheet">
     <div class="playlayout">
       <header class="playhead">
-        <div class="tab-group tab-group--horizontal playtabs" role="tablist" aria-label="How to play">
-          <button class="tab" type="button" id="btnPlayOnline" role="tab" aria-selected="true" aria-pressed="true" aria-controls="modeCards"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Online</span><span class="notch" aria-hidden="true"></span></button>
-          <button class="tab" type="button" id="btnPlayLocal" role="tab" aria-selected="false" aria-pressed="false" aria-controls="modeCards"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Local game</span><span class="notch" aria-hidden="true"></span></button>
-          <button class="tab" type="button" id="btnPlayJoin" role="tab" aria-selected="false" aria-pressed="false" aria-controls="openRooms"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Join room</span><span class="notch" aria-hidden="true"></span></button>
-          <button class="tab" type="button" id="btnPlaySettings" role="tab" aria-selected="false" aria-pressed="false" aria-controls="playSettings"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Settings</span><span class="notch" aria-hidden="true"></span></button>
+        <div class="tab-group tab-group--horizontal playtabs" role="tablist" data-i18n-aria="ariaHowToPlay" aria-label="How to play">
+          <button class="tab" type="button" id="btnPlayOnline" role="tab" aria-selected="true" aria-pressed="true" aria-controls="modeCards"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label" data-i18n="online">Online</span><span class="notch" aria-hidden="true"></span></button>
+          <button class="tab" type="button" id="btnPlayLocal" role="tab" aria-selected="false" aria-pressed="false" aria-controls="modeCards"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label" data-i18n="localGame">Local game</span><span class="notch" aria-hidden="true"></span></button>
+          <button class="tab" type="button" id="btnPlayJoin" role="tab" aria-selected="false" aria-pressed="false" aria-controls="openRooms"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label" data-i18n="joinRoomTab">Join room</span><span class="notch" aria-hidden="true"></span></button>
+          <button class="tab" type="button" id="btnPlaySettings" role="tab" aria-selected="false" aria-pressed="false" aria-controls="playSettings"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label" data-i18n="settings">Settings</span><span class="notch" aria-hidden="true"></span></button>
         </div>
         <div class="lobbytop" id="localLobby" hidden>
-          <div class="modeid"><p class="lobbymode" id="localModeName"></p><span class="codetag">Game mode</span></div>
+          <div class="modeid"><p class="lobbymode" id="localModeName"></p><span class="codetag" data-i18n="gameMode">Game mode</span></div>
           <div class="modehang" id="localModeHang"></div>
-          <div class="roomcode localmark"><b>Local Play</b></div>
+          <div class="roomcode localmark"><b data-i18n="localPlay">Local Play</b></div>
         </div>
         <div class="lobbyhead" id="localCountHead" hidden>
-          <div class="segmented localcount" id="countSeg" role="radiogroup" aria-label="How many players">
-            <button class="segment" role="radio" data-n="2" aria-checked="false">2 players<span class="notch" aria-hidden="true"></span></button>
-            <button class="segment" role="radio" data-n="3" aria-checked="false">3 players<span class="notch" aria-hidden="true"></span></button>
-            <button class="segment" role="radio" data-n="4" aria-checked="true">4 players<span class="notch" aria-hidden="true"></span></button>
+          <div class="segmented localcount" id="countSeg" role="radiogroup" data-i18n-aria="ariaPlayerCount" aria-label="How many players">
+            <button class="segment" role="radio" data-n="2" aria-checked="false"><span data-i18n="players2">2 players</span><span class="notch" aria-hidden="true"></span></button>
+            <button class="segment" role="radio" data-n="3" aria-checked="false"><span data-i18n="players3">3 players</span><span class="notch" aria-hidden="true"></span></button>
+            <button class="segment" role="radio" data-n="4" aria-checked="true"><span data-i18n="players4">4 players</span><span class="notch" aria-hidden="true"></span></button>
           </div>
         </div>
-        <p class="playlead" id="playLead">Choose a game mode</p>
+        <p class="playlead" id="playLead" data-i18n="chooseMode">Choose a game mode</p>
         <p class="playsub" id="playSub" hidden>Set each kingdom</p>
       </header>
       <div class="playmain">
         <section class="playmodes" aria-labelledby="modeCardsTitle">
-          <h2 class="sr-only" id="modeCardsTitle">Select a game mode</h2>
+          <h2 class="sr-only" id="modeCardsTitle" data-i18n="ariaSelectMode">Select a game mode</h2>
           <div class="playlist" id="modeCards" role="radiogroup" aria-labelledby="modeCardsTitle"></div>
         </section>
         <section class="openrooms" id="openRooms" aria-labelledby="openRoomsTitle">
-          <h2 class="sr-only" id="openRoomsTitle">Join a room</h2>
+          <h2 class="sr-only" id="openRoomsTitle" data-i18n="joinRoomTab">Join a room</h2>
           <form class="roomsearch" id="stepCode" role="search">
-            <label class="sr-only" for="codeInput">Room code</label>
-            <input class="field" id="codeInput" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="Room code">
-            <button class="btn btn--secondary secondary" id="btnCodeGo" type="submit">Join</button>
+            <label class="sr-only" for="codeInput" data-i18n="roomCode">Room code</label>
+            <input class="field" id="codeInput" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" data-i18n-placeholder="roomCode" placeholder="Room code">
+            <button class="btn btn--secondary secondary" id="btnCodeGo" data-i18n="join" type="submit">Join</button>
           </form>
           <p class="playstatus" id="onlineLead" aria-live="polite"></p>
           <div id="openErrHold"><p class="err" id="onlineErr" role="alert"></p></div>
-          <div class="openlist" id="openList" aria-label="Open rooms"></div>
+          <div class="openlist" id="openList" data-i18n-aria="ariaOpenRooms" aria-label="Open rooms"></div>
         </section>
-        <section class="playsettings" id="playSettings" aria-label="You and settings">
-          <div class="youpane" id="youPane">
-            <h1 id="youTitle">You</h1>
-            <p>Other players see this name when you play online.</p>
-            <form id="youForm">
-              <label for="youName">Username</label>
-              <input class="field" id="youName" maxlength="16" autocomplete="nickname" spellcheck="false" enterkeyhint="done">
-              <p class="err" id="youErr" role="alert"></p>
-            </form>
-          </div>
-        </section>
+        <section class="playsettings" id="playSettings" data-i18n-aria="ariaYouSettings" aria-label="You and settings"></section>
         <section class="localseats" id="localSeats" aria-labelledby="localSeatsTitle">
           <h2 id="localSeatsTitle"></h2>
           <div class="modecards" id="seats" data-n="4"></div>
@@ -1160,8 +1161,8 @@ body.at-lesson #hintDock{z-index:21}
           <p class="playstatus" id="playGoStatus" aria-live="polite"></p>
           <p class="err" id="playGoErr" role="alert"></p>
           <button class="btn btn--primary primary" type="button" id="btnPlayConfirm">Create room</button>
-          <button class="btn btn--primary primary" type="button" id="btnPlayStart">Start match</button>
-          <button class="btn btn--secondary secondary" id="btnXRSetup" hidden>Play in mixed reality</button>
+          <button class="btn btn--primary primary" type="button" id="btnPlayStart" data-i18n="startMatch">Start match</button>
+          <button class="btn btn--secondary secondary" id="btnXRSetup" data-i18n="playXR" hidden>Play in mixed reality</button>
         </div>
       </div>
     </div>
@@ -1175,48 +1176,48 @@ body.at-lesson #hintDock{z-index:21}
   <div class="sheet">
     <div class="join">
       <aside class="joinside">
-        <h1 id="profileTitle">You</h1>
-        <p id="profileLead">Other players see this name when you play online.</p>
+        <h1 id="profileTitle" data-i18n="you">You</h1>
+        <p id="profileLead" data-i18n="youLead">Other players see this name when you play online.</p>
         <form id="profileForm">
-          <label for="profileName">Username</label>
+          <label for="profileName" data-i18n="username">Username</label>
           <input class="field" id="profileName" maxlength="16" autocomplete="nickname" spellcheck="false" enterkeyhint="done">
         </form>
       </aside>
       <div class="joinmain" hidden aria-hidden="true"></div>
       <div class="localactions" id="profileFoot">
         <p class="err" id="profileErr" role="alert"></p>
-        <button class="btn btn--primary primary" type="submit" form="profileForm" id="btnProfileSave">Save</button>
-        <button class="btn btn--secondary secondary" type="button" id="btnProfileBack">Back</button>
+        <button class="btn btn--primary primary" type="submit" form="profileForm" id="btnProfileSave" data-i18n="save">Save</button>
+        <button class="btn btn--secondary secondary" type="button" id="btnProfileBack" data-i18n="back">Back</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="modal menu-page room" id="online" role="dialog" aria-modal="true" aria-label="Your room">
+<div class="modal menu-page room" id="online" role="dialog" aria-modal="true" data-i18n-aria="ariaYourRoom" aria-label="Your room">
   <div class="menubackdrop" aria-hidden="true">
     <div class="menuveil"></div>
   </div>
   <div class="sheet">
     <div id="lobbyPane" class="lobby">
       <div class="lobbytop">
-        <div class="modeid"><p class="lobbymode" id="lobbyModeName"></p><span class="codetag">Game mode</span></div>
+        <div class="modeid"><p class="lobbymode" id="lobbyModeName"></p><span class="codetag" data-i18n="gameMode">Game mode</span></div>
         <div class="modehang" id="lobbyModeHang"></div>
-        <div class="roomcode"><b id="roomCode"></b><span class="codetag">Room code</span></div>
+        <div class="roomcode"><b id="roomCode"></b><span class="codetag" data-i18n="roomCode">Room code</span></div>
       </div>
       <div class="lobbyhead">
-        <h2 class="lobbyprompt" id="lobbyPrompt">Choose a kingdom</h2>
+        <h2 class="lobbyprompt" id="lobbyPrompt" data-i18n="chooseKingdom">Choose a kingdom</h2>
         <p class="lobbystatus" id="lobbyStatus" aria-live="polite"></p>
       </div>
       <div class="lobbymain">
-        <div class="kingdoms" id="kingdomList" role="group" aria-label="Kingdoms"></div>
+        <div class="kingdoms" id="kingdomList" role="group" data-i18n-aria="ariaKingdoms" aria-label="Kingdoms"></div>
       </div>
       <div class="lobbyactions" id="lobbyActions">
         <div class="roomopts" id="lobbyRoomOpts" hidden>
-          <label class="check" for="lobbyPrivate">Private match<input type="checkbox" id="lobbyPrivate" aria-label="Private match, join by room code only"></label>
+          <label class="check" for="lobbyPrivate"><span data-i18n="privateMatch">Private match</span><input type="checkbox" id="lobbyPrivate" data-i18n-aria="privateAria" aria-label="Private match, join by room code only"></label>
         </div>
         <div id="lobbyErrHold"></div>
-        <button class="btn btn--secondary secondary" id="btnOnlineBack" type="button">Leave room</button>
-        <button class="btn btn--primary primary" id="btnStart">Start match</button>
+        <button class="btn btn--secondary secondary" id="btnOnlineBack" data-i18n="leaveRoom" type="button">Leave room</button>
+        <button class="btn btn--primary primary" id="btnStart" data-i18n="startMatch">Start match</button>
       </div>
     </div>
   </div>
@@ -1224,12 +1225,12 @@ body.at-lesson #hintDock{z-index:21}
 
 <div class="modal" id="leave" role="dialog" aria-modal="true" aria-labelledby="leaveTitle">
   <div class="sheet">
-    <h1 id="leaveTitle">Leave the match?</h1>
+    <h1 id="leaveTitle" data-i18n="leaveTitle">Leave the match?</h1>
     <span class="rule" aria-hidden="true"></span>
     <p id="leaveText">Leaving counts as a forfeit. Your troops are removed from the board, and you can't rejoin this match.</p>
     <div class="leaveacts">
-      <button class="btn btn--primary primary" id="btnLeaveYes" type="button">Leave the match</button>
-      <button class="btn btn--secondary secondary" id="btnLeaveNo" type="button">Stay</button>
+      <button class="btn btn--primary primary" id="btnLeaveYes" data-i18n="leaveTheMatch" type="button">Leave the match</button>
+      <button class="btn btn--secondary secondary" id="btnLeaveNo" data-i18n="stay" type="button">Stay</button>
     </div>
   </div>
 </div>
@@ -1242,12 +1243,12 @@ body.at-lesson #hintDock{z-index:21}
         <h1 id="lessonTitle"></h1>
         <p id="lessonBody"></p>
         <div class="lessonnav">
-          <button class="btn btn--ghost" type="button" id="btnLessonBack">Back</button>
-          <button class="btn btn--ghost" type="button" id="btnLessonAgain">Show again</button>
+          <button class="btn btn--ghost" type="button" id="btnLessonBack" data-i18n="lessonBack">Back</button>
+          <button class="btn btn--ghost" type="button" id="btnLessonAgain" data-i18n="lessonAgain">Show again</button>
         </div>
         <div class="localactions">
-          <button class="btn btn--primary primary" id="btnLessonNext">Next</button>
-          <button class="btn btn--secondary secondary" id="btnLessonSkip">Exit tutorial</button>
+          <button class="btn btn--primary primary" id="btnLessonNext" data-i18n="lessonNext">Next</button>
+          <button class="btn btn--secondary secondary" id="btnLessonSkip" data-i18n="lessonSkip">Exit tutorial</button>
         </div>
       </aside>
     </div>
@@ -1256,7 +1257,7 @@ body.at-lesson #hintDock{z-index:21}
 
 <div class="modal" id="rules" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
   <div class="sheet rules">
-    <h1 id="rulesTitle">Rules</h1>
+    <h1 id="rulesTitle" data-i18n="rulesTitle">Rules</h1>
     <span class="rule" aria-hidden="true"></span>
     <p><strong>Goal.</strong> Be the first player to move all four of your troops from your keep into your vault.</p>
     <p><strong>Turn order.</strong> At the start of a match, every player rolls both dice. The highest total goes first, then the next highest, and so on. Players who tie roll again.</p>
@@ -1273,7 +1274,7 @@ body.at-lesson #hintDock{z-index:21}
     <p><strong>Classic.</strong> Classic matches have no Mist and no Fate Cards. The board is plain, with no castles, treasure or ruins, and shrines are the grey squares with a star. Every other rule is the same.</p>
     <p><strong>Conquest.</strong> Conquest has no vault, Mist, Fate Cards or phalanxes. The passages are closed, so troops keep circling the road. Shrines are the grey squares with a star. Landing on a square captures every enemy troop there, unless it's a shrine or a gate. When a troop leaves your keep and another of your troops is on the gate, the troop on the gate moves one square ahead. A captured troop joins your keep and marches for you, and it wears a band in its first kingdom's color. A kingdom falls when it holds none of its four original troops. Any troops it still has join the kingdom that captured the last one. The last kingdom remaining wins.</p>
     <p>Keyboard: Space rolls the dice, the Left and Right arrows choose a die, and 1 to 4 move a troop. On a menu, the arrow keys move, Enter confirms, and Esc goes back. Up on a peeking hand opens your Fate Cards. A connected PlayStation controller uses Cross to roll or confirm, Circle to go back, and the D-pad to move. L1 and R1 change the tabs. The right stick turns the board and the left stick zooms. Options opens the menu and Create opens settings. Square, Triangle, Circle, and Cross move troops 1 to 4.</p>
-    <button class="btn btn--primary primary" id="btnRulesClose" type="button">Close</button>
+    <button class="btn btn--primary primary" id="btnRulesClose" data-i18n="close" type="button">Close</button>
   </div>
 </div>
 
@@ -1284,35 +1285,35 @@ body.at-lesson #hintDock{z-index:21}
   <div class="sheet">
     <div class="playlayout">
       <header class="playhead">
-        <h1 id="aboutTitle">About Corhäven</h1>
-        <p class="playlead" id="aboutLead">How the vaults were lost and found again</p>
-        <div class="tab-group tab-group--horizontal abouttabs" role="tablist" aria-label="Lore">
-          <button class="tab" type="button" data-about-section="chronicle" role="tab" aria-selected="true" aria-pressed="true"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Chronicle</span><span class="notch" aria-hidden="true"></span></button>
-          <button class="tab" type="button" data-about-section="kingdoms" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Kingdoms</span><span class="notch" aria-hidden="true"></span></button>
-          <button class="tab" type="button" data-about-section="march" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The March</span><span class="notch" aria-hidden="true"></span></button>
-          <button class="tab" type="button" data-about-section="kings" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The kings</span><span class="notch" aria-hidden="true"></span></button>
-          <button class="tab" type="button" data-about-section="events" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Mist</span><span class="notch" aria-hidden="true"></span></button>
-          <button class="tab" type="button" data-about-section="fate" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Fate</span><span class="notch" aria-hidden="true"></span></button>
+        <h1 id="aboutTitle" data-i18n="aboutTitle">About Corhäven</h1>
+        <p class="playlead" id="aboutLead" data-i18n="aboutLeadChronicle">How the vaults were lost and found again</p>
+        <div class="tab-group tab-group--horizontal abouttabs" role="tablist" data-i18n-aria="ariaLore" aria-label="Lore">
+          <button class="tab" type="button" data-about-section="chronicle" role="tab" aria-selected="true" aria-pressed="true"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label" data-i18n="tabChronicle">Chronicle</span><span class="notch" aria-hidden="true"></span></button>
+          <button class="tab" type="button" data-about-section="kingdoms" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label" data-i18n="tabKingdoms">Kingdoms</span><span class="notch" aria-hidden="true"></span></button>
+          <button class="tab" type="button" data-about-section="march" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label" data-i18n="tabTheMarch">The March</span><span class="notch" aria-hidden="true"></span></button>
+          <button class="tab" type="button" data-about-section="kings" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label" data-i18n="tabKings">The kings</span><span class="notch" aria-hidden="true"></span></button>
+          <button class="tab" type="button" data-about-section="events" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label" data-i18n="tabMist">Mist</span><span class="notch" aria-hidden="true"></span></button>
+          <button class="tab" type="button" data-about-section="fate" role="tab" aria-selected="false" aria-pressed="false"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label" data-i18n="tabFate">Fate</span><span class="notch" aria-hidden="true"></span></button>
         </div>
       </header>
       <div class="playmain aboutmain">
         <aside class="aboutside">
-          <p class="aboutside-kicker type-ui-status-label" id="aboutSideKicker">Entries</p>
-          <nav class="aboutnested-panel" data-about-section="chronicle" aria-label="Chronicle entries">
+          <p class="aboutside-kicker type-ui-status-label" id="aboutSideKicker" data-i18n="aboutEntries">Entries</p>
+          <nav class="aboutnested-panel" data-about-section="chronicle" data-i18n-aria="ariaChronicle" aria-label="Chronicle entries">
             <div class="tab-group tab-group--vertical">
-              <button class="tab has-current-child" type="button" aria-expanded="true" aria-selected="true" tabindex="-1"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The chronicle</span><span class="notch" aria-hidden="true"></span></button>
+              <button class="tab has-current-child" type="button" aria-expanded="true" aria-selected="true" tabindex="-1"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label" data-i18n="nestChronicle">The chronicle</span><span class="notch" aria-hidden="true"></span></button>
               <div class="tab-children">
-                <button class="subtab" type="button" data-lore="realm" aria-pressed="true">The five kingdoms</button>
-                <button class="subtab" type="button" data-lore="empire" aria-pressed="false">Corhäven</button>
-                <button class="subtab" type="button" data-lore="fall" aria-pressed="false">The fall</button>
-                <button class="subtab" type="button" data-lore="pact" aria-pressed="false">The pact</button>
-                <button class="subtab" type="button" data-lore="return" aria-pressed="false">The return</button>
+                <button class="subtab" type="button" data-lore="realm" data-i18n="subRealm" aria-pressed="true">The five kingdoms</button>
+                <button class="subtab" type="button" data-lore="empire" data-i18n="subEmpire" aria-pressed="false">Corhäven</button>
+                <button class="subtab" type="button" data-lore="fall" data-i18n="subFall" aria-pressed="false">The fall</button>
+                <button class="subtab" type="button" data-lore="pact" data-i18n="subPact" aria-pressed="false">The pact</button>
+                <button class="subtab" type="button" data-lore="return" data-i18n="subReturn" aria-pressed="false">The return</button>
               </div>
             </div>
           </nav>
-          <nav class="aboutnested-panel" data-about-section="kingdoms" aria-label="Kingdom entries" hidden>
+          <nav class="aboutnested-panel" data-about-section="kingdoms" data-i18n-aria="ariaKingdomEntries" aria-label="Kingdom entries" hidden>
             <div class="tab-group tab-group--vertical">
-              <button class="tab has-current-child" type="button" aria-expanded="true" aria-selected="true" tabindex="-1"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The kingdoms</span><span class="notch" aria-hidden="true"></span></button>
+              <button class="tab has-current-child" type="button" aria-expanded="true" aria-selected="true" tabindex="-1"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label" data-i18n="nestKingdoms">The kingdoms</span><span class="notch" aria-hidden="true"></span></button>
               <div class="tab-children">
                 <button class="subtab" type="button" data-lore="emberhold" aria-pressed="true">Emberhold</button>
                 <button class="subtab" type="button" data-lore="thornwald" aria-pressed="false">Thornwald</button>
@@ -1321,40 +1322,40 @@ body.at-lesson #hintDock{z-index:21}
               </div>
             </div>
           </nav>
-          <nav class="aboutnested-panel" data-about-section="march" aria-label="March entries" hidden>
+          <nav class="aboutnested-panel" data-about-section="march" data-i18n-aria="ariaMarchEntries" aria-label="March entries" hidden>
             <div class="tab-group tab-group--vertical">
-              <button class="tab has-current-child" type="button" aria-expanded="true" aria-selected="true" tabindex="-1"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The March</span><span class="notch" aria-hidden="true"></span></button>
+              <button class="tab has-current-child" type="button" aria-expanded="true" aria-selected="true" tabindex="-1"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label" data-i18n="nestTheMarch">The March</span><span class="notch" aria-hidden="true"></span></button>
               <div class="tab-children">
-                <button class="subtab" type="button" data-lore="march" aria-pressed="true">The Sundered March</button>
-                <button class="subtab" type="button" data-lore="banished" aria-pressed="false">The Banished</button>
-                <button class="subtab" type="button" data-lore="ruins" aria-pressed="false">The ruins</button>
+                <button class="subtab" type="button" data-lore="march" data-i18n="subTheMarch" aria-pressed="true">The Sundered March</button>
+                <button class="subtab" type="button" data-lore="banished" data-i18n="subBanished" aria-pressed="false">The Banished</button>
+                <button class="subtab" type="button" data-lore="ruins" data-i18n="subRuins" aria-pressed="false">The ruins</button>
               </div>
             </div>
           </nav>
-          <nav class="aboutnested-panel" data-about-section="kings" aria-label="Ruler entries" hidden>
+          <nav class="aboutnested-panel" data-about-section="kings" data-i18n-aria="ariaRulerEntries" aria-label="Ruler entries" hidden>
             <div class="tab-group tab-group--vertical">
-              <button class="tab has-current-child" type="button" aria-expanded="true" aria-selected="true" tabindex="-1"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The kings</span><span class="notch" aria-hidden="true"></span></button>
+              <button class="tab has-current-child" type="button" aria-expanded="true" aria-selected="true" tabindex="-1"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label" data-i18n="nestKings">The kings</span><span class="notch" aria-hidden="true"></span></button>
               <div class="tab-children">
-                <button class="subtab" type="button" data-lore="roderic" aria-pressed="true">King Roderic</button>
-                <button class="subtab" type="button" data-lore="edrin" aria-pressed="false">King Edrin</button>
-                <button class="subtab" type="button" data-lore="cassian" aria-pressed="false">King Cassian</button>
-                <button class="subtab" type="button" data-lore="seiran" aria-pressed="false">King Seiran</button>
+                <button class="subtab" type="button" data-lore="roderic" data-i18n="subRoderic" aria-pressed="true">King Roderic</button>
+                <button class="subtab" type="button" data-lore="edrin" data-i18n="subEdrin" aria-pressed="false">King Edrin</button>
+                <button class="subtab" type="button" data-lore="cassian" data-i18n="subCassian" aria-pressed="false">King Cassian</button>
+                <button class="subtab" type="button" data-lore="seiran" data-i18n="subSeiran" aria-pressed="false">King Seiran</button>
               </div>
             </div>
           </nav>
-          <nav class="aboutnested-panel" data-about-section="events" aria-label="Mist entries" hidden>
+          <nav class="aboutnested-panel" data-about-section="events" data-i18n-aria="ariaMistEntries" aria-label="Mist entries" hidden>
             <div class="tab-group tab-group--vertical">
-              <button class="tab" type="button" data-lore="events" aria-selected="true" aria-pressed="true"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">The Veil of Mist</span><span class="notch" aria-hidden="true"></span></button>
+              <button class="tab" type="button" data-lore="events" aria-selected="true" aria-pressed="true"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label" data-i18n="subVeil">The Veil of Mist</span><span class="notch" aria-hidden="true"></span></button>
             </div>
           </nav>
-          <nav class="aboutnested-panel" data-about-section="fate" aria-label="Fate entries" hidden>
+          <nav class="aboutnested-panel" data-about-section="fate" data-i18n-aria="ariaFateEntries" aria-label="Fate entries" hidden>
             <div class="tab-group tab-group--vertical">
-              <button class="tab has-current-child" type="button" aria-expanded="true" aria-selected="true" tabindex="-1"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label">Fate Cards</span><span class="notch" aria-hidden="true"></span></button>
+              <button class="tab has-current-child" type="button" aria-expanded="true" aria-selected="true" tabindex="-1"><span class="tab-fill" aria-hidden="true"></span><span class="tab-label" data-i18n="nestFate">Fate Cards</span><span class="notch" aria-hidden="true"></span></button>
               <div class="tab-children">
-                <button class="subtab" type="button" data-lore="shrines" aria-pressed="true">The shrines</button>
-                <button class="subtab" type="button" data-lore="blessings" aria-pressed="false">Blessings</button>
-                <button class="subtab" type="button" data-lore="tactical" aria-pressed="false">Tactical</button>
-                <button class="subtab" type="button" data-lore="curses" aria-pressed="false">Curses</button>
+                <button class="subtab" type="button" data-lore="shrines" data-i18n="subShrines" aria-pressed="true">The shrines</button>
+                <button class="subtab" type="button" data-lore="blessings" data-i18n="subBlessings" aria-pressed="false">Blessings</button>
+                <button class="subtab" type="button" data-lore="tactical" data-i18n="subTactical" aria-pressed="false">Tactical</button>
+                <button class="subtab" type="button" data-lore="curses" data-i18n="subCurses" aria-pressed="false">Curses</button>
               </div>
             </div>
           </nav>
@@ -1540,7 +1541,7 @@ body.at-lesson #hintDock{z-index:21}
         </div>
       </div>
       <footer class="playfoot" id="aboutFoot">
-        <button class="btn btn--secondary secondary" type="button" id="btnAboutBack">Back</button>
+        <button class="btn btn--secondary secondary" type="button" id="btnAboutBack" data-i18n="back">Back</button>
       </footer>
     </div>
   </div>
@@ -1549,14 +1550,27 @@ body.at-lesson #hintDock{z-index:21}
 <div class="modal" id="settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="sheet" id="settingsSheet">
     <div id="settingsBody">
-    <h1 id="settingsTitle">Settings</h1>
-    <p>Turn the music and sound effects down or off, or raise the contrast. Your settings are saved on this device.</p>
-    <label class="check">High contrast <input type="checkbox" id="contrastOn"></label>
-    <label class="check">Music <input type="checkbox" id="themeOn" checked></label>
-    <input class="vol" id="themeVol" type="range" min="0" max="100" value="22" aria-label="Music volume">
-    <label class="check">Sound effects <input type="checkbox" id="fxOn" checked></label>
-    <input class="vol" id="fxVol" type="range" min="0" max="100" value="100" aria-label="Sound effects volume">
-    <button class="btn btn--primary primary" id="btnSettingsClose" type="button">Done</button>
+    <h1 id="settingsTitle" data-i18n="settings">Settings</h1>
+    <div class="youpane" id="youPane">
+      <h1 id="youTitle" data-i18n="you">You</h1>
+      <p data-i18n="youLead">Other players see this name when you play online.</p>
+      <form id="youForm">
+        <label for="youName" data-i18n="username">Username</label>
+        <input class="field" id="youName" maxlength="16" autocomplete="nickname" spellcheck="false" enterkeyhint="done">
+        <p class="err" id="youErr" role="alert"></p>
+      </form>
+    </div>
+    <p data-i18n="settingsLead">Turn the music and sound effects down or off, raise the contrast, or change the language. Your settings are saved on this device.</p>
+    <label class="check"><span data-i18n="contrast">High contrast</span> <input type="checkbox" id="contrastOn"></label>
+    <label class="check"><span data-i18n="music">Music</span> <input type="checkbox" id="themeOn" checked></label>
+    <input class="vol" id="themeVol" type="range" min="0" max="100" value="22" data-i18n-aria="musicVolume" aria-label="Music volume">
+    <label class="check"><span data-i18n="soundEffects">Sound effects</span> <input type="checkbox" id="fxOn" checked></label>
+    <input class="vol" id="fxVol" type="range" min="0" max="100" value="100" data-i18n-aria="effectsVolume" aria-label="Sound effects volume">
+    <div class="langpick" id="langPick">
+      <p class="langlabel" id="langLabel" data-i18n="language">Language</p>
+      <div id="langSeg" role="radiogroup" aria-labelledby="langLabel"></div>
+    </div>
+    <button class="btn btn--primary primary" id="btnSettingsClose" data-i18n="done" type="button">Done</button>
     </div>
   </div>
 </div>
@@ -1564,13 +1578,13 @@ body.at-lesson #hintDock{z-index:21}
 <div class="modal" id="win" role="dialog" aria-modal="true" aria-labelledby="winTitle">
   <div class="sheet">
     <img class="winmark" id="winMark" alt="" width="84" height="84">
-    <h1 id="winTitle">Victory</h1>
+    <h1 id="winTitle" data-i18n="victory">Victory</h1>
     <span class="rule" aria-hidden="true"></span>
     <p id="winText"></p>
-    <ol class="places" id="winPlaces" aria-label="Places" hidden></ol>
+    <ol class="places" id="winPlaces" data-i18n-aria="ariaPlaces" aria-label="Places" hidden></ol>
     <div class="winacts">
-      <button class="btn btn--primary primary" id="btnAgain" type="button">Play again</button>
-      <button class="btn btn--secondary secondary" id="btnChange" type="button">Change setup</button>
+      <button class="btn btn--primary primary" id="btnAgain" data-i18n="playAgain" type="button">Play again</button>
+      <button class="btn btn--secondary secondary" id="btnChange" data-i18n="changeSetup" type="button">Change setup</button>
     </div>
   </div>
 </div>
@@ -1582,15 +1596,19 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./lib/rules.js?v=copy1"></script>
 <script src="./lib/siege-fx.js?v=siege21"></script>
 <script src="./lib/smoke-embers.js?v=5"></script>
-<script src="./lib/fate-view.js?v=fate17"></script>
+<script src="./lib/fate-view.js?v=fate18"></script>
 <script src="./lib/game-modes.js?v=copy1"></script>
 <script src="./lib/player-profile.js?v=ia1"></script>
 <script src="./lib/cloth.js?v=3"></script>
 <script src="./lib/cloth-mount.js?v=6"></script>
+<script src="./lib/i18n.js?v=2"></script>
+<script src="./lib/i18n-lore.js?v=1"></script>
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.45';
+const GAME_VERSION='1.18.0';
+const t=(k,v)=>CorhavenI18n.t(k,v);
+CorhavenI18n.apply(document);
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -2929,7 +2947,7 @@ function fatePeekH(){
   if(pl&&!pl.cpu&&!pl.out)return pl.h;
   return humans[0]?humans[0].h:null;
 }
-function displayName(pl){if(!pl)return'';return pl.name||HOUSES[pl.h].name+(pl.cpu?' (computer)':'');}
+function displayName(pl){if(!pl)return'';return pl.name||HOUSES[pl.h].name+(pl.cpu?t('computerParen'):'');}
 const shortName=pl=>pl.name||HOUSES[pl.h].short;
 const allPieces=()=>S.players.flatMap(pl=>pl.pieces);
 const trackIndex=R.trackIndex,cellKey=R.cellKey;
@@ -3458,41 +3476,11 @@ $('hintSheetClose').onclick=()=>toggleHint(false);
 /* Player-facing messages shared by local play, online replays and the tutorial. Each entry is [title, body] for toast() or noteHint(). */
 const squares=v=>v+(v===1?' square':' squares');
 const aOrAn=w=>(/^[aeiou]/i.test(w)?'an ':'a ')+w;
-const COPY={
-  orderStart:['Turn order','Every player rolls both dice. The highest total goes first.'],
-  orderHint:['Turn order','Every player rolls both dice. The highest total goes first, then the next highest, and so on. Players who tie roll again.'],
-  tie:(total,names)=>[`Tied on ${total}`,`${names.join(' and ')} roll again.`],
-  tieHint:['Tie','When players roll the same total, only they roll again. The new roll settles their order, and everyone else keeps their place.'],
-  capture:(by,kingdoms,n,bonus)=>[
-    n>1?(kingdoms.length>1?`${by} captured ${kingdoms.join(' and ')} troops`:`${by} captured two ${kingdoms[0]} troops`):`${by} captured ${aOrAn(kingdoms[0])} troop`,
-    `${n>1?'They go':'It goes'} back to the keep. ${by} gets a bonus move of ${bonus}.`],
-  captureHint:bonus=>['Capture',`Land exactly on a single enemy troop to capture it. The captured troop goes back to its keep, and you get a bonus move of ${bonus} squares for any troop that can use it.`],
-  conquer:(by,kingdoms,n,bonus)=>[
-    n>1?(kingdoms.length>1?`${by} captured ${kingdoms.join(' and ')} troops`:`${by} captured two ${kingdoms[0]} troops`):`${by} captured ${aOrAn(kingdoms[0])} troop`,
-    `${n>1?'They join':'It joins'} ${by}'s keep. ${by} gets a bonus move of ${bonus}${n>1?' for each':''}.`],
-  makeWayHint:['Gate','Conquest has no phalanxes. When a troop leaves your keep and another of your troops is on the gate, the troop on the gate moves one square ahead. Enemy troops on that square are captured.'],
-  conquerHint:bonus=>['Capture',`In Conquest, a captured troop joins your keep and marches for you. Landing on a square captures every enemy troop there, and each one earns a bonus move of ${bonus} squares.`],
-  fall:(kingdom,by,n)=>[`${kingdom} has fallen`,`${by} captured the last of its original troops.`+(n?` ${n===1?'Its last troop now marches':'Its '+n+' remaining troops now march'} for ${by}.`:'')],
-  fallHint:['Fallen kingdoms','A kingdom falls when it holds none of its four original troops. A troop that changed sides wears a band in its first kingdom\'s color, so you can tell which troops still count.'],
-  unbroken:['The Unbroken','The card protected the troop, so it stays on its square.'],
-  wanderer:['The Wanderer','The troop on the shrine moved to a random empty square on its road.'],
-  vault:(kingdom,bonus)=>['Vault reached',`${aOrAn(kingdom).replace(/^a/,'A')} troop reached the vault. Bonus move of ${bonus}.`],
-  vaultHint:bonus=>['The vault',`A troop needs an exact roll to enter the vault, and each one that arrives earns a bonus move of ${bonus}. Get all four troops into your vault to win.`],
-  shrine:['Shrine','Troops on a shrine can\'t be captured, so troops of different kingdoms can share it.'],
-  shrineHint:['Shrine','Shrines are the grey squares with the shrine mark. Troops there can\'t be captured. Landing on a shrine deals you four Fate Cards, and you keep one. You can hold two.'],
-  get shrineSafeHint(){return['Shrine',`Shrines are the grey squares with ${lookOf(S.mode)==='normal'?'the shrine mark':'a star'}. Troops there can't be captured, so troops of different kingdoms can share one.`];},
-  phalanx:kingdom=>['Phalanx formed',`Two ${kingdom} troops share a square. No troop can pass through or land there.`],
-  phalanxHint:['Phalanx','Two troops of the same kingdom on one square form a phalanx. No troop can pass through it or land on it, including your own.'],
-  thirdDouble:who=>['Third double',`${who==='You'?'Your':who+'\'s'} furthest troop goes back to the keep, and the turn ends.`],
-  thirdDoubleNoTroop:who=>['Third double',`${who==='You'?'You lose':who+' loses'} the turn.`],
-  thirdDoubleHint:['Three doubles','Rolling doubles three times in a row ends the turn. If that player has troops on the road, the one furthest along goes back to the keep.'],
-  noMove:'No legal move',
-  noMoveWhy:(vals,bonus)=>bonus?`No troop can use the ${bonus}-square bonus move.`:`No troop can move ${vals.length===1?squares(vals[0]):vals.join(' or ')+' squares'}.`,
-  timeLimit:['Time limit reached','Matches end after one hour, so this match is over.'],
-  timeLimitLeave:'This match ended because it reached the one-hour time limit.',
-  left:(name,away)=>[`${name} left the match`,away?'They were away too long and forfeited.':''],
-  wins:name=>`${name} wins`,
-};
+const COPY=new Proxy({},{get(_,key){
+  const pack=CorhavenI18n.copy();
+  if(key==='shrineSafeHint')return pack.shrineSafeHint(typeof lookOf==='function'&&lookOf(S.mode)==='normal');
+  return pack[key];
+}});
 /* A line for the table. Your own capture or vault stays on the board: the troop moves, a pip lights, and the bonus chip is in your tray. */
 function tableToast(mine,title,sub,h,hold,num,quiet){
   if(mine){say(sub?title+'. '+sub:title);return;}
@@ -3515,20 +3503,22 @@ function announceTurn(pl,kind){
     }
     return;
   }
-  if(!isMine(pl)){say(kind==='again'?`${nm} rolled doubles and rolls again.`:`It's ${nm}'s turn.`);return;}
+  if(!isMine(pl)){say(kind==='again'?t('theyDoubles',{name:nm}):t('theirTurn',{name:nm}));return;}
   sfx.turn();
-  say(kind==='again'?'Doubles. Roll again.':'Your turn. Roll the dice.');
+  say(kind==='again'?t('doublesAgain'):t('yourTurnRoll'));
 }
-const PLACE=['first','second','third','fourth'];
+const PLACE=['placeFirst','placeSecond','placeThird','placeFourth'];
 function orderToast(list){
   list.forEach((pl,i)=>{pl.place=i+1;});
-  const label=pl=>isMine(pl)?'you':shortName(pl);
+  const label=pl=>isMine(pl)?t('youLower'):shortName(pl);
   const mine=list.findIndex(pl=>isMine(pl));
   const totals=list.map(pl=>pl.orderRoll||0);
-  const showTotals=totals.every((t,i)=>t>0&&(i===0||totals[i-1]>t));
-  const title=mine>=0?`You go ${PLACE[mine]||'next'}${showTotals?' with '+list[mine].orderRoll:''}`:`${shortName(list[0])} goes first${showTotals?' with '+list[0].orderRoll:''}`;
+  const showTotals=totals.every((n,i)=>n>0&&(i===0||totals[i-1]>n));
+  const place=t(PLACE[mine]||'placeFourth');
+  const title=mine>=0?(showTotals?t('youGoRoll',{place,roll:list[mine].orderRoll}):t('youGo',{place}))
+    :(showTotals?t('goesFirstRoll',{name:shortName(list[0]),roll:list[0].orderRoll}):t('goesFirst',{name:shortName(list[0])}));
   const name=pl=>label(pl)+(showTotals?' ('+pl.orderRoll+')':'');
-  const sub=list.length<2?'':`Turn order: ${list.map(name).join(', ')}.`;
+  const sub=list.length<2?'':t('turnOrderLine',{list:list.map(name).join(', ')});
   herald(title,sub);
 }
 function pipSVG(n){return `<svg viewBox="0 0 100 100" aria-hidden="true">${PIPS[n].map(([x,y])=>`<circle cx="${x*100}" cy="${y*100}" r="9.5" fill="#7A1A14"/>`).join('')}</svg>`;}
@@ -3631,7 +3621,7 @@ function renderChips(){
     if(canRoll)ui.chips.appendChild(tapArrow());
     const b=document.createElement('button');b.type='button';b.className='rollpair';b.disabled=spinning;
     const rollWord=showKeyTags()&&canRoll?keyWord('roll'):'';
-    b.setAttribute('aria-label',(S.phase==='orderRoll'?'Roll for order':spinning?'Rolling':'Roll the dice')+(rollWord?', '+rollWord:''));
+    b.setAttribute('aria-label',(S.phase==='orderRoll'?t('rollForOrderBtn'):spinning?t('rolling'):t('rollDice'))+(rollWord?', '+rollWord:''));
     b.onclick=()=>{if((S.phase==='roll'||S.phase==='orderRoll')&&isMine(curP()))requestRoll();};
     [5,3].forEach(face=>{
       const die=document.createElement('span');die.className='dchip';die.innerHTML=pipSVG(face);die.setAttribute('aria-hidden','true');b.appendChild(die);
@@ -3678,14 +3668,15 @@ function meP(){
   const c=curP();if(c&&!c.cpu&&!c.out)localMe=c.h;
   return S.players.find(p=>p.h===localMe&&!p.out)||S.players.find(p=>!p.cpu&&!p.out)||S.players.find(p=>!p.out)||c||null;
 }
-function labelsFor(pl){return{name:pl.name||HOUSES[pl.h].name,sub:pl.name?HOUSES[pl.h].name:pl.cpu?'Computer':'Player'};}
+function labelsFor(pl){return{name:pl.name||HOUSES[pl.h].name,sub:pl.name?HOUSES[pl.h].name:pl.cpu?t('computer'):t('player')};}
 /* Two dice are thrown for the order, so the words name both dice rather than claim a single "7" was rolled. The total still decides the order. */
 function orderWords(a,b){return a===b?`double ${a}s, ${a+b} in all`:`${a} and ${b}, ${a+b} in all`;}
 /* The order keeps its total beside every seat. A march shows the two faces beside the other players only. */
+function ord(n){return t('ord'+(n||1))||'';}
 function seatRoll(pl){
-  if(pl.fallen)return' · Fallen';
-  if(pl.rank)return' · '+['','1st','2nd','3rd','4th'][pl.rank]+' place';
-  if(pl.place)return' · '+['','1st','2nd','3rd','4th'][pl.place];
+  if(pl.fallen)return' · '+t('fallen');
+  if(pl.rank)return' · '+t('ordPlace',{ord:ord(pl.rank)});
+  if(pl.place)return' · '+t('ordPlace',{ord:ord(pl.place)});
   if(S.ordering&&pl.orderRoll)return' · '+pl.orderRoll;
   if(!isMine(pl)&&pl.shownRoll&&pl.shownRoll.length)return' · '+pl.shownRoll.join(' · ');
   return'';
@@ -3693,15 +3684,14 @@ function seatRoll(pl){
 function clearShownRolls(){S.players.forEach(p=>{p.shownRoll=null;});}
 /* An order total sits in the corner. A march still only names the player who threw it. */
 function announceRoll(pl,a,b,kind,auto){
+  const mine=isMine(pl);
+  const line=t(mine?(a===b?'youRolledDoubles':'youRolled'):(a===b?'theyRolledDoubles':'theyRolled'),{name:shortName(pl),a,b});
   if(kind==='order'){
-    const who=isMine(pl)?'You':shortName(pl);
-    toast(String(a+b),(auto?'Time ran out. ':'')+`${who} rolled ${a} and ${b}`,pl.h,undefined,true);
+    toast(String(a+b),(auto?t('timeRanOut'):'')+line,pl.h,undefined,true);
     return;
   }
-  if(kind==='march'&&!isMine(pl))pl.shownRoll=[a,b];
-  const words=`${a} and ${b}${a===b?', doubles':''}`;
-  const who=isMine(pl)?'You':shortName(pl);
-  say((auto?`Time ran out, so the dice were rolled for ${shortName(pl)}. `:'')+`${who} rolled ${words}.`);
+  if(kind==='march'&&!mine)pl.shownRoll=[a,b];
+  say((auto?t('timeRanOutFor',{name:shortName(pl)}):'')+line);
 }
 function blessed(pl){return !!(pl&&S.world&&R.worldBlessing(S.world)===pl.h);}
 function coinsFor(pl,el){
@@ -3709,8 +3699,8 @@ function coinsFor(pl,el){
   if(!conquest())return;
   const n=pl.pieces.length;
   const held=pl.pieces.filter(pc=>pc.o===pl.h).length;
-  el.title=`Holds ${held} of its 4 original troops`;
-  if(n&&!pl.fallen&&!pl.out){const a=document.createElement('span');a.className='army';a.textContent=`${n} ${n===1?'troop':'troops'}`;el.appendChild(a);}
+  el.title=t('holdsOriginal',{held});
+  if(n&&!pl.fallen&&!pl.out){const a=document.createElement('span');a.className='army';a.textContent=`${n} ${n===1?t('troop'):t('troops')}`;el.appendChild(a);}
 }
 /* Active seat first, then the rest of the turn, finished kingdoms at the end. */
 function trackRows(){
@@ -3721,17 +3711,16 @@ function trackRows(){
   return rotated.filter(r=>!done(r)).concat(rotated.filter(done));
 }
 function trackPlace(pl){
-  const words=['','1st','2nd','3rd','4th'];
-  if(pl.rank)return words[pl.rank]||'';
-  if(pl.place)return words[pl.place]||'';
+  if(pl.rank)return ord(pl.rank);
+  if(pl.place)return ord(pl.place);
   if(S.ordering&&pl.orderRoll)return String(pl.orderRoll);
   if(!isMine(pl)&&pl.shownRoll&&pl.shownRoll.length)return pl.shownRoll.join(' · ');
   return'';
 }
 function trackDetail(pl){
-  if(pl.out)return'Left';
-  if(pl.fallen)return'Fallen';
-  if(!NET.on&&pl.rank)return'Finished';
+  if(pl.out)return t('left');
+  if(pl.fallen)return t('fallen');
+  if(!NET.on&&pl.rank)return t('finished');
   return labelsFor(pl).sub;
 }
 function createTrackItem(pl){
@@ -3740,7 +3729,8 @@ function createTrackItem(pl){
   li.dataset.h=String(pl.h);
   li.style.setProperty('--c',HOUSES[pl.h].css);
   li.style.setProperty('--cloth',KINGDOM_CLOTH[pl.h]);
-  li.innerHTML='<span class="track-slot"><span class="track-glow" aria-hidden="true"></span><span class="track-burst" aria-hidden="true"></span><span class="track-burst track-burst--late" aria-hidden="true"></span><span class="track-shards" aria-hidden="true"></span><span class="track-next">Next</span><span class="avslot portrait"><span class="portrait-frame"><img class="portrait-img" alt="" decoding="async"></span></span></span><span class="you-tag">You</span><span class="track-info"><span class="track-name"></span><span class="track-meta"><span class="track-detail"></span><span class="track-sep" aria-hidden="true"></span><span class="track-place"><span class="place-text"></span></span><span class="track-sep track-sep-army" aria-hidden="true"></span><span class="coins"></span><span class="away" hidden></span></span></span>';
+  li.innerHTML='<span class="track-slot"><span class="track-glow" aria-hidden="true"></span><span class="track-burst" aria-hidden="true"></span><span class="track-burst track-burst--late" aria-hidden="true"></span><span class="track-shards" aria-hidden="true"></span><span class="track-next" data-i18n="next">Next</span><span class="avslot portrait"><span class="portrait-frame"><img class="portrait-img" alt="" decoding="async"></span></span></span><span class="you-tag" data-i18n="youTag">You</span><span class="track-info"><span class="track-name"></span><span class="track-meta"><span class="track-detail"></span><span class="track-sep" aria-hidden="true"></span><span class="track-place"><span class="place-text"></span></span><span class="track-sep track-sep-army" aria-hidden="true"></span><span class="coins"></span><span class="away" hidden></span></span></span>';
+  CorhavenI18n.apply(li);
   li.querySelector('.portrait-img').src=encodeURI(KINGDOM_RULER[pl.h]);
   const shards=li.querySelector('.track-shards');
   for(let i=0;i<8;i++){
@@ -3812,9 +3802,9 @@ function updateTrackItem(li,pl,i,view){
   else{away.hidden=true;away.textContent='';away.removeAttribute('data-away-since');}
   const bits=[L.name];
   if(NET.on)bits.push(HOUSES[pl.h].name);
-  if(view.me&&pl===view.me)bits.push('you');
-  if(finished)bits.push(detail.toLowerCase());
-  if(active)bits.push('playing now');
+  if(view.me&&pl===view.me)bits.push(t('youLower'));
+  if(finished)bits.push(detail);
+  if(active)bits.push(t('playingNow'));
   li.setAttribute('aria-label',bits.join(', '));
 }
 function renderTally(){
@@ -3871,7 +3861,7 @@ function showTurnMark(){
 }
 function renderTurn(){
   if(!NET.on){
-    $('btnLeave').textContent='Leave match';
+    $('btnLeave').textContent=t('leaveMatch');
     $('btnLeave').hidden=S.phase==='idle'||S.phase==='over'||!S.players.some(p=>!p.cpu&&!p.out);
   }
   const pl=curP();if(!pl)return;
@@ -4594,7 +4584,7 @@ async function victory(pl){
   const conquestWin=!forfeitWin&&conquest();
   metricsEnd(forfeitWin?'forfeit':'vault',pl.h);
   if(!NET.on&&S.diceStats)R.lastReport=R.diceReport(S.diceStats);
-  herald(COPY.wins(pl.name||HOUSES[pl.h].name),forfeitWin?'Every other player left the match.':conquestWin?'Every other kingdom has fallen.':'All four of their troops reached the vault.',pl.h);lidTarget=-1.9;sfx.win();
+  herald(COPY.wins(pl.name||HOUSES[pl.h].name),forfeitWin?t('forfeitHerald'):conquestWin?t('conquestHerald'):t('vaultHerald'),pl.h);lidTarget=-1.9;sfx.win();
   const cm=new THREE.MeshStandardMaterial({color:0xF0C04A,metalness:0.8,roughness:0.3,emissive:0x442a00});
   for(let i=0;i<(lookOf(S.mode)==='normal'?50:0);i++){const c=new THREE.Mesh(coinGeo,cm);c.scale.setScalar(1.3);c.position.set((Math.random()-.5)*0.6,1.0,(Math.random()-.5)*0.4);c.castShadow=true;board.add(c);
     const a=Math.random()*Math.PI*2,sp=1.5+Math.random()*3;coinsFx.push({m:c,v:new THREE.Vector3(Math.cos(a)*sp,4+Math.random()*4,Math.sin(a)*sp),spin:new THREE.Vector3(Math.random()*10,Math.random()*10,0),rest:false});}
@@ -4602,14 +4592,14 @@ async function victory(pl){
   const you=isMine(pl)&&(NET.on||S.players.filter(p=>!p.cpu).length===1);
   $('win').style.setProperty('--c',HOUSES[pl.h].css);
   $('winMark').src=encodeURI(KINGDOM_ICON[pl.h]);
-  $('winTitle').textContent=you?'You win':COPY.wins(pl.name||HOUSES[pl.h].name);
-  $('winText').textContent=forfeitWin?(you?'Every other player left the match, so you win.':`Every other player left the match, so ${displayName(pl)} wins.`)
-    :conquestWin?(you?`Every other kingdom has fallen to ${HOUSES[pl.h].name}. The realm is yours.`:`Every other kingdom has fallen to ${NET.on?displayName(pl):HOUSES[pl.h].name}.`)
-    :you?`All four of your ${HOUSES[pl.h].name} troops reached the vault first. The gold of Corhaven is yours.`
-    :NET.on?`All four of ${displayName(pl)}'s ${HOUSES[pl.h].name} troops reached the vault first.`
-    :`All four ${HOUSES[pl.h].name} troops reached the vault first.`;
+  const winKind=forfeitWin?'forfeit':conquestWin?'conquest':'vault';
+  $('win').dataset.kind=winKind;
+  $('win').dataset.you=you?'1':'0';
+  $('win').dataset.who=displayName(pl);
+  $('win').dataset.house=HOUSES[pl.h].name;
+  $('win').dataset.winner=pl.name||HOUSES[pl.h].name;
+  paintWin();
   renderPlaces();
-  $('btnAgain').textContent=NET.on?'Back to title screen':'Play again';
   $('btnChange').hidden=NET.on;
   if(NET.on){$('btnLeave').hidden=true;$('btnNew').hidden=false;}
   openModal('win');
@@ -4626,11 +4616,21 @@ function renderPlaces(){
     const li=document.createElement('li');if(left)li.className='left';
     const b=document.createElement('b');b.textContent=label;
     const crest=document.createElement('span');crest.className='crest';crest.style.setProperty('--c',HOUSES[pl.h].css);
-    const name=document.createElement('span');name.textContent=displayName(pl)+(meH===pl.h?' (you)':'');
+    const name=document.createElement('span');name.textContent=displayName(pl)+(meH===pl.h?t('youParen'):'');
     li.append(b,crest,name);list.appendChild(li);
   };
-  S.places.forEach((h,i)=>{const pl=S.players.find(p=>p.h===h);if(pl)row(['1st','2nd','3rd','4th'][i],pl,false);});
-  S.players.filter(p=>!S.places.includes(p.h)).forEach(pl=>row('Left',pl,true));
+  S.places.forEach((h,i)=>{const pl=S.players.find(p=>p.h===h);if(pl)row(ord(i+1),pl,false);});
+  S.players.filter(p=>!S.places.includes(p.h)).forEach(pl=>row(t('left'),pl,true));
+}
+function paintWin(){
+  const box=$('win');if(!box||!box.dataset.kind)return;
+  const you=box.dataset.you==='1',who=box.dataset.who,house=box.dataset.house,winner=box.dataset.winner,kind=box.dataset.kind;
+  $('winTitle').textContent=you?t('youWin'):COPY.wins(winner);
+  $('winText').textContent=kind==='forfeit'?(you?t('forfeitYou'):t('forfeitOther',{name:who}))
+    :kind==='conquest'?(you?t('conquestYou',{house}):t('conquestOther',{name:who}))
+    :you?t('vaultYou',{house}):NET.on?t('vaultOnline',{name:who,house}):t('vaultLocal',{house});
+  $('btnAgain').textContent=NET.on?t('backToTitle'):t('playAgain');
+  $('btnChange').textContent=t('changeSetup');
 }
 
 /* ================= Setup & navigation ================= */
@@ -4660,21 +4660,23 @@ function modeSigilMarkup(id){
   if(art)return `<img class="mc-sigil-art" src="${encodeURI(art.src)}" height="${art.h}" alt="" decoding="async">`;
   return `<svg viewBox="0 0 64 64" aria-hidden="true">${MODE_SIGILS[id]||''}</svg>`;
 }
-function applySelectedModeToLocal(){const m=MODES.byId(selectedModeId);if(!m.available)return;setupWorlds=!!m.worlds;setupRanked=!!m.ranked;setupFate=!!m.fate;const title=$('localSeatsTitle');if(title)title.textContent=m.label;}
+function modeText(m){const loc=CorhavenI18n.mode(m.id)||{};return{label:loc.label||m.label,tagline:loc.tagline||m.tagline||'',desc:loc.desc||m.desc};}
+function applySelectedModeToLocal(){const m=MODES.byId(selectedModeId);if(!m.available)return;setupWorlds=!!m.worlds;setupRanked=!!m.ranked;setupFate=!!m.fate;const title=$('localSeatsTitle');if(title)title.textContent=modeText(m).label;}
 function renderModeList(boxId,onPick){
   const box=$(boxId);if(!box)return;
   box.innerHTML='';
   MODES.MODES.forEach(m=>{
     const b=document.createElement('button');b.type='button';b.className='modepick';b.dataset.mode=m.id;
     b.setAttribute('role','radio');b.setAttribute('aria-checked',String(m.id===selectedModeId));
-    const name=document.createElement('span');name.className='mode-name';name.textContent=m.label;b.appendChild(name);
-    const desc=document.createElement('span');desc.className='mode-desc';desc.textContent=m.desc;b.appendChild(desc);
-    if(!m.available){b.disabled=true;b.setAttribute('aria-disabled','true');const soon=document.createElement('span');soon.className='mode-soon';soon.textContent='Coming soon';b.appendChild(soon);}
+    const loc=modeText(m);
+    const name=document.createElement('span');name.className='mode-name';name.textContent=loc.label;b.appendChild(name);
+    const desc=document.createElement('span');desc.className='mode-desc';desc.textContent=loc.desc;b.appendChild(desc);
+    if(!m.available){b.disabled=true;b.setAttribute('aria-disabled','true');const soon=document.createElement('span');soon.className='mode-soon';soon.textContent=t('comingSoon');b.appendChild(soon);}
     else b.onclick=()=>{selectedModeId=m.id;renderModeList(boxId,onPick);if(onPick)onPick();};
     box.appendChild(b);
   });
 }
-function modeLabelOfRoom(room){if(!room)return MODES.labelOf(selectedModeId);return room.modeLabel||MODES.labelOf(MODES.inferMode(room));}
+function modeLabelOfRoom(room){if(!room)return modeText(MODES.byId(selectedModeId)).label;return modeText(MODES.byId(MODES.inferMode(room))).label;}
 const KINGDOM_CLOTH=['#D43F3C','#7B9953','#DD9E40','#508FC7'];
 const KINGDOM_BANNER=['emberhold','thornwald','solmere','tidereach'];
 const KINGDOM_RULER=[
@@ -4805,8 +4807,8 @@ function renderSetup(){
     card.innerHTML=KINGDOM_CARD_FACE+'<div class="kingdom-card-body"><h3 class="kingdom-card-title"></h3><span class="mode-card-divider" aria-hidden="true"></span></div></span><div class="segmented kingdom-card-control" role="group"></div><span class="mode-card-rod" aria-hidden="true"><span class="notch"></span></span>';
     fillKingdomCard(card,h);
     const tg=card.querySelector('.kingdom-card-control');
-    tg.setAttribute('aria-label',HOUSES[h].name+' player type');
-    [['Human',false],['Computer',true]].forEach(([lab,val])=>{
+    tg.setAttribute('aria-label',t('playerType',{name:HOUSES[h].name}));
+    [[t('human'),false],[t('computer'),true]].forEach(([lab,val])=>{
       const b=document.createElement('button');
       b.type='button';
       b.className='segment';
@@ -4982,19 +4984,18 @@ function mountTitleBanners(){
 }
 mountTitleBanners();
 $('btnProfileBack').onclick=()=>{profileContinue=null;closeModal('profile');};
-$('btnTitleProfile').onclick=()=>openProfile(true);
 $('btnPlay').onclick=()=>openPlay();
 function syncPlayFoot(){
   const setup=playMode==='local'&&localStep==='setup';
-  $('btnPlayBack').textContent=setup?'Back to modes':'Back';
+  $('btnPlayBack').textContent=setup?t('backToModes'):t('back');
   const confirm=$('btnPlayConfirm');
   if(confirm){
     confirm.hidden=playMode==='join'||setup;
-    confirm.textContent=playMode==='local'?'Continue':'Create room';
+    confirm.textContent=playMode==='local'?t('continueBtn'):t('createRoom');
   }
   const lead=$('playLead');
   if(lead){
-    lead.textContent=playMode==='join'?'Join a room':'Choose a game mode';
+    lead.textContent=playMode==='join'?t('joinRoomTab'):t('chooseMode');
     lead.classList.remove('is-mode');
   }
   const sub=$('playSub');
@@ -5002,10 +5003,10 @@ function syncPlayFoot(){
   const lobby=$('localLobby'),countHead=$('localCountHead'),hang=$('localModeHang');
   const name=$('localModeName');
   if(setup){
-    if(name)name.textContent=MODES.byId(selectedModeId).label;
+    if(name)name.textContent=modeText(MODES.byId(selectedModeId)).label;
     if(lobby)lobby.hidden=false;
     if(countHead)countHead.hidden=false;
-    paintModeHang(hang,selectedModeId,MODES.byId(selectedModeId).label);
+    paintModeHang(hang,selectedModeId,modeText(MODES.byId(selectedModeId)).label);
   }else{
     if(lobby)lobby.hidden=true;
     if(countHead)countHead.hidden=true;
@@ -5026,7 +5027,7 @@ $('btnPlayBack').onclick=()=>{
 };
 $('btnPlayConfirm').onclick=()=>{
   $('playGoErr').textContent='';
-  if(!modeCardIsPicked()){$('playGoErr').textContent='Choose a game mode first.';return;}
+  if(!modeCardIsPicked()){$('playGoErr').textContent=t('chooseModeFirst');return;}
   if(playMode==='local'){setLocalStep('setup');return;}
   createRoom(selectedModeId,$('playGoErr'));
 };
@@ -5041,12 +5042,12 @@ $('btnStory').onclick=()=>openAbout();
 $('btnStory2').onclick=()=>openAbout();
 const ABOUT_SECTION_ITEMS={chronicle:'realm',kingdoms:'emberhold',march:'march',kings:'roderic',events:'events',fate:'shrines'};
 const ABOUT_SECTION_LEADS={
-  chronicle:'How the vaults were lost and found again',
-  kingdoms:'Iron, timber, grain, and the tide',
-  march:'The land no kingdom is allowed to claim',
-  kings:'Four rulers, and the same secret',
-  events:'What the Mist hides, and what it leaves alone',
-  fate:'Cards the shrines still deal'
+  chronicle:'aboutLeadChronicle',
+  kingdoms:'aboutLeadKingdoms',
+  march:'aboutLeadMarch',
+  kings:'aboutLeadKings',
+  events:'aboutLeadEvents',
+  fate:'aboutLeadFate'
 };
 document.querySelectorAll('#about .abouttabs .tab').forEach(b=>{b.onclick=()=>showAboutSection(b.dataset.aboutSection);});
 document.querySelectorAll('#about [data-lore]').forEach(b=>{
@@ -5062,7 +5063,7 @@ function showAboutSection(section){
   });
   document.querySelectorAll('#about .aboutnested-panel').forEach(p=>{p.hidden=p.dataset.aboutSection!==section;});
   const lead=ABOUT_SECTION_LEADS[section];
-  if(lead)$('aboutLead').textContent=lead;
+  if(lead)$('aboutLead').textContent=t(lead);
   showAboutItem(item);
 }
 function showAboutItem(id){
@@ -5110,8 +5111,76 @@ function syncSettingsForm(){
   $('themeVol').disabled=!themeOn;$('fxVol').disabled=!fxOn;
 }
 function setSound(on){themeOn=!!on;fxOn=!!on;applyAudio(!!on);}
-$('btnGear').onclick=()=>{placeSettings($('settingsSheet'));syncSettingsForm();$('settings').classList.add('open');setTimeout(()=>$('themeOn').focus(),30);};
+$('btnGear').onclick=()=>{placeSettings($('settingsSheet'));syncYouPlace();syncSettingsForm();$('settings').classList.add('open');setTimeout(()=>$('themeOn').focus(),30);};
 $('btnSettingsClose').onclick=()=>$('settings').classList.remove('open');
+function paintLang(){
+  document.querySelectorAll('#langSeg .segment').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.lang===CorhavenI18n.lang)));
+}
+function initLang(){
+  const seg=$('langSeg');
+  if(!seg||seg.childElementCount)return;
+  CorhavenI18n.langs.forEach(L=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='segment';
+    b.setAttribute('role','radio');
+    b.dataset.lang=L.id;
+    b.append(document.createTextNode(L.label));
+    const notch=document.createElement('span');
+    notch.className='notch';
+    notch.setAttribute('aria-hidden','true');
+    b.appendChild(notch);
+    b.onclick=()=>setLanguage(L.id);
+    seg.appendChild(b);
+  });
+  paintLang();
+}
+function localizeModeCards(){
+  document.querySelectorAll('#modeCards .mode-card').forEach(card=>{
+    const loc=modeText(MODES.byId(card.dataset.mode));
+    const title=card.querySelector('.js-slot-title');
+    if(title)title.textContent=loc.label;
+    const eye=card.querySelector('.js-slot-eyebrow');
+    if(eye)eye.textContent=loc.tagline;
+    const desc=card.querySelector('.js-slot-desc');
+    if(desc)desc.textContent=loc.desc;
+    card.setAttribute('aria-label',card.classList.contains('is-locked')?loc.label+', '+t('comingSoon'):loc.label+'. '+loc.tagline+'. '+loc.desc);
+  });
+}
+function setLanguage(id){
+  if(id===CorhavenI18n.lang)return;
+  CorhavenI18n.set(id);
+  paintLang();
+  refreshLocale();
+}
+function refreshLocale(){
+  CorhavenI18n.apply(document);
+  syncPlayFoot();
+  localizeModeCards();
+  if($('about').classList.contains('open')){
+    const on=document.querySelector('#about .abouttabs .tab[aria-selected="true"]');
+    if(on)showAboutSection(on.dataset.aboutSection);
+  }
+  if($('play').classList.contains('open')&&playMode==='local'&&localStep==='setup')renderSetup();
+  renderRooms(openRoomsList);
+  if($('lesson').classList.contains('open')&&lessonRun)paintLesson(lessonRun.i);
+  if($('leave').classList.contains('open'))paintLeave();
+  if($('win').classList.contains('open')){paintWin();renderPlaces();}
+  if(S.players.length&&S.phase!=='idle'){
+    renderTurn();
+    const pl=curP();
+    if(pl&&(S.phase==='roll'||S.phase==='choose'||S.phase==='fate'||S.phase==='decree'||S.phase==='orderRoll'))say(promptFor(pl));
+  }
+  if(NET.room){
+    const me=NET.room.seats&&NET.room.seats.find(s=>s.pid===NET.pid);
+    if(me&&$('kingdomList').children.length){
+      paintLobbyMode(NET.room);
+      HOUSES.forEach((H,h)=>{const b=$('kingdomList').children[h];if(b)bindLobbyBanner(b,H,h,NET.room,me);});
+    }
+  }
+  if(fateView&&fateView.relabel)fateView.relabel();
+}
+initLang();
 $('contrastOn').onchange=()=>{contrastOn=$('contrastOn').checked;applyContrast();};
 $('themeOn').onchange=()=>{themeOn=$('themeOn').checked;applyAudio(false);};
 $('fxOn').onchange=()=>{const back=fxOn;fxOn=$('fxOn').checked;applyAudio(!back&&fxOn);};
@@ -5395,10 +5464,11 @@ const LESSONS=[
 ];
 function paintLesson(i){
   const step=LESSONS[i],last=i===LESSONS.length-1;
-  $('lessonStep').textContent=(i+1)+' of '+LESSONS.length;
-  $('lessonTitle').textContent=step.title;
-  $('lessonBody').textContent=step.body;
-  $('btnLessonNext').textContent='Next';
+  const loc=CorhavenI18n.lesson(i);
+  $('lessonStep').textContent=t('lessonStep',{n:i+1,total:LESSONS.length});
+  $('lessonTitle').textContent=loc.title||step.title;
+  $('lessonBody').textContent=loc.body||step.body;
+  $('btnLessonNext').textContent=t('lessonNext');
   $('btnLessonNext').hidden=last;
   $('btnLessonBack').disabled=i<=0;
 }
@@ -5446,22 +5516,7 @@ $('btnLessonBack').onclick=()=>lessonBack();
 $('btnLessonAgain').onclick=()=>lessonAgain();
 $('btnLessonSkip').onclick=()=>showTitle();
 /* ================= Online rooms ================= */
-const ROOM_ERRORS={
-  gone:'No room has that code. Check the code with the host.',
-  full:'That room is full. Rooms hold up to four players.',
-  started:'That match has already started.',
-  forfeited:'You left that match, so you can\'t rejoin it.',
-  'name-empty':'Enter a name.',
-  'name-taken':'Someone in this room already uses that name.',
-  'kingdom-taken':'Another player just took that kingdom. Choose a different one.',
-  'need-two':'At least two players need to join before the match can start.',
-  'not-ready':'Every player needs a name and a kingdom before the match can start.',
-  'not-host':'Only the host can start the match.',
-  offline:'Couldn\'t connect to the game server. Check your internet connection and try again.',
-  file:'Online play only works when the game is opened from its web address.',
-  server:'Something went wrong. Try again.',
-};
-const roomError=code=>ROOM_ERRORS[code]||ROOM_ERRORS.server;
+const roomError=code=>CorhavenI18n.error(code);
 function playerId(){
   let id=null;try{id=sessionStorage.getItem('corhaven-id');}catch(e){}
   if(!id||!/^[A-Za-z0-9_-]{16,64}$/.test(id)){const a=new Uint8Array(18);crypto.getRandomValues(a);id=Array.from(a,b=>'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'[b&63]).join('');try{sessionStorage.setItem('corhaven-id',id);}catch(e){}}
@@ -5518,7 +5573,7 @@ function paintLink(){
   if(rs===1){
     clearLinkHold();
     const quiet=linkPong&&linkWait&&Date.now()-linkPong>8000;
-    if(linkRtt>700||quiet)setLink('slow','Slow connection','Moves may take a moment.');
+    if(linkRtt>700||quiet)setLink('slow',t('slowTitle'),t('slowSub'));
     else setLink('ok');
     return;
   }
@@ -5688,13 +5743,20 @@ function placeSettings(host){
   const body=$('settingsBody');
   if(body&&host&&body.parentElement!==host)host.appendChild(body);
 }
+function syncYouPlace(){
+  const you=$('youPane');
+  if(!you)return;
+  const inMatch=!document.body.classList.contains('at-lobby');
+  you.hidden=inMatch;
+  if(!inMatch)syncYouForm();
+}
 function setPlayMode(mode){
   playMode=mode;
   $('play').classList.toggle('local',mode==='local');
   $('play').classList.toggle('join',mode==='join');
   $('play').classList.toggle('settings',mode==='settings');
   $('play').classList.toggle('local-setup',mode==='local'&&localStep==='setup');
-  if(mode==='settings'){placeSettings($('playSettings'));syncYouForm();$('settings').classList.remove('open');}
+  if(mode==='settings'){placeSettings($('playSettings'));syncYouPlace();$('settings').classList.remove('open');}
   if(window.CorhavenCloth&&!(mode==='local'&&localStep==='setup')){
     CorhavenCloth.destroyAll($('seats'));
     CorhavenCloth.destroyAll($('localModeHang'));
@@ -5740,17 +5802,18 @@ function buildModeCard(m){
   card.setAttribute('aria-labelledby',titleId);
   const title=card.querySelector('.js-slot-title');
   title.id=titleId;
-  title.textContent=m.label;
-  card.querySelector('.js-slot-eyebrow').textContent=m.tagline||'';
-  card.querySelector('.js-slot-desc').textContent=m.desc;
+  const loc=modeText(m);
+  title.textContent=loc.label;
+  card.querySelector('.js-slot-eyebrow').textContent=loc.tagline;
+  card.querySelector('.js-slot-desc').textContent=loc.desc;
   const sigil=card.querySelector('.js-slot-sigil');
   sigil.innerHTML=modeSigilMarkup(m.id);
   sigil.querySelectorAll('img.mc-sigil-art').forEach(img=>{img.removeAttribute('height');});
   if(!m.available){
     lockModeCard(card);
-    card.setAttribute('aria-label',m.label+', coming soon');
+    card.setAttribute('aria-label',loc.label+', '+t('comingSoon'));
   }else{
-    card.setAttribute('aria-label',m.label+'. '+m.tagline+'. '+m.desc);
+    card.setAttribute('aria-label',loc.label+'. '+loc.tagline+'. '+loc.desc);
     card.addEventListener('click',()=>activateModeCard(m.id));
   }
   return card;
@@ -5782,13 +5845,13 @@ function renderModeCards(){
 }
 function createRoom(modeId,errEl){
   const opts=MODES.applyToRoomOpts(modeId);
-  if(!opts){errEl.textContent='That mode is not available yet.';return;}
+  if(!opts){errEl.textContent=t('modeUnavailable');return;}
   selectedModeId=modeId;
   opts.private=false;
   pendingRoomOpts=opts;
   flowContext='create';
   errEl.textContent='';$('onlineErr').textContent='';
-  $('playGoStatus').textContent='Creating room…';
+  $('playGoStatus').textContent=t('creatingRoom');
   $('onlineLead').textContent='';
   if(NET.ws&&NET.ws.readyState===1)netSend({t:'create',id:myId});
   else connect({t:'create',id:myId});
@@ -5813,10 +5876,10 @@ let openRoomsList=null;
 $('codeInput').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);$('onlineErr').textContent='';renderRooms(openRoomsList);});
 function joinCode(code){
   code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
-  if(code.length!==5){$('onlineErr').textContent='Room codes are five letters or numbers.';return;}
+  if(code.length!==5){$('onlineErr').textContent=t('roomCodeLength');return;}
   flowContext='join';pendingRoomOpts=null;
   $('onlineErr').textContent='';
-  $('onlineLead').textContent='Joining room…';
+  $('onlineLead').textContent=t('joiningRoom');
   if(NET.ws&&NET.ws.readyState===1)netSend({t:'join',id:myId,code});
   else connect({t:'join',id:myId,code});
 }
@@ -5831,23 +5894,23 @@ function renderRooms(rooms){
   const list=(rooms||[]).filter(r=>!q||String(r.code).startsWith(q));
   if(!list.length){
     const p=document.createElement('p');p.className='openempty';
-    p.textContent=!rooms?'Looking for open rooms…':q.length===5?`Press Join to enter room ${q}.`:q?'No open room matches that code. For a private room, enter the full code and press Join.':'No open rooms right now. Create one from Online, or enter a room code above.';
+    p.textContent=!rooms?t('lookingRooms'):q.length===5?t('pressJoin',{code:q}):q?t('noMatchCode'):t('noOpenRooms');
     box.appendChild(p);return;
   }
   list.forEach(r=>{
     const b=document.createElement('button');
     b.type='button';b.className='openroom';
     const modeId=r.mode||MODES.inferMode(r);
-    const label=r.modeLabel||MODES.labelOf(modeId);
+    const label=modeText(MODES.byId(modeId)).label;
     const host=(r.names&&r.names[0])||'';
-    const open=r.open===1?'1 seat open':r.open+' seats open';
-    b.setAttribute('aria-label',`Join ${label} room${host?' hosted by '+host:''}, ${open}`);
+    const open=r.open===1?t('seatOpen'):t('seatsOpen',{n:r.open});
+    b.setAttribute('aria-label',host?t('joinRoomAriaHost',{mode:label,host,open}):t('joinRoomAria',{mode:label,open}));
     b.innerHTML=`<span class="sigil">${modeSigilMarkup(modeId)}</span><span class="meta"><span class="mode"></span><span class="who"></span></span><span class="pennants" aria-hidden="true"></span>`;
     b.querySelectorAll('img.mc-sigil-art').forEach(img=>img.removeAttribute('height'));
     b.querySelector('.mode').textContent=label;
     const who=b.querySelector('.who');
-    if(host){who.append('Hosted by ');const i=document.createElement('i');i.textContent=host;who.appendChild(i);}
-    else who.textContent='Waiting for players';
+    if(host){who.append(t('hostedBy'));const i=document.createElement('i');i.textContent=host;who.appendChild(i);}
+    else who.textContent=t('waitingPlayers');
     const claimed=Array.isArray(r.kingdoms)?r.kingdoms:[];
     const pens=b.querySelector('.pennants');
     PENNANT_ORDER.forEach(h=>{
@@ -5894,8 +5957,8 @@ function bindLobbyBanner(b,H,h,room,me){
   const tags=b.querySelector('.ktags');
   if(tags){
     tags.replaceChildren();
-    if(holder&&holder.pid===room.hostPid){const t=document.createElement('span');t.className='tag';t.textContent='Host';tags.appendChild(t);}
-    if(holder&&holder.pid===NET.pid){const t=document.createElement('span');t.className='tag';t.textContent='You';tags.appendChild(t);}
+    if(holder&&holder.pid===room.hostPid){const tag=document.createElement('span');tag.className='tag';tag.textContent=t('host');tags.appendChild(tag);}
+    if(holder&&holder.pid===NET.pid){const tag=document.createElement('span');tag.className='tag';tag.textContent=t('youTag');tags.appendChild(tag);}
   }
   b.onclick=claimed?null:()=>{
     if(!profileName()){openProfile(false);return;}
@@ -5948,7 +6011,7 @@ function paintLobbyMode(room){
 }
 function renderLobby(room){
   const me=room.seats.find(s=>s.pid===NET.pid);
-  if(!me){leaveOnline(false,'You were away for more than a minute, so you lost your seat in the room.');return;}
+  if(!me){leaveOnline(false,t('lostSeat'));return;}
   const isHost=me.pid===room.hostPid;
   const first=onlineStep!=='stepLobby';
   showLobby(!first);
@@ -5983,13 +6046,13 @@ function renderLobby(room){
   const waitingOnPlayers=me.h!==null&&room.seats.length<2;
   if(waitingOnPlayers){
     $('lobbyStatus').textContent='';
-    if(!lobbyWaitNoted){lobbyWaitNoted=true;herald('Waiting for another player','Share the room code to invite friends.');}
+    if(!lobbyWaitNoted){lobbyWaitNoted=true;herald(t('waitingAnother'),t('shareCode'));}
   }else{
     lobbyWaitNoted=false;
     $('lobbyStatus').textContent=me.h===null?'':
-      !allReady?'Waiting for every player to choose a kingdom.'
-      :isHost?'Everyone is ready. Start the match when you like.'
-      :'Everyone is ready. Waiting for the host to start the match.';
+      !allReady?t('waitKingdoms')
+      :isHost?t('readyHost')
+      :t('readyGuest');
   }
   const roomOpts=$('lobbyRoomOpts'),priv=$('lobbyPrivate');
   if(roomOpts&&priv){
@@ -6050,12 +6113,12 @@ function syncPlaces(g){
 }
 function promptFor(pl){
   if(!pl)return'';const mine=isMine(pl),nm=shortName(pl);
-  if(S.phase==='orderRoll')return mine?'Roll for turn order.':`${nm} is rolling for turn order.`;
-  if(S.phase==='roll')return mine?'Your turn. Roll the dice.':`It's ${nm}'s turn.`;
-  if(S.phase==='fate')return mine?'Choose a Fate Card to keep':`${nm} is choosing a Fate Card.`;
-  if(S.phase==='decree')return mine?'Royal Decree: choose a troop in your keep to bring onto the board.':`${nm} is choosing a troop to bring out of the keep.`;
-  if(S.phase==='choose'&&S.canReroll)return mine?(options().length?'Reroll both dice, or choose a die and a square.':'No legal move. Reroll both dice.'):`${nm} can reroll both dice.`;
-  if(S.phase==='choose')return mine?'Choose a die, then tap a highlighted square.':`${nm} is choosing a move.`;
+  if(S.phase==='orderRoll')return mine?t('rollForOrder'):t('theirOrder',{name:nm});
+  if(S.phase==='roll')return mine?t('yourTurnRoll'):t('theirTurn',{name:nm});
+  if(S.phase==='fate')return mine?t('youFate'):t('theyFate',{name:nm});
+  if(S.phase==='decree')return mine?t('decreeYou'):t('decreeThem',{name:nm});
+  if(S.phase==='choose'&&S.canReroll)return mine?(options().length?t('rerollOrChoose'):t('noMoveReroll')):t('theyReroll',{name:nm});
+  if(S.phase==='choose')return mine?t('chooseDie'):t('theyChoosing',{name:nm});
   return'';
 }
 function settleUi(snapMsg){
@@ -6155,7 +6218,7 @@ async function enterMatch(room){
     openGate(at);
     setTimeout(()=>{if(themeHold)theme.pause();},reduced?0:540);
   }
-  $('btnLeave').textContent='Leave room';
+  $('btnLeave').textContent=t('leaveRoom');
   $('btnLeave').hidden=room.status!=='playing';$('btnNew').hidden=room.status==='playing';
   resetBoard();
   syncFromRoom(room);
@@ -6474,17 +6537,14 @@ async function playEvent(e,epoch){
       return;
   }
 }
+function paintLeave(){
+  $('leaveTitle').textContent=t('leaveTitle');
+  if(NET.on)$('leaveText').textContent=t('leaveForfeit');
+  else if(S.players.filter(p=>!p.cpu&&!p.out).length>1)$('leaveText').textContent=t('leaveLocal');
+  else $('leaveText').textContent=t('leaveSolo');
+}
 function openLeave(){
-  if(NET.on){
-    $('leaveTitle').textContent='Leave the match?';
-    $('leaveText').textContent='Leaving counts as a forfeit. Your troops are removed from the board, and you can\'t rejoin this match.';
-  }else if(S.players.filter(p=>!p.cpu&&!p.out).length>1){
-    $('leaveTitle').textContent='Leave the match?';
-    $('leaveText').textContent='Your troops are removed from the board. The other players keep playing.';
-  }else{
-    $('leaveTitle').textContent='Leave the match?';
-    $('leaveText').textContent='You are the only one still in this match. Leaving ends it.';
-  }
+  paintLeave();
   openModal('leave');
   setTimeout(()=>$('btnLeaveNo').focus(),40);
 }
@@ -6594,13 +6654,13 @@ function paintClock(){
     show=true;
     dieClock.style.setProperty('--p',String(left/TURN_MS));
     dieClock.classList.toggle('low',secs<=5);
-    dieClock.setAttribute('aria-label',secs+(secs===1?' second':' seconds'));
+    dieClock.setAttribute('aria-label',secs+(secs===1?t('second'):t('seconds')));
     dieClock.hidden=false;
   }
   if(!show){dieClock.hidden=true;dieClock.style.removeProperty('--p');dieClock.classList.remove('low');dieClock.removeAttribute('aria-label');}
   document.querySelectorAll('#tally .away:not([hidden])').forEach(el=>{
     const left=Math.max(0,Math.ceil((60000-(netNow()-Number(el.dataset.awaySince)))/1000));
-    el.textContent='away '+left+'s';
+    el.textContent=t('away',{n:left});
   });
   reflowPhone();
 }
@@ -8076,7 +8136,7 @@ function updateXR(frame,dt){
   updateHandPanel(xrCam);
 }
 function roomDidNotStart(){
-  const msg='Mixed reality didn\'t start. Stay in the Quest Browser and try again.';
+  const msg=t('xrFail');
   if($('title').classList.contains('open'))$('titleErr').textContent=msg;
   ui.hint.textContent=msg;
 }
