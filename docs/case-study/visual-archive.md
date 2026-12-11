@@ -1201,6 +1201,18 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-11 — New Fate Card art
+
+**Trigger:** The Fate Card faces and the back were replaced. The game loads the new paintings.
+
+**Environment:** Local static server. Crucible, two players. A kept card opened from the hand.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 65 | [2026-12-11-65-fate-card-art-desktop.png](./screenshots/2026-12-11-65-fate-card-art-desktop.png) | Fate Card, opened | **V1.18.2.** The Hunter's Mark, with the new face art |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:
