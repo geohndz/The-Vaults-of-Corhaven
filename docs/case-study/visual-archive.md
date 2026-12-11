@@ -1122,6 +1122,18 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-10 — About, text only
+
+**Trigger:** About Corhäven should be text, with more room between the title, the entry list, and the paragraphs.
+
+**Environment:** Local static server. Chronicle, Kingdoms, and Fate all open with no portrait or card art.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 52 | [2026-12-10-52-about-text-desktop.png](./screenshots/2026-12-10-52-about-text-desktop.png) | About, Kingdoms | **V1.17.45.** Emberhold is copy only. The reading column stays narrow, with space around the heading and paragraphs |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:

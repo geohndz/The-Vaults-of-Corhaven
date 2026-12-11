@@ -728,36 +728,30 @@ body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
 #about:not(.open){display:none}
 #about.open{display:flex}
 #about .sheet::before{width:100%;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.15) 38%,rgba(0,0,0,.42) 100%)}
-.abouttabs{justify-content:center;margin-top:6px;padding-bottom:14px}
-#about .tab,#about .subtab{box-sizing:border-box;height:auto;min-height:0;line-height:1;padding-block:.85rem;align-items:center}
-#about .aboutmain{flex:1;display:grid;grid-template-columns:minmax(152px,220px) minmax(0,1fr) minmax(0,32%);gap:clamp(14px,2vw,28px);width:100%;min-height:0;align-content:stretch;padding-top:clamp(8px,1.6vh,18px)}
-.aboutside{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
-.aboutside-kicker{margin:0;padding:0 0 0 1.4rem;color:var(--gold);text-shadow:0 1px 2px rgba(0,0,0,.85)}
+#about .playhead{gap:clamp(12px,2vh,20px)}
+.abouttabs{display:flex;flex-wrap:wrap;justify-content:center;width:100%;max-width:100%;margin-top:clamp(12px,2vh,20px);padding-bottom:4px;row-gap:12px}
+#about .abouttabs .tab{padding-inline:clamp(.85rem,1.4vw,1.45rem)}
+#about .tab,#about .subtab{box-sizing:border-box;height:auto;min-height:0;line-height:1.2;padding-block:.95rem;align-items:center}
+#about .aboutmain{flex:1;display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);gap:clamp(32px,4.5vw,72px);width:100%;min-height:0;align-content:stretch;padding:clamp(28px,4vh,48px) 0 clamp(20px,3vh,36px)}
+.aboutside{min-height:0;display:flex;flex-direction:column;gap:18px;overflow:auto;padding-block:4px}
+.aboutside-kicker{margin:0 0 4px;padding:0 0 0 1.4rem;color:var(--gold);text-shadow:0 1px 2px rgba(0,0,0,.85)}
 .aboutnested-panel{min-height:0;min-width:0}
 .aboutnested-panel .tab-group--vertical{width:100%;min-width:0}
 .aboutnested-panel .tab{white-space:normal}
-.aboutnested-panel .tab-children{margin-top:0;min-width:0}
-#about .subtab{white-space:normal;line-height:1.25;min-width:0}
-.aboutcopy{min-width:0;min-height:0;overflow:auto;padding:clamp(4px,1vh,12px) clamp(4px,1vw,8px) 12px 0;-webkit-overflow-scrolling:touch}
+.aboutnested-panel .tab-children{margin-top:6px;min-width:0}
+#about .subtab{white-space:normal;line-height:1.35;min-width:0}
+.aboutcopy{min-width:0;min-height:0;overflow:auto;padding:4px 8px 8px 0;-webkit-overflow-scrolling:touch}
+.aboutbody{max-width:66ch}
 .aboutbody section[hidden]{display:none}
-.aboutbody section h2{margin:0 0 clamp(10px,1.6vh,16px);color:var(--gold-bright);text-shadow:0 2px 10px rgba(0,0,0,.75)}
-.aboutbody h3{margin:16px 0 4px;font-style:italic;font-weight:400;color:var(--gold-bright);text-shadow:0 1px 2px rgba(0,0,0,.85)}
-.aboutbody p{margin:0 0 12px;color:var(--parch);text-shadow:0 1px 2px rgba(0,0,0,.85)}
-.aboutbody p.loreline{margin:-2px 0 14px;font-family:var(--font-serif);font-style:italic;color:var(--gold)}
+.aboutbody section h2{margin:0 0 1.35rem;color:var(--gold-bright);text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.aboutbody h3{margin:2rem 0 .65rem;font-style:italic;font-weight:400;color:var(--gold-bright);text-shadow:0 1px 2px rgba(0,0,0,.85)}
+.aboutbody p{margin:0 0 1.25rem;line-height:1.65;color:var(--parch);text-shadow:0 1px 2px rgba(0,0,0,.85)}
+.aboutbody p.loreline{margin:0 0 1.5rem;font-family:var(--font-serif);font-style:italic;color:var(--gold)}
 .aboutbody p:last-child{margin-bottom:0}
-.aboutart{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;padding:clamp(8px,1.2vh,20px) 0}
-.aboutart-frame{position:relative;width:100%;max-height:100%;aspect-ratio:3/4;max-width:min(100%,420px);padding:clamp(10px,1.4vw,18px);background:linear-gradient(165deg,rgba(243,234,214,.14),rgba(120,108,88,.08) 42%,rgba(8,10,14,.55)),linear-gradient(180deg,rgba(52,46,38,.85),rgba(18,16,14,.92));border:1px solid rgba(212,175,95,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 42px rgba(0,0,0,.45)}
-.aboutart-frame::before{content:"";position:absolute;inset:8px;border:1px solid rgba(212,175,95,.22);pointer-events:none}
-.aboutart img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:none}
-.aboutart img[hidden]{display:none}
-#about #aboutFoot{display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:16px;padding:4px 0 0}
-@media (max-width:1080px){
-  #about .aboutmain{grid-template-columns:minmax(136px,188px) minmax(0,1fr)}
-  .aboutart{display:none}
-}
+#about #aboutFoot{display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:24px;padding:clamp(16px,2.4vh,28px) 0 0}
 @media (max-width:720px){
   #about .abouttabs{display:flex;flex-wrap:wrap;justify-content:center;width:100%;max-width:100%}
-  #about .aboutmain{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  #about .aboutmain{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:20px;padding-top:16px}
   .aboutside{order:1;max-height:34vh}
   .aboutcopy{order:2}
   .aboutnested-panel .tab-group--vertical{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
@@ -1544,11 +1538,6 @@ body.at-lesson #hintDock{z-index:21}
             </section>
           </div>
         </div>
-        <figure class="aboutart">
-          <div class="aboutart-frame">
-            <img id="aboutArt" alt="" hidden decoding="async">
-          </div>
-        </figure>
       </div>
       <footer class="playfoot" id="aboutFoot">
         <button class="btn btn--secondary secondary" type="button" id="btnAboutBack">Back</button>
@@ -1601,7 +1590,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.17.43';
+const GAME_VERSION='1.17.45';
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
 const TYPE_SERIF='"Libertinus Serif",Georgia,serif';
 const TYPE_DISPLAY='"Libertinus Serif Display","Libertinus Serif",Georgia,serif';
@@ -2892,10 +2881,19 @@ theme.addEventListener('canplay',()=>ensureTheme());
 document.addEventListener('pointerover',e=>{
   if(e.pointerType&&e.pointerType!=='mouse')return;
   const btn=e.target.closest&&e.target.closest('button');
-  if(!btn)return;
-  if(e.relatedTarget&&btn.contains(e.relatedTarget))return;
-  if(btn.classList.contains('banner')){if(!btn.disabled&&!btn.classList.contains('claimed'))sfx.hover();return;}
-  if(btn.disabled||btn.getAttribute('aria-disabled')==='true')return;
+  if(btn){
+    if(e.relatedTarget&&btn.contains(e.relatedTarget))return;
+    if(btn.classList.contains('banner')){if(!btn.disabled&&!btn.classList.contains('claimed'))sfx.hover();return;}
+    if(btn.disabled||btn.getAttribute('aria-disabled')==='true')return;
+    sfx.hover();
+    return;
+  }
+  const card=e.target.closest&&e.target.closest('.mode-card,.kingdom-card');
+  if(!card)return;
+  if(e.relatedTarget&&card.contains(e.relatedTarget))return;
+  if(card.classList.contains('is-locked'))return;
+  if(card.classList.contains('is-taken')&&!card.classList.contains('is-on'))return;
+  if(card.getAttribute('aria-disabled')==='true')return;
   sfx.hover();
 });
 document.addEventListener('click',e=>{
@@ -5050,28 +5048,11 @@ const ABOUT_SECTION_LEADS={
   events:'What the Mist hides, and what it leaves alone',
   fate:'Cards the shrines still deal'
 };
-const ABOUT_CARD_ART={
-  shrines:'assets/Board Game/Back.png',
-  blessings:"assets/Board Game/The King's Favor.png",
-  tactical:"assets/Board Game/The Hunter's Mark.png",
-  curses:"assets/Board Game/The King's Burden.png"
-};
 document.querySelectorAll('#about .abouttabs .tab').forEach(b=>{b.onclick=()=>showAboutSection(b.dataset.aboutSection);});
 document.querySelectorAll('#about [data-lore]').forEach(b=>{
   if(b.classList.contains('subtab')||(b.classList.contains('tab')&&b.dataset.lore))b.onclick=()=>showAboutItem(b.dataset.lore);
 });
 $('btnAboutBack').onclick=()=>$('about').classList.remove('open');
-const ABOUT_KING={emberhold:0,roderic:0,thornwald:1,edrin:1,solmere:2,cassian:2,tidereach:3,seiran:3};
-const ABOUT_WASH={
-  emberhold:'#D43F3C',roderic:'#D43F3C',thornwald:'#7B9953',edrin:'#7B9953',
-  solmere:'#DD9E40',cassian:'#DD9E40',tidereach:'#508FC7',seiran:'#508FC7',
-  realm:'#9AABBC',march:'#8A7A62',banished:'#6E6256',ruins:'#5C6570',events:'#7B9953',
-  shrines:'#9AABBC',blessings:'#C4A15A',tactical:'#7A1A14',curses:'#3E4854'
-};
-function aboutArtSrc(id){
-  if(ABOUT_KING[id]!=null)return KINGDOM_RULER[ABOUT_KING[id]];
-  return ABOUT_CARD_ART[id]||'';
-}
 function showAboutSection(section){
   const item=ABOUT_SECTION_ITEMS[section]||'chronicle';
   document.querySelectorAll('#about .abouttabs .tab').forEach(t=>{
@@ -5092,24 +5073,6 @@ function showAboutItem(id){
     t.setAttribute('aria-selected',String(on));
     t.setAttribute('aria-pressed',String(on));
   });
-  const art=$('aboutArt');
-  if(art){
-    const src=aboutArtSrc(id);
-    const card=!!ABOUT_CARD_ART[id];
-    const wash=ABOUT_WASH[id]||'#9AABBC';
-    const frame=art.parentElement;
-    if(frame)frame.style.background=`linear-gradient(165deg, color-mix(in srgb, ${wash} 46%, #241c16) 0%, color-mix(in srgb, ${wash} 14%, #100e0c) 58%, #0c0a08 100%)`;
-    art.alt='';
-    if(src){
-      art.hidden=false;
-      art.src=encodeURI(src);
-      art.style.objectFit='contain';
-      art.style.objectPosition=card?'center center':'center bottom';
-    }else{
-      art.hidden=true;
-      art.removeAttribute('src');
-    }
-  }
   const copy=document.querySelector('#about .aboutcopy');
   if(copy)copy.scrollTop=0;
 }
