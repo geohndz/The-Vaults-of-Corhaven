@@ -1,0 +1,703 @@
+/* Wrath of the Deep redeem. Full-window. Type is Cinder and Libertinus, not the prototype faces. */
+
+#redeem {
+  --tidereach-cloth: #508fc7;
+  --tidereach-board: #356590;
+  --deep: #0c1d28;
+  --foam: #a9cdee;
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  color: var(--parch);
+  background: radial-gradient(ellipse at 50% 35%, #131a22 0%, var(--screen) 70%);
+}
+
+#redeem[hidden] { display: none; }
+
+body.redeem-open #phoneSeal { display: none; }
+
+#redeem .redeem-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#redeem.is-scan .redeem-screen { cursor: pointer; }
+
+#redeem .launch,
+#redeem .scan,
+#redeem .reveal,
+#redeem .confirm {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+#redeem .launch,
+#redeem .scan {
+  grid-template-rows: 1fr auto 1fr;
+  padding: calc(env(safe-area-inset-top, 0px) + 3.2rem) 1.6rem calc(env(safe-area-inset-bottom, 0px) + 1.6rem);
+}
+
+#redeem .launch { visibility: hidden; pointer-events: none; z-index: 2; }
+#redeem.is-from-chip .launch { visibility: visible; }
+#redeem.is-from-chip.is-redeeming .launch { pointer-events: none; }
+
+#redeem .launch-logo-wrap {
+  position: relative;
+  align-self: end;
+  width: min(58%, 16rem);
+  overflow: hidden;
+  opacity: 0;
+}
+
+#redeem .launch-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#redeem .launch-logo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .72) 50%, transparent 62%);
+  transform: translateX(130%);
+  pointer-events: none;
+}
+
+#redeem .launch-status {
+  display: grid;
+  justify-items: center;
+  gap: .55rem;
+  margin-top: 2rem;
+  opacity: 0;
+}
+
+#redeem .launch .scan-target { width: 8rem; height: 8rem; }
+#redeem .launch .scan-diamond,
+#redeem .launch .scan-ring { width: 4rem; height: 4rem; }
+#redeem .launch .scan-diamond::after { inset: .95rem; }
+
+#redeem .launch-title {
+  margin: .35rem 0 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: .78rem;
+  line-height: 1.2;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+#redeem .launch-line {
+  max-width: 24ch;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--parch-dim);
+}
+
+#redeem.is-from-chip.is-launching .launch {
+  animation: redeem-launch-open 560ms var(--ease-out) both;
+}
+
+#redeem.is-from-chip.is-launching .launch-logo-wrap {
+  animation: redeem-rise 600ms var(--ease-out) 300ms both;
+}
+
+#redeem.is-from-chip.is-launching .launch-logo-wrap::after {
+  animation: redeem-sheen 1000ms ease-in-out 800ms both;
+}
+
+#redeem.is-from-chip.is-launching .launch-status {
+  animation: redeem-rise 500ms var(--ease-out) 650ms both;
+}
+
+#redeem.is-redeeming .launch-logo-wrap { animation: redeem-fade-up-out 400ms ease-in 300ms both; }
+#redeem.is-redeeming .launch-title,
+#redeem.is-redeeming .launch-line { animation: redeem-fade-up-out 300ms ease-in 250ms both; }
+
+#redeem .scan { z-index: 1; }
+#redeem.is-from-chip .scan { visibility: hidden; }
+
+#redeem .scan-eyebrow,
+#redeem .reveal-eyebrow,
+#redeem .confirm-eyebrow {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: .74rem;
+  line-height: 1.2;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+#redeem .scan-eyebrow { align-self: start; color: var(--gold); letter-spacing: .2em; }
+#redeem .reveal-eyebrow,
+#redeem .confirm-eyebrow { color: var(--foam); }
+
+#redeem .scan-center {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+}
+
+#redeem .scan-target {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 11rem;
+  height: 11rem;
+}
+
+#redeem .scan-diamond {
+  position: absolute;
+  width: 5.6rem;
+  height: 5.6rem;
+  border: 2px solid var(--gold-bright);
+  background: var(--iron);
+  box-shadow: 0 0 22px rgba(230, 237, 244, .35);
+  transform: rotate(45deg);
+}
+
+#redeem .scan-diamond::after {
+  content: "";
+  position: absolute;
+  inset: 1.35rem;
+  background: var(--gold-bright);
+  animation: redeem-scan-core 1.8s ease-in-out infinite;
+}
+
+#redeem .scan-ring {
+  position: absolute;
+  width: 5.6rem;
+  height: 5.6rem;
+  border: 1.5px solid var(--gold);
+  opacity: 0;
+  transform: rotate(45deg);
+  animation: redeem-scan-ping 2.4s var(--ease-out) infinite;
+}
+
+#redeem .scan-ring:nth-child(2) { animation-delay: .8s; }
+#redeem .scan-ring:nth-child(3) { animation-delay: 1.6s; }
+
+#redeem .scan-title,
+#redeem .confirm-heading {
+  margin: .6rem 0 0;
+  font-family: var(--font-cinder);
+  font-weight: 400;
+  font-size: clamp(2rem, 7vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: .05em;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .85);
+}
+
+#redeem .confirm-heading { font-size: clamp(1.5rem, 5vw, 1.9rem); }
+
+#redeem .scan-hint,
+#redeem .reveal-line,
+#redeem .confirm-line,
+#redeem .confirm-note {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+#redeem .scan-hint {
+  max-width: 22ch;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--parch-dim);
+}
+
+#redeem .scan-cancel { align-self: end; }
+
+#redeem .water {
+  position: absolute;
+  inset: 0 0 -15% 0;
+  z-index: 5;
+  pointer-events: none;
+  transform: translateY(105%);
+}
+
+#redeem .water-body {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--tidereach-cloth) 0%, var(--tidereach-board) 22%, #1a3a56 55%, var(--deep) 100%);
+}
+
+#redeem .wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background-repeat: repeat-x;
+  background-size: 220px 26px;
+}
+
+#redeem .wave--back {
+  top: -30px;
+  opacity: .55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24'%3E%3Cpath d='M0 12 Q 50 0 100 12 T 200 12 V24 H0Z' fill='%23a9cdee'/%3E%3C/svg%3E");
+  animation: redeem-wave 3.2s linear infinite;
+}
+
+#redeem .wave--front {
+  top: -24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24'%3E%3Cpath d='M0 12 Q 50 2 100 12 T 200 12 V24 H0Z' fill='%23508fc7'/%3E%3C/svg%3E");
+  animation: redeem-wave 2.2s linear infinite reverse;
+}
+
+#redeem .redeem-bubbles { position: absolute; inset: 0; }
+
+#redeem .bubble {
+  position: absolute;
+  bottom: -14px;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border: 1.5px solid rgba(214, 233, 250, .7);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .55), transparent 55%);
+  opacity: 0;
+  animation: redeem-bubble var(--duration) ease-in var(--delay) infinite;
+}
+
+#redeem .deep {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#redeem .deep-rays {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  width: 180%;
+  height: 110%;
+  margin-left: -90%;
+  background: repeating-conic-gradient(from 160deg at 50% 0%, rgba(169, 205, 238, .1) 0deg 3deg, transparent 3deg 11deg);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+  transform-origin: 50% 0;
+  animation: redeem-rays 9s ease-in-out infinite;
+}
+
+#redeem .reveal {
+  z-index: 7;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 2.4rem) 1.4rem calc(env(safe-area-inset-bottom, 0px) + 1.4rem);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#redeem .reveal-logo {
+  width: min(22rem, 78vw);
+  margin: .7rem 0 0;
+  filter: url(#redeem-ripple-logo) drop-shadow(0 4px 18px rgba(5, 6, 8, .6));
+}
+
+#redeem .reveal-logo img,
+#redeem .confirm-logo img { display: block; width: 100%; height: auto; }
+
+#redeem .figure {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: min(100%, 28rem);
+  min-height: 0;
+}
+
+#redeem .figure-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  width: 22rem;
+  height: 22rem;
+  margin-left: -11rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(80, 143, 199, .55) 0%, transparent 62%);
+  opacity: 0;
+}
+
+#redeem .figure-diamond,
+#redeem .figure-burst {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: 12rem;
+  height: 12rem;
+  margin-left: -6rem;
+  border: 2px solid var(--gold-bright);
+  transform: rotate(45deg);
+  opacity: 0;
+}
+
+#redeem .figure-diamond {
+  background: linear-gradient(180deg, rgba(53, 101, 144, .35), rgba(12, 29, 40, .2));
+  box-shadow: 0 0 30px rgba(80, 143, 199, .45), inset 0 0 26px rgba(80, 143, 199, .3);
+}
+
+#redeem .figure-burst { border-color: var(--tidereach-cloth); }
+
+#redeem .figure-skin {
+  position: relative;
+  display: block;
+  height: 100%;
+  max-height: 25rem;
+  filter: url(#redeem-ripple-skin) drop-shadow(0 0 22px rgba(80, 143, 199, .45));
+  opacity: 0;
+}
+
+#redeem .figure-skin canvas {
+  display: block;
+  width: auto;
+  height: min(22rem, 46vh);
+  margin-inline: auto;
+}
+
+#redeem .reveal-info {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .55rem;
+  width: min(100%, 28rem);
+  padding: 1rem 0 0;
+  background: linear-gradient(180deg, transparent, rgba(12, 29, 40, .9) 35%);
+}
+
+#redeem .reveal-divider,
+#redeem .confirm-divider {
+  position: relative;
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+#redeem .reveal-divider::after,
+#redeem .confirm-divider::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  background: var(--gold-bright);
+  transform: rotate(45deg);
+}
+
+#redeem .reveal-kingdom {
+  margin: .3rem 0 0;
+  font-family: var(--font-cinder);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  line-height: 1;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+#redeem .reveal-line {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--parch);
+}
+
+#redeem .reveal-actions {
+  display: grid;
+  gap: .5rem;
+  width: 100%;
+  margin-top: .9rem;
+}
+
+#redeem .reveal-actions .btn--primary { width: 100%; }
+#redeem .reveal-actions .btn--ghost { justify-self: center; }
+
+#redeem .confirm {
+  z-index: 8;
+  align-content: center;
+  gap: .55rem;
+  padding: calc(env(safe-area-inset-top, 0px) + 2rem) 1.5rem calc(env(safe-area-inset-bottom, 0px) + 1.4rem);
+  visibility: hidden;
+}
+
+#redeem .confirm-portrait {
+  position: relative;
+  width: 6.4rem;
+  height: 6.4rem;
+  margin: .4rem 0 .2rem;
+}
+
+#redeem .confirm-portrait-frame {
+  position: absolute;
+  inset: 14%;
+  overflow: hidden;
+  border: 2px solid var(--gold-bright);
+  background: linear-gradient(180deg, var(--tidereach-board), var(--deep));
+  box-shadow: 0 0 0 3px var(--deep), 0 0 24px rgba(80, 143, 199, .55);
+  transform: rotate(45deg);
+}
+
+#redeem .confirm-portrait-img {
+  position: absolute;
+  inset: -21%;
+  transform: rotate(-45deg);
+  overflow: hidden;
+  background: center / cover no-repeat;
+}
+
+#redeem .confirm-portrait-img canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#redeem .confirm-logo { width: min(46%, 12rem); margin: 0; }
+
+#redeem .confirm-line {
+  max-width: 26ch;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--parch);
+}
+
+#redeem .confirm-divider { margin: .7rem 0 .5rem; }
+
+#redeem .devices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+  width: min(100%, 28rem);
+  margin: .5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#redeem .device {
+  display: grid;
+  justify-items: center;
+  gap: .6rem;
+  padding: 1.1rem .3rem .8rem;
+  border: 1px solid var(--edge);
+  background: rgba(12, 29, 40, .65);
+}
+
+#redeem .device-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+}
+
+#redeem .device-icon::before {
+  content: "";
+  position: absolute;
+  inset: .25rem;
+  border: 1.5px solid var(--gold);
+  background: var(--deep);
+  transform: rotate(45deg);
+}
+
+#redeem .device-icon svg {
+  position: relative;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--gold-bright);
+}
+
+#redeem .device-name {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: .74rem;
+  line-height: 1.2;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+#redeem .confirm-note {
+  max-width: 30ch;
+  margin: .5rem 0 0;
+  font-size: .95rem;
+  line-height: 1.45;
+  color: var(--parch-dim);
+}
+
+#redeem .confirm-done {
+  width: min(100%, 28rem);
+  margin-top: .9rem;
+}
+
+#redeem.is-confirming .reveal {
+  pointer-events: none;
+  animation: redeem-reveal-leave 420ms ease-in both;
+}
+
+#redeem.is-confirming .confirm { visibility: visible; }
+#redeem.is-confirming .confirm-eyebrow { animation: redeem-rise 450ms var(--ease-out) 300ms both; }
+#redeem.is-confirming .confirm-portrait-frame { animation: redeem-diamond-in 700ms var(--ease-pop) 360ms both; }
+#redeem.is-confirming .confirm-logo { animation: redeem-rise 450ms var(--ease-out) 480ms both; }
+#redeem.is-confirming .confirm-line { animation: redeem-rise 450ms var(--ease-out) 560ms both; }
+#redeem.is-confirming .confirm-divider { animation: redeem-draw 550ms var(--ease-out) 660ms both; }
+#redeem.is-confirming .confirm-heading { animation: redeem-rise 450ms var(--ease-out) 760ms both; }
+#redeem.is-confirming .device { animation: redeem-rise-far 480ms var(--ease-out) calc(860ms + var(--i) * 90ms) both; }
+#redeem.is-confirming .device-icon::before { animation: redeem-diamond-in 600ms var(--ease-pop) calc(960ms + var(--i) * 90ms) both; }
+#redeem.is-confirming .confirm-note { animation: redeem-rise 450ms var(--ease-out) 1200ms both; }
+#redeem.is-confirming .confirm-done { animation: redeem-rise-far 480ms var(--ease-out) 1300ms both; }
+
+#redeem.is-redeeming .redeem-screen { animation: redeem-nudge 340ms ease-out; }
+#redeem.is-redeeming .scan-ring { animation: redeem-scan-burst 700ms var(--ease-out) both; }
+#redeem.is-redeeming .scan-ring:nth-child(2) { animation-delay: 90ms; }
+#redeem.is-redeeming .scan-ring:nth-child(3) { animation-delay: 180ms; }
+#redeem.is-redeeming .scan-diamond { animation: redeem-scan-lock 520ms var(--ease-pop) both; }
+#redeem.is-redeeming .scan-title { animation: redeem-fade-up-out 300ms ease-in 900ms both; }
+#redeem.is-redeeming .scan-hint,
+#redeem.is-redeeming .scan-eyebrow,
+#redeem.is-redeeming .scan-cancel { animation: redeem-fade-up-out 300ms ease-in 250ms both; }
+#redeem.is-redeeming .water { animation: redeem-water 2000ms cubic-bezier(.45, .05, .3, 1) 380ms both; }
+#redeem.is-redeeming .deep { animation: redeem-fade-in 700ms ease-out 2300ms both; }
+#redeem.is-redeeming .reveal { visibility: visible; pointer-events: auto; }
+#redeem.is-redeeming .reveal-eyebrow { animation: redeem-rise 500ms var(--ease-out) 2550ms both; }
+#redeem.is-redeeming .reveal-logo { animation: redeem-emerge 1100ms var(--ease-out) 2650ms both; }
+#redeem.is-redeeming .figure-glow { animation: redeem-glow-in 1200ms ease-out 3300ms both, redeem-glow-breathe 4s ease-in-out 4500ms infinite; }
+#redeem.is-redeeming .figure-diamond { animation: redeem-diamond-in 900ms var(--ease-pop) 3300ms both; }
+#redeem.is-redeeming .figure-burst { animation: redeem-diamond-burst 1000ms var(--ease-out) 3500ms forwards; }
+#redeem.is-redeeming .figure-skin { animation: redeem-skin-rise 1200ms var(--ease-out) 3450ms both, redeem-skin-bob 5s ease-in-out 4700ms infinite; }
+#redeem.is-redeeming .reveal-divider { animation: redeem-draw 600ms var(--ease-out) 4300ms both; }
+#redeem.is-redeeming .reveal-kingdom { animation: redeem-rise 450ms var(--ease-out) 4400ms both; }
+#redeem.is-redeeming .reveal-line { animation: redeem-rise 450ms var(--ease-out) 4480ms both; }
+#redeem.is-redeeming .reveal-actions > * { animation: redeem-rise-far 500ms var(--ease-out) calc(4600ms + var(--i) * 90ms) both; }
+
+@keyframes redeem-scan-core {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+
+@keyframes redeem-scan-ping {
+  0% { opacity: .8; transform: rotate(45deg) scale(1); }
+  100% { opacity: 0; transform: rotate(45deg) scale(1.9); }
+}
+
+@keyframes redeem-scan-burst {
+  0% { opacity: 1; transform: rotate(45deg) scale(1); border-color: var(--gold-bright); }
+  100% { opacity: 0; transform: rotate(45deg) scale(2.6); }
+}
+
+@keyframes redeem-scan-lock {
+  0% { transform: rotate(45deg) scale(1); }
+  40% { transform: rotate(135deg) scale(1.2); box-shadow: 0 0 40px rgba(230, 237, 244, .9); }
+  100% { transform: rotate(225deg) scale(1); }
+}
+
+@keyframes redeem-nudge {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+}
+
+@keyframes redeem-wave { to { background-position-x: -220px; } }
+
+@keyframes redeem-bubble {
+  0% { bottom: -14px; opacity: 0; transform: translateX(0); }
+  10% { opacity: .9; }
+  50% { transform: translateX(var(--sway)); }
+  100% { bottom: 105%; opacity: 0; transform: translateX(0); }
+}
+
+@keyframes redeem-water {
+  0% { transform: translateY(105%); }
+  70% { transform: translateY(-6%); }
+  85% { transform: translateY(2%); }
+  100% { transform: translateY(-4%); }
+}
+
+@keyframes redeem-rays {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes redeem-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes redeem-fade-up-out { to { opacity: 0; transform: translateY(-10px); } }
+
+@keyframes redeem-rise { from { opacity: 0; transform: translateY(12px); } }
+
+@keyframes redeem-rise-far { from { opacity: 0; transform: translateY(26px); } }
+
+@keyframes redeem-emerge { from { opacity: 0; transform: translateY(18px) scale(.92); } }
+
+@keyframes redeem-glow-in {
+  from { opacity: 0; transform: scale(.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes redeem-glow-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .7; }
+}
+
+@keyframes redeem-diamond-in {
+  0% { opacity: 0; transform: rotate(-45deg) scale(.4); }
+  100% { opacity: 1; transform: rotate(45deg) scale(1); }
+}
+
+@keyframes redeem-diamond-burst {
+  0% { opacity: .95; transform: rotate(45deg) scale(1); }
+  100% { opacity: 0; transform: rotate(45deg) scale(1.9); }
+}
+
+@keyframes redeem-skin-rise {
+  from { opacity: 0; transform: translateY(22%); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes redeem-skin-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes redeem-draw { from { transform: scaleX(0); } }
+
+@keyframes redeem-reveal-leave { to { opacity: 0; transform: translateY(-16px); } }
+
+@keyframes redeem-launch-open {
+  from { clip-path: inset(42% 38% 42% 38% round 22px); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes redeem-sheen { to { transform: translateX(-130%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  #redeem *,
+  #redeem *::before,
+  #redeem *::after { animation: none !important; }
+
+  #redeem.is-redeeming .scan,
+  #redeem.is-redeeming .launch { visibility: hidden; }
+  #redeem.is-redeeming .water { transform: translateY(-4%); }
+  #redeem.is-redeeming .deep,
+  #redeem.is-redeeming .figure-glow,
+  #redeem.is-redeeming .figure-diamond,
+  #redeem.is-redeeming .figure-skin { opacity: 1; }
+  #redeem .reveal-logo,
+  #redeem .figure-skin { filter: none; }
+  #redeem.is-confirming .confirm,
+  #redeem.is-confirming .confirm * { opacity: 1; visibility: visible; }
+}

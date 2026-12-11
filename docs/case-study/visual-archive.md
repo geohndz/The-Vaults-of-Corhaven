@@ -1213,6 +1213,34 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-11 — Wrath of the Deep
+
+**Trigger:** A redeem flow for the Tidereach skin, and a skin picker on the existing Tidereach card. The other kingdoms stay as they are. The skin tiles are squares.
+
+**Environment:** Local static server. Title Redeem, and Classic local play with four players.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 66 | [2026-12-11-66-redeem-reveal-desktop.png](./screenshots/2026-12-11-66-redeem-reveal-desktop.png) | Redeem, reveal | **V1.19.0.** Water, the wordmark, and an empty diamond until the skin art arrives |
+| 69 | [2026-12-11-69-redeem-scan-desktop.png](./screenshots/2026-12-11-69-redeem-scan-desktop.png) | Redeem, tap your card | Full-window scan. Cancel returns to the title |
+| 70 | [2026-12-11-70-tidereach-square-skins-desktop.png](./screenshots/2026-12-11-70-tidereach-square-skins-desktop.png) | Tidereach, choose a skin | Square tiles on the current card. Emberhold, Thornwald, and Solmere are unchanged |
+
+---
+
+## Session: 2026-12-11 — Wrath king on the card
+
+**Trigger:** The back of the card drops the kingdom name. Classic stays equipped until someone chooses Wrath. The new king is a Rive idle, on the card, the redeem screen, and both skin squares.
+
+**Environment:** Local static server. Classic, four players, then the cold-start redeem.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 71 | [2026-12-11-71-tidereach-skin-kings-desktop.png](./screenshots/2026-12-11-71-tidereach-skin-kings-desktop.png) | Choose a skin | Classic shows the original king. Wrath shows the new one. No kingdom name above the title |
+| 72 | [2026-12-11-72-tidereach-wrath-equipped-desktop.png](./screenshots/2026-12-11-72-tidereach-wrath-equipped-desktop.png) | Tidereach, Wrath equipped | The card wears the new king only after it is chosen |
+| 73 | [2026-12-11-73-redeem-wrath-king-desktop.png](./screenshots/2026-12-11-73-redeem-wrath-king-desktop.png) | Redeem, reveal | The same king rises in the diamond |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:

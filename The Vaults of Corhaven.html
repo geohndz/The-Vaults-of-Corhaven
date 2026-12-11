@@ -43,7 +43,8 @@
 <link href="assets/type.css?v=1.20" rel="stylesheet">
 <link href="assets/notification-system.css?v=5" rel="stylesheet">
 <link href="assets/button-system.css?v=6" rel="stylesheet">
-<link href="assets/card-system.css?v=51" rel="stylesheet">
+<link href="assets/card-system.css?v=58" rel="stylesheet">
+<link href="assets/redeem.css?v=2" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -1098,10 +1099,11 @@ body.at-lesson #hintDock{z-index:21}
     <p class="err" id="titleErr" role="alert"></p>
     <nav class="titlemenu" data-i18n-aria="ariaMainMenu" aria-label="Main menu">
       <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnPlay"><span class="btn-label" data-i18n="play">Play</span></button>
+      <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnRedeem"><span class="btn-label">Redeem</span></button>
       <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnStory2"><span class="btn-label" data-i18n="aboutCorhaven">About Corhäven</span></button>
       <button class="btn btn--ghost btn--lg titleitem" type="button" id="btnXRTitle" hidden><span class="btn-label" data-i18n="playXR">Play in Mixed Reality</span></button>
     </nav>
-    <p class="titlever type-ui-fine" id="titleVer">V1.2.1</p>
+    <p class="titlever type-ui-fine" id="titleVer">V1.19.0</p>
   </main>
 </div>
 
@@ -1603,10 +1605,12 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./lib/cloth-mount.js?v=6"></script>
 <script src="./lib/i18n.js?v=3"></script>
 <script src="./lib/i18n-lore.js?v=1"></script>
+<script src="./lib/skins.js?v=4"></script>
+<script src="./lib/redeem.js?v=2"></script>
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.18.2';
+const GAME_VERSION='1.19.0';
 const t=(k,v)=>CorhavenI18n.t(k,v);
 CorhavenI18n.apply(document);
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
@@ -4760,6 +4764,7 @@ function mountKingRive(card,h){
   canvas.height=spec.h;
   canvas.style.aspectRatio=spec.w+' / '+spec.h;
   canvas.setAttribute('aria-hidden','true');
+  if(h===3)canvas.dataset.look='classic';
   img.before(canvas);
   kingRivBuffer().then(buffer=>{
     if(!canvas.isConnected)return;
@@ -4788,13 +4793,117 @@ function mountKingRive(card,h){
 }
 if(window.rive&&rive.RuntimeLoader)rive.RuntimeLoader.setWasmUrl('./The Vaults of Corhaven_files/rive.wasm');
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{
-  document.querySelectorAll('canvas.k-ruler').forEach(canvas=>{
+  document.querySelectorAll('canvas.k-ruler, canvas.king-live').forEach(canvas=>{
     const inst=canvas._kingRive;
     if(!inst)return;
     if(e.matches)inst.pause();
     else if(canvas.getClientRects().length)inst.play();
   });
 });
+const KING_LOOK={
+  classic:{url:KING_RIV,artboard:'Tidereach',w:418,h:707,still:'assets/Kingdoms/Tidereach/Group 10.svg'},
+  wrath:{url:'assets/rive/wrath.riv?v=1',artboard:'Wrath',w:517,h:1062,still:'assets/skins/wrath.svg'}
+};
+const kingLookBuf={};
+function kingLookBuffer(url){
+  if(url===KING_RIV)return kingRivBuffer();
+  if(kingLookBuf[url])return Promise.resolve(kingLookBuf[url]);
+  return fetch(url).then(res=>{
+    if(!res.ok)throw new Error('missing');
+    return res.arrayBuffer();
+  }).then(buf=>{kingLookBuf[url]=buf;return buf;});
+}
+function clearKingCanvas(canvas){
+  if(!canvas)return;
+  if(canvas._kingResize){canvas._kingResize.disconnect();canvas._kingResize=null;}
+  if(canvas._kingRive){try{canvas._kingRive.cleanup();}catch(e){}canvas._kingRive=null;}
+}
+function mountKingLook(slot,look,opts){
+  opts=opts||{};
+  const spec=KING_LOOK[look]||KING_LOOK.classic;
+  if(!slot)return;
+  const existing=slot.querySelector('canvas.king-live');
+  if(existing&&existing.dataset.look===look&&existing._kingRive){
+    if(opts.play===false)existing._kingRive.pause();
+    else if(!kingMotionOff())existing._kingRive.play();
+    return;
+  }
+  if(existing){clearKingCanvas(existing);existing.remove();}
+  if(!window.rive||kingMotionOff()){
+    if(!slot.querySelector('img')){
+      const img=document.createElement('img');
+      img.alt='';
+      img.src=encodeURI(spec.still);
+      slot.appendChild(img);
+    }
+    return;
+  }
+  const canvas=document.createElement('canvas');
+  canvas.className=(opts.className?opts.className+' ':'')+'king-live';
+  canvas.dataset.look=look;
+  canvas.width=spec.w;
+  canvas.height=spec.h;
+  canvas.style.aspectRatio=spec.w+' / '+spec.h;
+  canvas.setAttribute('aria-hidden','true');
+  if(opts.before)slot.insertBefore(canvas,opts.before);
+  else slot.appendChild(canvas);
+  const cover=opts.fit==='cover';
+  kingLookBuffer(spec.url).then(buffer=>{
+    if(!canvas.isConnected)return;
+    const inst=new rive.Rive({
+      buffer:buffer.slice(0),
+      canvas,
+      artboard:spec.artboard,
+      stateMachines:'Idle',
+      autoplay:opts.play!==false&&!kingMotionOff(),
+      shouldDisableRiveListeners:true,
+      layout:new rive.Layout({
+        fit:cover?rive.Fit.Cover:rive.Fit.Contain,
+        alignment:cover?rive.Alignment.TopCenter:rive.Alignment.Center
+      }),
+      onLoad:()=>{
+        inst.resizeDrawingSurfaceToCanvas();
+        canvas._kingRive=inst;
+        if(opts.play===false||kingMotionOff())inst.pause();
+        if(opts.onReady)opts.onReady(canvas,inst);
+      },
+      onLoadError:()=>{if(canvas.isConnected)canvas.remove();}
+    });
+    canvas._kingRive=inst;
+    const ro=new ResizeObserver(()=>{if(canvas._kingRive)canvas._kingRive.resizeDrawingSurfaceToCanvas();});
+    ro.observe(canvas);
+    canvas._kingResize=ro;
+  }).catch(()=>{if(canvas.isConnected)canvas.remove();});
+}
+function showCardKing(card,look){
+  const want=look==='wrath'?'wrath':'classic';
+  const stage=card.querySelector('.kingdom-card-stage');
+  if(!stage)return;
+  const current=stage.querySelector('canvas.k-ruler');
+  if(current&&current.dataset.look===want)return;
+  if(!window.rive||kingMotionOff()){
+    const img=stage.querySelector('img.k-ruler');
+    if(img)img.src=encodeURI(KING_LOOK[want].still);
+    return;
+  }
+  if(current){clearKingCanvas(current);current.remove();}
+  const img=stage.querySelector('img.k-ruler');
+  const flag=stage.querySelector('.mode-card-flag');
+  mountKingLook(stage,want,{
+    className:'k-ruler',
+    fit:'contain',
+    before:flag||img||null,
+    onReady:function(canvas,inst){
+      card._kingRive=inst;
+      if(img&&img.isConnected)img.remove();
+      watchKing(card);
+    }
+  });
+}
+window.CorhavenKings={
+  show:showCardKing,
+  mount:mountKingLook
+};
 const KINGDOM_ICON=[
   'assets/Kingdoms/icons/emberhold.svg?v=11248',
   'assets/Kingdoms/icons/thornwald.svg',
@@ -4823,6 +4932,7 @@ function renderSetup(){
   wrap.innerHTML='';
   SEATS[setupCount].forEach(h=>{
     const card=document.createElement('article');
+    card.dataset.house=String(h);
     card.className='kingdom-card'+(!seatCpu[h]?' is-on':'');
     card.innerHTML=KINGDOM_CARD_FACE+'<div class="kingdom-card-body"><h3 class="kingdom-card-title"></h3><span class="mode-card-divider" aria-hidden="true"></span></div></span><div class="segmented kingdom-card-control" role="group"></div><span class="mode-card-rod" aria-hidden="true"><span class="notch"></span></span>';
     fillKingdomCard(card,h);
@@ -4850,6 +4960,7 @@ function renderSetup(){
     wrap.appendChild(card);
   });
   if(window.CorhavenCloth)CorhavenCloth.mountModeCards(wrap);
+  if(window.CorhavenSkins)CorhavenSkins.mountAll(wrap);
 }
 function beginLocal(){
   applySelectedModeToLocal();
@@ -5005,6 +5116,7 @@ function mountTitleBanners(){
 mountTitleBanners();
 $('btnProfileBack').onclick=()=>{profileContinue=null;closeModal('profile');};
 $('btnPlay').onclick=()=>openPlay();
+$('btnRedeem').onclick=()=>{if(window.CorhavenRedeem)CorhavenRedeem.open('scan');};
 function syncPlayFoot(){
   const setup=playMode==='local'&&localStep==='setup';
   $('btnPlayBack').textContent=setup?t('backToModes'):t('back');
@@ -5968,7 +6080,9 @@ function lobbyBannerSig(room){
 function bindLobbyBanner(b,H,h,room,me){
   const holder=room.seats.find(s=>s.h===h);
   const claimed=!!holder;
+  const skinSnap=h===3&&window.CorhavenSkins?CorhavenSkins.snapshot(b):null;
   b.className='kingdom-card'+(claimed?' is-taken':'')+(holder&&holder.pid===NET.pid?' is-on':'');
+  if(h===3&&window.CorhavenSkins)CorhavenSkins.applyClasses(b,skinSnap);
   b.setAttribute('aria-disabled',String(claimed));
   b.tabIndex=claimed?-1:0;
   b.setAttribute('aria-pressed',String(!!holder&&holder.pid===NET.pid));
@@ -5980,7 +6094,9 @@ function bindLobbyBanner(b,H,h,room,me){
     if(holder&&holder.pid===room.hostPid){const tag=document.createElement('span');tag.className='tag';tag.textContent=t('host');tags.appendChild(tag);}
     if(holder&&holder.pid===NET.pid){const tag=document.createElement('span');tag.className='tag';tag.textContent=t('youTag');tags.appendChild(tag);}
   }
-  b.onclick=claimed?null:()=>{
+  b.onclick=claimed?null:(e)=>{
+    if(e&&e.target.closest&&e.target.closest('.kc-change,.kc-face-back,.skin-tile'))return;
+    if(b.classList.contains('is-flipped'))return;
     if(!profileName()){openProfile(false);return;}
     pendingPick=h;
     if(!commitName(true)){pendingPick=null;return;}
@@ -5993,8 +6109,11 @@ function makeLobbyBanner(H,h){
   b.setAttribute('role','button');
   b.tabIndex=0;
   b.style.setProperty('--c',H.css);
+  b.dataset.house=String(h);
   b.addEventListener('keydown',e=>{
     if(e.key!=='Enter'&&e.key!==' ')return;
+    if(b.classList.contains('is-flipped'))return;
+    if(e.target.closest&&e.target.closest('.kc-change,.kc-face-back'))return;
     if(b.getAttribute('aria-disabled')==='true')return;
     e.preventDefault();
     b.click();
@@ -6053,6 +6172,7 @@ function renderLobby(room){
     });
     renderLobby._bSig=bSig;
     if(window.CorhavenCloth)CorhavenCloth.mountModeCards(list);
+    if(window.CorhavenSkins)CorhavenSkins.mountAll(list);
   }
   if(pendingPick!=null&&me.name){
     const h=pendingPick,holder=room.seats.find(s=>s.h===h);
@@ -8294,6 +8414,7 @@ function startMarkerLab(){
   press(ev,event);press(st,style);setWorld(event,false);paint();
 }
 if(markerLab)startMarkerLab();
+if(window.CorhavenRedeem)CorhavenRedeem.boot();
 
 })();
 </script>
@@ -8304,16 +8425,27 @@ if(markerLab)startMarkerLab();
   var q=window.matchMedia('(max-width:640px), (max-height:640px) and (max-width:1024px)');
   var seal=document.getElementById('phoneSeal');
   function apply(){
-    var on=q.matches;
+    var redeeming=document.body.classList.contains('redeem-open');
+    var on=q.matches&&!redeeming;
     document.body.classList.toggle('phone-sealed',on);
-    if(seal)seal.setAttribute('aria-hidden',on?'false':'true');
+    if(seal){
+      seal.setAttribute('aria-hidden',(on&&!redeeming)?'false':'true');
+      if(redeeming)seal.setAttribute('inert','');
+      else seal.removeAttribute('inert');
+    }
     var kids=document.body.children;
     for(var i=0;i<kids.length;i++){
       if(kids[i]===seal)continue;
-      if(on)kids[i].setAttribute('inert','');
+      if(kids[i].id==='redeem'){
+        if(redeeming)kids[i].removeAttribute('inert');
+        else kids[i].setAttribute('inert','');
+        continue;
+      }
+      if(on||redeeming)kids[i].setAttribute('inert','');
       else kids[i].removeAttribute('inert');
     }
   }
+  document.addEventListener('corhaven-seal',apply);
   apply();
   if(q.addEventListener)q.addEventListener('change',apply);
 })();

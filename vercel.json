@@ -1,6 +1,8 @@
 {
   "rewrites": [
     { "source": "/", "destination": "/The%20Vaults%20of%20Corhaven.html" },
+    { "source": "/redeem", "destination": "/The%20Vaults%20of%20Corhaven.html" },
+    { "source": "/redeem/wrath", "destination": "/The%20Vaults%20of%20Corhaven.html" },
     { "source": "/dashboard", "destination": "/api/dashboard" }
   ],
   "headers": [
