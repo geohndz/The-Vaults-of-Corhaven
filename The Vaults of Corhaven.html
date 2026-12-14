@@ -1620,7 +1620,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.20.0';
+const GAME_VERSION='1.20.1';
 const t=(k,v)=>CorhavenI18n.t(k,v);
 CorhavenI18n.apply(document);
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
@@ -2698,7 +2698,6 @@ function stopRedeemFx(){
 }
 document.addEventListener('corhaven-skin',()=>{syncSkinTheme();paintTrackSkins();});
 document.addEventListener('corhaven-redeem-fx',e=>{if(e.detail&&e.detail.playing)playRedeemFx();else stopRedeemFx();});
-syncSkinTheme();
 const STEP_SRCS=[1,2,3,4,5].map(n=>'assets/Music/piece-movement-'+n+'.wav');
 const DICE_SRCS=[1,2,3].map(n=>'assets/Music/playing-dice-'+n+'.wav');
 const TURN_SRC='assets/Music/UI Appear.wav';
@@ -2722,6 +2721,7 @@ const bannerAudio=new Audio('assets/Music/Appear Magic.wav');
 bannerAudio.preload='auto';
 const startAudio=new Audio(START_SRC);
 startAudio.preload='auto';
+syncSkinTheme();
 function loadBuffers(){
   const ctx=audioCtx();if(!ctx)return;
   STEP_SRCS.concat(DICE_SRCS,[TURN_SRC,HOVER_SRC,CANNON_SRC,AXE_SRC,KINGDOM_SRC,START_SRC,PRESS_SRC,SPELL_SRC,SHRINE_SRC,DEAL_SRC,FLIP_SRC,PLACE_SRC,USED_SRC]).forEach(src=>{
