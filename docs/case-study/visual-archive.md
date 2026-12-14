@@ -1241,6 +1241,31 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-14 — Redeem fills the phone
+
+**Trigger:** The unlock screen stayed a small column. The king and diamond did not meet the edges, and on the equipped screen Done sat below the fold.
+
+**Environment:** Local static server. Phone viewport, cold-start redeem for Wrath of the Deep.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 74 | [2026-12-14-74-redeem-reveal-mobile.png](./screenshots/2026-12-14-74-redeem-reveal-mobile.png) | Redeem, reveal | **V1.19.2.** The king fills the screen and clips at the bottom. The diamond sits on his belt, under the wordmark |
+| 75 | [2026-12-14-75-redeem-equipped-mobile.png](./screenshots/2026-12-14-75-redeem-equipped-mobile.png) | Redeem, equipped | Done stays on screen. The phone note is gone. PC, tablet, and VR span the width |
+
+---
+
+## Session: 2026-12-14 — Turn track line
+
+**Trigger:** The connector read as if it ran across the queued portraits.
+
+**Environment:** Local static server. Turn order drawn on the title so the track could be checked on its own.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 76 | [2026-12-14-76-turn-track-line-desktop.png](./screenshots/2026-12-14-76-turn-track-line-desktop.png) | Turn track | **V1.19.3.** The line meets the diamonds at their side points and stays behind the portraits |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:

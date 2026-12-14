@@ -48,7 +48,7 @@
 <link href="assets/notification-system.css?v=5" rel="stylesheet">
 <link href="assets/button-system.css?v=6" rel="stylesheet">
 <link href="assets/card-system.css?v=58" rel="stylesheet">
-<link href="assets/redeem.css?v=2" rel="stylesheet">
+<link href="assets/redeem.css?v=6" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -118,8 +118,8 @@ button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 /* Turn track: every seat on one steel line at the top. The active kingdom is large. */
 #tally{--lane:7rem;--lane-top:2.2rem;--ease-out:cubic-bezier(.3,.8,.4,1);--ease-pop:cubic-bezier(.3,1.6,.5,1);top:calc(env(safe-area-inset-top,0px) + 4px);left:50%;display:flex;align-items:flex-start;justify-content:center;gap:1.6rem;width:max-content;max-width:calc(100vw - 160px);margin:0;padding:var(--lane-top) .4rem .2rem;list-style:none;pointer-events:none;transform:translateX(-50%)}
 #tally[hidden]{display:none}
-#tally::before{content:"";position:absolute;top:calc(var(--lane-top) + var(--lane) / 2);left:0;right:0;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,var(--gold) 8%,var(--gold) 92%,transparent);opacity:.45}
-.track-item{position:relative;display:grid;justify-items:center;gap:.4rem;opacity:.78;transition:opacity 300ms ease}
+#tally::before{content:"";position:absolute;z-index:0;top:calc(var(--lane-top) + var(--lane) / 2);left:0;right:0;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,var(--gold) 8%,var(--gold) 92%,transparent);opacity:.45}
+.track-item{position:relative;z-index:1;display:grid;justify-items:center;gap:.4rem;transition:opacity 300ms ease}
 .track-slot{position:relative;display:grid;place-items:center;width:3.8rem;height:var(--lane);transition:width 440ms var(--ease-out)}
 .track-glow{position:absolute;top:50%;left:50%;width:11rem;height:11rem;margin:-5.5rem 0 0 -5.5rem;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--cloth) 42%,transparent) 0%,transparent 62%);opacity:0;transition:opacity 500ms ease}
 .track-next{position:absolute;top:calc(50% - 3.2rem);left:50%;display:none;color:var(--gold);white-space:nowrap;transform:translateX(-50%)}
@@ -129,7 +129,7 @@ button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 .track-shard{position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border:1.5px solid var(--gold-bright);opacity:0;transform:rotate(45deg)}
 .portrait{--size:3.6rem;position:relative;display:block;width:var(--size);height:var(--size);transition:width 440ms var(--ease-out),height 440ms var(--ease-out)}
 .portrait-frame{position:absolute;inset:14%;overflow:hidden;border:2px solid var(--gold);background:linear-gradient(135deg,color-mix(in srgb,var(--cloth) 46%,#fff) 0%,var(--cloth) 34%,color-mix(in srgb,var(--cloth) 42%,#1a100c) 68%,color-mix(in srgb,var(--cloth) 14%,#070504) 100%);box-shadow:0 0 0 3px #050608;transform:rotate(45deg);transition:border-color 200ms ease,box-shadow 400ms ease}
-.portrait-img{--face-drop:22%;--face-slide:22%;position:absolute;left:50%;top:50%;width:248%;height:248%;max-width:none;object-fit:cover;object-position:center top;filter:grayscale(1) brightness(.92);transform:translate(calc(-50% + var(--face-slide)),calc(-50% + var(--face-drop))) rotate(-45deg);transition:filter 400ms ease,transform 500ms var(--ease-out)}
+.portrait-img{--face-drop:22%;--face-slide:22%;position:absolute;left:50%;top:50%;width:248%;height:248%;max-width:none;object-fit:cover;object-position:center top;filter:grayscale(1) brightness(.8);transform:translate(calc(-50% + var(--face-slide)),calc(-50% + var(--face-drop))) rotate(-45deg);transition:filter 400ms ease,transform 500ms var(--ease-out)}
 .you-tag{display:none;align-items:center;gap:.35rem;padding:.22rem .75rem .24rem;background:var(--gold-bright);color:var(--iron);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%)}
 /* A waiting You sits under its own diamond, above the active name, so the name cannot run through the tag. */
 .track-item:not(.is-active) .you-tag{position:absolute;left:50%;top:calc(50% + 1.45rem);z-index:2;transform:translateX(-50%)}
@@ -155,7 +155,7 @@ button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 .track-item.is-active .track-info{display:grid;animation:track-rise 420ms var(--ease-out) 200ms both}
 .track-item.is-active .you-tag{animation:you-tag-in 520ms var(--ease-pop) 120ms both}
 .track-item.is-next .track-next{display:block}
-.track-item.is-finished{opacity:.4}
+.track-item.is-finished .portrait{filter:brightness(.62) saturate(.7)}
 .portrait.is-lit .portrait-frame{border-color:var(--gold-bright);box-shadow:0 0 0 3px #050608,0 0 16px rgba(230,237,244,.45)}
 .portrait.is-lit .portrait-img{filter:none;transform:translate(calc(-50% + var(--face-slide)),calc(-50% + var(--face-drop))) rotate(-45deg) scale(1.06)}
 .track-item.is-arriving .portrait-frame{animation:track-frame-spin 780ms var(--ease-pop) both}
@@ -1611,11 +1611,11 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./lib/i18n.js?v=3"></script>
 <script src="./lib/i18n-lore.js?v=1"></script>
 <script src="./lib/skins.js?v=4"></script>
-<script src="./lib/redeem.js?v=3"></script>
+<script src="./lib/redeem.js?v=4"></script>
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.19.1';
+const GAME_VERSION='1.19.3';
 const t=(k,v)=>CorhavenI18n.t(k,v);
 CorhavenI18n.apply(document);
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';

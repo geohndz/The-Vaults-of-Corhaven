@@ -200,12 +200,11 @@ body.redeem-open #phoneSeal { display: none; }
   text-shadow: 0 2px 12px rgba(0, 0, 0, .85);
 }
 
-#redeem .confirm-heading { font-size: clamp(1.5rem, 5vw, 1.9rem); }
+#redeem .confirm-heading { margin: 0; font-size: clamp(1.35rem, 4.6vw, 1.85rem); }
 
 #redeem .scan-hint,
 #redeem .reveal-line,
-#redeem .confirm-line,
-#redeem .confirm-note {
+#redeem .confirm-line {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
@@ -296,15 +295,20 @@ body.redeem-open #phoneSeal { display: none; }
 
 #redeem .reveal {
   z-index: 7;
-  grid-template-rows: auto auto minmax(0, 1fr) auto;
-  padding: calc(env(safe-area-inset-top, 0px) + 2.4rem) 1.4rem calc(env(safe-area-inset-bottom, 0px) + 1.4rem);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  padding: calc(env(safe-area-inset-top, 0px) + 1.15rem) 0 0;
   visibility: hidden;
   pointer-events: none;
+  overflow: hidden;
 }
 
+#redeem .reveal-eyebrow { position: relative; z-index: 4; }
+
 #redeem .reveal-logo {
-  width: min(22rem, 78vw);
-  margin: .7rem 0 0;
+  position: relative;
+  z-index: 4;
+  width: min(94vw, 42vh, 40rem);
+  margin: .4rem 0 0;
   filter: url(#redeem-ripple-logo) drop-shadow(0 4px 18px rgba(5, 6, 8, .6));
 }
 
@@ -313,21 +317,34 @@ body.redeem-open #phoneSeal { display: none; }
 
 #redeem .figure {
   position: relative;
-  display: grid;
-  place-items: end center;
-  width: min(100%, 28rem);
+  display: block;
+  width: 100%;
+  height: 100%;
   min-height: 0;
+  justify-self: stretch;
+}
+
+/* King box. Height runs past the screen so the feet clip; the diamond is sized off this box. */
+#redeem .figure-lockup {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 128%;
+  aspect-ratio: 517 / 1062;
+  max-width: 92vw;
+  translate: -50% 0;
 }
 
 #redeem .figure-glow {
   position: absolute;
   left: 50%;
-  bottom: 8%;
-  width: 22rem;
-  height: 22rem;
-  margin-left: -11rem;
+  top: 18%;
+  width: 170%;
+  height: 62%;
+  margin: 0;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(80, 143, 199, .55) 0%, transparent 62%);
+  translate: -50% 0;
   opacity: 0;
 }
 
@@ -335,12 +352,14 @@ body.redeem-open #phoneSeal { display: none; }
 #redeem .figure-burst {
   position: absolute;
   left: 50%;
-  bottom: 18%;
-  width: 12rem;
-  height: 12rem;
-  margin-left: -6rem;
+  top: 6%;
+  width: 59%;
+  aspect-ratio: 1;
+  height: auto;
+  margin: 0;
   border: 2px solid var(--gold-bright);
   transform: rotate(45deg);
+  translate: -50% 0;
   opacity: 0;
 }
 
@@ -352,30 +371,43 @@ body.redeem-open #phoneSeal { display: none; }
 #redeem .figure-burst { border-color: var(--tidereach-cloth); }
 
 #redeem .figure-skin {
-  position: relative;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   display: block;
-  height: 100%;
-  max-height: 25rem;
+  height: auto;
+  max-height: none;
   filter: url(#redeem-ripple-skin) drop-shadow(0 0 22px rgba(80, 143, 199, .45));
   opacity: 0;
 }
 
-#redeem .figure-skin canvas {
+#redeem .figure-skin canvas,
+#redeem .figure-skin img {
   display: block;
-  width: auto;
-  height: min(22rem, 46vh);
-  margin-inline: auto;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
 }
 
 #redeem .reveal-info {
-  position: relative;
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
   display: grid;
   justify-items: center;
-  gap: .55rem;
-  width: min(100%, 28rem);
-  padding: 1rem 0 0;
-  background: linear-gradient(180deg, transparent, rgba(12, 29, 40, .9) 35%);
+  gap: .4rem;
+  width: auto;
+  padding:
+    3.4rem
+    max(1rem, env(safe-area-inset-right, 0px))
+    calc(env(safe-area-inset-bottom, 0px) + .7rem)
+    max(1rem, env(safe-area-inset-left, 0px));
+  background: linear-gradient(180deg, transparent, rgba(12, 29, 40, .72) 34%, rgba(12, 29, 40, .94) 56%);
+  pointer-events: none;
 }
+
+#redeem .reveal-info :is(button, .reveal-actions) { pointer-events: auto; }
 
 #redeem .reveal-divider,
 #redeem .confirm-divider {
@@ -419,8 +451,8 @@ body.redeem-open #phoneSeal { display: none; }
 #redeem .reveal-actions {
   display: grid;
   gap: .5rem;
-  width: 100%;
-  margin-top: .9rem;
+  width: min(100%, 32rem);
+  margin-top: .35rem;
 }
 
 #redeem .reveal-actions .btn--primary { width: 100%; }
@@ -428,17 +460,33 @@ body.redeem-open #phoneSeal { display: none; }
 
 #redeem .confirm {
   z-index: 8;
-  align-content: center;
-  gap: .55rem;
-  padding: calc(env(safe-area-inset-top, 0px) + 2rem) 1.5rem calc(env(safe-area-inset-bottom, 0px) + 1.4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: clamp(.3rem, 1.1vh, .65rem);
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 1rem)
+    max(1rem, env(safe-area-inset-right, 0px))
+    calc(env(safe-area-inset-bottom, 0px) + .7rem)
+    max(1rem, env(safe-area-inset-left, 0px));
+  overflow: hidden;
   visibility: hidden;
 }
 
+#redeem .confirm-eyebrow,
+#redeem .confirm-portrait,
+#redeem .confirm-logo,
+#redeem .confirm-line,
+#redeem .confirm-divider,
+#redeem .confirm-heading { align-self: center; }
+
 #redeem .confirm-portrait {
   position: relative;
-  width: 6.4rem;
-  height: 6.4rem;
-  margin: .4rem 0 .2rem;
+  flex: none;
+  width: clamp(4.2rem, 15vh, 6rem);
+  height: clamp(4.2rem, 15vh, 6rem);
+  margin: .1rem 0 0;
 }
 
 #redeem .confirm-portrait-frame {
@@ -459,14 +507,24 @@ body.redeem-open #phoneSeal { display: none; }
   background: center / cover no-repeat;
 }
 
-#redeem .confirm-portrait-img canvas {
+#redeem .confirm-portrait-img canvas,
+#redeem .confirm-portrait-img img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 
-#redeem .confirm-logo { width: min(46%, 12rem); margin: 0; }
+#redeem .confirm-logo {
+  width: min(78vw, 26vh, 18rem);
+  margin: 0;
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+#redeem .confirm-logo img { max-height: 20vh; object-fit: contain; margin-inline: auto; }
 
 #redeem .confirm-line {
   max-width: 26ch;
@@ -476,16 +534,18 @@ body.redeem-open #phoneSeal { display: none; }
   color: var(--parch);
 }
 
-#redeem .confirm-divider { margin: .7rem 0 .5rem; }
+#redeem .confirm-divider { margin: .15rem 0; flex: none; }
 
 #redeem .devices {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .55rem;
-  width: min(100%, 28rem);
-  margin: .5rem 0 0;
+  width: min(100%, 32rem);
+  margin: .15rem 0 0;
   padding: 0;
   list-style: none;
+  flex: none;
+  align-self: center;
 }
 
 #redeem .device {
@@ -531,17 +591,11 @@ body.redeem-open #phoneSeal { display: none; }
   color: var(--gold-bright);
 }
 
-#redeem .confirm-note {
-  max-width: 30ch;
-  margin: .5rem 0 0;
-  font-size: .95rem;
-  line-height: 1.45;
-  color: var(--parch-dim);
-}
-
 #redeem .confirm-done {
-  width: min(100%, 28rem);
-  margin-top: .9rem;
+  width: min(100%, 32rem);
+  margin-top: auto;
+  margin-inline: auto;
+  flex: none;
 }
 
 #redeem.is-confirming .reveal {
@@ -558,8 +612,7 @@ body.redeem-open #phoneSeal { display: none; }
 #redeem.is-confirming .confirm-heading { animation: redeem-rise 450ms var(--ease-out) 760ms both; }
 #redeem.is-confirming .device { animation: redeem-rise-far 480ms var(--ease-out) calc(860ms + var(--i) * 90ms) both; }
 #redeem.is-confirming .device-icon::before { animation: redeem-diamond-in 600ms var(--ease-pop) calc(960ms + var(--i) * 90ms) both; }
-#redeem.is-confirming .confirm-note { animation: redeem-rise 450ms var(--ease-out) 1200ms both; }
-#redeem.is-confirming .confirm-done { animation: redeem-rise-far 480ms var(--ease-out) 1300ms both; }
+#redeem.is-confirming .confirm-done { animation: redeem-rise-far 480ms var(--ease-out) 1100ms both; }
 
 #redeem.is-redeeming .redeem-screen { animation: redeem-nudge 340ms ease-out; }
 #redeem.is-redeeming .scan-ring { animation: redeem-scan-burst 700ms var(--ease-out) both; }
@@ -684,13 +737,20 @@ body.redeem-open #phoneSeal { display: none; }
 
 @keyframes redeem-sheen { to { transform: translateX(-130%); } }
 
+@media (max-height: 740px) {
+  #redeem .device { padding: .7rem .25rem .55rem; gap: .4rem; }
+  #redeem .confirm-logo img { max-height: 16vh; }
+  #redeem .confirm { gap: .28rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #redeem *,
   #redeem *::before,
   #redeem *::after { animation: none !important; }
 
   #redeem.is-redeeming .scan,
-  #redeem.is-redeeming .launch { visibility: hidden; }
+  #redeem.is-redeeming .launch,
+  #redeem.is-confirming .reveal { visibility: hidden; }
   #redeem.is-redeeming .water { transform: translateY(-4%); }
   #redeem.is-redeeming .deep,
   #redeem.is-redeeming .figure-glow,
