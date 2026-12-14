@@ -1,0 +1,378 @@
+/* Match gate. Full-window, timed to MATCH_CUE_MS. The bar is a stand-in, not a real load. */
+
+#gate .load-art {
+  position: absolute;
+  inset: -2%;
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.08);
+}
+
+#gate .load-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 6, 8, .62) 0%, rgba(5, 6, 8, .18) 30%, rgba(5, 6, 8, .28) 58%, rgba(5, 6, 8, .84) 100%);
+}
+
+#gate .load-mist {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  z-index: 1;
+  height: 26%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(236, 232, 224, .22), transparent);
+  filter: blur(16px);
+  opacity: .5;
+  animation: load-mist 22s ease-in-out infinite alternate;
+}
+
+#gate .load-mist--high { top: 6%; }
+#gate .load-mist--low { bottom: 16%; height: 32%; opacity: .35; animation-duration: 28s; }
+
+#gate .load-top,
+#gate .load-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+}
+
+#gate .load-top {
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding:
+    max(20px, env(safe-area-inset-top, 0px))
+    max(28px, env(safe-area-inset-right, 0px))
+    0
+    max(28px, env(safe-area-inset-left, 0px));
+}
+
+#gate .load-lockup {
+  position: relative;
+  width: min(28vw, 15rem);
+  filter: drop-shadow(0 10px 28px rgba(0, 0, 0, .65));
+  pointer-events: none;
+}
+
+#gate .load-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#gate .load-banners {
+  position: absolute;
+  left: 50%;
+  top: 96%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 9.1%;
+  width: 78%;
+  transform: translateX(-50%);
+}
+
+#gate .load-banner {
+  position: relative;
+  width: calc((100% - 3 * 9.1%) / 4);
+  aspect-ratio: 115 / 222;
+}
+
+#gate .load-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+}
+
+#gate .load-mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 7rem;
+}
+
+#gate .load-mode .modehang {
+  width: 4.4rem;
+}
+
+#gate .load-mode .mode-card-flag {
+  width: 100%;
+  margin-top: 0;
+  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, .45));
+}
+
+#gate .load-mode-kind {
+  margin: 10px 0 0;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--parch-dim);
+}
+
+#gate .load-mode-name {
+  margin: 2px 0 0;
+  font-family: var(--font-cinder);
+  font-size: clamp(18px, 2vw, 26px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--parch);
+}
+
+#gate .load-bottom {
+  bottom: 0;
+  display: grid;
+  gap: 28px;
+  padding:
+    0
+    max(28px, env(safe-area-inset-right, 0px))
+    max(28px, calc(env(safe-area-inset-bottom, 0px) + 20px))
+    max(28px, env(safe-area-inset-left, 0px));
+}
+
+#gate .load-kingdom {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+}
+
+#gate .load-kingdom-flag {
+  flex: none;
+  width: 4.6rem;
+  height: calc(4.6rem * 103 / 63);
+  aspect-ratio: auto;
+  margin: 0;
+  padding: 0;
+  filter: drop-shadow(0 16px 14px rgba(0, 0, 0, .45));
+}
+
+#gate .load-kingdom-flag .k-icon {
+  position: absolute;
+  z-index: 1;
+  top: 28%;
+  left: 50%;
+  width: auto;
+  height: 34%;
+  max-width: 70%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+
+#gate .load-kicker {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--parch-dim);
+}
+
+#gate .load-kingdom-name {
+  margin: 0;
+  font-family: var(--font-cinder);
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 400;
+  line-height: .95;
+  color: var(--parch);
+}
+
+#gate .load-letter {
+  display: inline-block;
+}
+
+#gate .load-tip {
+  margin: 14px 0 0;
+  max-width: 42ch;
+  min-height: 2.8em;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--parch-dim);
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+#gate .load-tip.is-in { opacity: 1; }
+
+#gate .load-players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#gate .load-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 4.5rem;
+}
+
+#gate .load-gem {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid color-mix(in srgb, var(--kingdom-cloth, var(--gold)) 75%, white);
+  background: transparent;
+  transform: rotate(45deg);
+  transition: background 280ms ease, border-color 280ms ease;
+}
+
+#gate .load-player.is-loaded .load-gem {
+  background: var(--kingdom-cloth, var(--gold-bright));
+  border-color: var(--kingdom-cloth, var(--gold-bright));
+}
+
+#gate .load-player-name {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--parch);
+}
+
+#gate .load-status {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  letter-spacing: .04em;
+  color: var(--parch);
+}
+
+#gate .load-track {
+  --progress: 0;
+  position: relative;
+  height: 3px;
+  background: rgba(154, 171, 188, .28);
+}
+
+#gate .load-fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--progress) * 100%);
+  background: var(--kingdom-cloth, var(--gold-bright));
+}
+
+#gate .load-track .notch {
+  top: 50%;
+  left: calc(var(--progress) * 100%);
+  margin: -8px 0 0 -8px;
+  transform: rotate(45deg) scale(1);
+  transition: left 80ms linear;
+}
+
+#gate.is-entering .load-art {
+  animation:
+    load-art-in 1600ms ease both,
+    load-art-drift 28s ease-in-out 1600ms infinite alternate;
+}
+
+#gate.is-entering .load-lockup {
+  animation: load-rise 700ms var(--ease-out) 280ms both;
+}
+
+#gate.is-entering .load-mode {
+  animation: load-rise 700ms var(--ease-out) 420ms both;
+}
+
+#gate.is-entering .load-letter {
+  opacity: 0;
+  animation: load-letter 520ms var(--ease-out) both;
+  animation-delay: calc(980ms + var(--i, 0) * 50ms);
+}
+
+#gate.is-entering .load-bottom {
+  animation: load-rise 700ms var(--ease-out) 720ms both;
+}
+
+#gate.is-leaving .load-top,
+#gate.is-leaving .load-bottom {
+  animation: load-fade 400ms ease forwards;
+}
+
+#gate.is-leaving .load-art {
+  animation: load-art-out 1100ms ease forwards;
+}
+
+#gate.is-leaving .load-shade {
+  animation: load-darken 1100ms ease forwards;
+}
+
+@keyframes load-art-in {
+  from { opacity: 0; transform: scale(1.14); }
+  to { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes load-art-drift {
+  from { transform: translate3d(-2%, -1%, 0) scale(1.06); }
+  to { transform: translate3d(2%, 1.4%, 0) scale(1.1); }
+}
+
+@keyframes load-art-out {
+  to { opacity: 0; transform: scale(1.2); }
+}
+
+@keyframes load-darken {
+  to { background: #050608; }
+}
+
+@keyframes load-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes load-letter {
+  from { opacity: 0; transform: translateY(.35em); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes load-fade {
+  to { opacity: 0; }
+}
+
+@keyframes load-mist {
+  from { transform: translateX(-3%); }
+  to { transform: translateX(3%); }
+}
+
+@media (max-width: 720px) {
+  #gate .load-lockup { width: min(46vw, 12rem); }
+  #gate .load-kingdom { align-items: flex-start; }
+  #gate .load-kingdom-name { font-size: clamp(34px, 10vw, 52px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #gate .load-art,
+  #gate.is-entering .load-art,
+  #gate.is-leaving .load-art,
+  #gate .load-mist,
+  #gate.is-entering .load-lockup,
+  #gate.is-entering .load-mode,
+  #gate.is-entering .load-letter,
+  #gate.is-entering .load-bottom,
+  #gate.is-leaving .load-top,
+  #gate.is-leaving .load-bottom {
+    animation: none;
+  }
+
+  #gate .load-art { inset: 0; opacity: 1; transform: none; }
+  #gate .load-mist { display: none; }
+  #gate .load-letter { opacity: 1; transform: none; }
+  #gate.is-leaving .load-shade { background: #050608; }
+  #gate.is-leaving .load-top,
+  #gate.is-leaving .load-bottom { opacity: 0; }
+}

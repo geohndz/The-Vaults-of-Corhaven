@@ -467,6 +467,28 @@ button.kingdom-card:disabled {
   border-radius: inherit;
 }
 
+.kingdom-card .k-castle {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.kingdom-land {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.kingdom-card[data-house="0"] .kingdom-land { background-image: url("../emberhod.png"); }
+.kingdom-card[data-house="1"] .kingdom-land { background-image: url("../thornwald.png"); }
+.kingdom-card[data-house="2"] .kingdom-land { background-image: url("../solmere.png"); }
+.kingdom-card[data-house="3"] .kingdom-land { background-image: url("../tidereach.png"); }
+
 .kingdom-card-art::before {
   content: "";
   position: absolute;

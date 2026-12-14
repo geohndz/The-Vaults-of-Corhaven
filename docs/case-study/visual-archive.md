@@ -1291,6 +1291,20 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-14 — Title painting, kingdom lands, and the match gate
+
+**Trigger:** The title, the kingdom cards, and the moment a match starts each needed the new paintings. The short setup bar became the full loading sequence.
+
+**Environment:** Local static server for the title and the kingdom cards. The loading shot is a local Classic start. An online Classic room (host plus one guest) opened the same sequence with “Online match” and both names.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 80 | [2026-12-14-80-title-painting-desktop.png](./screenshots/2026-12-14-80-title-painting-desktop.png) | Title | **V1.21.0.** The desert painting pans behind the veil. Smoke and embers stay above it |
+| 81 | [2026-12-14-81-kingdom-cards-desktop.png](./screenshots/2026-12-14-81-kingdom-cards-desktop.png) | Local setup, kingdom cards | Each land sits at 10% under the card gradients. Emberhold’s fortress and Thornwald’s valley read through |
+| 82 | [2026-12-14-82-loading-local-desktop.png](./screenshots/2026-12-14-82-loading-local-desktop.png) | Match loading | The player’s kingdom, the lockup, a rules tip, and the seat diamonds. The match opens when the time ends |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:

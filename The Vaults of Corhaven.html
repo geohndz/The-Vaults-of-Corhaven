@@ -51,7 +51,8 @@
 <link href="assets/type.css?v=1.20" rel="stylesheet">
 <link href="assets/notification-system.css?v=5" rel="stylesheet">
 <link href="assets/button-system.css?v=6" rel="stylesheet">
-<link href="assets/card-system.css?v=59" rel="stylesheet">
+<link href="assets/card-system.css?v=60" rel="stylesheet">
+<link href="assets/loading.css?v=1" rel="stylesheet">
 <link href="assets/redeem.css?v=7" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
@@ -598,7 +599,7 @@ body.at-lobby #gearWrap{visibility:hidden;pointer-events:none}
 #nameIntroForm{display:flex;flex-direction:column;gap:10px;align-items:stretch;margin:0 auto;max-width:min(360px,88vw)}
 #nameIntroInput{width:100%;margin:0;text-align:left;font-size:17px}
 #nameIntroErr{margin:10px 0 0;min-height:1.3em}
-@media (prefers-reduced-motion:reduce){.titlepage.intro .titlelockup{transform:translate(-50%,0)}.titlepage.intro .titlemenu,.titlepage.intro .titlecorners,.titlepage.intro .titlever,.nameintro,.titlepage.intro-leaving .nameintro{transition:none;transform:none}.titlepage.title-enter:not(.intro) .titlelogo,.titlepage.title-enter:not(.intro) .titlebanner,.titlepage.title-enter:not(.intro) .titlemenu,.titlepage.title-enter:not(.intro) .titlecorners,.titlepage.title-enter:not(.intro) .titlever{transition:none;transform:none;filter:none;opacity:1}#play.screen-enter .mode-card,#play.screen-enter .kingdom-card,#online.screen-enter .kingdom-card,#play.screen-enter .mode-card-flag,#online.screen-enter .mode-card-flag,#play.screen-enter .playhead,#play.screen-enter #playFoot,#play.screen-enter #localCountHead,#online.screen-enter .lobbytop,#online.screen-enter .lobbyhead,#online.screen-enter .lobbyactions{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.titlepan{animation:none;transform:none;inset:0}.titlepage.intro .titlelockup{transform:translate(-50%,0)}.titlepage.intro .titlemenu,.titlepage.intro .titlecorners,.titlepage.intro .titlever,.nameintro,.titlepage.intro-leaving .nameintro{transition:none;transform:none}.titlepage.title-enter:not(.intro) .titlelogo,.titlepage.title-enter:not(.intro) .titlebanner,.titlepage.title-enter:not(.intro) .titlemenu,.titlepage.title-enter:not(.intro) .titlecorners,.titlepage.title-enter:not(.intro) .titlever{transition:none;transform:none;filter:none;opacity:1}#play.screen-enter .mode-card,#play.screen-enter .kingdom-card,#online.screen-enter .kingdom-card,#play.screen-enter .mode-card-flag,#online.screen-enter .mode-card-flag,#play.screen-enter .playhead,#play.screen-enter #playFoot,#play.screen-enter #localCountHead,#online.screen-enter .lobbytop,#online.screen-enter .lobbyhead,#online.screen-enter .lobbyactions{animation:none !important}}
 #online .sheet::before{content:none}
 .lobby{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;min-height:0;padding:0 clamp(16px,3vw,40px) calc(env(safe-area-inset-bottom,0px) + 16px)}
 .lobbytop{position:absolute;top:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;column-gap:clamp(10px,2vw,28px);width:auto;max-width:none;transform:none;padding:0 clamp(10px,2vw,24px);pointer-events:none}
@@ -728,7 +729,9 @@ body.at-lesson #hintDock,body.at-lesson #bottomBar{visibility:visible}
 body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
 .titlepage{position:fixed;inset:0;z-index:15;display:none;overflow:hidden;background:#050608;color:var(--parch)}
 .titlepage.open{display:block}
-.titlebackdrop{position:absolute;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse 72% 46% at 50% 22%,#4a5666 0%,transparent 64%),radial-gradient(ellipse 120% 70% at 50% 108%,#1c1610 0%,transparent 52%),linear-gradient(180deg,#24303c 0%,#141a22 48%,#07080b 100%)}
+.titlebackdrop{position:absolute;inset:0;z-index:0;overflow:hidden;background:#050608}
+.titlepan{position:absolute;inset:-8%;background:url("title.png") center/cover no-repeat;animation:title-pan 36s ease-in-out infinite alternate;will-change:transform}
+@keyframes title-pan{from{transform:translate3d(-4%,-2%,0) scale(1.08)}to{transform:translate3d(4%,2%,0) scale(1.12)}}
 .titlefx{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;display:block}
 .titleveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,10,.42) 0%,rgba(4,6,10,.12) 32%,rgba(4,6,10,.38) 58%,rgba(2,3,6,.82) 100%),radial-gradient(ellipse 95% 75% at 50% 38%,transparent 10%,rgba(3,4,8,.55) 100%)}
 .titlemain{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:100%;min-height:100dvh;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 20px calc(env(safe-area-inset-bottom,0px) + 22px)}
@@ -780,15 +783,8 @@ body.at-lesson #bottomBar{z-index:21;pointer-events:auto}
   .aboutnested-panel .tab-group--vertical .tab{height:auto;padding-right:2.4rem}
   .aboutnested-panel .tab-children{grid-column:1 / -1;margin:.2rem 0 .5rem;border-left:none;border-top:1px solid var(--edge);padding-top:6px}
 }
-#gate{position:fixed;inset:0;z-index:18;display:none;flex-direction:column;overflow:hidden;background:#050608;padding:0}
-#gate.open{display:flex}
-#gate .gatebackdrop{position:absolute;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse 72% 46% at 50% 22%,#4a5666 0%,transparent 64%),radial-gradient(ellipse 120% 70% at 50% 108%,#1c1610 0%,transparent 52%),linear-gradient(180deg,#24303c 0%,#141a22 48%,#07080b 100%)}
-#gate .gateveil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,10,.42) 0%,rgba(4,6,10,.12) 32%,rgba(4,6,10,.38) 58%,rgba(2,3,6,.82) 100%),radial-gradient(ellipse 95% 75% at 50% 38%,transparent 10%,rgba(3,4,8,.55) 100%)}
-#gate .gatemain{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 28px)}
-#gate .gatelogo{width:auto;height:min(42vh,440px);max-width:86vw;pointer-events:none;user-select:none;filter:drop-shadow(0 10px 40px rgba(0,0,0,.72))}
-#gate .gatecopy{margin:22px auto 0;max-width:min(38ch,88vw);color:var(--parch-dim);font-size:clamp(15px,2vw,17px);line-height:1.5;text-shadow:0 1px 2px rgba(0,0,0,.85)}
-#gate .gatebar{width:min(320px,68vw);height:3px;margin:32px auto 0;background:rgba(154,171,188,.28)}
-#gate .gatebar span{display:block;height:100%;width:100%;background:var(--gold-bright);transform:scaleX(0);transform-origin:left center}
+#gate{position:fixed;inset:0;z-index:24;display:none;overflow:hidden;background:#050608;color:var(--parch)}
+#gate.open{display:block}
 /* A phone meets the Sealed Gates instead of the board. Tablets, desktops, and VR pass. */
 #phoneSeal{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;overflow:hidden;background:#1a0c28;color:#f4eef8}
 @media (max-width:640px), (max-height:640px) and (max-width:1024px){
@@ -989,13 +985,43 @@ body.at-lesson #hintDock{z-index:21}
 <canvas id="scene" data-i18n-aria="ariaBoard" aria-label="3D ludo board" width="1589" height="1288"></canvas>
 
 <div id="gate" aria-hidden="true">
-  <div class="gatebackdrop" aria-hidden="true">
-    <div class="gateveil"></div>
-  </div>
-  <div class="gatemain">
-    <img class="gatelogo" src="assets/main-logo.svg?v=3" alt="The Vaults of Corhaven" width="1366" height="1229" decoding="async">
-    <p class="gatecopy" data-i18n="settingUp">Setting up the board…</p>
-    <div class="gatebar" aria-hidden="true"><span id="gateBar"></span></div>
+  <div class="load-art" id="gateArt" aria-hidden="true"></div>
+  <div class="load-shade" aria-hidden="true"></div>
+  <div class="load-mist load-mist--high" aria-hidden="true"></div>
+  <div class="load-mist load-mist--low" aria-hidden="true"></div>
+  <header class="load-top">
+    <div class="load-lockup" aria-hidden="true">
+      <img class="load-logo" src="assets/main-logo.svg?v=3" alt="" width="1366" height="1229" decoding="async">
+      <div class="load-banners">
+        <span class="load-banner"><img src="assets/title-banners/emberhold.svg" alt=""></span>
+        <span class="load-banner"><img src="assets/title-banners/thornwald.svg" alt=""></span>
+        <span class="load-banner"><img src="assets/title-banners/solmere.svg" alt=""></span>
+        <span class="load-banner"><img src="assets/title-banners/tidereach.svg" alt=""></span>
+      </div>
+    </div>
+    <div class="load-mode">
+      <div class="modehang" id="gateModeHang" hidden></div>
+      <p class="load-mode-kind" id="gateModeKind"></p>
+      <p class="load-mode-name" id="gateModeName"></p>
+    </div>
+  </header>
+  <div class="load-bottom">
+    <div class="load-kingdom">
+      <span class="mode-card-flag load-kingdom-flag" id="gateKingdomFlag" data-pin="top" aria-hidden="true"><img class="kingdom-card-banner" id="gateKingdomBanner" alt="" decoding="async"><img class="k-icon" id="gateKingdomIcon" alt="" decoding="async"></span>
+      <div class="load-kingdom-copy">
+        <p class="load-kicker" data-i18n="loadYourKingdom">Your kingdom</p>
+        <h2 class="load-kingdom-name" id="gateKingdom"></h2>
+        <p class="load-tip" id="gateTip"></p>
+      </div>
+    </div>
+    <ul class="load-players" id="gatePlayers"></ul>
+    <div class="load-progress">
+      <p class="load-status" id="gateStatus" aria-live="polite"></p>
+      <div class="load-track" id="gateProgress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="gateStatus">
+        <span class="load-fill"></span>
+        <span class="notch" aria-hidden="true"></span>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1076,6 +1102,7 @@ body.at-lesson #hintDock{z-index:21}
 
 <div class="titlepage open title-enter" id="title">
   <div class="titlebackdrop" aria-hidden="true">
+    <div class="titlepan"></div>
     <div class="titleveil"></div>
   </div>
   <canvas id="titleFx" class="titlefx" aria-hidden="true"></canvas>
@@ -1613,14 +1640,14 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./lib/player-profile.js?v=ia1"></script>
 <script src="./lib/cloth.js?v=3"></script>
 <script src="./lib/cloth-mount.js?v=6"></script>
-<script src="./lib/i18n.js?v=3"></script>
+<script src="./lib/i18n.js?v=4"></script>
 <script src="./lib/i18n-lore.js?v=1"></script>
 <script src="./lib/skins.js?v=5"></script>
-<script src="./lib/redeem.js?v=5"></script>
+<script src="./lib/redeem.js?v=6"></script>
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.20.1';
+const GAME_VERSION='1.21.0';
 const t=(k,v)=>CorhavenI18n.t(k,v);
 CorhavenI18n.apply(document);
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
@@ -2631,33 +2658,51 @@ function themeFileName(){
   const src=theme.currentSrc||theme.src||'';
   try{return decodeURIComponent(src.split('/').pop().split('?')[0]);}catch(e){return src;}
 }
-let wrathBuf=null,wrathNode=null,wrathLoading=false;
+let wrathBuf=null,wrathNode=null,wrathLoading=false,wrathFailed=false,redeemThemeOn=false,redeemHold=true;
+function wrathBedOn(){return tidereachWearsWrath()||redeemThemeOn;}
 function stopWrathTheme(){
   if(wrathNode){try{wrathNode.stop();}catch(e){}wrathNode=null;}
 }
+function loadWrathBuffer(){
+  if(wrathBuf||wrathLoading)return;
+  const ctx=audioCtx();if(!ctx)return;
+  wrathLoading=true;wrathFailed=false;
+  fetch(encodeURI(WRATH_THEME)).then(r=>{if(!r.ok)throw new Error('theme');return r.arrayBuffer();}).then(b=>ctx.decodeAudioData(b)).then(buf=>{
+    wrathBuf=buf;wrathLoading=false;
+    if(redeemThemeOn)tryStartRedeemPair();
+    else if(tidereachWearsWrath())startWrathTheme();
+  }).catch(()=>{wrathLoading=false;wrathFailed=true;if(redeemThemeOn)tryStartRedeemPair();});
+}
+function spawnWrath(ctx,when,cinematic){
+  if(!wrathBuf||wrathNode||ctx.state==='suspended'||winPlaying)return;
+  theme.pause();
+  const node=ctx.createBufferSource();
+  node.buffer=wrathBuf;
+  node.loop=true;
+  node.loopStart=WRATH_AT;
+  node.loopEnd=wrathBuf.duration;
+  if(cinematic){
+    const g=ctx.createGain();
+    g.gain.value=Math.max(themeVol,0.62);
+    node.connect(g);g.connect(ctx.destination);
+  }else node.connect(themeGain);
+  try{node.start(Math.max(ctx.currentTime,when||ctx.currentTime),WRATH_AT);}catch(e){return;}
+  wrathNode=node;
+  node.onended=()=>{if(wrathNode===node)wrathNode=null;};
+}
 function startWrathTheme(){
+  if(redeemThemeOn){tryStartRedeemPair();return;}
   const ctx=audioCtx();if(!ctx)return;
   const begin=()=>{
-    if(!tidereachWearsWrath()||!themeOn||themeVol<=0.001||winPlaying||!wrathBuf||wrathNode)return;
-    theme.pause();
-    const node=ctx.createBufferSource();
-    node.buffer=wrathBuf;
-    node.loop=true;
-    node.loopStart=WRATH_AT;
-    node.loopEnd=wrathBuf.duration;
-    node.connect(themeGain);
-    try{node.start(0,WRATH_AT);}catch(e){return;}
-    wrathNode=node;
-    node.onended=()=>{if(wrathNode===node)wrathNode=null;};
+    if(!tidereachWearsWrath()||!themeOn||themeVol<=0.001||winPlaying||ctx.state==='suspended')return;
+    spawnWrath(ctx,ctx.currentTime,false);
   };
-  if(wrathBuf){begin();return;}
-  if(wrathLoading)return;
-  wrathLoading=true;
-  fetch(encodeURI(WRATH_THEME)).then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(buf=>{
-    wrathBuf=buf;wrathLoading=false;begin();
-  }).catch(()=>{wrathLoading=false;});
+  const kick=()=>{const p=ctx.resume();if(p&&p.then)p.then(begin);else begin();};
+  if(wrathBuf){kick();return;}
+  loadWrathBuffer();
 }
 function syncSkinTheme(){
+  if(redeemThemeOn){theme.pause();tryStartRedeemPair();return;}
   const wrath=tidereachWearsWrath();
   const play=themeOn&&themeVol>0.001&&!winPlaying;
   if(wrath){
@@ -2677,27 +2722,84 @@ function syncSkinTheme(){
   if(play&&theme.paused){const p=theme.play();if(p)p.catch(()=>{});}
 }
 theme.addEventListener('ended',()=>{
-  if(tidereachWearsWrath()||!themeOn||themeVol<=0.001||winPlaying)return;
+  if(wrathBedOn()||!themeOn||themeVol<=0.001||winPlaying)return;
   try{theme.currentTime=0;}catch(e){}
   const p=theme.play();if(p)p.catch(()=>{});
 });
-let redeemFx=null;
-function playRedeemFx(){
-  if(redeemFx){redeemFx.pause();redeemFx=null;}
-  if(!fxOn)return;
-  const a=new Audio(encodeURI(REDEEM_FX));
-  a.preload='auto';
-  setBase(a,0.9);
-  redeemFx=a;
-  const p=a.play();if(p)p.catch(()=>{});
-}
+let redeemFxNode=null,redeemFxBuf=null,redeemFxLoading=false,redeemFxWanted=false,fxFailed=false;
 function stopRedeemFx(){
-  if(!redeemFx)return;
-  redeemFx.pause();
-  redeemFx=null;
+  redeemFxWanted=false;
+  if(redeemFxNode){try{redeemFxNode.stop();}catch(e){}redeemFxNode=null;}
 }
+function loadRedeemFx(){
+  if(redeemFxBuf||redeemFxLoading)return;
+  const ctx=audioCtx();if(!ctx)return;
+  redeemFxLoading=true;fxFailed=false;
+  fetch(encodeURI(REDEEM_FX)).then(r=>{if(!r.ok)throw new Error('fx');return r.arrayBuffer();}).then(b=>ctx.decodeAudioData(b)).then(buf=>{
+    redeemFxBuf=buf;redeemFxLoading=false;
+    if(redeemFxWanted)tryStartRedeemPair();
+  }).catch(()=>{redeemFxLoading=false;fxFailed=true;if(redeemFxWanted)tryStartRedeemPair();});
+}
+function spawnRedeemFx(ctx,when){
+  if(!redeemFxWanted||!fxOn||!redeemFxBuf||redeemFxNode||ctx.state==='suspended')return;
+  const node=ctx.createBufferSource();
+  node.buffer=redeemFxBuf;
+  const g=ctx.createGain();
+  g.gain.value=0.9;
+  node.connect(g);g.connect(fxGain);
+  try{node.start(Math.max(ctx.currentTime,when||ctx.currentTime));}catch(e){return;}
+  redeemFxNode=node;
+  node.onended=()=>{if(redeemFxNode===node)redeemFxNode=null;};
+}
+function tryStartRedeemPair(){
+  if(!redeemThemeOn)return;
+  const ctx=audioCtx();if(!ctx)return;
+  const kick=()=>{
+    if(!redeemThemeOn||ctx.state==='suspended')return;
+    if(redeemFxNode||wrathNode){
+      if(!redeemFxNode)spawnRedeemFx(ctx,ctx.currentTime);
+      if(!wrathNode&&wrathBuf)spawnWrath(ctx,ctx.currentTime,true);
+      return;
+    }
+    const fxReady=!fxOn||!!redeemFxBuf||fxFailed||!redeemHold;
+    const themeReady=!!wrathBuf||wrathFailed||!redeemHold;
+    if(!fxReady||!themeReady)return;
+    const when=ctx.currentTime+0.05;
+    spawnRedeemFx(ctx,when);
+    if(wrathBuf)spawnWrath(ctx,when,true);
+  };
+  const p=ctx.resume();
+  if(p&&p.then)p.then(kick);else kick();
+}
+function preloadRedeemAudio(){
+  loadRedeemFx();
+  loadWrathBuffer();
+}
+document.addEventListener('pointerdown',function(){
+  if(!actx&&!document.body.classList.contains('redeem-open'))return;
+  const ctx=audioCtx();if(!ctx)return;
+  if(ctx.state==='suspended'){const p=ctx.resume();if(p&&p.then)p.then(tryStartRedeemPair);else tryStartRedeemPair();}
+  else tryStartRedeemPair();
+},true);
 document.addEventListener('corhaven-skin',()=>{syncSkinTheme();paintTrackSkins();});
-document.addEventListener('corhaven-redeem-fx',e=>{if(e.detail&&e.detail.playing)playRedeemFx();else stopRedeemFx();});
+document.addEventListener('corhaven-redeem-fx',e=>{
+  const d=e.detail||{};
+  if(d.preload){preloadRedeemAudio();return;}
+  if(d.playing){
+    redeemThemeOn=true;
+    redeemHold=true;
+    redeemFxWanted=!!fxOn;
+    preloadRedeemAudio();
+    tryStartRedeemPair();
+    setTimeout(function(){if(!redeemThemeOn)return;redeemHold=false;tryStartRedeemPair();},4000);
+    return;
+  }
+  redeemThemeOn=false;
+  redeemHold=true;
+  stopRedeemFx();
+  stopWrathTheme();
+  syncSkinTheme();
+});
 const STEP_SRCS=[1,2,3,4,5].map(n=>'assets/Music/piece-movement-'+n+'.wav');
 const DICE_SRCS=[1,2,3].map(n=>'assets/Music/playing-dice-'+n+'.wav');
 const TURN_SRC='assets/Music/UI Appear.wav';
@@ -2734,7 +2836,7 @@ const clips=new Set();
 let kingdomNode=null,pressNode=null;
 function ensureTheme(){
   if(themeHold)return;
-  if(tidereachWearsWrath()){syncSkinTheme();return;}
+  if(wrathBedOn()){syncSkinTheme();return;}
   stopWrathTheme();
   wireTheme();applyGains();
   if(!themeOn||winPlaying||themeVol<=0.001)return;
@@ -2754,7 +2856,7 @@ function matchThemeOffset(){
 function startMatchTheme(fadeIn){
   themeHold=false;
   syncSkinTheme();
-  if(tidereachWearsWrath()){applyGains();return;}
+  if(wrathBedOn()){applyGains();return;}
   if(!themeOn||themeVol<=0.001||winPlaying){applyGains();theme.pause();return;}
   const off=matchThemeOffset();
   wireTheme();
@@ -5022,7 +5124,7 @@ const KINGDOM_ICON=[
 function kingdomArtStyle(el,h){
   el.style.setProperty('--bn',`url("assets/banners/${KINGDOM_BANNER[h]}.svg")`);
 }
-const KINGDOM_CARD_FACE='<span class="kingdom-card-stage"><span class="k-castle kingdom-card-art" aria-hidden="true"></span><img class="k-ruler" alt="" decoding="async"><span class="mode-card-flag" data-pin="top" aria-hidden="true"><img class="kingdom-card-banner" alt="" decoding="async"><img class="k-icon" alt="" decoding="async"></span>';
+const KINGDOM_CARD_FACE='<span class="kingdom-card-stage"><span class="k-castle kingdom-card-art" aria-hidden="true"><span class="kingdom-land"></span></span><img class="k-ruler" alt="" decoding="async"><span class="mode-card-flag" data-pin="top" aria-hidden="true"><img class="kingdom-card-banner" alt="" decoding="async"><img class="k-icon" alt="" decoding="async"></span>';
 function fillKingdomCard(card,h){
   card.style.setProperty('--mc',KINGDOM_CLOTH[h]);
   kingdomArtStyle(card,h);
@@ -5071,11 +5173,20 @@ function renderSetup(){
   if(window.CorhavenCloth)CorhavenCloth.mountModeCards(wrap);
   if(window.CorhavenSkins)CorhavenSkins.mountAll(wrap);
 }
-function beginLocal(){
+let localStarting=false;
+async function beginLocal(){
+  if(localStarting)return;
+  localStarting=true;
   applySelectedModeToLocal();
   try{localStorage.setItem('ludo-keeps-setup',JSON.stringify({n:setupCount,cpu:seatCpu,mode:selectedModeId,worlds:setupWorlds,ranked:setupRanked}));}catch(e){}
-  closeModal('play');closeModal('title');
-  newGame(SEATS[setupCount].map(h=>({h,cpu:seatCpu[h]})));
+  const at=netNow()+MATCH_CUE_MS;
+  openGate(at,localLoadingOpts());
+  try{
+    await waitUntil(at);
+    closeModal('play');closeModal('title');
+    newGame(SEATS[setupCount].map(h=>({h,cpu:seatCpu[h]})));
+    closeGate();
+  }finally{localStarting=false;}
 }
 document.querySelectorAll('#countSeg button').forEach(b=>b.onclick=()=>{setupCount=+b.dataset.n;renderSetup();});
 const TITLE_FX={run:0,ready:false,renderer:null,scene:null,camera:null,api:null,last:0,time:0};
@@ -5325,8 +5436,8 @@ function applyAudio(restartBed){
     wireTheme();
     applyGains();
     if(themeOn&&themeVol>0.001&&!winPlaying)ensureTheme();
-    else{theme.pause();stopWrathTheme();}
-    if(!fxOn){clipEpoch++;stopBuffers();clips.forEach(a=>a.pause());clips.clear();stopWorldBed();}
+    else{theme.pause();if(!redeemThemeOn)stopWrathTheme();}
+    if(!fxOn){clipEpoch++;stopBuffers();clips.forEach(a=>a.pause());clips.clear();stopWorldBed();stopRedeemFx();}
     else if(restartBed&&S.world)startWorldBed(S.world,false);
     syncSettingsForm();
     if(typeof paintXRPanel==='function')paintXRPanel();
@@ -6231,7 +6342,7 @@ function makeLobbyBanner(H,h){
   fillKingdomCard(b,h);
   return b;
 }
-function paintModeHang(hang,id,label){
+function paintModeHang(hang,id,label,mount){
   if(!hang||!id)return;
   const sig=id+'|'+(MODE_BANNER[id]||'');
   hang.hidden=false;
@@ -6248,6 +6359,7 @@ function paintModeHang(hang,id,label){
   hang.innerHTML=`<span class="mode-card-flag" data-pin="top" aria-hidden="true"><span class="mode-card-banner" aria-hidden="true"></span><span class="mode-card-sigil">${modeSigilMarkup(id)}</span></span>`;
   hang.querySelectorAll('img.mc-sigil-art').forEach(img=>img.removeAttribute('height'));
   void hang.offsetWidth;
+  if(mount===false)return;
   if(window.CorhavenCloth)CorhavenCloth.mountModeCards(hang);
 }
 function paintLobbyMode(room){
@@ -6392,20 +6504,158 @@ function settleUi(snapMsg){
   else{setHighlights();showMarkers([]);renderTurn();}
   if(snapMsg){const p=curP();if(isMine(p)&&(S.phase==='roll'||S.phase==='orderRoll'))announceTurn(p,S.phase==='orderRoll'?'order':'turn');else say(promptFor(p));}
 }
-const MATCH_CUE_MS=3400;
-function openGate(themeAt){
+const MATCH_CUE_MS=8700;
+const LOAD_ENTER_MS=1700;
+const LOAD_LEAVE_MS=1100;
+const KINGDOM_LAND=['emberhod.png','thornwald.png','solmere.png','tidereach.png'];
+const LOAD_TIPS=['loadTipMist','loadTipShrine','loadTipVault','loadTipGauntlet'];
+let gateTipTimer=0,gateTipIndex=0,gatePlayers=[];
+function loadingReduced(){
+  return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+function localLoadingOpts(){
+  const seats=SEATS[setupCount];
+  const you=seats.find(h=>!seatCpu[h]);
+  const house=you==null?seats[0]:you;
+  return {
+    local:true,
+    modeId:selectedModeId,
+    house,
+    players:seats.map(h=>({
+      h,
+      you:h===house&&!seatCpu[h],
+      name:seatCpu[h]?t('computer'):(h===house?t('you'):HOUSES[h].name)
+    }))
+  };
+}
+function onlineLoadingOpts(room){
+  const me=room.seats.find(s=>s.pid===NET.pid);
+  const seats=room.seats.slice().sort((a,b)=>a.h-b.h);
+  const house=me&&me.h!=null?me.h:(seats[0]?seats[0].h:0);
+  return {
+    local:false,
+    modeId:MODES.inferMode(room),
+    house,
+    players:seats.map(s=>({
+      h:s.h,
+      you:s.pid===NET.pid,
+      name:s.pid===NET.pid?t('you'):(s.name||HOUSES[s.h].name)
+    }))
+  };
+}
+function paintGatePlayers(players){
+  const ul=$('gatePlayers');
+  ul.replaceChildren();
+  const marks=[0.25,0.45,0.7,0.92];
+  gatePlayers=players.map((p,i)=>{
+    const li=document.createElement('li');
+    li.className='load-player';
+    li.style.setProperty('--kingdom-cloth',KINGDOM_CLOTH[p.h]);
+    const gem=document.createElement('span');
+    gem.className='load-gem';
+    gem.setAttribute('aria-hidden','true');
+    const name=document.createElement('span');
+    name.className='load-player-name';
+    name.textContent=p.name;
+    li.append(gem,name);
+    ul.appendChild(li);
+    return {el:li,at:marks[i]!=null?marks[i]:(i+1)/(players.length+1)};
+  });
+}
+function paintLoading(opts){
+  const el=$('gate');
+  if(window.CorhavenCloth)CorhavenCloth.destroyAll(el);
+  const house=opts.house==null?0:opts.house;
+  $('gateArt').style.backgroundImage=`url("${KINGDOM_LAND[house]}")`;
+  el.style.setProperty('--kingdom-cloth',KINGDOM_CLOTH[house]);
+  const h2=$('gateKingdom');
+  h2.replaceChildren();
+  const name=HOUSES[house].name;
+  const sr=document.createElement('span');
+  sr.className='sr';
+  sr.textContent=name;
+  h2.appendChild(sr);
+  [...name].forEach((ch,i)=>{
+    const s=document.createElement('span');
+    s.className='load-letter';
+    s.style.setProperty('--i',String(i));
+    s.setAttribute('aria-hidden','true');
+    s.textContent=ch===' '?'\u00a0':ch;
+    h2.appendChild(s);
+  });
+  const mode=MODES.byId(opts.modeId)||MODES.byId('normal');
+  const label=modeText(mode).label;
+  $('gateModeName').textContent=label;
+  $('gateModeKind').textContent=opts.local?t('loadLocal'):t('loadOnline');
+  paintModeHang($('gateModeHang'),mode.id,label,false);
+  $('gateKingdomBanner').src='assets/banners/'+KINGDOM_BANNER[house]+'.svg';
+  $('gateKingdomIcon').src=KINGDOM_ICON[house];
+  const flag=$('gateKingdomFlag');
+  if(flag)flag.style.setProperty('--mc',KINGDOM_CLOTH[house]);
+  paintGatePlayers(opts.players||[]);
+  if(window.CorhavenCloth)CorhavenCloth.mountModeCards(el);
+}
+function stopGateTips(){clearTimeout(gateTipTimer);gateTipTimer=0;}
+function armGateTip(){
+  stopGateTips();
+  const tip=$('gateTip');
+  const swap=()=>{
+    if(!$('gate').classList.contains('open'))return;
+    tip.textContent=t(LOAD_TIPS[gateTipIndex%LOAD_TIPS.length]);
+    gateTipIndex++;
+    tip.classList.add('is-in');
+    gateTipTimer=setTimeout(()=>{
+      tip.classList.remove('is-in');
+      gateTipTimer=setTimeout(swap,loadingReduced()?0:400);
+    },5000);
+  };
+  tip.classList.remove('is-in');
+  gateTipIndex=0;
+  gateTipTimer=setTimeout(swap,0);
+}
+function paintGateProgress(elapsed,local){
+  const span=MATCH_CUE_MS-LOAD_ENTER_MS-LOAD_LEAVE_MS;
+  const progress=Math.max(0,Math.min(1,(elapsed-LOAD_ENTER_MS)/span));
+  const bar=$('gateProgress');
+  bar.style.setProperty('--progress',String(progress));
+  bar.setAttribute('aria-valuenow',String(Math.round(progress*100)));
+  let key='loadPreparing';
+  if(progress>=0.9)key=local?'loadAlmost':'loadWaiting';
+  else if(progress>=0.7)key='loadMist';
+  else if(progress>=0.45)key='loadFate';
+  else if(progress>=0.2)key='loadTroops';
+  const status=$('gateStatus');
+  if(status.dataset.key!==key){status.dataset.key=key;status.textContent=t(key);}
+  gatePlayers.forEach(p=>p.el.classList.toggle('is-loaded',progress>=p.at));
+  if(elapsed>=MATCH_CUE_MS-LOAD_LEAVE_MS)$('gate').classList.add('is-leaving');
+}
+function openGate(themeAt,opts){
+  opts=opts||{local:false,modeId:selectedModeId,house:0,players:[]};
   setMatchView(false);
-  const el=$('gate');el.classList.add('open');el.setAttribute('aria-hidden','false');
+  const el=$('gate');
+  el.classList.remove('is-entering','is-leaving');
+  el.classList.add('open');
+  el.setAttribute('aria-hidden','false');
+  paintLoading(opts);
+  el.classList.remove('is-entering');
+  void el.offsetWidth;
+  el.classList.add('is-entering');
+  armGateTip();
+  const local=!!opts.local;
   const tick=()=>{
     const left=Math.max(0,themeAt-netNow());
-    $('gateBar').style.transform=`scaleX(${Math.max(0,Math.min(1,1-left/MATCH_CUE_MS))})`;
+    paintGateProgress(MATCH_CUE_MS-left,local);
     if(left>40&&el.classList.contains('open'))gateFrame=requestAnimationFrame(tick);
   };
   cancelAnimationFrame(gateFrame);gateFrame=requestAnimationFrame(tick);
 }
 function closeGate(){
   cancelAnimationFrame(gateFrame);
-  const el=$('gate');el.classList.remove('open');el.setAttribute('aria-hidden','true');
+  stopGateTips();
+  const el=$('gate');
+  if(window.CorhavenCloth)CorhavenCloth.destroyAll(el);
+  el.classList.remove('open','is-entering','is-leaving');
+  el.setAttribute('aria-hidden','true');
   if(NET.playing)setMatchView(true);
 }
 function waitUntil(ts){return new Promise(res=>{const tick=()=>{if(netNow()>=ts)res();else requestAnimationFrame(tick);};tick();});}
@@ -6472,7 +6722,7 @@ async function enterMatch(room){
   if(gating){
     themeHold=true;
     fadeThemeGain(0,reduced?0:520);
-    openGate(at);
+    openGate(at,onlineLoadingOpts(room));
     setTimeout(()=>{if(themeHold)theme.pause();},reduced?0:540);
   }
   $('btnLeave').textContent=t('leaveRoom');
