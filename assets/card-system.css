@@ -1040,7 +1040,7 @@ button.kingdom-card:disabled {
   margin: 0;
   font-family: var(--font-cinder);
   font-weight: 400;
-  font-size: clamp(16px, 6cqw, 28px);
+  font-size: clamp(28px, 11cqw, 46px);
   line-height: 1;
   letter-spacing: .04em;
   color: var(--gold-bright);
@@ -1077,10 +1077,10 @@ button.kingdom-card:disabled {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #0c1d28;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(80, 143, 199, .55), transparent 70%),
+    #0c1d28;
 }
-
-.skin-tile[data-skin="classic"] .skin-thumb { background: #508fc7; }
 
 .skin-thumb img,
 .skin-thumb canvas.skin-live {
@@ -1092,18 +1092,13 @@ button.kingdom-card:disabled {
   object-position: center 12%;
 }
 
-.skin-tile[data-skin="wrath"] .skin-thumb {
-  background:
-    radial-gradient(circle at 50% 40%, rgba(80, 143, 199, .55), transparent 70%),
-    #0c1d28;
-}
-
 .skin-name {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  padding: .7rem .15rem .3rem;
+  bottom: .85rem;
+  z-index: 1;
+  padding: .45rem .2rem .15rem;
   background: linear-gradient(180deg, transparent, rgba(5, 6, 8, .92) 55%);
   font-family: var(--font-sans);
   font-weight: 700;
@@ -1116,8 +1111,9 @@ button.kingdom-card:disabled {
 }
 
 .skin-tile .notch {
-  bottom: -9px;
+  bottom: -11px;
   left: 50%;
+  z-index: 4;
   margin-left: -8px;
 }
 
@@ -1154,12 +1150,19 @@ button.kingdom-card:disabled {
 .skin-tile.is-equipped .skin-equipped { display: block; }
 .skin-tile:not(:disabled):hover { border-color: var(--gold); }
 
-.skin-tile[aria-checked="true"] {
-  border-color: var(--gold-bright);
-  box-shadow: 0 0 0 1px var(--gold-bright), 0 0 22px -2px rgba(80, 143, 199, .75);
+.skin-tile[aria-checked="true"],
+.skin-tile[aria-checked="true"]:hover {
+  z-index: 3;
+  border-color: #508fc7;
+  box-shadow: 0 0 0 1px #508fc7, 0 0 22px -2px rgba(80, 143, 199, .85);
 }
 
-.skin-tile[aria-checked="true"] .notch { transform: rotate(45deg) scale(1); }
+.skin-tile[aria-checked="true"] .notch {
+  border-color: #508fc7;
+  box-shadow: 0 0 8px rgba(80, 143, 199, .7);
+  transform: rotate(45deg) scale(1);
+}
+.skin-tile[aria-checked="true"] .notch::after { background: #508fc7; }
 .skin-tile[aria-checked="true"] .skin-name { color: var(--gold-bright); }
 .skin-tile:not(:disabled):active { transform: scale(.97); }
 

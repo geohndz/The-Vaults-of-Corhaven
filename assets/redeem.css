@@ -463,8 +463,8 @@ body.redeem-open #phoneSeal { display: none; }
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  justify-content: flex-start;
-  gap: clamp(.3rem, 1.1vh, .65rem);
+  justify-content: space-evenly;
+  gap: clamp(.7rem, 2.2vh, 1.35rem);
   padding:
     calc(env(safe-area-inset-top, 0px) + 1rem)
     max(1rem, env(safe-area-inset-right, 0px))
@@ -593,7 +593,7 @@ body.redeem-open #phoneSeal { display: none; }
 
 #redeem .confirm-done {
   width: min(100%, 32rem);
-  margin-top: auto;
+  margin-top: 0;
   margin-inline: auto;
   flex: none;
 }
@@ -740,7 +740,7 @@ body.redeem-open #phoneSeal { display: none; }
 @media (max-height: 740px) {
   #redeem .device { padding: .7rem .25rem .55rem; gap: .4rem; }
   #redeem .confirm-logo img { max-height: 16vh; }
-  #redeem .confirm { gap: .28rem; }
+  #redeem .confirm { gap: clamp(.4rem, 1.4vh, .75rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

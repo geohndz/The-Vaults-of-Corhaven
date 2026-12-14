@@ -1266,6 +1266,31 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-14 — Equipped screen spacing
+
+**Trigger:** On the equipped screen the portrait, wordmark, devices, and Done sat in a pack at the top.
+
+**Environment:** Local static server. Phone viewport, after Equip now on the Wrath redeem.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 77 | [2026-12-14-77-redeem-equipped-spaced-mobile.png](./screenshots/2026-12-14-77-redeem-equipped-spaced-mobile.png) | Redeem, equipped | **V1.19.4.** The stack shares the height. Done stays on screen |
+
+---
+
+## Session: 2026-12-14 — Wrath skin on the card and the track
+
+**Trigger:** Choose a skin was small, Classic sat on a lighter square, the selection diamond clipped the name, and the equipped skin did not reach the turn track.
+
+**Environment:** Local static server. Tidereach’s skin card, then the turn track with Wrath equipped.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 78 | [2026-12-14-78-choose-skin-desktop.png](./screenshots/2026-12-14-78-choose-skin-desktop.png) | Choose a skin | **V1.20.0.** Larger title. Squares share one background. The selected border and diamond are Tidereach blue, and the name sits above the diamond |
+| 79 | [2026-12-14-79-turn-track-wrath-desktop.png](./screenshots/2026-12-14-79-turn-track-wrath-desktop.png) | Turn track | Wrath’s face fills Tidereach’s diamonds |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:

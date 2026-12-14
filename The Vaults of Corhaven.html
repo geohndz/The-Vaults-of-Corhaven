@@ -27,14 +27,18 @@
     try{if(localStorage.getItem('corhaven-contrast')==='high')document.documentElement.setAttribute('data-contrast','high');}catch(e){}
   var themeOn=!saved||saved.themeOn!==false;
   var themeVol=saved&&typeof saved.themeVol==='number'?saved.themeVol:0.22;
+  var wrath=false;
+  try{wrath=localStorage.getItem('corhaven-tidereach-skin')==='wrath';}catch(e){}
+  if(wrath){t.autoplay=false;t.pause();}
   var start=function(){
-    if(t.dataset.owned)return;
+    if(wrath||t.dataset.owned)return;
     if(!themeOn||themeVol<=0.001){t.pause();return;}
     if(!t.paused&&t.volume>0.01)return;
     t.muted=false;t.volume=themeVol;
     var p=t.play();if(p&&p.catch)p.catch(function(){});
   };
   start();
+  t.addEventListener('loadedmetadata',start);
   t.addEventListener('loadeddata',start);
   t.addEventListener('canplay',start);
 })();
@@ -47,8 +51,8 @@
 <link href="assets/type.css?v=1.20" rel="stylesheet">
 <link href="assets/notification-system.css?v=5" rel="stylesheet">
 <link href="assets/button-system.css?v=6" rel="stylesheet">
-<link href="assets/card-system.css?v=58" rel="stylesheet">
-<link href="assets/redeem.css?v=6" rel="stylesheet">
+<link href="assets/card-system.css?v=59" rel="stylesheet">
+<link href="assets/redeem.css?v=7" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -130,6 +134,7 @@ button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
 .portrait{--size:3.6rem;position:relative;display:block;width:var(--size);height:var(--size);transition:width 440ms var(--ease-out),height 440ms var(--ease-out)}
 .portrait-frame{position:absolute;inset:14%;overflow:hidden;border:2px solid var(--gold);background:linear-gradient(135deg,color-mix(in srgb,var(--cloth) 46%,#fff) 0%,var(--cloth) 34%,color-mix(in srgb,var(--cloth) 42%,#1a100c) 68%,color-mix(in srgb,var(--cloth) 14%,#070504) 100%);box-shadow:0 0 0 3px #050608;transform:rotate(45deg);transition:border-color 200ms ease,box-shadow 400ms ease}
 .portrait-img{--face-drop:22%;--face-slide:22%;position:absolute;left:50%;top:50%;width:248%;height:248%;max-width:none;object-fit:cover;object-position:center top;filter:grayscale(1) brightness(.8);transform:translate(calc(-50% + var(--face-slide)),calc(-50% + var(--face-drop))) rotate(-45deg);transition:filter 400ms ease,transform 500ms var(--ease-out)}
+.portrait.is-wrath .portrait-img{width:270%;height:270%;--face-drop:20%}
 .you-tag{display:none;align-items:center;gap:.35rem;padding:.22rem .75rem .24rem;background:var(--gold-bright);color:var(--iron);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%)}
 /* A waiting You sits under its own diamond, above the active name, so the name cannot run through the tag. */
 .track-item:not(.is-active) .you-tag{position:absolute;left:50%;top:calc(50% + 1.45rem);z-index:2;transform:translateX(-50%)}
@@ -1610,12 +1615,12 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./lib/cloth-mount.js?v=6"></script>
 <script src="./lib/i18n.js?v=3"></script>
 <script src="./lib/i18n-lore.js?v=1"></script>
-<script src="./lib/skins.js?v=4"></script>
-<script src="./lib/redeem.js?v=4"></script>
+<script src="./lib/skins.js?v=5"></script>
+<script src="./lib/redeem.js?v=5"></script>
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.19.3';
+const GAME_VERSION='1.20.0';
 const t=(k,v)=>CorhavenI18n.t(k,v);
 CorhavenI18n.apply(document);
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
@@ -2542,7 +2547,7 @@ try{const saved=JSON.parse(localStorage.getItem(AUDIO_KEY)||'null');if(saved){if
 function saveAudioPrefs(){try{localStorage.setItem(AUDIO_KEY,JSON.stringify({themeOn,fxOn,themeVol,fxVol}));}catch(e){}}
 const theme=document.getElementById('theme');
 theme.dataset.owned='1';
-theme.loop=true;theme.preload='auto';theme.autoplay=true;
+theme.preload='auto';theme.autoplay=true;
 let actx=null,themeGain=null,fxGain=null,themeWired=false;
 const buffers=new Map(),liveSources=new Set();
 function audioCtx(){
@@ -2618,7 +2623,82 @@ function setBase(audio,base){
   if(g)g.gain.value=Math.max(0,base);
   else audio.volume=Math.min(1,Math.max(0,base*fxLevel()));
 }
-theme.addEventListener('ended',()=>{if(themeOn&&themeVol>0.001&&!winPlaying){theme.currentTime=0;const p=theme.play();if(p)p.catch(()=>{});}});
+const MAIN_THEME='assets/Florews_Medieval_Main.wav';
+const WRATH_THEME='Epic Trailer Kraken Awakening.wav';
+const WRATH_AT=55;
+const REDEEM_FX='FIREMisc_Fire Gear_SDFIRE0530.wav';
+function themeFileName(){
+  const src=theme.currentSrc||theme.src||'';
+  try{return decodeURIComponent(src.split('/').pop().split('?')[0]);}catch(e){return src;}
+}
+let wrathBuf=null,wrathNode=null,wrathLoading=false;
+function stopWrathTheme(){
+  if(wrathNode){try{wrathNode.stop();}catch(e){}wrathNode=null;}
+}
+function startWrathTheme(){
+  const ctx=audioCtx();if(!ctx)return;
+  const begin=()=>{
+    if(!tidereachWearsWrath()||!themeOn||themeVol<=0.001||winPlaying||!wrathBuf||wrathNode)return;
+    theme.pause();
+    const node=ctx.createBufferSource();
+    node.buffer=wrathBuf;
+    node.loop=true;
+    node.loopStart=WRATH_AT;
+    node.loopEnd=wrathBuf.duration;
+    node.connect(themeGain);
+    try{node.start(0,WRATH_AT);}catch(e){return;}
+    wrathNode=node;
+    node.onended=()=>{if(wrathNode===node)wrathNode=null;};
+  };
+  if(wrathBuf){begin();return;}
+  if(wrathLoading)return;
+  wrathLoading=true;
+  fetch(encodeURI(WRATH_THEME)).then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(buf=>{
+    wrathBuf=buf;wrathLoading=false;begin();
+  }).catch(()=>{wrathLoading=false;});
+}
+function syncSkinTheme(){
+  const wrath=tidereachWearsWrath();
+  const play=themeOn&&themeVol>0.001&&!winPlaying;
+  if(wrath){
+    theme.pause();
+    if(play)startWrathTheme();
+    else stopWrathTheme();
+    return;
+  }
+  stopWrathTheme();
+  theme.loop=true;
+  if(themeFileName()!=='Florews_Medieval_Main.wav'){
+    theme.src=encodeURI(MAIN_THEME);
+    const arm=()=>{if(play){const p=theme.play();if(p)p.catch(()=>{});}};
+    theme.addEventListener('loadedmetadata',arm,{once:true});
+    return;
+  }
+  if(play&&theme.paused){const p=theme.play();if(p)p.catch(()=>{});}
+}
+theme.addEventListener('ended',()=>{
+  if(tidereachWearsWrath()||!themeOn||themeVol<=0.001||winPlaying)return;
+  try{theme.currentTime=0;}catch(e){}
+  const p=theme.play();if(p)p.catch(()=>{});
+});
+let redeemFx=null;
+function playRedeemFx(){
+  if(redeemFx){redeemFx.pause();redeemFx=null;}
+  if(!fxOn)return;
+  const a=new Audio(encodeURI(REDEEM_FX));
+  a.preload='auto';
+  setBase(a,0.9);
+  redeemFx=a;
+  const p=a.play();if(p)p.catch(()=>{});
+}
+function stopRedeemFx(){
+  if(!redeemFx)return;
+  redeemFx.pause();
+  redeemFx=null;
+}
+document.addEventListener('corhaven-skin',()=>{syncSkinTheme();paintTrackSkins();});
+document.addEventListener('corhaven-redeem-fx',e=>{if(e.detail&&e.detail.playing)playRedeemFx();else stopRedeemFx();});
+syncSkinTheme();
 const STEP_SRCS=[1,2,3,4,5].map(n=>'assets/Music/piece-movement-'+n+'.wav');
 const DICE_SRCS=[1,2,3].map(n=>'assets/Music/playing-dice-'+n+'.wav');
 const TURN_SRC='assets/Music/UI Appear.wav';
@@ -2654,6 +2734,8 @@ const clips=new Set();
 let kingdomNode=null,pressNode=null;
 function ensureTheme(){
   if(themeHold)return;
+  if(tidereachWearsWrath()){syncSkinTheme();return;}
+  stopWrathTheme();
   wireTheme();applyGains();
   if(!themeOn||winPlaying||themeVol<=0.001)return;
   if(!theme.paused)return;
@@ -2671,6 +2753,8 @@ function matchThemeOffset(){
 }
 function startMatchTheme(fadeIn){
   themeHold=false;
+  syncSkinTheme();
+  if(tidereachWearsWrath()){applyGains();return;}
   if(!themeOn||themeVol<=0.001||winPlaying){applyGains();theme.pause();return;}
   const off=matchThemeOffset();
   wireTheme();
@@ -3738,6 +3822,25 @@ function trackDetail(pl){
   if(!NET.on&&pl.rank)return t('finished');
   return labelsFor(pl).sub;
 }
+function tidereachWearsWrath(){return !!(window.CorhavenSkins&&CorhavenSkins.equipped()==='wrath');}
+function trackPortraitSrc(pl){
+  if(pl.h===3&&tidereachWearsWrath())return KING_LOOK.wrath.still;
+  return KINGDOM_RULER[pl.h];
+}
+function paintTrackPortrait(li,pl){
+  const img=li.querySelector('.portrait-img');
+  const src=encodeURI(trackPortraitSrc(pl));
+  if(img.getAttribute('src')!==src)img.src=src;
+  li.querySelector('.portrait').classList.toggle('is-wrath',pl.h===3&&tidereachWearsWrath());
+}
+function paintTrackSkins(){
+  const tally=ui.tally;if(!tally)return;
+  Array.from(tally.children).forEach(li=>{
+    const h=Number(li.dataset.h);
+    if(!Number.isInteger(h))return;
+    paintTrackPortrait(li,{h});
+  });
+}
 function createTrackItem(pl){
   const li=document.createElement('li');
   li.className='track-item';
@@ -3746,7 +3849,7 @@ function createTrackItem(pl){
   li.style.setProperty('--cloth',KINGDOM_CLOTH[pl.h]);
   li.innerHTML='<span class="track-slot"><span class="track-glow" aria-hidden="true"></span><span class="track-burst" aria-hidden="true"></span><span class="track-burst track-burst--late" aria-hidden="true"></span><span class="track-shards" aria-hidden="true"></span><span class="track-next" data-i18n="next">Next</span><span class="avslot portrait"><span class="portrait-frame"><img class="portrait-img" alt="" decoding="async"></span></span></span><span class="you-tag" data-i18n="youTag">You</span><span class="track-info"><span class="track-name"></span><span class="track-meta"><span class="track-detail"></span><span class="track-sep" aria-hidden="true"></span><span class="track-place"><span class="place-text"></span></span><span class="track-sep track-sep-army" aria-hidden="true"></span><span class="coins"></span><span class="away" hidden></span></span></span>';
   CorhavenI18n.apply(li);
-  li.querySelector('.portrait-img').src=encodeURI(KINGDOM_RULER[pl.h]);
+  paintTrackPortrait(li,pl);
   const shards=li.querySelector('.track-shards');
   for(let i=0;i<8;i++){
     const shard=document.createElement('span');
@@ -3798,6 +3901,7 @@ function updateTrackItem(li,pl,i,view){
   li.classList.toggle('is-next',view.nextH===pl.h&&!active);
   li.classList.toggle('is-finished',finished);
   if(active)li.setAttribute('aria-current','true');else li.removeAttribute('aria-current');
+  paintTrackPortrait(li,pl);
   li.querySelector('.portrait').classList.toggle('is-lit',active);
   li.querySelector('.avslot').classList.toggle('blessed',blessed(pl));
   const nameEl=li.querySelector('.track-name');
@@ -5221,7 +5325,7 @@ function applyAudio(restartBed){
     wireTheme();
     applyGains();
     if(themeOn&&themeVol>0.001&&!winPlaying)ensureTheme();
-    else theme.pause();
+    else{theme.pause();stopWrathTheme();}
     if(!fxOn){clipEpoch++;stopBuffers();clips.forEach(a=>a.pause());clips.clear();stopWorldBed();}
     else if(restartBed&&S.world)startWorldBed(S.world,false);
     syncSettingsForm();
