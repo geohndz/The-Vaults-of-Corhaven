@@ -1107,21 +1107,24 @@ button.kingdom-card:disabled {
 .skin-thumb img,
 .skin-thumb canvas.skin-live {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  top: 0;
+  left: 50%;
+  width: auto;
   height: 100%;
-  object-fit: cover;
-  object-position: center 12%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center top;
+  transform: translateX(-50%);
 }
 
 .skin-name {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: .85rem;
+  bottom: 0;
   z-index: 1;
-  padding: .45rem .2rem .15rem;
-  background: linear-gradient(180deg, transparent, rgba(5, 6, 8, .92) 55%);
+  padding: 1.15rem .2rem .7rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(5, 6, 8, .55) 28%, rgba(5, 6, 8, .94) 58%, rgba(5, 6, 8, .96) 100%);
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: clamp(8px, 2.4cqw, 11px);

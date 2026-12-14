@@ -18,7 +18,7 @@ export const TURN_MS = 20000;
 export const AWAY_MS = 60000;
 export const MAX_SEATS = 4;
 /* Every device waits out this cue, then starts the theme from the same server instant. */
-export const MATCH_CUE_MS = 8700;
+export const MATCH_CUE_MS = 10000;
 export const MATCH_LIMIT_MS = 60 * 60 * 1000;
 const MAX_EVENTS = 40;
 const NAME_MAX = 16;

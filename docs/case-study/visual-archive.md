@@ -1305,6 +1305,19 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-14 — Skin squares and the loading screen
+
+**Trigger:** The name gradient stopped short of the diamond, the two kings were different sizes, and the loading screen needed the rod, a top-hung mode banner, and a slower pace.
+
+**Environment:** Local static server. Tidereach’s skin card, then a local Classic start.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 83 | [2026-12-14-83-skin-squares-desktop.png](./screenshots/2026-12-14-83-skin-squares-desktop.png) | Choose a skin | **V1.21.1.** The name fade runs to the bottom edge, behind the diamond. Both kings share one height |
+| 84 | [2026-12-14-84-loading-layout-desktop.png](./screenshots/2026-12-14-84-loading-layout-desktop.png) | Match loading | The kingdom banners sit under the logo. The kingdom pennant has its rod. Tips lead with “Tip:” |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:

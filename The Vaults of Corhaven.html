@@ -51,8 +51,8 @@
 <link href="assets/type.css?v=1.20" rel="stylesheet">
 <link href="assets/notification-system.css?v=5" rel="stylesheet">
 <link href="assets/button-system.css?v=6" rel="stylesheet">
-<link href="assets/card-system.css?v=60" rel="stylesheet">
-<link href="assets/loading.css?v=1" rel="stylesheet">
+<link href="assets/card-system.css?v=61" rel="stylesheet">
+<link href="assets/loading.css?v=2" rel="stylesheet">
 <link href="assets/redeem.css?v=7" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
@@ -1001,13 +1001,13 @@ body.at-lesson #hintDock{z-index:21}
     </div>
     <div class="load-mode">
       <div class="modehang" id="gateModeHang" hidden></div>
-      <p class="load-mode-kind" id="gateModeKind"></p>
       <p class="load-mode-name" id="gateModeName"></p>
+      <p class="load-mode-kind" id="gateModeKind"></p>
     </div>
   </header>
   <div class="load-bottom">
     <div class="load-kingdom">
-      <span class="mode-card-flag load-kingdom-flag" id="gateKingdomFlag" data-pin="top" aria-hidden="true"><img class="kingdom-card-banner" id="gateKingdomBanner" alt="" decoding="async"><img class="k-icon" id="gateKingdomIcon" alt="" decoding="async"></span>
+      <span class="load-flag-hang"><span class="mode-card-rod" aria-hidden="true"><span class="notch"></span></span><span class="mode-card-flag load-kingdom-flag" id="gateKingdomFlag" data-pin="top" aria-hidden="true"><img class="kingdom-card-banner" id="gateKingdomBanner" alt="" decoding="async"><img class="k-icon" id="gateKingdomIcon" alt="" decoding="async"></span></span>
       <div class="load-kingdom-copy">
         <p class="load-kicker" data-i18n="loadYourKingdom">Your kingdom</p>
         <h2 class="load-kingdom-name" id="gateKingdom"></h2>
@@ -1640,14 +1640,14 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./lib/player-profile.js?v=ia1"></script>
 <script src="./lib/cloth.js?v=3"></script>
 <script src="./lib/cloth-mount.js?v=6"></script>
-<script src="./lib/i18n.js?v=4"></script>
+<script src="./lib/i18n.js?v=5"></script>
 <script src="./lib/i18n-lore.js?v=1"></script>
 <script src="./lib/skins.js?v=5"></script>
 <script src="./lib/redeem.js?v=6"></script>
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.21.0';
+const GAME_VERSION='1.21.1';
 const t=(k,v)=>CorhavenI18n.t(k,v);
 CorhavenI18n.apply(document);
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
@@ -6504,7 +6504,7 @@ function settleUi(snapMsg){
   else{setHighlights();showMarkers([]);renderTurn();}
   if(snapMsg){const p=curP();if(isMine(p)&&(S.phase==='roll'||S.phase==='orderRoll'))announceTurn(p,S.phase==='orderRoll'?'order':'turn');else say(promptFor(p));}
 }
-const MATCH_CUE_MS=8700;
+const MATCH_CUE_MS=10000;
 const LOAD_ENTER_MS=1700;
 const LOAD_LEAVE_MS=1100;
 const KINGDOM_LAND=['emberhod.png','thornwald.png','solmere.png','tidereach.png'];
@@ -6601,7 +6601,7 @@ function armGateTip(){
   const tip=$('gateTip');
   const swap=()=>{
     if(!$('gate').classList.contains('open'))return;
-    tip.textContent=t(LOAD_TIPS[gateTipIndex%LOAD_TIPS.length]);
+    tip.textContent=t('loadTipLabel')+' '+t(LOAD_TIPS[gateTipIndex%LOAD_TIPS.length]);
     gateTipIndex++;
     tip.classList.add('is-in');
     gateTipTimer=setTimeout(()=>{
