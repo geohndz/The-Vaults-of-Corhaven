@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Name screen — The Vaults of Corhaven</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif+Display&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+    <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
+    <link rel="stylesheet" href="assets/type.css">
+    <link rel="stylesheet" href="assets/button-system.css">
+    <style>
+        :root {
+            --iron: #14181e;
+            --leather: #2c333c;
+            --leather-2: #3e4854;
+            --gold: #9aabbc;
+            --gold-bright: #e6edf4;
+            --parch: #e8eef4;
+            --parch-dim: #a9b6c4;
+            --bone: #e4e7ec;
+            --pip: #7a1a14;
+            --table: #242b33;
+            --table-2: #1a2026;
+            --screen: #050608;
+            --error: #ffb8a8;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--table);
+            color: var(--parch);
+            font-family: var(--font-sans);
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        /* ---------- Name screen: full window, same ground as the title ---------- */
+        .welcome {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100dvh;
+            padding: calc(env(safe-area-inset-top, 0px) + 28px) 24px calc(env(safe-area-inset-bottom, 0px) + 28px);
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse 72% 46% at 50% 22%, #4a5666 0%, transparent 64%),
+                radial-gradient(ellipse 120% 70% at 50% 108%, #1c1610 0%, transparent 52%),
+                linear-gradient(180deg, #24303c 0%, #141a22 48%, #07080b 100%);
+            color: var(--parch);
+            text-align: center;
+        }
+
+        .welcome-veil {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                linear-gradient(180deg, rgba(4, 6, 10, .42) 0%, rgba(4, 6, 10, .12) 32%, rgba(4, 6, 10, .38) 58%, rgba(2, 3, 6, .72) 100%),
+                radial-gradient(ellipse 95% 75% at 50% 38%, transparent 10%, rgba(3, 4, 8, .45) 100%);
+            pointer-events: none;
+        }
+
+        .welcome-mist {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .welcome-mote {
+            position: absolute;
+            bottom: -8px;
+            left: var(--x);
+            width: var(--size);
+            height: var(--size);
+            border-radius: 50%;
+            background: #e7c27a;
+            opacity: 0;
+            animation: welcome-drift var(--duration) linear var(--delay) infinite;
+        }
+
+        .welcome-stack {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: min(100%, 440px);
+        }
+
+        .welcome-lockup {
+            position: relative;
+            width: min(72vw, 340px, 32vh);
+        }
+
+        .welcome-logo-wrap { margin: 0; }
+
+        .welcome-logo {
+            display: block;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 10px 40px rgba(0, 0, 0, .72));
+        }
+
+        /* Flat title banners. The color is in the file. No cloth, no mask, no tint. */
+        .welcome-banners {
+            position: absolute;
+            left: 50%;
+            top: 96%;
+            z-index: 1;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 9.1%;
+            width: 72%;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        .welcome-banners img {
+            display: block;
+            width: calc((100% - 3 * 9.1%) / 4);
+            height: auto;
+            aspect-ratio: 115 / 222;
+            object-fit: contain;
+            object-position: center top;
+        }
+
+        .welcome-copy {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: min(100%, 320px);
+            margin-top: clamp(84px, 11vh, 112px);
+        }
+
+        .tagline {
+            max-width: 34ch;
+            margin: 0;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(16px, 1.15vw, 20px);
+            line-height: 1.45;
+            color: var(--parch-dim);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, .85);
+        }
+
+        .name-form {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 18px;
+            width: 100%;
+            margin-top: 22px;
+            text-align: left;
+        }
+
+        .field { display: grid; gap: 8px; }
+
+        .field-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .field-label {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 18px;
+            line-height: 1.2;
+            color: var(--parch);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, .85);
+        }
+
+        .field-count {
+            font-family: var(--font-sans);
+            font-weight: 400;
+            font-size: 15px;
+            font-variant-numeric: tabular-nums;
+            color: var(--parch-dim);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, .85);
+            transition: color var(--motion) ease;
+        }
+
+        .field-box {
+            border: 1.5px solid var(--gold);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, .28);
+            transition: border-color var(--motion) ease, box-shadow var(--motion) ease;
+        }
+
+        .field-input {
+            display: block;
+            width: 100%;
+            height: 3.15rem;
+            padding: 0 14px;
+            border: 0;
+            border-radius: inherit;
+            background: transparent;
+            color: var(--parch);
+            font-family: var(--font-sans);
+            font-weight: 400;
+            font-size: 20px;
+            line-height: 1.2;
+            caret-color: var(--gold-bright);
+        }
+
+        .field-input::placeholder { color: rgba(169, 182, 196, .7); }
+        .field-input:focus { outline: none; }
+
+        .field-box:hover { border-color: var(--gold-bright); }
+
+        .field-box:focus-within,
+        .field.is-focus .field-box {
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 0 1px var(--gold-bright);
+        }
+
+        .field.is-valid .field-count { color: var(--gold-bright); }
+
+        .field-hint,
+        .field-error {
+            min-height: 1.3em;
+            margin: 0;
+            font-family: var(--font-sans);
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.35;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, .85);
+        }
+
+        .field-hint { color: var(--parch-dim); }
+
+        .field-error {
+            display: none;
+            color: var(--error);
+        }
+
+        .field.is-error .field-box {
+            border-color: var(--error);
+            box-shadow: 0 0 0 1px var(--error);
+        }
+
+        .field.is-error .field-hint { display: none; }
+        .field.is-error .field-error { display: block; }
+        .field.is-shaking .field-box { animation: field-shake 380ms ease-in-out; }
+
+        .welcome-continue { width: 100%; }
+
+        .welcome-greeting {
+            display: none;
+            justify-items: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 22px;
+        }
+
+        .welcome-greeting-line {
+            margin: 0;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(16px, 1.15vw, 20px);
+            line-height: 1.4;
+            color: var(--parch-dim);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, .85);
+        }
+
+        .welcome-greeting-name {
+            margin: 4px 0;
+            font-family: var(--font-display);
+            font-weight: 400;
+            font-size: clamp(36px, 4.4vw, 52px);
+            line-height: 1;
+            letter-spacing: .02em;
+            color: var(--gold-bright);
+            text-shadow: 0 2px 12px rgba(0, 0, 0, .85);
+        }
+
+        .welcome.is-done .name-form { display: none; }
+        .welcome.is-done .welcome-greeting { display: grid; animation: welcome-rise 520ms var(--ease-out) both; }
+        .welcome.is-done .welcome-hints { visibility: hidden; }
+
+        .welcome-hints {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            margin-top: 18px;
+        }
+
+        .welcome .hint {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: var(--parch);
+            font-family: var(--font-sans);
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: .04em;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+            cursor: default;
+        }
+
+        .welcome .hint kbd {
+            display: inline-grid;
+            place-items: center;
+            min-width: 1.55rem;
+            height: 1.55rem;
+            padding: 0 .38rem;
+            border: 0;
+            border-radius: 5px;
+            background: linear-gradient(180deg, #f7f9fb, #c5ced8);
+            color: #1a212b;
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .02em;
+            line-height: 1;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 2px 4px rgba(0, 0, 0, .55);
+        }
+
+        /* ---------- Entrance ---------- */
+        .welcome.is-playing .welcome-logo {
+            animation: welcome-logo-in 780ms cubic-bezier(.22, 1, .36, 1) 120ms both;
+        }
+
+        .welcome.is-playing .welcome-banners img {
+            transform-origin: center top;
+            animation: banner-drop 620ms cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        .welcome.is-playing .welcome-banners img:nth-child(1) { animation-delay: 420ms; }
+        .welcome.is-playing .welcome-banners img:nth-child(2) { animation-delay: 500ms; }
+        .welcome.is-playing .welcome-banners img:nth-child(3) { animation-delay: 580ms; }
+        .welcome.is-playing .welcome-banners img:nth-child(4) { animation-delay: 660ms; }
+
+        .welcome.is-playing .tagline { animation: welcome-rise 480ms var(--ease-out) 860ms both; }
+        .welcome.is-playing .field { animation: welcome-rise 480ms var(--ease-out) 980ms both; }
+        .welcome.is-playing .welcome-continue { animation: welcome-rise 480ms var(--ease-out) 1100ms both; }
+        .welcome.is-playing .welcome-hints { animation: welcome-fade 500ms ease-out 1280ms both; }
+
+        @keyframes welcome-fade { from { opacity: 0; } }
+
+        @keyframes welcome-logo-in {
+            from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+            to { opacity: 1; transform: none; filter: drop-shadow(0 10px 40px rgba(0, 0, 0, .72)); }
+        }
+
+        @keyframes banner-drop {
+            from { opacity: 0; transform: scaleY(.12); }
+            to { opacity: 1; transform: none; }
+        }
+
+        @keyframes welcome-rise {
+            from { opacity: 0; transform: translateY(12px); }
+        }
+
+        @keyframes welcome-drift {
+            0% { opacity: 0; transform: translate(0, 0); }
+            15% { opacity: .55; }
+            100% { opacity: 0; transform: translate(var(--sway), -44rem); }
+        }
+
+        @keyframes field-shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(5px); }
+            60% { transform: translateX(-3px); }
+            80% { transform: translateX(2px); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .welcome *, .welcome *::before, .welcome *::after {
+                animation: none !important;
+                transition-duration: 1ms !important;
+                transition-delay: 0ms !important;
+            }
+
+            .welcome-mist { display: none; }
+        }
+
+        @media (max-width: 640px) {
+            .welcome-lockup { width: min(78vw, 280px, 30vh); }
+            .welcome-copy { margin-top: 76px; }
+        }
+
+        /* ---------- Notes under the screen ---------- */
+        .doc {
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: clamp(28px, 4vw, 56px) 24px 80px;
+        }
+
+        .doc-title {
+            margin: 0;
+            font-family: var(--font-cinder);
+            font-weight: 400;
+            font-size: clamp(36px, 4vw, 55px);
+            line-height: 1.05;
+            letter-spacing: .02em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+        }
+
+        .lede {
+            max-width: 62ch;
+            margin: 12px 0 0;
+            color: var(--parch-dim);
+        }
+
+        .doc-controls { margin: 22px 0 0; }
+
+        .doc-section {
+            margin-top: 48px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(154, 171, 188, .28);
+        }
+
+        .doc-section > h2 {
+            margin: 0;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 28px;
+            line-height: 1.15;
+            color: var(--parch);
+        }
+
+        .doc-section > p {
+            max-width: 68ch;
+            margin: 8px 0 18px;
+            color: var(--parch-dim);
+        }
+
+        .state-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+            gap: 28px 32px;
+        }
+
+        .state-cell { margin: 0; display: grid; gap: 12px; }
+        .state-cell figcaption { color: var(--parch-dim); font-size: 15px; }
+        .state-cell .field-box,
+        .state-cell .btn { pointer-events: none; }
+
+        .table-scroll { overflow-x: auto; }
+
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 16px;
+        }
+
+        .doc-table th,
+        .doc-table td {
+            padding: 10px 16px 10px 0;
+            border-bottom: 1px solid rgba(154, 171, 188, .22);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .doc-table th { font-weight: 700; color: var(--parch); }
+        .doc-table td { color: var(--parch-dim); }
+    </style>
+</head>
+<body>
+<section class="welcome js-welcome" aria-labelledby="welcome-title">
+    <span class="welcome-veil" aria-hidden="true"></span>
+    <span class="welcome-mist js-mist" aria-hidden="true"></span>
+
+    <div class="welcome-stack">
+        <div class="welcome-lockup">
+            <h1 class="welcome-logo-wrap" id="welcome-title">
+                <span class="sr-only">The Vaults of Corhaven</span>
+                <img class="welcome-logo" src="assets/main-logo.svg" alt="" width="1366" height="1229" decoding="async">
+            </h1>
+            <div class="welcome-banners" aria-hidden="true">
+                <img src="assets/title-banners/emberhold.svg" alt="" width="115" height="222">
+                <img src="assets/title-banners/thornwald.svg" alt="" width="115" height="222">
+                <img src="assets/title-banners/solmere.svg" alt="" width="115" height="222">
+                <img src="assets/title-banners/tidereach.svg" alt="" width="115" height="222">
+            </div>
+        </div>
+
+        <div class="welcome-copy">
+            <p class="tagline">A race game for 2 to 4 players. Move all four of your troops into your vault before the other kingdoms do.</p>
+
+            <form class="name-form js-name-form" novalidate>
+                <div class="field js-field">
+                    <div class="field-head">
+                        <label class="field-label" for="player-name">Name</label>
+                        <span class="field-count js-count" aria-hidden="true">0 / 16</span>
+                    </div>
+                    <div class="field-box">
+                        <input class="field-input js-name-input" id="player-name" name="player-name" maxlength="16" autocomplete="nickname" spellcheck="false" placeholder="How you appear online" aria-describedby="name-hint name-error">
+                    </div>
+                    <p class="field-hint" id="name-hint">2 to 16 letters, numbers or spaces.</p>
+                    <p class="field-error js-error" id="name-error" aria-live="polite"></p>
+                </div>
+                <button type="submit" class="btn btn--primary btn--lg welcome-continue js-continue">
+                    <span class="btn-label">Continue</span>
+                    <span class="btn-loader" aria-hidden="true"><span></span><span></span><span></span></span>
+                </button>
+            </form>
+
+            <div class="welcome-greeting" role="status">
+                <p class="welcome-greeting-line">Welcome to Corhaven,</p>
+                <p class="welcome-greeting-name js-greeting-name"></p>
+                <p class="welcome-greeting-line">Taking you to the lobby…</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="welcome-hints" aria-hidden="true">
+        <span class="hint"><kbd>Enter</kbd> Continue</span>
+    </div>
+</section>
+
+<main class="doc">
+    <header>
+        <h2 class="doc-title">Name screen</h2>
+        <p class="lede">The first screen, on the same ground as the title. The mark settles, then the four kingdom banners drop as flat art. The name field matches the one in Settings, and Continue is the primary button.</p>
+        <div class="doc-controls">
+            <button type="button" class="btn btn--secondary btn--sm js-replay"><span class="btn-label">Replay entrance</span></button>
+        </div>
+    </header>
+
+    <section class="doc-section" aria-labelledby="states-title">
+        <h2 id="states-title">Field states</h2>
+        <p>The field and the button, frozen in each state. An error uses the same warm red as the rest of the game, and the field gives a short shake.</p>
+        <div class="state-grid" aria-hidden="true">
+            <figure class="state-cell">
+                <div class="field">
+                    <div class="field-head"><span class="field-label">Name</span><span class="field-count">0 / 16</span></div>
+                    <div class="field-box"><input class="field-input" tabindex="-1" readonly placeholder="How you appear online"></div>
+                    <p class="field-hint">2 to 16 letters, numbers or spaces.</p>
+                </div>
+                <figcaption>Empty</figcaption>
+            </figure>
+            <figure class="state-cell">
+                <div class="field is-focus">
+                    <div class="field-head"><span class="field-label">Name</span><span class="field-count">0 / 16</span></div>
+                    <div class="field-box"><input class="field-input" tabindex="-1" readonly placeholder="How you appear online"></div>
+                    <p class="field-hint">2 to 16 letters, numbers or spaces.</p>
+                </div>
+                <figcaption>Focused: the border turns steel bright</figcaption>
+            </figure>
+            <figure class="state-cell">
+                <div class="field is-focus is-valid">
+                    <div class="field-head"><span class="field-label">Name</span><span class="field-count">7 / 16</span></div>
+                    <div class="field-box"><input class="field-input" tabindex="-1" readonly value="Brannoc"></div>
+                    <p class="field-hint">2 to 16 letters, numbers or spaces.</p>
+                </div>
+                <figcaption>A valid name: the count turns steel bright</figcaption>
+            </figure>
+            <figure class="state-cell">
+                <div class="field is-error">
+                    <div class="field-head"><span class="field-label">Name</span><span class="field-count">1 / 16</span></div>
+                    <div class="field-box"><input class="field-input" tabindex="-1" readonly value="B"></div>
+                    <p class="field-error">Names need at least 2 characters.</p>
+                </div>
+                <figcaption>Error: the border turns red, and the field shakes once</figcaption>
+            </figure>
+            <figure class="state-cell">
+                <button type="button" class="btn btn--primary btn--lg welcome-continue" tabindex="-1"><span class="btn-label">Continue</span></button>
+                <figcaption>Continue</figcaption>
+            </figure>
+            <figure class="state-cell">
+                <button type="button" class="btn btn--primary btn--lg welcome-continue is-loading" tabindex="-1"><span class="btn-label">Continue</span><span class="btn-loader"><span></span><span></span><span></span></span></button>
+                <figcaption>Saving the name</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="doc-section" aria-labelledby="motion-title">
+        <h2 id="motion-title">Motion</h2>
+        <div class="table-scroll">
+            <table class="doc-table">
+                <thead><tr><th>Starts</th><th>What happens</th></tr></thead>
+                <tbody>
+                    <tr><td>0.12s</td><td>The mark rises in and settles</td></tr>
+                    <tr><td>0.42s</td><td>The four kingdom banners drop from the mark, one after another. They stay flat</td></tr>
+                    <tr><td>0.86s</td><td>The line under the banners rises in</td></tr>
+                    <tr><td>0.98s / 1.1s</td><td>The name field, then Continue, rise in</td></tr>
+                    <tr><td>1.28s</td><td>The Enter hint fades in, and the name field takes focus</td></tr>
+                    <tr><td>Continue</td><td>The button shows its loading dots, then the form gives way to “Welcome to Corhaven,” with the name in Libertinus Serif Display</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script>
+    /**
+     * Name screen.
+     * Plays the entrance, focuses the name field once it has arrived, checks
+     * the name on submit and greets the player.
+     * To test: submit empty, one letter and symbols to see each error; type a
+     * valid name and press Enter; replay the entrance; check reduced motion.
+     */
+
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const focusAfterEntranceMs = 1400;
+    const saveDelayMs = 1100;
+    const shakeMs = 380;
+    const moteCount = 16;
+    const minNameLength = 2;
+    const maxNameLength = 16;
+    const allowedNamePattern = /^[\p{L}\p{N} ]+$/u;
+
+    let focusTimerId = 0;
+
+    function renderMist()
+    {
+        const mist = document.querySelector(".js-mist");
+
+        for (let i = 0; i < moteCount; i++)
+        {
+            const mote = document.createElement("span");
+
+            mote.className = "welcome-mote";
+            mote.style.setProperty("--x", (Math.random() * 100).toFixed(1) + "%");
+            mote.style.setProperty("--size", (2 + Math.random() * 2.4).toFixed(1) + "px");
+            mote.style.setProperty("--duration", (12 + Math.random() * 10).toFixed(1) + "s");
+            mote.style.setProperty("--delay", (-Math.random() * 20).toFixed(1) + "s");
+            mote.style.setProperty("--sway", ((Math.random() - .5) * 8).toFixed(1) + "rem");
+            mist.append(mote);
+        }
+    }
+
+    function playEntrance()
+    {
+        const welcome = document.querySelector(".js-welcome");
+        const delayMs = reducedMotionQuery.matches ? 0 : focusAfterEntranceMs;
+
+        welcome.classList.remove("is-playing", "is-done");
+        void welcome.offsetWidth;
+        welcome.classList.add("is-playing");
+
+        window.clearTimeout(focusTimerId);
+        focusTimerId = window.setTimeout(function focusName()
+        {
+            document.querySelector(".js-name-input").focus({ preventScroll: true });
+        }, delayMs);
+    }
+
+    function getNameProblem(name)
+    {
+        if (name.length === 0)
+        {
+            return "Enter a name to continue.";
+        }
+
+        if (name.length < minNameLength)
+        {
+            return "Names need at least " + minNameLength + " characters.";
+        }
+
+        if (!allowedNamePattern.test(name))
+        {
+            return "Use only letters, numbers and spaces.";
+        }
+
+        return "";
+    }
+
+    function setFieldError(problem)
+    {
+        const field = document.querySelector(".js-field");
+        const input = document.querySelector(".js-name-input");
+
+        field.classList.toggle("is-error", problem !== "");
+        document.querySelector(".js-error").textContent = problem;
+
+        if (problem)
+        {
+            input.setAttribute("aria-invalid", "true");
+        }
+        else
+        {
+            input.removeAttribute("aria-invalid");
+        }
+    }
+
+    function shakeField()
+    {
+        const field = document.querySelector(".js-field");
+
+        if (reducedMotionQuery.matches)
+        {
+            return;
+        }
+
+        field.classList.remove("is-shaking");
+        void field.offsetWidth;
+        field.classList.add("is-shaking");
+        window.setTimeout(function stopShaking()
+        {
+            field.classList.remove("is-shaking");
+        }, shakeMs);
+    }
+
+    function handleNameInput()
+    {
+        const input = document.querySelector(".js-name-input");
+        const field = document.querySelector(".js-field");
+        const name = input.value.trim();
+        const problem = getNameProblem(name);
+
+        document.querySelector(".js-count").textContent = input.value.length + " / " + maxNameLength;
+        field.classList.toggle("is-valid", problem === "");
+
+        if (field.classList.contains("is-error") && problem === "")
+        {
+            setFieldError("");
+        }
+    }
+
+    function handleSubmit(event)
+    {
+        const input = document.querySelector(".js-name-input");
+        const button = document.querySelector(".js-continue");
+        const name = input.value.trim();
+        const problem = getNameProblem(name);
+
+        event.preventDefault();
+
+        if (button.classList.contains("is-loading"))
+        {
+            return;
+        }
+
+        if (problem)
+        {
+            setFieldError(problem);
+            shakeField();
+            input.focus();
+            return;
+        }
+
+        setFieldError("");
+        button.classList.add("is-loading");
+        button.setAttribute("aria-busy", "true");
+
+        window.setTimeout(function greetPlayer()
+        {
+            button.classList.remove("is-loading");
+            button.removeAttribute("aria-busy");
+            document.querySelector(".js-greeting-name").textContent = name;
+            document.querySelector(".js-welcome").classList.add("is-done");
+        }, saveDelayMs);
+    }
+
+    function handleReplayClick()
+    {
+        const input = document.querySelector(".js-name-input");
+
+        input.value = "";
+        handleNameInput();
+        setFieldError("");
+        playEntrance();
+        window.scrollTo({ top: 0, behavior: reducedMotionQuery.matches ? "auto" : "smooth" });
+    }
+
+    function setUp()
+    {
+        document.querySelector(".js-name-input").addEventListener("input", handleNameInput);
+        document.querySelector(".js-name-form").addEventListener("submit", handleSubmit);
+        document.querySelector(".js-replay").addEventListener("click", handleReplayClick);
+    }
+
+    renderMist();
+    setUp();
+    playEntrance();
+</script>
+</body>
+</html>

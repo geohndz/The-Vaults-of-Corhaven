@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kingdom card</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Pirata+One&display=swap" rel="stylesheet">
+
+    <!-- From button-system.html: tokens, notch, buttons, segmented control -->
+    <style>
+        /* ---------- Tokens ---------- */
+        :root {
+            --iron: #14181e;
+            --leather: #2c333c;
+            --leather-2: #3e4854;
+            --gold: #9aabbc;
+            --gold-bright: #e6edf4;
+            --parch: #e8eef4;
+            --parch-dim: #a9b6c4;
+            --bone: #e4e7ec;
+            --bg: #8ea0b0;
+            --screen: #050608;
+            --pip: #7a1a14;
+
+            --crucible: #dc742a;
+            --gauntlet: #3bac98;
+            --classic: #7d5e9e;
+
+            --fill: linear-gradient(90deg, var(--leather), var(--leather-2));
+            --edge: rgba(154, 171, 188, .3);
+            --divider: rgba(154, 171, 188, .18);
+            --glow: rgba(230, 237, 244, .45);
+            --text-disabled: color-mix(in srgb, var(--parch-dim) 40%, var(--screen));
+
+            --font-ui: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+            --font-display: "Pirata One", "UnifrakturCook", Georgia, serif;
+
+            --motion-fast: 120ms;
+            --motion: 200ms;
+            --motion-slow: 380ms;
+            --ease-out: cubic-bezier(.3, .8, .4, 1);
+            --ease-pop: cubic-bezier(.3, 1.6, .5, 1);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root { --bg: #12171e; }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        /* ---------- Shared: diamond notch ---------- */
+        .notch {
+            --notch-size: 16px;
+            position: absolute;
+            z-index: 2;
+            width: var(--notch-size);
+            height: var(--notch-size);
+            background: var(--iron);
+            border: 2px solid var(--gold-bright);
+            box-shadow: 0 0 8px rgba(230, 237, 244, .5);
+            pointer-events: none;
+            transform: rotate(45deg) scale(0);
+            transition: transform 280ms var(--ease-pop) 100ms;
+        }
+
+        .notch::after {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            background: var(--gold-bright);
+        }
+
+        /* ---------- Segmented control ---------- */
+        .segmented {
+            display: inline-flex;
+            border: 1px solid var(--gold);
+            border-radius: 2px;
+        }
+
+        .segment {
+            position: relative;
+            min-height: 2.6rem;
+            padding: 0 1.3rem;
+            border: 0;
+            border-left: 1px solid var(--edge);
+            background: none;
+            color: var(--parch-dim);
+            font: 600 .95rem/1 var(--font-ui);
+            letter-spacing: .06em;
+            cursor: pointer;
+            transition: background-color var(--motion) ease, color var(--motion) ease;
+        }
+
+        .segment:first-child { border-left: 0; }
+
+        .segment .notch {
+            --notch-size: 10px;
+            bottom: -6px;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 1.5px;
+        }
+
+        .segment .notch::after { inset: 2px; }
+
+        .segment:not(:disabled):not([aria-pressed="true"]):is(:hover, .is-hover) {
+            background: rgba(62, 72, 84, .35);
+            color: var(--parch);
+        }
+
+        .segment:not(:disabled):not([aria-pressed="true"]):is(:active, .is-active) { background: var(--leather); }
+
+        .segment[aria-pressed="true"] {
+            background: var(--fill);
+            color: var(--gold-bright);
+            box-shadow: inset 0 -2px 0 var(--gold-bright);
+        }
+
+        .segment[aria-pressed="true"] .notch { transform: rotate(45deg) scale(1); }
+
+        .segment:is(:focus-visible, .is-focus) {
+            z-index: 1;
+            outline: 2px solid var(--gold-bright);
+            outline-offset: 2px;
+        }
+
+        .segment:disabled {
+            color: var(--text-disabled);
+            cursor: not-allowed;
+        }
+
+    </style>
+
+    <!-- =====================================================================
+         KINGDOM CARD
+         ===================================================================== -->
+    <style>
+        @property --corner {
+            syntax: "<length>";
+            inherits: false;
+            initial-value: 0px;
+        }
+
+        :root {
+            --emberhold-board: #9e1b18;
+            --emberhold-cloth: #d43f3c;
+            --thornwald-board: #54673b;
+            --thornwald-cloth: #7b9953;
+            --solmere-board: #bd7811;
+            --solmere-cloth: #dd9e40;
+            --tidereach-board: #356590;
+            --tidereach-cloth: #508fc7;
+        }
+
+        [data-kingdom="emberhold"] { --kingdom-cloth: var(--emberhold-cloth); --kingdom-board: var(--emberhold-board); }
+        [data-kingdom="thornwald"] { --kingdom-cloth: var(--thornwald-cloth); --kingdom-board: var(--thornwald-board); }
+        [data-kingdom="solmere"] { --kingdom-cloth: var(--solmere-cloth); --kingdom-board: var(--solmere-board); }
+        [data-kingdom="tidereach"] { --kingdom-cloth: var(--tidereach-cloth); --kingdom-board: var(--tidereach-board); }
+
+        /* ---------- Row ---------- */
+        .kingdom-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(0, 17rem));
+            justify-content: center;
+            gap: 2.5rem 1.5rem;
+            padding-top: .6rem;
+        }
+
+        @media (max-width: 640px) {
+            .kingdom-row { grid-template-columns: minmax(0, 19rem); }
+        }
+
+        /* ---------- Card ---------- */
+        .kingdom-card {
+            position: relative;
+            isolation: isolate;
+            aspect-ratio: 2 / 3.2;
+            border: 1px solid var(--edge);
+            background: var(--screen);
+            color: var(--parch);
+            transition: border-color var(--motion) ease, box-shadow 400ms ease, transform 300ms var(--ease-out);
+        }
+
+        /* Corner brackets: drawn in when selected */
+        .kingdom-card::after {
+            content: "";
+            position: absolute;
+            inset: -5px;
+            z-index: 4;
+            pointer-events: none;
+            background:
+                linear-gradient(var(--gold-bright), var(--gold-bright)) top left / var(--corner) 2px no-repeat,
+                linear-gradient(var(--gold-bright), var(--gold-bright)) top left / 2px var(--corner) no-repeat,
+                linear-gradient(var(--gold-bright), var(--gold-bright)) top right / var(--corner) 2px no-repeat,
+                linear-gradient(var(--gold-bright), var(--gold-bright)) top right / 2px var(--corner) no-repeat,
+                linear-gradient(var(--gold-bright), var(--gold-bright)) bottom left / var(--corner) 2px no-repeat,
+                linear-gradient(var(--gold-bright), var(--gold-bright)) bottom left / 2px var(--corner) no-repeat,
+                linear-gradient(var(--gold-bright), var(--gold-bright)) bottom right / var(--corner) 2px no-repeat,
+                linear-gradient(var(--gold-bright), var(--gold-bright)) bottom right / 2px var(--corner) no-repeat;
+            transition: --corner 450ms var(--ease-out) 120ms;
+        }
+
+        .kc-art-clip {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .kc-art {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            aspect-ratio: 654 / 848;
+            background:
+                var(--art, none) center top / cover no-repeat,
+                radial-gradient(ellipse at 50% 72%, color-mix(in srgb, var(--kingdom-board) 40%, var(--leather)) 0%, var(--iron) 68%);
+            filter: saturate(.5) brightness(.75);
+            -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+            transform-origin: 50% 0;
+            transition: filter 500ms ease, transform 800ms var(--ease-out);
+        }
+
+        .kc-tint {
+            position: absolute;
+            inset: 0;
+            background: var(--kingdom-cloth);
+            mix-blend-mode: color;
+            opacity: 0;
+            transition: opacity 450ms ease;
+        }
+
+        .kc-glow {
+            position: absolute;
+            left: -15%;
+            right: -15%;
+            bottom: -25%;
+            height: 70%;
+            background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--kingdom-cloth) 55%, transparent) 0%, transparent 65%);
+            opacity: 0;
+            transition: opacity 600ms ease;
+        }
+
+        /* Rod, same as the mode card */
+        .kc-rod {
+            position: absolute;
+            top: -7px;
+            left: -10px;
+            right: -10px;
+            z-index: 3;
+            height: 12px;
+            border-radius: 3px;
+            background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 45%, var(--leather-2) 100%);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, .6);
+            pointer-events: none;
+        }
+
+        .kc-rod::before,
+        .kc-rod::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            box-sizing: border-box;
+            width: 14px;
+            height: 14px;
+            background: var(--gold);
+            border: 1.5px solid var(--gold-bright);
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        .kc-rod::before { left: -7px; }
+        .kc-rod::after { right: -7px; }
+
+        .kc-rod .notch {
+            top: 50%;
+            left: 50%;
+            box-sizing: border-box;
+            margin: -8px 0 0 -8px;
+            transform: rotate(45deg) scale(.8);
+            transition: transform 320ms var(--ease-pop), box-shadow var(--motion) ease;
+        }
+
+        .kc-shard {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 7px;
+            height: 7px;
+            margin: -3.5px 0 0 -3.5px;
+            border: 1.5px solid var(--gold-bright);
+            opacity: 0;
+            transform: rotate(45deg);
+        }
+
+        /* Banner layer, for art exported without its banner */
+        .kc-banner {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            z-index: 2;
+            display: grid;
+            justify-items: center;
+            align-content: start;
+            width: 34%;
+            height: 38%;
+            margin-left: -17%;
+            padding-top: 10%;
+            background:
+                radial-gradient(ellipse at 30% 15%, rgba(255, 255, 255, .18), transparent 50%),
+                radial-gradient(ellipse at 70% 95%, rgba(0, 0, 0, .25), transparent 60%),
+                var(--kingdom-cloth);
+            clip-path: polygon(0 0, 100% 0, 100% 82%, 90% 93%, 82% 84%, 72% 100%, 60% 87%, 50% 97%, 40% 85%, 30% 99%, 20% 87%, 10% 95%, 0 83%);
+            transform-origin: 50% 0;
+            pointer-events: none;
+            transition: height 600ms var(--ease-pop), filter var(--motion) ease;
+        }
+
+        .kc-banner svg { width: 58%; height: auto; color: var(--bone); }
+
+        /* The whole card is the select button; the controller toggle sits above it */
+        .kc-select {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .kc-select:focus { outline: none; }
+        .kc-select:disabled { cursor: not-allowed; }
+
+        .kc-body {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .45rem;
+            padding: 0 1.1rem 1.2rem;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .kc-eyebrow {
+            display: grid;
+            margin: 0;
+            font: 700 .72rem/1.2 var(--font-ui);
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .kc-eyebrow > span {
+            grid-area: 1 / 1;
+            transition: opacity 300ms ease, transform 400ms var(--ease-out);
+        }
+
+        .kc-eyebrow-selected,
+        .kc-eyebrow-taken {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        .kc-eyebrow-selected { color: var(--gold-bright); }
+
+        .kc-title {
+            margin: 0;
+            font: 400 2.6rem/1 var(--font-display);
+            letter-spacing: .05em;
+            color: var(--gold-bright);
+            text-shadow: 0 2px 14px rgba(0, 0, 0, .85);
+        }
+
+        .kc-divider {
+            position: relative;
+            width: 62%;
+            height: 1px;
+            margin: .15rem 0 .35rem;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .kc-divider::after {
+            content: "";
+            position: absolute;
+            top: -3px;
+            left: 50%;
+            width: 7px;
+            height: 7px;
+            margin-left: -3.5px;
+            background: var(--screen);
+            border: 1px solid var(--gold);
+            transform: rotate(45deg);
+            transition: background-color var(--motion) ease, border-color var(--motion) ease;
+        }
+
+        .kc-controller {
+            background: rgba(5, 6, 8, .7);
+            pointer-events: auto;
+        }
+
+        .kc-controller .segment {
+            min-height: 2.1rem;
+            padding: 0 1rem;
+            font-size: .8rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        /* ---------- Open: hover or keyboard focus ---------- */
+        .kingdom-card:not(.is-taken):is(:hover, .is-hover, .is-focus, :has(.kc-select:focus-visible)) {
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 30px -8px var(--glow);
+            transform: translateY(-4px);
+        }
+
+        .kingdom-card:not(.is-taken):is(:hover, .is-hover, .is-focus, :has(.kc-select:focus-visible)) .kc-art {
+            filter: saturate(.85) brightness(.92);
+            transform: scale(1.06);
+        }
+
+        .kingdom-card:not(.is-taken):is(:hover, .is-hover, .is-focus, :has(.kc-select:focus-visible)) .kc-tint { opacity: .14; }
+
+        .kingdom-card:not(.is-taken):is(:hover, .is-hover, .is-focus, :has(.kc-select:focus-visible)) .kc-rod .notch {
+            transform: rotate(45deg) scale(1.15);
+            box-shadow: 0 0 14px rgba(230, 237, 244, .7);
+        }
+
+        .kingdom-card:not(.is-taken):is(:hover, .is-hover, .is-focus, :has(.kc-select:focus-visible)) .kc-banner {
+            animation: kc-sway 2.6s ease-in-out infinite;
+        }
+
+        .kingdom-card:not(.is-taken):is(:hover, .is-hover, .is-focus, :has(.kc-select:focus-visible)) .kc-divider::after {
+            background: var(--gold-bright);
+            border-color: var(--gold-bright);
+        }
+
+        .kingdom-card:is(.is-focus, :has(.kc-select:focus-visible)) {
+            outline: 2px solid var(--gold-bright);
+            outline-offset: 8px;
+        }
+
+        .kingdom-card:not(.is-taken):is(.is-active, :has(.kc-select:active)) { transform: translateY(-1px) scale(.99); }
+
+        /* ---------- Selected ---------- */
+        .kingdom-card.is-selected {
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 0 1px var(--gold-bright), 0 22px 50px -14px color-mix(in srgb, var(--kingdom-cloth) 75%, transparent);
+            transform: translateY(-6px);
+        }
+
+        .kingdom-card.is-selected::after { --corner: 30px; }
+
+        .kingdom-card.is-selected .kc-art {
+            filter: saturate(1) brightness(1);
+            transform: scale(1.06);
+        }
+
+        .kingdom-card.is-selected .kc-tint { opacity: 0; }
+
+        .kingdom-card.is-selected .kc-glow {
+            opacity: 1;
+            animation: kc-breathe 3.2s ease-in-out 600ms infinite;
+        }
+
+        .kingdom-card.is-selected .kc-rod .notch {
+            transform: rotate(45deg) scale(1.3);
+            animation:
+                kc-ring 750ms ease-out,
+                kc-notch-glow 2.4s ease-in-out 750ms infinite;
+        }
+
+        .kingdom-card.is-selected .kc-shard { animation: kc-shard 650ms var(--ease-out) 80ms both; }
+
+        .kingdom-card.is-selected .kc-banner {
+            height: 44%;
+            animation: kc-sway 3.4s ease-in-out 600ms infinite;
+        }
+
+        .kingdom-card.is-selected .kc-eyebrow-default { opacity: 0; transform: translateY(-8px); }
+        .kingdom-card.is-selected .kc-eyebrow-selected { opacity: 1; transform: none; }
+
+        .kingdom-card.is-selected .kc-divider::after {
+            background: var(--gold-bright);
+            border-color: var(--gold-bright);
+        }
+
+        .kingdom-card.is-selected:is(:hover, .is-hover) { transform: translateY(-8px); }
+
+        /* ---------- Taken by another player ---------- */
+        .kingdom-card.is-taken .kc-art { filter: grayscale(1) brightness(.38); }
+        .kingdom-card.is-taken .kc-banner { filter: grayscale(1) brightness(.55); }
+        .kingdom-card.is-taken .kc-title { color: var(--parch-dim); }
+        .kingdom-card.is-taken .kc-eyebrow-default { opacity: 0; }
+        .kingdom-card.is-taken .kc-eyebrow-taken { opacity: 1; transform: none; }
+
+        /* ---------- Motion ---------- */
+        @keyframes kc-sway {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(1.4deg); }
+            75% { transform: rotate(-1.4deg); }
+        }
+
+        @keyframes kc-ring {
+            0% { box-shadow: 0 0 0 0 rgba(230, 237, 244, .95); }
+            100% { box-shadow: 0 0 0 18px rgba(230, 237, 244, 0); }
+        }
+
+        @keyframes kc-notch-glow {
+            0%, 100% { box-shadow: 0 0 8px rgba(230, 237, 244, .5); }
+            50% { box-shadow: 0 0 20px rgba(230, 237, 244, .95); }
+        }
+
+        @keyframes kc-shard {
+            0% { opacity: 1; transform: translate(0, 0) rotate(45deg) scale(1); }
+            100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(45deg) scale(.3); }
+        }
+
+        @keyframes kc-breathe {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .65; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .kingdom-card, .kingdom-card *, .kingdom-card::after {
+                animation: none !important;
+                transition-duration: 1ms !important;
+                transition-delay: 0ms !important;
+            }
+        }
+    </style>
+
+    <!-- Kingdom art: swap for your full-resolution files -->
+    <style>
+    </style>
+
+    <!-- Docs page styles (not part of the card) -->
+    <style>
+        :root {
+            --doc-ink: var(--iron);
+            --doc-muted: var(--leather);
+            --doc-rule: rgba(20, 24, 30, .25);
+            color-scheme: light;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --doc-ink: var(--parch);
+                --doc-muted: var(--parch-dim);
+                --doc-rule: var(--edge);
+                color-scheme: dark;
+            }
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--doc-ink);
+            font: 500 1.0625rem/1.6 var(--font-ui);
+        }
+
+        .doc {
+            max-width: 80rem;
+            margin: 0 auto;
+            padding: clamp(1.5rem, 4vw, 3.5rem) 1.25rem 5rem;
+        }
+
+        .doc h1 {
+            margin: 0;
+            font: 400 clamp(2.6rem, 6vw, 4rem)/1 var(--font-display);
+            letter-spacing: .04em;
+        }
+
+        .lede { max-width: 66ch; margin: .6rem 0 0; color: var(--doc-muted); }
+
+        .doc-section {
+            margin-top: 3.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--doc-rule);
+        }
+
+        .doc-section h2 {
+            margin: 0;
+            font: 400 2.2rem/1.1 var(--font-display);
+            letter-spacing: .04em;
+        }
+
+        .doc-section > p { max-width: 66ch; margin: .4rem 0 1rem; color: var(--doc-muted); }
+
+        .stage {
+            padding: 2.6rem 1.8rem 1.8rem;
+            border-radius: 6px;
+            background: var(--screen);
+            color: var(--parch);
+        }
+
+        .matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+            gap: 3.2rem 1.5rem;
+        }
+
+        .cell {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.1rem;
+        }
+
+        .cell > .kingdom-card { width: min(100%, 16.5rem); }
+        .cell figcaption { font-size: .85rem; color: var(--parch-dim); }
+        .matrix .kingdom-card { pointer-events: none; }
+
+        .status {
+            min-height: 1.5em;
+            margin: 1.6rem 0 0;
+            color: var(--parch-dim);
+            font-style: italic;
+            text-align: center;
+        }
+
+        .table-scroll { overflow-x: auto; }
+
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1rem;
+        }
+
+        .doc-table th,
+        .doc-table td {
+            padding: .6rem .9rem .6rem 0;
+            border-bottom: 1px solid var(--doc-rule);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .doc-table th { font-weight: 700; }
+    </style>
+</head>
+<body>
+<!-- ===================== Emblems (placeholders for the other kingdoms) ===================== -->
+<template id="emblem-thornwald">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5c4.4 3.2 6.6 7.6 4.4 12.9-1.3 3.1-4.4 4.9-4.4 6.1 0-1.2-3.1-3-4.4-6.1C5.4 10.1 7.6 5.7 12 2.5Z"/><path d="M12 6v15M12 11l-2.6-2M12 14.5l2.8-2.3" fill="none" stroke-width="1.4" stroke-linecap="round" style="stroke: var(--kingdom-cloth)"/></svg>
+</template>
+<template id="emblem-solmere">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><path d="M12 2v3.2M12 18.8V22M2 12h3.2M18.8 12H22M4.9 4.9l2.3 2.3M16.8 16.8l2.3 2.3M4.9 19.1l2.3-2.3M16.8 7.2l2.3-2.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</template>
+<template id="emblem-tidereach">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9c2.4-2.6 4.8-2.6 7.1 0s4.8 2.6 7.2 0 3.6-1.8 4.7-.6"/><path d="M2.5 15c2.4-2.6 4.8-2.6 7.1 0s4.8 2.6 7.2 0 3.6-1.8 4.7-.6"/></svg>
+</template>
+
+<!-- ===================== Card template ===================== -->
+<template id="tpl-kingdom-card">
+    <article class="kingdom-card js-kingdom-card">
+        <span class="kc-art-clip" aria-hidden="true">
+            <span class="kc-art"></span>
+            <span class="kc-tint"></span>
+            <span class="kc-glow"></span>
+        </span>
+        <span class="kc-rod" aria-hidden="true"><span class="notch"></span><span class="js-shards"></span></span>
+        <span class="kc-banner js-banner" aria-hidden="true"></span>
+        <button type="button" class="kc-select js-select" aria-pressed="false"><span class="sr-only js-select-label"></span></button>
+        <div class="kc-body">
+            <p class="kc-eyebrow">
+                <span class="kc-eyebrow-default">Kingdom</span>
+                <span class="kc-eyebrow-selected" aria-hidden="true">Your kingdom</span>
+                <span class="kc-eyebrow-taken" aria-hidden="true">Taken by Player 2</span>
+            </p>
+            <h3 class="kc-title js-title"></h3>
+            <span class="kc-divider" aria-hidden="true"></span>
+            <div class="segmented kc-controller js-controller" role="group">
+                <button type="button" class="segment" data-controller="human" aria-pressed="true">Human<span class="notch" aria-hidden="true"></span></button>
+                <button type="button" class="segment" data-controller="computer" aria-pressed="false">Computer<span class="notch" aria-hidden="true"></span></button>
+            </div>
+        </div>
+    </article>
+</template>
+
+<main class="doc">
+    <header>
+        <h1>Kingdom card</h1>
+        <p class="lede">Your Emberhold card rebuilt with the card and button systems. It keeps your art and banner, adds the steel rod and notch along the top, and swaps the Human / Computer pill for the segmented control. Kingdom color shows on the banner and in the glow, since this card is the kingdom.</p>
+    </header>
+
+    <section class="doc-section" aria-labelledby="states-title">
+        <h2 id="states-title">States</h2>
+        <p>Hover opens the card like a mode card. Selected goes further and stays: corner brackets draw in, the art comes to full color, a kingdom-colored glow rises from the bottom, and the notch flashes and throws off shards.</p>
+        <div class="stage">
+            <div class="matrix js-matrix" aria-hidden="true" data-states="default hover focus selected selected-hover taken"></div>
+        </div>
+    </section>
+
+    <section class="doc-section" aria-labelledby="working-title">
+        <h2 id="working-title">Working version</h2>
+        <p>Click a card, or Tab to it and press Enter, to play as that kingdom; clicking it again lets it go. The Human / Computer toggle works on its own, and choosing a kingdom sets it to Human. Left and Right move between cards. Each card is a kingdom-colored wash, with its banner drawn in CSS.</p>
+        <div class="stage">
+            <div class="kingdom-row js-kingdom-row" role="group" aria-label="Kingdoms"></div>
+            <p class="status js-status" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <section class="doc-section" aria-labelledby="motion-title">
+        <h2 id="motion-title">Motion</h2>
+        <div class="table-scroll">
+            <table class="doc-table">
+                <thead>
+                    <tr><th>Part</th><th>Hover</th><th>Selected</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Card</td><td>Steel bright border and glow, lifts 4px</td><td>Lifts 6px (8px on hover), kingdom-colored shadow underneath</td></tr>
+                    <tr><td>Corners</td><td>No change</td><td>Steel brackets draw out from each corner, 450ms</td></tr>
+                    <tr><td>Art</td><td>Zooms to 1.06 inside the card, color comes up from 50% to 85%</td><td>Full color</td></tr>
+                    <tr><td>Tint</td><td>14% wash of the kingdom color</td><td>Replaced by a kingdom glow rising from the bottom that slowly breathes</td></tr>
+                    <tr><td>Rod notch</td><td>Grows and glows</td><td>Grows further, flashes a ring and throws off 8 steel shards, then keeps a slow glow</td></tr>
+                    <tr><td>Banner</td><td>Sways</td><td>Drops lower with a small bounce, then sways more slowly</td></tr>
+                    <tr><td>Eyebrow</td><td>“Kingdom”</td><td>Slides to “Your kingdom”</td></tr>
+                    <tr><td>Divider</td><td>Diamond fills</td><td>Diamond stays filled</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script>
+    /**
+     * Kingdom card.
+     * Builds the state matrix and the working row from one template, and
+     * runs selection (one kingdom at a time) and the Human / Computer toggle.
+     * The card's select button covers the whole card; the toggle sits above
+     * it as a sibling, so there's never a button inside a button.
+     * To test: select, switch and deselect kingdoms by mouse and keyboard;
+     * flip toggles without changing selection; check the shards replay.
+     */
+
+    const shardCount = 8;
+    const shardDistancePx = 46;
+    const previewKingdomKey = "emberhold";
+
+    const kingdoms = [
+        { key: "emberhold", name: "Emberhold", hasBakedBanner: true },
+        { key: "thornwald", name: "Thornwald", hasBakedBanner: false },
+        { key: "solmere", name: "Solmere", hasBakedBanner: false },
+        { key: "tidereach", name: "Tidereach", hasBakedBanner: false }
+    ];
+
+    const captionByState = {
+        default: "Default",
+        hover: "Hover",
+        focus: "Keyboard focus",
+        selected: "Selected",
+        "selected-hover": "Selected + hover",
+        taken: "Taken by another player"
+    };
+
+    const controllerPhraseByKey = {
+        human: "a person",
+        computer: "the computer"
+    };
+
+    /* ---------- Building cards ---------- */
+
+    /**
+     * Adds the steel shards that burst from the notch when a card is selected.
+     * @param {HTMLElement} container
+     */
+    function addShards(container)
+    {
+        for (let i = 0; i < shardCount; i++)
+        {
+            const shard = document.createElement("span");
+            const angle = (i / shardCount) * Math.PI * 2;
+
+            shard.className = "kc-shard";
+            shard.style.setProperty("--dx", (Math.cos(angle) * shardDistancePx).toFixed(1) + "px");
+            shard.style.setProperty("--dy", (Math.sin(angle) * shardDistancePx * .7).toFixed(1) + "px");
+            container.append(shard);
+        }
+    }
+
+    /**
+     * Returns a new card for one kingdom.
+     * Art that already has its banner painted in skips the banner layer.
+     * @param {{key: string, name: string, hasBakedBanner: boolean}} kingdom
+     * @returns {HTMLElement}
+     */
+    function createKingdomCard(kingdom)
+    {
+        const card = document.getElementById("tpl-kingdom-card").content.firstElementChild.cloneNode(true);
+        const banner = card.querySelector(".js-banner");
+
+        card.dataset.kingdom = kingdom.key;
+        card.dataset.kingdomName = kingdom.name;
+        card.querySelector(".js-title").textContent = kingdom.name;
+        card.querySelector(".js-select-label").textContent = "Play as " + kingdom.name;
+        card.querySelector(".js-controller").setAttribute("aria-label", kingdom.name + " is played by");
+        addShards(card.querySelector(".js-shards"));
+
+        if (kingdom.hasBakedBanner)
+        {
+            banner.remove();
+        }
+        else
+        {
+            banner.append(document.getElementById("emblem-" + kingdom.key).content.firstElementChild.cloneNode(true));
+        }
+
+        return card;
+    }
+
+    /**
+     * Sets a card's selected state on both the class and the button.
+     * @param {HTMLElement} card
+     * @param {boolean} isSelected
+     */
+    function setCardSelected(card, isSelected)
+    {
+        card.classList.toggle("is-selected", isSelected);
+        card.querySelector(".js-select").setAttribute("aria-pressed", String(isSelected));
+    }
+
+    /**
+     * Marks a card as taken by another player: nothing on it can be used.
+     * @param {HTMLElement} card
+     */
+    function setCardTaken(card)
+    {
+        card.classList.add("is-taken");
+        card.querySelectorAll("button").forEach(function disableButton(button)
+        {
+            button.disabled = true;
+        });
+    }
+
+    /**
+     * Puts a preview card into one fixed state.
+     * @param {HTMLElement} card
+     * @param {string} stateName
+     */
+    function applyPreviewState(card, stateName)
+    {
+        switch (stateName)
+        {
+            case "hover":
+                card.classList.add("is-hover");
+                break;
+            case "focus":
+                card.classList.add("is-focus");
+                break;
+            case "selected":
+                setCardSelected(card, true);
+                break;
+            case "selected-hover":
+                setCardSelected(card, true);
+                card.classList.add("is-hover");
+                break;
+            case "taken":
+                setCardTaken(card);
+                break;
+            default:
+                break;
+        }
+    }
+
+    /**
+     * Fills the state matrix with the preview kingdom in each state.
+     */
+    function renderMatrix()
+    {
+        const matrix = document.querySelector(".js-matrix");
+        const kingdom = kingdoms.find(function isPreview(candidate)
+        {
+            return candidate.key === previewKingdomKey;
+        });
+
+        matrix.dataset.states.split(" ").forEach(function addCell(stateName)
+        {
+            const cell = document.createElement("figure");
+            const caption = document.createElement("figcaption");
+            const card = createKingdomCard(kingdom);
+
+            card.querySelectorAll("button").forEach(function removeFromTabOrder(button)
+            {
+                button.tabIndex = -1;
+            });
+            applyPreviewState(card, stateName);
+            cell.className = "cell";
+            caption.textContent = captionByState[stateName];
+            cell.append(card, caption);
+            matrix.append(cell);
+        });
+    }
+
+    /**
+     * Fills the working row with one card per kingdom.
+     */
+    function renderRow()
+    {
+        const row = document.querySelector(".js-kingdom-row");
+
+        kingdoms.forEach(function addCard(kingdom)
+        {
+            row.append(createKingdomCard(kingdom));
+        });
+    }
+
+    /* ---------- Interaction ---------- */
+
+    /**
+     * Writes a message to the status line under the row.
+     * @param {string} message
+     */
+    function showStatus(message)
+    {
+        document.querySelector(".js-status").textContent = message;
+    }
+
+    /**
+     * Sets who plays a kingdom.
+     * @param {HTMLElement} card
+     * @param {string} controllerKey - "human" or "computer".
+     */
+    function setController(card, controllerKey)
+    {
+        card.querySelectorAll(".js-controller .segment").forEach(function updateSegment(segment)
+        {
+            segment.setAttribute("aria-pressed", String(segment.dataset.controller === controllerKey));
+        });
+    }
+
+    /**
+     * Selects a card (clearing the others), or lets it go if it was selected.
+     * Selecting also sets the kingdom to Human, since you're playing it.
+     * @param {HTMLElement} row
+     * @param {HTMLElement} card
+     */
+    function toggleKingdom(row, card)
+    {
+        const wasSelected = card.classList.contains("is-selected");
+
+        row.querySelectorAll(".js-kingdom-card").forEach(function clearCard(otherCard)
+        {
+            setCardSelected(otherCard, false);
+        });
+
+        if (wasSelected)
+        {
+            showStatus("No kingdom chosen.");
+            return;
+        }
+
+        setCardSelected(card, true);
+        setController(card, "human");
+        showStatus("You’re playing as " + card.dataset.kingdomName + ".");
+    }
+
+    /**
+     * Row clicks: the toggle changes who plays, anything else selects.
+     * @param {MouseEvent} event
+     */
+    function handleRowClick(event)
+    {
+        const row = event.currentTarget;
+        const card = event.target.closest(".js-kingdom-card");
+        const segment = event.target.closest(".js-controller .segment");
+
+        if (!card || card.classList.contains("is-taken"))
+        {
+            return;
+        }
+
+        if (segment)
+        {
+            setController(card, segment.dataset.controller);
+            showStatus(card.dataset.kingdomName + " will be played by " + controllerPhraseByKey[segment.dataset.controller] + ".");
+            return;
+        }
+
+        if (event.target.closest(".js-select"))
+        {
+            toggleKingdom(row, card);
+        }
+    }
+
+    /**
+     * Left and Right move between the cards' select buttons.
+     * @param {KeyboardEvent} event
+     */
+    function handleRowKeydown(event)
+    {
+        const selects = Array.from(event.currentTarget.querySelectorAll(".js-select:not(:disabled)"));
+        const currentIndex = selects.indexOf(document.activeElement);
+        let nextIndex = -1;
+
+        switch (event.key)
+        {
+            case "ArrowRight":
+                nextIndex = (currentIndex + 1) % selects.length;
+                break;
+            case "ArrowLeft":
+                nextIndex = (currentIndex - 1 + selects.length) % selects.length;
+                break;
+            default:
+                break;
+        }
+
+        if (currentIndex < 0 || nextIndex < 0)
+        {
+            return;
+        }
+
+        event.preventDefault();
+        selects[nextIndex].focus();
+    }
+
+    /**
+     * Attaches the row handlers.
+     */
+    function setUpRow()
+    {
+        const row = document.querySelector(".js-kingdom-row");
+
+        row.addEventListener("click", handleRowClick);
+        row.addEventListener("keydown", handleRowKeydown);
+    }
+
+    renderMatrix();
+    renderRow();
+    setUpRow();
+</script>
+</body>
+</html>

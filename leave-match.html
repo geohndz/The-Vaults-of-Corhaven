@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Leave the match — The Vaults of Corhaven</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif+Display&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+    <link rel="stylesheet" href="https://use.typekit.net/ceb3jhf.css">
+    <link rel="stylesheet" href="assets/type.css">
+    <link rel="stylesheet" href="assets/button-system.css">
+    <style>
+        :root {
+            --iron: #14181e;
+            --leather: #2c333c;
+            --leather-2: #3e4854;
+            --gold: #9aabbc;
+            --gold-bright: #e6edf4;
+            --parch: #e8eef4;
+            --parch-dim: #a9b6c4;
+            --bone: #e4e7ec;
+            --pip: #7a1a14;
+            --table: #242b33;
+            --screen: #050608;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--table);
+            color: var(--parch);
+            font-family: var(--font-sans);
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        /* ---------- The match behind the dialog ---------- */
+        .game {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            min-height: 100dvh;
+            background: #07080b;
+            color: var(--parch);
+        }
+
+        .game-board {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 72% 46% at 50% 18%, #4a5666 0%, transparent 64%),
+                radial-gradient(ellipse 120% 70% at 50% 108%, #1c1610 0%, transparent 52%),
+                linear-gradient(180deg, #24303c 0%, #141a22 48%, #07080b 100%);
+            transition: filter 500ms ease, opacity 700ms ease;
+        }
+
+        /* Flat title banners along the top of the board. No cloth, no mask, no tint. */
+        .game-banners {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 9.1%;
+            width: min(72%, 460px);
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        .game-banners img {
+            display: block;
+            width: calc((100% - 3 * 9.1%) / 4);
+            height: auto;
+            aspect-ratio: 115 / 222;
+            object-fit: contain;
+            object-position: center top;
+        }
+
+        .game-hud {
+            position: absolute;
+            top: calc(env(safe-area-inset-top, 0px) + 16px);
+            left: calc(env(safe-area-inset-left, 0px) + 16px);
+            z-index: 1;
+        }
+
+        .game.has-dialog .game-board { filter: blur(8px) brightness(.55); }
+        .game.has-dialog .game-hud { visibility: hidden; }
+        .game.is-ended .game-board { opacity: 0; }
+
+        /* ---------- Dialog: full window, no panel ---------- */
+        .leave {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            display: grid;
+            place-items: center;
+            padding: calc(env(safe-area-inset-top, 0px) + 28px) 24px calc(env(safe-area-inset-bottom, 0px) + 28px);
+        }
+
+        .leave[hidden] { display: none; }
+
+        .leave-dim {
+            position: absolute;
+            inset: 0;
+            background: rgba(5, 6, 8, .82);
+        }
+
+        .leave-sheet {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: min(440px, 100%);
+            text-align: center;
+        }
+
+        .leave-eyebrow {
+            margin: 0 0 12px;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 13px;
+            line-height: 1.2;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, .85);
+        }
+
+        .leave-title {
+            margin: 0;
+            font-family: var(--font-cinder);
+            font-weight: 400;
+            font-size: clamp(36px, 4.6vw, 64px);
+            line-height: .92;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            text-shadow: 0 2px 18px rgba(0, 0, 0, .85);
+        }
+
+        .leave-letter { display: inline-block; white-space: pre; }
+
+        .leave-rule {
+            display: block;
+            width: min(280px, 78%);
+            height: 2px;
+            margin: 18px auto 0;
+            background: linear-gradient(90deg, transparent, var(--gold) 18%, var(--gold) 82%, transparent);
+        }
+
+        .leave-message {
+            max-width: 36ch;
+            margin: 18px 0 0;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(16px, 1.15vw, 20px);
+            line-height: 1.45;
+            color: var(--parch);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, .85);
+        }
+
+        .leave-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            width: min(280px, 100%);
+            margin-top: 28px;
+        }
+
+        .leave-actions .btn { width: 100%; }
+
+        .leave-hints {
+            display: flex;
+            justify-content: center;
+            margin-top: 22px;
+        }
+
+        .leave .hint {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: var(--parch);
+            font-family: var(--font-sans);
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: .04em;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+        }
+
+        .leave .hint kbd {
+            display: inline-grid;
+            place-items: center;
+            min-width: 1.55rem;
+            height: 1.55rem;
+            padding: 0 .38rem;
+            border: 0;
+            border-radius: 5px;
+            background: linear-gradient(180deg, #f7f9fb, #c5ced8);
+            color: #1a212b;
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .02em;
+            line-height: 1;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 2px 4px rgba(0, 0, 0, .55);
+        }
+
+        /* ---------- Match ended ---------- */
+        .game-ended {
+            position: absolute;
+            inset: 0;
+            z-index: 6;
+            display: grid;
+            place-content: center;
+            justify-items: center;
+            gap: 10px;
+            padding: 28px;
+            text-align: center;
+        }
+
+        .game-ended[hidden] { display: none; }
+
+        .game-ended-title {
+            margin: 0;
+            font-family: var(--font-cinder);
+            font-weight: 400;
+            font-size: clamp(36px, 4.6vw, 64px);
+            line-height: .92;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            text-shadow: 0 2px 18px rgba(0, 0, 0, .85);
+        }
+
+        .game-ended-line {
+            margin: 0;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(16px, 1.15vw, 20px);
+            line-height: 1.4;
+            color: var(--parch-dim);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, .85);
+        }
+
+        /* ---------- Opening ---------- */
+        .leave.is-opening .leave-dim { animation: leave-fade 400ms ease-out both; }
+        .leave.is-opening .leave-eyebrow { animation: leave-rise 380ms var(--ease-out) 160ms both; }
+        .leave.is-opening .leave-letter { animation: leave-letter 520ms var(--ease-out) calc(240ms + var(--i) * 32ms) both; }
+        .leave.is-opening .leave-rule { animation: leave-draw 480ms var(--ease-out) 720ms both; }
+        .leave.is-opening .leave-message { animation: leave-rise 420ms var(--ease-out) 820ms both; }
+        .leave.is-opening .leave-actions .btn { animation: leave-rise 460ms var(--ease-out) calc(940ms + var(--i) * 80ms) both; }
+        .leave.is-opening .leave-hints { animation: leave-fade 400ms ease-out 1180ms both; }
+
+        /* ---------- Closing (Stay) ---------- */
+        .leave.is-closing .leave-sheet { animation: leave-fade-up 220ms ease-in both; }
+        .leave.is-closing .leave-dim { animation: leave-fade-out 280ms ease-in 120ms both; }
+
+        /* ---------- Ending (Leave) ---------- */
+        .leave.is-ending .leave-sheet { animation: leave-fade-up 320ms ease-in both; }
+        .leave.is-ending .leave-dim { animation: leave-darken 500ms ease-in both; }
+        .game-ended:not([hidden]) .game-ended-title { animation: leave-rise 520ms var(--ease-out) 80ms both; }
+        .game-ended:not([hidden]) .game-ended-line { animation: leave-rise 520ms var(--ease-out) 200ms both; }
+
+        @keyframes leave-fade { from { opacity: 0; } }
+        @keyframes leave-fade-out { to { opacity: 0; } }
+        @keyframes leave-draw { from { transform: scaleX(0); } }
+        @keyframes leave-rise { from { opacity: 0; transform: translateY(12px); } }
+        @keyframes leave-fade-up { to { opacity: 0; transform: translateY(-8px); } }
+
+        @keyframes leave-letter {
+            0% { opacity: 0; transform: translateY(40%); filter: blur(4px); }
+            70% { opacity: 1; filter: blur(0); }
+            100% { transform: none; }
+        }
+
+        @keyframes leave-darken { to { background: var(--screen); } }
+
+        @media (max-width: 720px) {
+            .game-banners { top: 76px; width: min(86%, 340px); }
+            .leave-actions { margin-top: 22px; gap: 12px; }
+            .leave-title,
+            .game-ended-title { font-size: clamp(32px, 9vw, 48px); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .leave *, .leave *::before, .leave *::after, .game-ended * {
+                animation: none !important;
+            }
+
+            .game-board { transition: none; }
+        }
+
+        /* ---------- Notes under the screen ---------- */
+        .doc {
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: clamp(28px, 4vw, 56px) 24px 80px;
+        }
+
+        .doc-title {
+            margin: 0;
+            font-family: var(--font-cinder);
+            font-weight: 400;
+            font-size: clamp(36px, 4vw, 55px);
+            line-height: 1.05;
+            letter-spacing: .02em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+        }
+
+        .lede {
+            max-width: 62ch;
+            margin: 12px 0 0;
+            color: var(--parch-dim);
+        }
+
+        .doc-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 16px;
+            margin: 22px 0 0;
+        }
+
+        .doc-controls-label {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--parch);
+        }
+
+        .doc-section {
+            margin-top: 48px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(154, 171, 188, .28);
+        }
+
+        .doc-section > h2 {
+            margin: 0;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 28px;
+            line-height: 1.15;
+            color: var(--parch);
+        }
+
+        .doc-section > p {
+            max-width: 68ch;
+            margin: 8px 0 18px;
+            color: var(--parch-dim);
+        }
+
+        .table-scroll { overflow-x: auto; }
+
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 16px;
+        }
+
+        .doc-table th,
+        .doc-table td {
+            padding: 10px 16px 10px 0;
+            border-bottom: 1px solid rgba(154, 171, 188, .22);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .doc-table th { font-weight: 700; color: var(--parch); }
+        .doc-table td { color: var(--parch-dim); }
+    </style>
+</head>
+<body>
+<div class="game js-game">
+    <div class="game-board" aria-hidden="true">
+        <div class="game-banners">
+            <img src="assets/title-banners/emberhold.svg" alt="" width="115" height="222">
+            <img src="assets/title-banners/thornwald.svg" alt="" width="115" height="222">
+            <img src="assets/title-banners/solmere.svg" alt="" width="115" height="222">
+            <img src="assets/title-banners/tidereach.svg" alt="" width="115" height="222">
+        </div>
+    </div>
+    <div class="game-hud">
+        <button type="button" class="btn btn--secondary btn--sm js-open"><span class="btn-label">Leave match</span></button>
+    </div>
+
+    <div class="leave js-leave" role="alertdialog" aria-modal="true" aria-labelledby="leave-title" aria-describedby="leave-message" hidden>
+        <span class="leave-dim" aria-hidden="true"></span>
+        <div class="leave-sheet">
+            <p class="leave-eyebrow js-eyebrow"></p>
+            <h2 class="leave-title" id="leave-title"><span class="sr-only">Leave the match?</span><span class="js-letters" data-word="Leave the match?" aria-hidden="true"></span></h2>
+            <span class="leave-rule" aria-hidden="true"></span>
+            <p class="leave-message js-message" id="leave-message"></p>
+
+            <div class="leave-actions">
+                <button type="button" class="btn btn--primary btn--lg js-stay" style="--i: 0">
+                    <span class="btn-label">Stay</span>
+                </button>
+                <button type="button" class="btn btn--secondary btn--lg js-leave-match" style="--i: 1">
+                    <span class="btn-label js-leave-label">Leave the match</span>
+                    <span class="btn-loader" aria-hidden="true"><span></span><span></span><span></span></span>
+                </button>
+            </div>
+            <div class="leave-hints" aria-hidden="true">
+                <span class="hint"><kbd>Esc</kbd> Stay</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-ended js-ended" role="status" hidden>
+        <p class="game-ended-title js-ended-title">Match ended</p>
+        <p class="game-ended-line js-ended-line">Back to the main menu…</p>
+    </div>
+</div>
+
+<main class="doc">
+    <header>
+        <h2 class="doc-title">Leave the match</h2>
+        <p class="lede">A full-window dim over the board. The title is Cinder, the line under it is Libertinus Serif italic, and the kingdom banners behind the dim stay flat. Stay is the primary button and has focus when the dialog opens, so Enter or Esc keeps you in the match. Leaving always takes a deliberate choice.</p>
+        <div class="doc-controls">
+            <span class="doc-controls-label" id="situation-label">Situation</span>
+            <div class="segmented js-situation-picker" role="group" aria-labelledby="situation-label">
+                <button type="button" class="segment" data-situation="last" aria-pressed="true">Last one in<span class="notch" aria-hidden="true"></span></button>
+                <button type="button" class="segment" data-situation="online" aria-pressed="false">Online<span class="notch" aria-hidden="true"></span></button>
+                <button type="button" class="segment" data-situation="ranked" aria-pressed="false">Ranked<span class="notch" aria-hidden="true"></span></button>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm js-reset"><span class="btn-label">Reset board</span></button>
+        </div>
+    </header>
+
+    <section class="doc-section" aria-labelledby="messages-title">
+        <h2 id="messages-title">Messages</h2>
+        <p>The title stays the same. The eyebrow and the line say what leaving will actually do.</p>
+        <div class="table-scroll">
+            <table class="doc-table">
+                <thead><tr><th>Situation</th><th>Eyebrow</th><th>Message</th><th>Leave button</th></tr></thead>
+                <tbody>
+                    <tr><td>Last one in</td><td>Local match</td><td>You’re the only one still in this match. Leaving ends it.</td><td>Leave the match</td></tr>
+                    <tr><td>Online, others still playing</td><td>Online match</td><td>The match goes on without you. A computer takes over Tidereach.</td><td>Leave the match</td></tr>
+                    <tr><td>Ranked</td><td>Ranked match</td><td>Leaving now counts as a loss and costs you rank.</td><td>Leave and lose</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="doc-section" aria-labelledby="motion-title">
+        <h2 id="motion-title">Motion</h2>
+        <div class="table-scroll">
+            <table class="doc-table">
+                <thead><tr><th>Moment</th><th>What happens</th></tr></thead>
+                <tbody>
+                    <tr><td>Open</td><td>The board blurs and the dim fades in. The eyebrow rises, then the title letter by letter, the rule draws out, the line rises, and Stay then Leave slide up. Stay takes focus.</td></tr>
+                    <tr><td>Stay or Esc</td><td>The dialog fades up and the board comes back. Focus returns to the button that opened it.</td></tr>
+                    <tr><td>Leave</td><td>The button shows its loading dots, the dialog fades, the screen goes dark, and “Match ended” rises in.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>With reduced motion turned on, the dialog appears and disappears without movement.</p>
+    </section>
+</main>
+
+<script>
+    /**
+     * Leave-the-match dialog.
+     * Opens over the board with focus on Stay, keeps Tab inside the dialog,
+     * closes on Stay or Esc (returning focus), and ends the match on Leave.
+     * To test: open with keyboard and mouse; Tab around; press Esc; leave in
+     * each situation; reset; check reduced motion.
+     */
+
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const closeMs = 420;
+    const leaveRequestMs = 900;
+    const endingMs = 420;
+
+    const situations = {
+        last: {
+            eyebrow: "Local match",
+            message: "You’re the only one still in this match. Leaving ends it.",
+            leaveLabel: "Leave the match",
+            endedTitle: "Match ended",
+            endedLine: "Back to the main menu…"
+        },
+        online: {
+            eyebrow: "Online match",
+            message: "The match goes on without you. A computer takes over Tidereach.",
+            leaveLabel: "Leave the match",
+            endedTitle: "You left the match",
+            endedLine: "A computer is playing Tidereach. Back to the lobby…"
+        },
+        ranked: {
+            eyebrow: "Ranked match",
+            message: "Leaving now counts as a loss and costs you rank.",
+            leaveLabel: "Leave and lose",
+            endedTitle: "You left the match",
+            endedLine: "Recorded as a loss. Back to the lobby…"
+        }
+    };
+
+    let currentSituation = "last";
+    let openerButton = null;
+
+    function renderTitleLetters()
+    {
+        const container = document.querySelector(".js-letters");
+
+        Array.from(container.dataset.word).forEach(function addLetter(character, index)
+        {
+            const letter = document.createElement("span");
+
+            letter.className = "leave-letter";
+            letter.style.setProperty("--i", String(index));
+            letter.textContent = character;
+            container.append(letter);
+        });
+    }
+
+    function applySituation()
+    {
+        const situation = situations[currentSituation];
+
+        document.querySelector(".js-eyebrow").textContent = situation.eyebrow;
+        document.querySelector(".js-message").textContent = situation.message;
+        document.querySelector(".js-leave-label").textContent = situation.leaveLabel;
+        document.querySelector(".js-ended-title").textContent = situation.endedTitle;
+        document.querySelector(".js-ended-line").textContent = situation.endedLine;
+    }
+
+    function getDialog()
+    {
+        return document.querySelector(".js-leave");
+    }
+
+    function openDialog(opener)
+    {
+        const dialog = getDialog();
+
+        openerButton = opener;
+        applySituation();
+        dialog.hidden = false;
+        dialog.classList.remove("is-closing", "is-ending");
+        void dialog.offsetWidth;
+        dialog.classList.add("is-opening");
+        document.querySelector(".js-game").classList.add("has-dialog");
+        document.querySelector(".js-stay").focus({ preventScroll: true });
+    }
+
+    function closeDialog()
+    {
+        const dialog = getDialog();
+
+        if (dialog.hidden || dialog.classList.contains("is-closing") || dialog.classList.contains("is-ending"))
+        {
+            return;
+        }
+
+        dialog.classList.remove("is-opening");
+        dialog.classList.add("is-closing");
+        document.querySelector(".js-game").classList.remove("has-dialog");
+
+        window.setTimeout(function hideDialog()
+        {
+            dialog.hidden = true;
+            dialog.classList.remove("is-closing");
+
+            if (openerButton)
+            {
+                openerButton.focus({ preventScroll: true });
+            }
+        }, reducedMotionQuery.matches ? 0 : closeMs);
+    }
+
+    function leaveMatch()
+    {
+        const dialog = getDialog();
+        const button = document.querySelector(".js-leave-match");
+        const ended = document.querySelector(".js-ended");
+
+        if (button.classList.contains("is-loading"))
+        {
+            return;
+        }
+
+        button.classList.add("is-loading");
+        button.setAttribute("aria-busy", "true");
+
+        window.setTimeout(function playEnding()
+        {
+            dialog.classList.remove("is-opening");
+            dialog.classList.add("is-ending");
+            document.querySelector(".js-game").classList.add("is-ended");
+
+            window.setTimeout(function showEnded()
+            {
+                button.classList.remove("is-loading");
+                button.removeAttribute("aria-busy");
+                dialog.hidden = true;
+                dialog.classList.remove("is-ending");
+                ended.hidden = false;
+            }, reducedMotionQuery.matches ? 0 : endingMs);
+        }, leaveRequestMs);
+    }
+
+    function handleDialogKeydown(event)
+    {
+        const dialog = getDialog();
+        const buttons = Array.from(dialog.querySelectorAll("button:not(:disabled)"));
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+
+        switch (event.key)
+        {
+            case "Escape":
+                event.preventDefault();
+                closeDialog();
+                break;
+            case "Tab":
+                if (event.shiftKey && document.activeElement === first)
+                {
+                    event.preventDefault();
+                    last.focus();
+                }
+                else if (!event.shiftKey && document.activeElement === last)
+                {
+                    event.preventDefault();
+                    first.focus();
+                }
+                break;
+            default:
+                break;
+        }
+    }
+
+    function handleSituationClick(event)
+    {
+        const chosen = event.target.closest(".segment");
+
+        if (!chosen)
+        {
+            return;
+        }
+
+        event.currentTarget.querySelectorAll(".segment").forEach(function updateSegment(segment)
+        {
+            segment.setAttribute("aria-pressed", String(segment === chosen));
+        });
+
+        currentSituation = chosen.dataset.situation;
+        applySituation();
+    }
+
+    function resetBoard()
+    {
+        const game = document.querySelector(".js-game");
+
+        game.classList.remove("is-ended", "has-dialog");
+        getDialog().hidden = true;
+        getDialog().classList.remove("is-opening", "is-closing", "is-ending");
+        document.querySelector(".js-ended").hidden = true;
+        document.querySelector(".js-leave-match").classList.remove("is-loading");
+    }
+
+    function setUp()
+    {
+        document.querySelector(".js-open").addEventListener("click", function handleOpenClick(event)
+        {
+            openDialog(event.currentTarget);
+        });
+        document.querySelector(".js-stay").addEventListener("click", closeDialog);
+        document.querySelector(".js-leave-match").addEventListener("click", leaveMatch);
+        getDialog().addEventListener("keydown", handleDialogKeydown);
+        document.querySelector(".js-situation-picker").addEventListener("click", handleSituationClick);
+        document.querySelector(".js-reset").addEventListener("click", resetBoard);
+    }
+
+    renderTitleLetters();
+    applySituation();
+    setUp();
+    openDialog(document.querySelector(".js-open"));
+</script>
+</body>
+</html>
