@@ -1,0 +1,50 @@
+---
+description: Phased WebXR / mixed-reality work for Corhaven — isolation, headset acceptance, design system, Meta docs.
+globs: The Vaults of Corhaven.html,docs/vr/**
+alwaysApply: false
+---
+
+# WebXR enhancement
+
+Follow these constraints whenever you add or change mixed-reality / WebXR behavior.
+
+## Phases and acceptance
+
+- Work **one phase at a time**, in order. Each phase ends with **acceptance checks**.
+- Do **not** start the next phase until every check passes and **Geo has confirmed on a headset**.
+- **Phase 0 is an audit only** (no product code). Its deliverable is `docs/vr/AUDIT.md`. **Stop** after writing it and wait for human review.
+
+## Flat screen is sacred
+
+- **Never break** the flat-screen game (PC, tablet, phone).
+- All mixed-reality work lives behind a feature flag **`XR_ENABLED`** and in **dedicated modules** (not scattered conditionals through core turn flow).
+- PC and tablet players must see **no change** unless they explicitly enter mixed reality.
+
+## Change size and review
+
+- Keep changes **small and reviewable**.
+- **One feature** per pull request or commit series.
+- Include a short summary of what changed and **how to test** (flat screen regression + headset path when relevant).
+
+## Ask Geo first
+
+Do not proceed without explicit approval when you would:
+
+- Add a **dependency** (npm or new vendored script)
+- Change the **network protocol** (WebSocket messages, server authority)
+- Change **game rules** (`lib/rules.js` or shared rule semantics)
+- **Delete** existing XR / WebXR code
+
+Before starting implementation work, raise the **open questions in section 9** of `docs/vr/PLAN.md`. Do not decide them yourself.
+
+## Platform facts
+
+- Verify WebXR / Quest behavior against **Meta’s current WebXR documentation** before relying on APIs, session modes, or input assumptions.
+- Browser and runtime support changes; do not trust stale comments in the repo alone.
+
+## Design system (section 2)
+
+- Follow **section 2 of `docs/vr/PLAN.md`**. Reuse the tokens already in `:root` of `The Vaults of Corhaven.html` (`--leather`, `--gold`, `--gold-bright`, `--parch`, `--iron`, `--bone`, `--pip`) and the typefaces the page already loads.
+- Mode and kingdom color stay on banners, glows, and kingdom highlights. Everything else is steel.
+- Reuse banner art in `assets/banners/` and the motion timings in the plan (`120ms`, `200ms`, `380ms`, `280ms`). Respect reduced motion.
+- Flat-screen overlays stay full-window (`no-cards.mdc`). In-headset panels are 3D objects in the room, built from those same tokens.

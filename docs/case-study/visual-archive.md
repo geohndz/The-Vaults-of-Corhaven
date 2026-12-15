@@ -1318,6 +1318,21 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-15 — Name screen and leave
+
+**Trigger:** The first-run name step and the leave dialog should follow `name-screen.html` and `leave-match.html`, in Libertinus and Cinder.
+
+**Environment:** Local static server. A cleared profile for the name step, then a local Classic match for leave.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 01 | [2026-12-15-01-name-screen-desktop.png](./screenshots/2026-12-15-01-name-screen-desktop.png) | Name | **V1.21.2.** Logo, four title banners, italic blurb, counted name field, primary Continue |
+| 02 | [2026-12-15-02-name-greeting-desktop.png](./screenshots/2026-12-15-02-name-greeting-desktop.png) | Name, greeting | Display-font name, then the title menu |
+| 03 | [2026-12-15-03-leave-match-desktop.png](./screenshots/2026-12-15-03-leave-match-desktop.png) | Leave the match | Cinder title, Stay is primary, Esc stays. The board stays dimmed behind it |
+| 04 | [2026-12-15-04-name-banners-desktop.png](./screenshots/2026-12-15-04-name-banners-desktop.png) | Name | **V1.21.3.** Banners hang out of the logo. The copy is white. The Enter tag is gone |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:
