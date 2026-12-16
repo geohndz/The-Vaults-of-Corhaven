@@ -1749,7 +1749,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.21.4';
+const GAME_VERSION='1.21.5';
 const t=(k,v)=>CorhavenI18n.t(k,v);
 CorhavenI18n.apply(document);
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
@@ -2703,10 +2703,11 @@ function themeLevel(){return(themeOn&&!winPlaying&&!themeHold)?themeVol:0;}
 function applyGains(){
   themeFadeToken++;
   const level=themeLevel();
-  if(themeWired&&themeGain){
+  if(themeGain){
     if(actx)themeGain.gain.cancelScheduledValues(actx.currentTime);
     themeGain.gain.value=level;
-  }else theme.volume=level;
+  }
+  if(!themeWired)theme.volume=level;
   if(fxGain)fxGain.gain.value=fxLevel();
 }
 function fadeThemeGain(to,ms){
@@ -2779,7 +2780,7 @@ function loadWrathBuffer(){
     else if(tidereachWearsWrath())startWrathTheme();
   }).catch(()=>{wrathLoading=false;wrathFailed=true;if(redeemThemeOn)tryStartRedeemPair();});
 }
-function spawnWrath(ctx,when,cinematic){
+function spawnWrath(ctx,when){
   if(!wrathBuf||wrathNode||ctx.state==='suspended'||winPlaying)return;
   theme.pause();
   const node=ctx.createBufferSource();
@@ -2787,11 +2788,7 @@ function spawnWrath(ctx,when,cinematic){
   node.loop=true;
   node.loopStart=WRATH_AT;
   node.loopEnd=wrathBuf.duration;
-  if(cinematic){
-    const g=ctx.createGain();
-    g.gain.value=Math.max(themeVol,0.62);
-    node.connect(g);g.connect(ctx.destination);
-  }else node.connect(themeGain);
+  node.connect(themeGain);
   try{node.start(Math.max(ctx.currentTime,when||ctx.currentTime),WRATH_AT);}catch(e){return;}
   wrathNode=node;
   node.onended=()=>{if(wrathNode===node)wrathNode=null;};
@@ -2801,7 +2798,7 @@ function startWrathTheme(){
   const ctx=audioCtx();if(!ctx)return;
   const begin=()=>{
     if(!tidereachWearsWrath()||!themeOn||themeVol<=0.001||winPlaying||ctx.state==='suspended')return;
-    spawnWrath(ctx,ctx.currentTime,false);
+    spawnWrath(ctx,ctx.currentTime);
   };
   const kick=()=>{const p=ctx.resume();if(p&&p.then)p.then(begin);else begin();};
   if(wrathBuf){kick();return;}
@@ -2864,7 +2861,7 @@ function tryStartRedeemPair(){
     if(!redeemThemeOn||ctx.state==='suspended')return;
     if(redeemFxNode||wrathNode){
       if(!redeemFxNode)spawnRedeemFx(ctx,ctx.currentTime);
-      if(!wrathNode&&wrathBuf)spawnWrath(ctx,ctx.currentTime,true);
+      if(!wrathNode&&wrathBuf)spawnWrath(ctx,ctx.currentTime);
       return;
     }
     const fxReady=!fxOn||!!redeemFxBuf||fxFailed||!redeemHold;
@@ -2872,7 +2869,7 @@ function tryStartRedeemPair(){
     if(!fxReady||!themeReady)return;
     const when=ctx.currentTime+0.05;
     spawnRedeemFx(ctx,when);
-    if(wrathBuf)spawnWrath(ctx,when,true);
+    if(wrathBuf)spawnWrath(ctx,when);
   };
   const p=ctx.resume();
   if(p&&p.then)p.then(kick);else kick();
