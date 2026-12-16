@@ -1333,6 +1333,30 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-16 — Wrath centered in the turn track
+
+**Trigger:** The equipped Tidereach skin sat high in the diamond, with the crown on the top point.
+
+**Environment:** Local static server. A four-seat Classic match, Wrath equipped, Tidereach waiting as You.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 01 | [2026-12-16-01-turn-track-wrath-desktop.png](./screenshots/2026-12-16-01-turn-track-wrath-desktop.png) | Turn track | **V1.21.6.** Wrath’s face sits in the middle of the diamond, on the active seat and on the small You seat |
+
+---
+
+## Session: 2026-12-16 — Banner mark and Wrath nudge
+
+**Trigger:** Wrath needed a step to the left in the diamond, and the kingdom mark on the loading banner sat too high.
+
+**Environment:** Local static server. Loading screen with Emberhold’s pennant.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 02 | [2026-12-16-02-loading-banner-icon-desktop.png](./screenshots/2026-12-16-02-loading-banner-icon-desktop.png) | Match loading | **V1.21.7.** The kingdom mark sits in the body of the pennant, under the rod |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:
