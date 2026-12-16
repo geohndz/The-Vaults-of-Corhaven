@@ -1728,7 +1728,7 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./src/xr/ui/hints.js?v=2"></script>
 <script src="./src/xr/room/placement.js?v=6"></script>
 <script src="./src/xr/dice/dice.js?v=4"></script>
-<script src="./src/xr/hud/hud.js?v=3"></script>
+<script src="./src/xr/hud/hud.js?v=4"></script>
 <script src="./src/xr/settings/settings.js?v=2"></script>
 <script src="./src/xr/screens/screens.js?v=2"></script>
 <script src="./src/xr/session/session.js?v=8"></script>
@@ -1749,7 +1749,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.21.3';
+const GAME_VERSION='1.21.4';
 const t=(k,v)=>CorhavenI18n.t(k,v);
 CorhavenI18n.apply(document);
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
@@ -3738,7 +3738,7 @@ function hideToast(){
   if(heraldRegion)heraldRegion.replaceChildren();
   if(toastRegion)toastRegion.replaceChildren();
   document.body.classList.remove('has-herald');
-  if(globalThis.CorhavenXR&&CorhavenXR.hud)CorhavenXR.hud.clear();
+  const hud=xrHud();if(hud)hud.clear();
 }
 let hintPeekT=0,hintPeekClose=0,hintOverflowT=0;
 const TIPS_ON=false;
@@ -5319,8 +5319,10 @@ async function beginLocal(){
     await waitXrBoard();
     closeModal('play');closeModal('title');
     newGame(SEATS[setupCount].map(h=>({h,cpu:seatCpu[h]})));
+  }finally{
     closeGate();
-  }finally{localStarting=false;}
+    localStarting=false;
+  }
 }
 document.querySelectorAll('#countSeg button').forEach(b=>b.onclick=()=>{setupCount=+b.dataset.n;renderSetup();});
 const TITLE_FX={run:0,ready:false,renderer:null,scene:null,camera:null,api:null,last:0,time:0};
@@ -5749,6 +5751,7 @@ $('btnReroll').onclick=()=>requestReroll();
 $('btnPass').onclick=()=>requestPass();
 renderSetup();
 function showTitle(msg){
+  closeGate();
   setMatchView(false);
   if(METRICS.id)metricsEnd('abandoned');
   const fromLesson=S.lesson||document.body.classList.contains('at-lesson');

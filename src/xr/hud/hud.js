@@ -424,8 +424,9 @@
       });
     },
     clear:function(){
-      heraldItem=null; heraldLeave=0; herald.group.visible=false;
-      toastItems=[]; toasts.visible=false;
+      heraldItem=null; heraldLeave=0; toastItems=[];
+      if(herald&&herald.group)herald.group.visible=false;
+      if(toasts)toasts.visible=false;
       if(dim)dim.visible=false;
     },
     snap:function(){
