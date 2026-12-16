@@ -182,13 +182,14 @@
 #gate .load-kingdom-flag .k-icon {
   position: absolute;
   z-index: 1;
-  top: 40%;
+  top: 28%;
   left: 50%;
   width: auto;
-  height: 34%;
+  height: 36%;
   max-width: 70%;
   margin: 0;
   transform: translateX(-50%);
+  object-fit: contain;
 }
 
 #gate .load-kicker {

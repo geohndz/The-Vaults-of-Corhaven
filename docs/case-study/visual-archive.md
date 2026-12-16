@@ -1357,6 +1357,18 @@ What made play harder: the pieces look alike, world events and banners move too 
 
 ---
 
+## Session: 2026-12-16 — Loading mark matches the kingdom cards
+
+**Trigger:** The loading banner mark sat low. It should sit in the middle of the pennant, the same place as on the kingdom cards.
+
+**Environment:** Local static server. Loading screen with Emberhold’s pennant, measured against a kingdom card of the same banner.
+
+| # | File | Screen / component | Notes |
+|---|------|-------------------|--------|
+| 03 | [2026-12-16-03-loading-banner-middle-desktop.png](./screenshots/2026-12-16-03-loading-banner-middle-desktop.png) | Match loading | **V1.21.8.** The bear sits where the kingdom cards place it, in the middle of the cloth |
+
+---
+
 ## How new entries get added
 
 At the end of a meaningful chat turn, the agent should:
