@@ -15,7 +15,7 @@
   }
 
   function optional(){
-    return ['plane-detection','anchors','hit-test','mesh-detection','local-floor','hand-tracking'];
+    return ['local-floor','hit-test','plane-detection','anchors','hand-tracking'];
   }
 
   root.attach=function(next){
@@ -172,6 +172,10 @@
 
   root.tick=function(frame,dt){
     if(!root.ownsSession||!ctx)return;
+    try{tickFrame(frame,dt);}catch(err){if(!root._tickErr){root._tickErr=true;console.error(err);}}
+  };
+  function tickFrame(frame,dt){
+    if(!root.ownsSession||!ctx)return;
     if(root.comfort&&root.comfort.tune)root.comfort.tune(session);
     var cam=ctx.renderer.xr.getCamera(ctx.camera);
     if(!placed)placeOnce(cam);
@@ -203,8 +207,23 @@
     }
   };
 
+  async function adopt(xrSession){
+    ctx.renderer.xr.enabled=true;
+    if(root.comfort&&root.comfort.prepare)root.comfort.prepare(ctx.renderer);
+    var spaces=['local-floor','local'];
+    for(var i=0;i<spaces.length;i++){
+      ctx.renderer.xr.setReferenceSpaceType(spaces[i]);
+      try{
+        await ctx.renderer.xr.setSession(xrSession);
+        return true;
+      }catch(e){}
+    }
+    return false;
+  }
+
   root.enter=async function(){
     if(!root.ENABLED||!ctx||root.ownsSession||!navigator.xr)return;
+    if(ctx.releaseGl)ctx.releaseGl();
     var xrSession=null,xrMode=null;
     try{
       xrSession=await navigator.xr.requestSession('immersive-ar',{optionalFeatures:optional()});
@@ -217,22 +236,20 @@
       }catch(e){}
     }
     if(!xrSession){
+      if(ctx.restoreGl)ctx.restoreGl();
       if(ctx.onFail)ctx.onFail();
       return;
     }
     session=xrSession;
     mode=xrMode;
-    ctx.renderer.xr.enabled=true;
-    ctx.renderer.xr.setReferenceSpaceType('local-floor');
-    if(root.comfort&&root.comfort.prepare)root.comfort.prepare(ctx.renderer);
     root.ownsSession=true;
     suspend();
-    try{
-      await ctx.renderer.xr.setSession(session);
-    }catch(err){
+    var adopted=await adopt(session);
+    if(!adopted){
       root.ownsSession=false;
       restore();
       session=null;
+      if(ctx.restoreGl)ctx.restoreGl();
       if(ctx.onFail)ctx.onFail();
       try{xrSession.end();}catch(e){}
       return;
@@ -268,5 +285,6 @@
     session=null;
     mode=null;
     restore();
+    if(ctx&&ctx.restoreGl)ctx.restoreGl();
   }
 })(globalThis.CorhavenXR=globalThis.CorhavenXR||{});

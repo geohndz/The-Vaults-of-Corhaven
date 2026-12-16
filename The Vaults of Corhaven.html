@@ -1731,7 +1731,7 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./src/xr/hud/hud.js?v=4"></script>
 <script src="./src/xr/settings/settings.js?v=2"></script>
 <script src="./src/xr/screens/screens.js?v=2"></script>
-<script src="./src/xr/session/session.js?v=8"></script>
+<script src="./src/xr/session/session.js?v=9"></script>
 <script src="./The Vaults of Corhaven_files/OrbitControls.js"></script>
 <script src="./The Vaults of Corhaven_files/cannon.min.js"></script>
 <script src="./lib/rules.js?v=copy1"></script>
@@ -1741,7 +1741,7 @@ body.at-lesson #hintDock{z-index:21}
 <script src="./lib/game-modes.js?v=copy1"></script>
 <script src="./lib/player-profile.js?v=ia1"></script>
 <script src="./lib/cloth.js?v=3"></script>
-<script src="./lib/cloth-mount.js?v=6"></script>
+<script src="./lib/cloth-mount.js?v=7"></script>
 <script src="./lib/i18n.js?v=12"></script>
 <script src="./lib/i18n-lore.js?v=1"></script>
 <script src="./lib/skins.js?v=5"></script>
@@ -1749,7 +1749,7 @@ body.at-lesson #hintDock{z-index:21}
 <script>
 (function(){
 'use strict';
-const GAME_VERSION='1.21.8';
+const GAME_VERSION='1.21.9';
 const t=(k,v)=>CorhavenI18n.t(k,v);
 CorhavenI18n.apply(document);
 const TYPE_SANS='"Libertinus Sans",system-ui,sans-serif';
@@ -5333,8 +5333,39 @@ function resizeTitleFx(){
   TITLE_FX.camera.updateProjectionMatrix();
 }
 function stopTitleFx(){if(TITLE_FX.run){cancelAnimationFrame(TITLE_FX.run);TITLE_FX.run=0;}}
+function questBrowser(){
+  return /Quest|OculusBrowser/i.test(navigator.userAgent||'');
+}
+function releaseTitleFx(){
+  stopTitleFx();
+  if(TITLE_FX.renderer){
+    try{TITLE_FX.renderer.dispose();}catch(e){}
+    try{TITLE_FX.renderer.forceContextLoss();}catch(e){}
+    TITLE_FX.renderer=null;
+  }
+  TITLE_FX.ready=false;
+  TITLE_FX.api=null;
+  TITLE_FX.scene=null;
+  const fx=$('titleFx');
+  if(fx)fx.style.visibility='hidden';
+}
+function releaseGlForXR(){
+  if(window.CorhavenCloth){
+    CorhavenCloth.suppress=true;
+    CorhavenCloth.destroyAll(document);
+  }
+  releaseTitleFx();
+}
+function restoreFlatGl(){
+  if(questBrowser())return;
+  if(window.CorhavenCloth){
+    CorhavenCloth.suppress=false;
+    mountTitleBanners();
+  }
+  if(document.body.classList.contains('at-title'))startTitleFx();
+}
 function ensureTitleFx(){
-  if(TITLE_FX.ready||!window.CorhavenSmokeEmbers)return;
+  if(questBrowser()||TITLE_FX.ready||!window.CorhavenSmokeEmbers)return;
   const canvas=$('titleFx');if(!canvas)return;
   TITLE_FX.renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'low-power'});
   TITLE_FX.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
@@ -8173,6 +8204,9 @@ function applyBoardLift(){
   dice.forEach((d,i)=>{const lift=siege.waterLift(d.position.x,d.position.z,i+8);d.userData.lift=lift;d.position.y+=lift;});
 }
 function loop(now,frame){
+  try{frameLoop(now,frame);}catch(err){console.error(err);try{renderer.render(scene,camera);}catch(e){}}
+}
+function frameLoop(now,frame){
   xrFrame=frame||null;
   const dt=Math.min(0.05,(now-last)/1000);last=now;time+=dt;
   undoBoardLift();
@@ -8826,7 +8860,6 @@ function onXRStart(){
   applyBoardPlacement();
   if(controls)controls.enabled=false;
   const roomHud=$('btnXRHud');if(roomHud)roomHud.hidden=true;
-  if(renderer.xr.setFramebufferScaleFactor)renderer.xr.setFramebufferScaleFactor(1);
   ensureTheme();
   ensureHitSources();
   paintViewHud();
@@ -8857,6 +8890,7 @@ function onXREnd(){
   if(controls)controls.enabled=true;
   if(roomOffered)showRoomButton();
   applyTheme();userFramed=false;resize(true);
+  restoreFlatGl();
 }
 function updateXR(frame,dt){
   if(globalThis.CorhavenXR&&CorhavenXR.ownsSession){CorhavenXR.tick(frame,dt);return;}
@@ -8873,24 +8907,30 @@ function roomDidNotStart(){
   ui.hint.textContent=msg;
 }
 async function enterRoom(){
-  if(xrActive||!navigator.xr)return;
+  if(xrActive||(globalThis.CorhavenXR&&CorhavenXR.ownsSession)||!navigator.xr)return;
+  releaseGlForXR();
   const starting=($('play').classList.contains('open')&&playMode==='local')||($('title').classList.contains('open')&&!NET.on);
   const tries=[
-    ['immersive-ar',{requiredFeatures:['hit-test','local-floor'],optionalFeatures:['hand-tracking']}],
-    ['immersive-ar',{optionalFeatures:['hit-test','local-floor','hand-tracking']}],
-    ['immersive-vr',{optionalFeatures:['local-floor','hand-tracking']}]
+    ['immersive-ar',{optionalFeatures:['local-floor','hit-test','hand-tracking']}],
+    ['immersive-vr',{optionalFeatures:['local-floor']}]
   ];
   let session=null;
   for(const [mode,opts] of tries){
     try{session=await navigator.xr.requestSession(mode,opts);break;}
     catch(e){}
   }
-  if(!session){roomDidNotStart();return;}
+  if(!session){restoreFlatGl();roomDidNotStart();return;}
   if(starting)beginLocal();
   renderer.xr.enabled=true;
-  renderer.xr.setReferenceSpaceType('local-floor');
-  try{await renderer.xr.setSession(session);}
-  catch(err){roomDidNotStart();try{session.end();}catch(e){}return;}
+  if(renderer.xr.setFramebufferScaleFactor){
+    try{renderer.xr.setFramebufferScaleFactor(questBrowser()?0.85:1);}catch(e){}
+  }
+  let adopted=false;
+  for(const space of ['local-floor','local']){
+    renderer.xr.setReferenceSpaceType(space);
+    try{await renderer.xr.setSession(session);adopted=true;break;}catch(e){}
+  }
+  if(!adopted){roomDidNotStart();restoreFlatGl();try{session.end();}catch(e){}return;}
   session.addEventListener('end',onXREnd);
   onXRStart();
 }
@@ -8920,6 +8960,8 @@ if(globalThis.XR_ENABLED&&globalThis.CorhavenXR){
     world:world,boardSpan:2*HALF+1.2,
     getControllers:()=>xrHands,
     onFail:roomDidNotStart,
+    releaseGl:releaseGlForXR,
+    restoreGl:restoreFlatGl,
     dice:{
       meshes:dice,bodies:diceBodies,rails:diceRails,ground:boardGround,
       tileTop:TILE_TOP,die:DS,
